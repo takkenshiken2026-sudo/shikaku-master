@@ -605,7 +605,8 @@ def q_hub_links_html(rel_path: Path, *, current: str) -> str:
         ("ichimon", "一問一答", "q/ichimon/index.html"),
     ]
     static_modes = static_question_modes()
-    items = [it for it in all_items if it[0] in static_modes]
+    from tools.site_config import has_past_questions  # exam-prep: 過去問0問ならタブを出さない
+    items = [it for it in all_items if it[0] in static_modes and (it[0] != "past" or has_past_questions())]
     # 静的モードが1つ以下ならタブ切替は不要（リンク切れ防止のためハブ自体を出さない）。
     if len(items) <= 1:
         return ""

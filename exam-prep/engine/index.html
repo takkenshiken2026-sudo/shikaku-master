@@ -1840,7 +1840,7 @@ body.is-solving .site-footer{display:none!important}
           </div>
           <div class="mode-arrow-v2">›</div>
         </div>
-        <div class="mode-card-v2" onclick="gotoPage('orig')">
+        <div class="mode-card-v2" id="mode-orig-card" onclick="gotoPage('orig')">
           <div class="mode-num-v2">03</div>
           <div class="mode-body-v2">
             <div class="mode-purpose-v2" id="mode-orig-purpose" aria-live="polite">本格的に実力をつけたい</div>
@@ -2592,6 +2592,16 @@ const MISSION_POOL = {
   ],
 };
 
+// exam-prep: 解けない課題は出さない
+function _examPrepMissionAvailable(m){
+  var pc=(typeof CSV_IMPORTED_PRACTICE_QUESTION_COUNT==='number')?CSV_IMPORTED_PRACTICE_QUESTION_COUNT:1;
+  var yc=(typeof CSV_IMPORTED_PAST_YEAR_COUNT==='number')?CSV_IMPORTED_PAST_YEAR_COUNT:1;
+  if(m.type==='mode'&&m.mode==='orig') return pc>0;
+  if(m.type==='mode'&&m.mode==='past') return yc>0;
+  if(m.type==='field'&&pc===0&&yc===0&&typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS))
+    return ICHIMONDOU_ROWS.some(function(r){return r.field===m.field;});
+  return true;
+}
 function getTodayMissions(){
   const today=new Date();
   // シードに「年 × 大きい素数」を加えることで年をまたいでも被りにくくする
@@ -2606,7 +2616,9 @@ function getTodayMissions(){
   const useCats=cats.filter((_,i)=>i!==skipIdx);
   // 各カテゴリから1つ選ぶ
   return useCats.map(cat=>{
-    const pool=MISSION_POOL[cat];
+    const _all=MISSION_POOL[cat];
+    const _ok=_all.filter(_examPrepMissionAvailable);
+    const pool=_ok.length?_ok:_all;
     return pool[rng()%pool.length];
   });
 }
@@ -3543,6 +3555,13 @@ function updateQuizStartModeStats() {
     var hidePast = !(years > 0);
     var card = document.getElementById('mode-past-card');
     if (card) card.style.display = hidePast ? 'none' : '';
+    // exam-prep: 実践演習0問なら実践演習の入口も隠す
+    var hideOrig = !(practiceN > 0);
+    var origCard = document.getElementById('mode-orig-card');
+    if (origCard) origCard.style.display = hideOrig ? 'none' : '';
+    ['tnav-orig', 'mnav-orig'].forEach(function (id) {
+      var el = document.getElementById(id); if (el) el.style.display = hideOrig ? 'none' : '';
+    });
     ['tnav-past', 'mnav-past'].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.style.display = hidePast ? 'none' : '';
     });
@@ -4489,7 +4508,7 @@ function buildIchiFieldChips(){
   const el=document.getElementById('ichi-field-chips');
   if(!el)return;
   el.innerHTML='<button type="button" class="chip on" data-field="" onclick="selectIchiField(this)">全分野</button>'
-    +FIELDS.map(f=>`<button type="button" class="chip" data-field="${f.id}" onclick="selectIchiField(this)">${f.name}</button>`).join('');
+    +(/* exam-prep: 問題のない分野は出さない */(typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)&&ICHIMONDOU_ROWS.length)?FIELDS.filter(f=>ICHIMONDOU_ROWS.some(r=>r.field===f.id)):FIELDS).map(f=>`<button type="button" class="chip" data-field="${f.id}" onclick="selectIchiField(this)">${f.name}</button>`).join('');
 }
 function buildFieldChips(){
   document.getElementById('field-chips').innerHTML=FIELDS.map(f=>
@@ -7579,10 +7598,8 @@ function injectQuizStartEnhancements(){
   const remaining=Math.max(0,WEAK_UNLOCK_COUNT-total);
   trackWeakCardView(unlocked,total);
   const mtCard=document.getElementById('mode-mocktest-card');
-  // exam-prep: 過去問入口が非表示なら1つ詰める
-  const _pastCard=document.getElementById('mode-past-card');
-  const _pastHidden=!!(_pastCard&&_pastCard.style.display==='none')||(typeof CSV_IMPORTED_PAST_YEAR_COUNT==='number'&&CSV_IMPORTED_PAST_YEAR_COUNT===0);
-  const _weakN=((mtCard&&!mtCard.hidden)?5:4)-(_pastHidden?1:0);
+  // exam-prep: 非表示の入口を除いて番号を詰める
+  const _weakN=[...modeList.querySelectorAll('.mode-card-v2')].filter(c=>c.style.display!=='none'&&!c.hidden).length+1;
   const weakNum=(_weakN<10?'0':'')+_weakN;
 
   // 弱点モードカード（ロック状態 or 解放状態）

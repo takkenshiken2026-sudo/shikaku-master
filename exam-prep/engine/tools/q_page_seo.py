@@ -204,7 +204,7 @@ def question_meta_description(
 
 def index_search_placeholder(mode: str) -> str:
     if mode == "ichimon":
-        return "例：2026-01-1、分野、問題文…"
+        return "例：分野、問題文…"
     return "例：第1問、分野、問題文…"
 
 

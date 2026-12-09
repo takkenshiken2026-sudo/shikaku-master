@@ -47,6 +47,15 @@ class Issue:
     message: str
 
 
+def _q_list_label() -> str:
+    """exam-prep: 問題一覧（q/index.html）のフッター表示名。既定は「過去問一覧」。"""
+    nav = load_config().get("navigation") or {}
+    for item in (nav.get("footer") or []) if isinstance(nav, dict) else []:
+        if isinstance(item, dict) and item.get("key") == "q" and item.get("label"):
+            return str(item["label"]).strip()
+    return "過去問一覧"
+
+
 def _footer_past_href(cfg: dict) -> Issue | None:
     nav = cfg.get("navigation") or {}
     footer = nav.get("footer") if isinstance(nav, dict) else None
@@ -55,7 +64,7 @@ def _footer_past_href(cfg: dict) -> Issue | None:
     past_items = [
         item
         for item in footer
-        if isinstance(item, dict) and str(item.get("label") or "").strip() == "過去問一覧"
+        if isinstance(item, dict) and str(item.get("label") or "").strip() == _q_list_label()
     ]
     if not past_items:
         return Issue('site-config.json: footer に「過去問一覧」がありません')
@@ -73,7 +82,7 @@ def _footer_past_href(cfg: dict) -> Issue | None:
             return Issue(
                 f"site-config.json: footer に {label!r} を置かないでください（3モードタブで足ります）"
             )
-        if label == "過去問一覧" and "practice" in href:
+        if label == _q_list_label() and "practice" in href:
             return Issue(f"site-config.json: 過去問一覧が実践 URL を指しています: {href!r}")
     return None
 
@@ -88,7 +97,7 @@ def _index_footer(index_path: Path) -> list[Issue]:
             Issue(f"{index_path.name}: site-pages.css / site-theme.css が未リンク（apply_site_config を実行）")
         )
     for m in re.finditer(
-        r'<a\s+[^>]*href="([^"]+)"[^>]*>\s*過去問一覧\s*</a>',
+        r'<a\s+[^>]*href="([^"]+)"[^>]*>\s*' + re.escape(_q_list_label()) + r'\s*</a>',
         text,
         flags=re.I,
     ):
@@ -103,7 +112,7 @@ def _index_footer(index_path: Path) -> list[Issue]:
                     f"{index_path.name}: フッター「過去問一覧」は q/index.html または /q/index.html にしてください（現在: {href!r}）"
                 )
             )
-    if "過去問一覧" not in text:
+    if _q_list_label() not in text:
         issues.append(Issue(f"{index_path.name}: フッターに「過去問一覧」リンクがありません"))
     return issues
 
@@ -113,6 +122,8 @@ def _q_index(q_index: Path) -> list[Issue]:
         return [Issue("q/index.html がありません（build_past_question_pages を実行）")]
     text = q_index.read_text(encoding="utf-8")
     issues: list[Issue] = []
+    if _is_redirect_stub(q_index):  # exam-prep: 過去問0問の転送ページ
+        return issues
     # 実践演習・一問一答が静的生成対象のときだけモード切替ハブを必須とする。
     hub_expected = any(m in static_question_modes() for m in ("practice", "ichimon"))
     if not hub_expected:
@@ -121,7 +132,7 @@ def _q_index(q_index: Path) -> list[Issue]:
         issues.append(Issue("q/index.html: q_hub_links_html（3モードタブ）がありません"))
     if 'aria-current="page">過去問</span>' not in text and "is-current" not in text:
         issues.append(Issue("q/index.html: 過去問タブの current 表示がありません"))
-    if (
+    if "practice" in static_question_modes() and (  # exam-prep: 実践演習があるときだけ
         "/q/orig/index.html" not in text
         and "/q/practice/index.html" not in text
         and 'href="practice/index.html"' not in text
@@ -332,9 +343,14 @@ def _mode_index_hub_tabs(mode: str, index_path: Path) -> list[Issue]:
         return []
     text = index_path.read_text(encoding="utf-8")
     issues: list[Issue] = []
+    from tools.site_config import has_past_questions  # exam-prep: タブが1つ以下なら検査しない
+    if len([m for m in static_question_modes() if m != "past" or has_past_questions()]) <= 1:
+        return issues
     if "q-hub-links" not in text:
         issues.append(Issue(f"q/{mode}/index.html: q_hub_links_html（3モードタブ）がありません"))
     for href in ("/q/index.html", "/q/practice/index.html", "/q/ichimon/index.html"):
+        if href.split("/")[2] in ("practice", "ichimon") and href.split("/")[2] not in static_question_modes():
+            continue  # exam-prep: 持たないモードのタブは求めない
         if href not in text and href.replace("/q/", "") not in text:
             issues.append(Issue(f"q/{mode}/index.html: タブリンク {href} がありません"))
     return issues
@@ -456,7 +472,7 @@ def _header_learning_nav(root: Path) -> list[Issue]:
     ]
     issues: list[Issue] = []
     for label, path in samples:
-        if not path.is_file():
+        if not path.is_file() or _is_redirect_stub(path):  # exam-prep: 転送ページ除外
             continue
         text = path.read_text(encoding="utf-8")
         for nav_id, expected in spa_hash.items():
@@ -479,7 +495,7 @@ def _header_learning_nav(root: Path) -> list[Issue]:
                 )
 
     q_index = root / "q" / "index.html"
-    if q_index.is_file():
+    if q_index.is_file() and not _is_redirect_stub(q_index):  # exam-prep: 転送ページは除く
         text = q_index.read_text(encoding="utf-8")
         if re.search(r'id="tnav-past"[^>]*\saria-current="page"', text) or 'class="topnav-link active" id="tnav-past"' in text:
             issues.append(
@@ -488,7 +504,7 @@ def _header_learning_nav(root: Path) -> list[Issue]:
                 )
             )
         if not re.search(
-            r'<a\s+[^>]*href="[^"]*"[^>]*aria-current="page"[^>]*>\s*過去問一覧\s*</a>',
+            r'<a\s+[^>]*href="[^"]*"[^>]*aria-current="page"[^>]*>\s*' + re.escape(_q_list_label()) + r'\s*</a>',
             text,
             flags=re.I,
         ):
@@ -548,7 +564,7 @@ def _viewport_and_static_css(root: Path) -> list[Issue]:
     issues: list[Issue] = []
     for rel in samples:
         path = root / rel
-        if not path.is_file():
+        if not path.is_file() or _is_redirect_stub(path):  # exam-prep: 転送ページ除外
             continue
         text = path.read_text(encoding="utf-8")
         if not VIEWPORT_META_RE.search(text):
@@ -806,7 +822,7 @@ def _static_chrome(root: Path) -> list[Issue]:
         ("q/index.html", root / "q" / "index.html", True),
     ]
     for label, path, require_topnav in samples:
-        if not path.is_file():
+        if not path.is_file() or _is_redirect_stub(path):  # exam-prep: 転送ページ除外
             continue
         text = path.read_text(encoding="utf-8")
         if require_topnav and "topnav site-shell-header" not in text:

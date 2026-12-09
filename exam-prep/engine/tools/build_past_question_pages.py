@@ -1167,12 +1167,30 @@ def main() -> int:
 
     q_index = ROOT / "q" / "index.html"
     q_index.parent.mkdir(parents=True, exist_ok=True)
-    q_index.write_text(build_q_index(pages, base), encoding="utf-8")
+    # exam-prep: 過去問0問なら、問題一覧は実践演習／一問一答の一覧へ転送する
+    from tools.site_config import static_question_modes as _sqm
+    _fwd = next((t for m, t in (("practice", "practice/index.html"), ("ichimon", "ichimon/index.html"))
+                 if m in _sqm()), None) if not pages else None
+    if _fwd:
+        _canon = html.escape(public_url(base, "q/" + _fwd))
+        q_index.write_text(
+            '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">\n'
+            f'<meta http-equiv="refresh" content="0;url={_fwd}">\n'
+            '<meta name="robots" content="noindex,follow">\n'
+            f'<link rel="canonical" href="{_canon}">\n<title>問題一覧</title></head>\n'
+            f'<body><p><a href="{_fwd}">問題一覧へ移動します</a></p></body></html>\n',
+            encoding="utf-8",
+        )
+        pages = None  # 下の過去問ハブも作らない
+    else:
+        q_index.write_text(build_q_index(pages, base), encoding="utf-8")
 
     try:
         from tools.past_question_seo import build_past_root_hub_html  # noqa: WPS433
         from tools.site_config import brand_name, clean_origin, exam_name
 
+        if pages is None:  # exam-prep: 転送ページにしたときは過去問ハブを作らない
+            raise ImportError
         years = sorted({int(p["year"]) for p in pages})
         past_hub = ROOT / "q" / "past" / "index.html"
         past_hub.parent.mkdir(parents=True, exist_ok=True)
@@ -1195,7 +1213,7 @@ def main() -> int:
         encoding="utf-8",
     )
 
-    print(f"Wrote {len(pages)} question pages under {past_root}")
+    print(f"Wrote {len(pages or [])} question pages under {past_root}")
     print(f"Wrote {q_index}")
     print("Sitemap: tools/build_sitemap.py で生成します")
     return 0

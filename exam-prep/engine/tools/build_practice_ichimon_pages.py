@@ -80,6 +80,7 @@ from tools.q_page_seo import (
     question_meta_description,
     study_modes_note_html,
 )
+from tools.site_config import has_past_questions as _has_past_q  # noqa: E402
 from tools.site_config import (
     brand_name,
     category_order,
@@ -123,7 +124,7 @@ INDEX_CONFIG: dict[str, dict] = {
         "groupPrefix": "group",
         "groupLabel": "分野",
         "searchInputLabel": "一問一答検索",
-        "searchPlaceholder": "例：2026-01-1、分野名、問題文…",
+        "searchPlaceholder": "例：分野名、問題文…",
         "emptyTitle": "条件に一致する一問一答がありません",
         "emptyHint": "検索語を短くするか、分野・学習状況を「すべて」に戻してお試しください。",
         "appLinkTemplate": "../index.html#ichimondou",
@@ -234,6 +235,7 @@ def ichimon_page_dict(row: dict, line_no: int) -> dict:
         "exp": norm(row.get("explanation")) or "（解説は未入力です。）",
         "source": norm(row.get("source")),
         "tags": parse_tags(norm(row.get("tags"))),
+        "title": norm(row.get("title")),  # exam-prep: 任意の見出し
         "rel_path": str(paths["rel_path"]),
         "href_rel": str(paths["href_rel"]),
     }
@@ -277,7 +279,8 @@ def build_practice_related_html(
     for href_rel, title in guide_links_for_page(page.get("category") or "", guides):
         add(rel_href(rel_path, href_rel), title)
 
-    add(rel_href(rel_path, "q/index.html"), "過去問一覧")
+    if _has_past_q():  # exam-prep: 過去問0問なら出さない
+        add(rel_href(rel_path, "q/index.html"), "過去問一覧")
     add(rel_href(rel_path, "q/ichimon/index.html"), "一問一答一覧")
     add(rel_href(rel_path, "index.html#orig"), "アプリで演習する")
 
@@ -319,7 +322,7 @@ def build_ichimon_related_html(
     for j in (idx - 1, idx + 1):
         if 0 <= j < len(ordered):
             pg = ordered[j]
-            add(rel_href(rel_path, pg["rel_path"]), f"一問一答 {pg['id']}")
+            add(rel_href(rel_path, pg["rel_path"]), f"一問一答 {pg.get('title') or pg['id']}")
 
     for gl in glossary_links_for_tags(page.get("tags") or [], glossary_lookup):
         add(rel_href(rel_path, normalize_glossary_href(gl["href"])), gl["label"])
@@ -332,7 +335,8 @@ def build_ichimon_related_html(
     for href_rel, title in guide_links_for_page(page.get("category") or "", guides):
         add(rel_href(rel_path, href_rel), title)
 
-    add(rel_href(rel_path, "q/index.html"), "過去問一覧")
+    if _has_past_q():  # exam-prep: 過去問0問なら出さない
+        add(rel_href(rel_path, "q/index.html"), "過去問一覧")
     add(rel_href(rel_path, "q/practice/index.html"), "実践演習一覧")
     add(rel_href(rel_path, "index.html#ichimondou"), "アプリで演習する")
 
@@ -526,16 +530,16 @@ def build_ichimon_question_html(
     )
 
     heading = question_h1(
-        "ichimon", question_id=page["id"], category=page["category"]
+        "ichimon", question_id=page.get("title") or page["id"], category=page["category"]
     )
     title = question_page_title(
-        "ichimon", question_id=page["id"], category=page["category"]
+        "ichimon", question_id=page.get("title") or page["id"], category=page["category"]
     )
     stmt = page.get("statement") or ""
     ans = marubatsu_label(page["correct_answer"])
     desc = question_meta_description(
         "ichimon",
-        headline=question_meta_headline("ichimon", question_id=page["id"]),
+        headline=question_meta_headline("ichimon", question_id=page.get("title") or page["id"]),
         category=page["category"],
         body=ichimon_meta_snippet(stmt),
         answer_tail=ans,

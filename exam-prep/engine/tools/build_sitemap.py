@@ -206,7 +206,9 @@ def collect_entries(base: str) -> list[SitemapEntry]:
 
     qroot = ROOT / "q"
     if qroot.is_dir():
-        add_file(entries, base, "q/index.html", csv_dates=csv_dates)
+        _qi = (qroot / "index.html")  # exam-prep: 転送ページは載せない
+        if not (_qi.is_file() and "0;url=" in _qi.read_text(encoding="utf-8", errors="replace")[:600].lower()):
+            add_file(entries, base, "q/index.html", csv_dates=csv_dates)
         for path in sorted(qroot.rglob("index.html")):
             if path == qroot / "index.html":
                 continue

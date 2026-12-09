@@ -5908,7 +5908,11 @@ html:not(.js) .terms-idx-seo-fallback .terms-idx-seo-list a {
   .q-index-page .q-year-table-no a {
     font-size: var(--fs-caption);
     font-weight: 700;
-    white-space: nowrap;
+    white-space: normal; /* exam-prep: 長い id を折り返す */
+    word-break: break-all;
+  }
+  .q-index-page .q-year-table-no {
+    white-space: normal;
   }
   .q-index-page .q-year-table-cat {
     font-size: 10px;

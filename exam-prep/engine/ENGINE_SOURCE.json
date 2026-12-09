@@ -1,7 +1,7 @@
 {
   "source": "takkenshiken2026-sudo/mentalhealth-master",
   "commit": "b83ff98192f11e4e091ad466c2bf7632f491b0e5",
-  "imported_at": "2026-12-08",
+  "imported_at": "2026-12-09",
   "tools": 91,
   "note": "取り込み後の改修は exam-prep/engine_patches.py で適用する（engine/ 直接編集は再取り込みで消える）"
 }

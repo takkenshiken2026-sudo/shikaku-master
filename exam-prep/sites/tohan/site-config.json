@@ -1,0 +1,326 @@
+{
+  "prepSite": {
+    "id": "tohan",
+    "published": false,
+    "subdomain": "tohan.shikaku-master.jp",
+    "shikakuMasterSlug": "c-4115",
+    "leakAllow": [],
+    "topBadge": "手引き（令和8年4月一部改訂）対応",
+    "factsCheckedAt": "2026-06-20",
+    "note": "第1章の一問一答のみ。問題は手引きから抜き出した論点一覧（exam-prep/sources/tohan/）から生成。AI作成で資格者の監修なし。公開前に監修または全件の目視確認が必要。"
+  },
+  "brandName": "登録販売者対策マスター",
+  "brandShortName": "対策マスター",
+  "brandMark": "登販",
+  "brandFaviconMark": "登販",
+  "brandLogoTop": "登録販売者",
+  "brandLogoBottom": "対策マスター",
+  "examName": "登録販売者",
+  "examGrade": "",
+  "staticQuestionModes": [
+    "past",
+    "ichimon"
+  ],
+  "seoAbout": {
+    "overview": "登録販売者は、一般用医薬品のうち第2類・第3類を販売できる資格で、受験資格はなく誰でも受験できます。試験は厚生労働省の「試験問題の作成に関する手引き」に基づいて各都道府県が実施します。このサイトでは、手引き（令和8年4月一部改訂）の記述を根拠にした一問一答を、手引きの該当箇所つきの解説で解けます。",
+    "facts": [
+      [
+        "主催",
+        "各都道府県(所管:厚生労働省)"
+      ],
+      [
+        "受験資格",
+        "受験資格なし(学歴・実務要件は撤廃済)"
+      ],
+      [
+        "試験形式",
+        "筆記（マークシート）。全120問・240分（午前・午後各60問）"
+      ],
+      [
+        "試験科目",
+        "第1章 医薬品に共通する特性と基本的な知識／第2章 人体の働きと医薬品／第3章 主な医薬品とその作用／第4章 薬事関係法規・制度／第5章 医薬品の適正使用・安全対策"
+      ],
+      [
+        "合格基準",
+        "総出題数の7割程度以上の正答に加え、章ごとに都道府県が定める割合以上の正答"
+      ],
+      [
+        "合格率",
+        "46.7%(令和6年度・全国平均)"
+      ],
+      [
+        "実施時期",
+        "各都道府県が年1回以上(ブロック単位で実施)"
+      ],
+      [
+        "勉強時間の目安",
+        "約250〜400時間"
+      ]
+    ],
+    "scopeHeading": "登録販売者試験の出題範囲",
+    "scope": [
+      "第1章 医薬品に共通する特性と基本的な知識（20問）",
+      "第2章 人体の働きと医薬品（20問）",
+      "第3章 主な医薬品とその作用（40問）",
+      "第4章 薬事関係法規・制度（20問）",
+      "第5章 医薬品の適正使用・安全対策（20問）"
+    ],
+    "studyHeading": "登録販売者 合格に向けた学習の進め方",
+    "study": [
+      "一問一答で、手引きの記述が正しいか誤っているかを1文ずつ判断する練習をする。",
+      "間違えた問題は、解説に載せた手引きの該当箇所（行番号つき）を読み、入れ替えられた語句を確認する。",
+      "本試験の多くはａ〜ｄの記述の正誤を組み合わせて答える形式のため、1文ずつ正誤を判断できる力がそのまま得点につながる。",
+      "合格には総得点に加えて章ごとの基準もあるため、苦手な章を残さないよう復習モードで解き直す。"
+    ],
+    "faqHeading": "登録販売者 よくある質問",
+    "faq": [
+      [
+        "独学で合格できますか？",
+        "受験資格がなく、出題範囲が厚生労働省の「試験問題の作成に関する手引き」として公開されているため、独学で合格を目指す人も多い試験です。このサイトでは手引きの記述を根拠にした一問一答で、正誤の判断を練習できます。"
+      ],
+      [
+        "出題範囲はどこで確認できますか？",
+        "厚生労働省が公表している「試験問題の作成に関する手引き」が出題範囲です。改訂されることがあるため、受験する年度に対応した版を確認してください。"
+      ],
+      [
+        "合格基準を教えてください。",
+        "総出題数の7割程度以上の正答に加え、章ごとに都道府県が定める割合以上の正答が必要です。正確な基準は受験する都道府県の公式案内で確認してください。"
+      ],
+      [
+        "このサイトの問題は誰が作っていますか？",
+        "手引きの記述から論点を抜き出し、手引きの文言と照合したうえで作成しています。現時点では資格者による監修を受けていないため、学習の補助として使い、最終的な確認は手引きで行ってください。"
+      ]
+    ],
+    "relatedHeading": "登録販売者の学習に役立つページ",
+    "relatedLinks": [
+      [
+        "../index.html",
+        "登録販売者 学習アプリ（一問一答）"
+      ]
+    ]
+  },
+  "topNoticeLines": [
+    "現在は第1章（医薬品に共通する特性と基本的な知識）の一問一答のみです。第2章以降は順次追加します。"
+  ],
+  "siteOrigin": "https://tohan.shikaku-master.jp",
+  "contactUrl": "https://example.com/contact",
+  "ga4MeasurementId": "",
+  "adsenseClientId": "",
+  "copyright": "",
+  "footerDisclaimer": "学習用のコンテンツです。問題と解説は厚生労働省「試験問題の作成に関する手引き」をもとに作成していますが、正確な内容は手引きと受験する都道府県の公式情報で必ず確認してください。",
+  "officialOrganization": "各都道府県(所管:厚生労働省)",
+  "theme": {
+    "accent": "#2E7D5B",
+    "accentText": "#ffffff",
+    "background": "#f0f0f1",
+    "surface": "#ffffff",
+    "surfaceAlt": "#f4f4f5",
+    "text": "#121212",
+    "textMuted": "#555555",
+    "border": "rgba(0, 0, 0, 0.09)",
+    "radius": "10px",
+    "navWidth": "1080px",
+    "contentWidth": "1080px"
+  },
+  "navigation": {
+    "header": [
+      {
+        "label": "トップ",
+        "href": "index.html",
+        "key": "top"
+      },
+      {
+        "label": "このサイトについて",
+        "href": "about.html",
+        "key": "about"
+      },
+      {
+        "label": "試験ガイド",
+        "href": "articles/index.html",
+        "key": "articles"
+      },
+      {
+        "label": "問題一覧",
+        "href": "q/index.html",
+        "key": "q"
+      },
+      {
+        "label": "関連リンク",
+        "href": "related-sites.html",
+        "key": "related"
+      },
+      {
+        "label": "プライバシー",
+        "href": "privacy.html",
+        "key": "privacy"
+      }
+    ],
+    "footer": [
+      {
+        "label": "トップ",
+        "href": "index.html",
+        "key": "top"
+      },
+      {
+        "label": "このサイトについて",
+        "href": "about.html",
+        "key": "about"
+      },
+      {
+        "label": "試験ガイド",
+        "href": "articles/index.html",
+        "key": "articles"
+      },
+      {
+        "label": "問題一覧",
+        "href": "q/index.html",
+        "key": "q"
+      },
+      {
+        "label": "関連リンク",
+        "href": "related-sites.html",
+        "key": "related"
+      },
+      {
+        "label": "プライバシー",
+        "href": "privacy.html",
+        "key": "privacy"
+      },
+      {
+        "label": "お問い合わせ",
+        "href": "__CONTACT__",
+        "key": "contact"
+      }
+    ]
+  },
+  "guideArticleGenres": [
+    {
+      "id": "overview",
+      "label": "試験概要",
+      "phase": "制度を知る",
+      "style": "overview",
+      "hint": "試験の全体像・公式情報の見方・サイトの使い方"
+    },
+    {
+      "id": "application",
+      "label": "受験・申込",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "受験資格・日程・手数料・申込手続き・免除"
+    },
+    {
+      "id": "pass-stats",
+      "label": "合格・難易度",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "合格率・合格点・難易度・統計の読み方"
+    },
+    {
+      "id": "exam-scope",
+      "label": "出題・形式",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "出題範囲・科目構成・試験形式"
+    },
+    {
+      "id": "study-plan",
+      "label": "学習計画",
+      "phase": "学習を設計する",
+      "style": "study",
+      "hint": "学習期間・週間表・働きながら・初学者向け"
+    },
+    {
+      "id": "self-study",
+      "label": "独学対策",
+      "phase": "学習を設計する",
+      "style": "study",
+      "hint": "独学の進め方・教材選び・継続"
+    },
+    {
+      "id": "past-questions",
+      "label": "過去問活用",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "過去問・模試・一問一答・解き直し"
+    },
+    {
+      "id": "field-study",
+      "label": "分野別対策",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "分野ごとの基礎・頻出・セルフケア等"
+    },
+    {
+      "id": "glossary-study",
+      "label": "用語ハブ活用法",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "知識ハブの使い方・回遊（用語の定義記事は書かない）"
+    },
+    {
+      "id": "review-weak",
+      "label": "復習・苦手克服",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "復習サイクル・間違いノート・苦手分野"
+    },
+    {
+      "id": "final-prep",
+      "label": "直前・当日",
+      "phase": "直前と当日",
+      "style": "final",
+      "hint": "直前1〜2週間・当日の持ち物・会場"
+    },
+    {
+      "id": "cautions",
+      "label": "注意点・更新",
+      "phase": "横断",
+      "style": "meta",
+      "hint": "誤解・制度変更・合格後手続き・再受験"
+    }
+  ],
+  "fields": [
+    {
+      "id": "ch1",
+      "name": "第1章 医薬品に共通する特性と基本的な知識",
+      "aliases": [
+        "第1章"
+      ]
+    },
+    {
+      "id": "ch2",
+      "name": "第2章 人体の働きと医薬品",
+      "aliases": [
+        "第2章"
+      ]
+    },
+    {
+      "id": "ch3",
+      "name": "第3章 主な医薬品とその作用",
+      "aliases": [
+        "第3章"
+      ]
+    },
+    {
+      "id": "ch4",
+      "name": "第4章 薬事関係法規・制度",
+      "aliases": [
+        "第4章"
+      ]
+    },
+    {
+      "id": "ch5",
+      "name": "第5章 医薬品の適正使用・安全対策",
+      "aliases": [
+        "第5章"
+      ]
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "登録販売者試験（厚生労働省）",
+      "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html",
+      "description": "試験問題の作成に関する手引き・各都道府県の試験実施状況などの公式情報です。"
+    }
+  ]
+}

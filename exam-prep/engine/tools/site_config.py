@@ -152,6 +152,19 @@ def static_question_modes() -> list[str]:
     return list(_ALL_QUESTION_MODES)
 
 
+def has_past_questions() -> bool:
+    """exam-prep: data/past_questions.csv に有効な問題が1問でもあるか。"""
+    import csv
+    path = resolve_site_root() / "data" / "past_questions.csv"
+    if not path.is_file():
+        return False
+    with path.open(encoding="utf-8") as fh:
+        for row in csv.DictReader(fh):
+            if (row.get("question_no") or "").strip() and (row.get("is_invalidated") or "").strip().upper() != "TRUE":
+                return True
+    return False
+
+
 def grade_portal_href() -> str:
     """級選択ポータルへのリンク（FP 等の multi-grade サイト用）。"""
     return str(CONFIG.get("gradePortalHref") or "").strip()
