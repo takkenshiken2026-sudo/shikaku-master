@@ -183,7 +183,7 @@ def main() -> int:
             "answer": "○",
             "explanation": f"正しい記述です。{label}に書かれている内容です。",
             "explanation_summary": "",
-            "explanation_correct": f"{label}には次のとおり書かれています。\n「{quote}」",
+            "explanation_correct": f"{label}には次のとおり書かれています。\n\n「{quote}」",
             "explanation_opposite": opp,
             "explanation_point": "",
             **common,
@@ -204,11 +204,27 @@ def main() -> int:
                 "answer": "×",
                 "explanation": f"誤りです。{fix}",
                 "explanation_summary": "",
-                "explanation_correct": f"誤りです。{fix}\n{label}：「{quote}」",
+                "explanation_correct": f"誤りです。{fix}\n\n{label}：「{quote}」",
                 "explanation_opposite": opp,
                 "explanation_point": "",
                 **common,
             })
+
+    # 設問文の書き方の検査（本試験の記述らしさ）：矢印の略記・複数の文・体言止め・長すぎる文は不可。
+    # 要点のままでは引っかかる論点は maru_ch1.tsv で書き直す。
+    for x in rows:
+        t = x["question"]
+        bad = []
+        if "→" in t:
+            bad.append("矢印の略記")
+        if re.sub(r"（[^）]*）", "", t).count("。") != 1:
+            bad.append("1文になっていない")
+        if not re.search(r"(る|い|た|ない|う|す|く)。$", t):
+            bad.append("文末が述語で終わっていない")
+        if len(t) > 140:
+            bad.append(f"長すぎる（{len(t)}字）")
+        if bad:
+            errors.append(f"{x['id']}（{x['answer']}）: {'・'.join(bad)}: {t[:40]}…")
 
     rows.sort(key=lambda x: x["id"])
     ids = [x["id"] for x in rows]
