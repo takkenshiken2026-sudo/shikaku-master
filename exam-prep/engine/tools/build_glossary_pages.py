@@ -476,7 +476,7 @@ def load_guide_slugs() -> list[dict[str, str]]:
 
     text = path.read_text(encoding="utf-8-sig")
     rows: list[dict[str, str]] = []
-    for row in csv.DictReader(text.splitlines()):
+    for row in csv.DictReader(text.splitlines(True)):
         if not is_published_guide(row):
             continue
         slug = norm(row.get("slug"))

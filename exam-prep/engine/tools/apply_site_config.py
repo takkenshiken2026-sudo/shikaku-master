@@ -565,7 +565,7 @@ def update_index_glossary_excerpt(text: str) -> str:
     csv_path = ROOT / "data" / "glossary_terms.csv"
     if not csv_path.is_file() or '<section class="glos-static-section"' not in text:
         return text
-    rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8-sig").splitlines()))
+    rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8-sig").splitlines(True)))
     cat_map = category_to_field_map()
     by_field: dict[str, list[dict[str, str]]] = {}
     for row in rows:

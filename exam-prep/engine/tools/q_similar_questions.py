@@ -70,7 +70,7 @@ def load_question_catalog(root: Path) -> list[dict]:
     past_csv = root / "data" / "past_questions.csv"
     if past_csv.is_file():
         for i, row in enumerate(
-            csv.DictReader(past_csv.read_text(encoding="utf-8-sig").splitlines()),
+            csv.DictReader(past_csv.read_text(encoding="utf-8-sig").splitlines(True)),
             start=2,
         ):
             if norm(row.get("is_invalidated", "")).upper() == "TRUE":

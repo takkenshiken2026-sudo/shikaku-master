@@ -529,14 +529,14 @@ h2.section-label .tip-icon{width:13px;height:13px;font-size:9px}
 .exp-verdict{font-weight:700;font-size:var(--fs-body);margin-bottom:8px;display:flex;align-items:center;gap:7px;font-family:var(--font)}
 .exp-correct .exp-verdict{color:var(--green)}
 .exp-wrong   .exp-verdict{color:var(--red)}
-.exp-text{color:var(--text);margin-bottom:10px}
+.exp-text{color:var(--text);margin-bottom:10px;white-space:pre-line}
 .exp-time{font-size:14px;color:var(--text3);font-family:var(--mono)}
 /* ===== RICH EXPLANATION (実践演習) ===== */
 .rich-exp{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
 .rich-correct-opt{font-size:var(--fs-body);line-height:1.7;color:var(--text);padding:8px 12px;background:rgba(0,0,0,.04);border-radius:var(--r)}
 .rich-reason{background:rgba(0,0,0,.03);border-left:3px solid var(--ink);border-radius:0 var(--r) var(--r) 0;padding:10px 13px}
 .rich-label{font-size:12px;font-weight:700;color:var(--text3);letter-spacing:.07em;margin-bottom:5px;text-transform:uppercase}
-.rich-reason-text{font-size:var(--fs-body);line-height:1.85;color:var(--text)}
+.rich-reason-text{font-size:var(--fs-body);line-height:1.85;color:var(--text);white-space:pre-line}
 .rich-law{display:inline-block;font-size:12px;background:var(--bg3);color:var(--text2);border:1px solid var(--border2);border-radius:4px;padding:0 5px;margin:0 2px;vertical-align:baseline;font-family:var(--mono);white-space:nowrap}
 .rich-num{color:var(--ink);font-weight:700;font-size:1em}
 .rich-caution{background:var(--amb-s);border:1px solid rgba(160,92,0,.18);border-radius:var(--r);padding:10px 13px}
@@ -547,7 +547,7 @@ h2.section-label .tip-icon{width:13px;height:13px;font-size:9px}
 details.rich-detail summary{display:none}
 .rich-detail-summary{display:flex;align-items:center;gap:6px;padding:9px 13px;font-size:var(--fs-sub);font-weight:600;color:var(--text2);cursor:pointer;user-select:none;list-style:none}
 .rich-detail-summary::-webkit-details-marker{display:none}
-.rich-detail-body{padding:10px 13px;font-size:var(--fs-body);line-height:1.85;color:var(--text);border-top:1px solid var(--border)}
+.rich-detail-body{white-space:pre-line;padding:10px 13px;font-size:var(--fs-body);line-height:1.85;color:var(--text);border-top:1px solid var(--border)}
 .diagram{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:14px;margin-top:12px;overflow-x:auto}
 .diagram-title{font-size:12px;font-weight:600;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
 .d-flow{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
@@ -4534,7 +4534,11 @@ let origState = {fields: getFieldIds(), count: 10};
 function buildOrigFieldChips(){
   const el=document.getElementById('orig-field-chips');
   if(!el)return;
-  el.innerHTML=FIELDS.map(f=>
+  /* exam-prep: 問題のない分野は出さない */
+  const _pq=collectPracticeQuestionsFlat();
+  const _fs=_pq.length?FIELDS.filter(f=>_pq.some(q=>q.field===f.id)):FIELDS;
+  if(_pq.length){const _ids=_fs.map(f=>f.id);origState.fields=origState.fields.filter(x=>_ids.includes(x));if(!origState.fields.length)origState.fields=_ids;}
+  el.innerHTML=_fs.map(f=>
     `<div class="chip ${origState.fields.includes(f.id)?'on':''}" id="ochip-${f.id}" onclick="toggleOrigChip('${f.id}')">${f.name}</div>`
   ).join('');
 }

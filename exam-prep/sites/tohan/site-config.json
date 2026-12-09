@@ -20,6 +20,7 @@
   "examGrade": "",
   "staticQuestionModes": [
     "past",
+    "practice",
     "ichimon"
   ],
   "seoAbout": {
@@ -101,7 +102,7 @@
     ]
   },
   "topNoticeLines": [
-    "現在は第1章（医薬品に共通する特性と基本的な知識）の一問一答のみです。第2章以降は順次追加します。"
+    "現在は第1章（医薬品に共通する特性と基本的な知識）の実践演習と一問一答を掲載しています。第2章以降は順次追加します。"
   ],
   "siteOrigin": "https://tohan.shikaku-master.jp",
   "contactUrl": "https://example.com/contact",
@@ -314,9 +315,9 @@
       "description": "試験問題の作成に関する手引き・各都道府県の試験実施状況などの公式情報です。"
     }
   ],
-  "organizationDescription": "登録販売者試験の学習を支援する無料Webサイト「登録販売者対策マスター」の運営・編集主体。厚生労働省「試験問題の作成に関する手引き」に沿った一問一答を制作・公開しています。",
-  "siteDescription": "登録販売者試験の一問一答を、厚生労働省「試験問題の作成に関する手引き」の該当箇所つきで解ける無料の学習サイト",
-  "brandTagline": "手引き準拠の一問一答",
+  "organizationDescription": "登録販売者試験の学習を支援する無料Webサイト「登録販売者対策マスター」の運営・編集主体。厚生労働省「試験問題の作成に関する手引き」に沿った実践演習と一問一答を制作・公開しています。",
+  "siteDescription": "登録販売者試験の実践演習（本試験と同じ五肢択一）と一問一答を、厚生労働省「試験問題の作成に関する手引き」の該当箇所つきで解ける無料の学習サイト",
+  "brandTagline": "手引き準拠の実践演習・一問一答",
   "ichimonIndex": "correct",
   "seoCopy": {
     "mockExam": "本試験",
@@ -324,5 +325,12 @@
     "ichimonTail": "手引きの該当箇所の引用と解説つき。",
     "ichimonIndexDescription": "登録販売者試験の一問一答{count}問を章・論点別に掲載。厚生労働省「試験問題の作成に関する手引き」の該当箇所（行・ページ）の引用と解説つきで、無料で解けます。",
     "hideAnswer": true
-  }
+  },
+  "statementLabels": [
+    "a",
+    "b",
+    "c",
+    "d"
+  ],
+  "practiceIndex": true
 }

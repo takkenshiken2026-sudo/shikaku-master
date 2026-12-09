@@ -27,7 +27,9 @@ OUT_PRACTICE_JS = ROOT / "exam-site-data-practice.js"
 PRACTICE_POOL_YEAR = "orig"
 PRACTICE_ID_BASE = 900_000
 
-LABELS = [("ア", "statement_a"), ("イ", "statement_b"), ("ウ", "statement_c"), ("エ", "statement_d")]
+from tools.site_config import CONFIG as _LCFG  # noqa: E402  exam-prep: 記述の記号
+LABELS = list(zip((list(_LCFG.get("statementLabels") or []) or ["ア", "イ", "ウ", "エ"])[:4],
+                  ["statement_a", "statement_b", "statement_c", "statement_d"]))
 
 # site-config.json の fields[].aliases / name に対応
 CATEGORY_TO_FIELD: dict[str, str] = category_to_field_map()
@@ -156,7 +158,7 @@ def load_practice_questions() -> list[dict]:
     if not PRACTICE_CSV.is_file():
         return []
     text = PRACTICE_CSV.read_text(encoding="utf-8-sig")
-    rows = list(csv.DictReader(text.splitlines()))
+    rows = list(csv.DictReader(text.splitlines(True)))
     out: list[dict] = []
     for i, row in enumerate(rows, start=2):
         o = practice_row_to_obj(row, i)
@@ -193,7 +195,7 @@ def main() -> int:
         print(f"入力がありません: {DATA_CSV}", file=sys.stderr)
         return 1
     text = DATA_CSV.read_text(encoding="utf-8-sig")
-    rows = list(csv.DictReader(text.splitlines()))
+    rows = list(csv.DictReader(text.splitlines(True)))
     objs: list[dict] = []
     year_labels: dict[int, str] = {}
     for i, row in enumerate(rows, start=2):

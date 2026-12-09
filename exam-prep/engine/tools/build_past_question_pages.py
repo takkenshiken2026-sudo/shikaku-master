@@ -74,7 +74,9 @@ HEAD_FONTS = """<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">"""
 
-LABELS = [("ア", "statement_a"), ("イ", "statement_b"), ("ウ", "statement_c"), ("エ", "statement_d")]
+from tools.site_config import CONFIG as _LCFG  # noqa: E402  exam-prep: 記述の記号
+LABELS = list(zip((list(_LCFG.get("statementLabels") or []) or ["ア", "イ", "ウ", "エ"])[:4],
+                  ["statement_a", "statement_b", "statement_c", "statement_d"]))
 
 
 def norm(s: str | None) -> str:
@@ -242,7 +244,7 @@ def load_glossary_lookup() -> dict[str, str]:
 
     if not GLOSSARY_CSV.is_file():
         return {}
-    rows = list(csv.DictReader(GLOSSARY_CSV.read_text(encoding="utf-8-sig").splitlines()))
+    rows = list(csv.DictReader(GLOSSARY_CSV.read_text(encoding="utf-8-sig").splitlines(True)))
     used: dict[str, str] = {}
     entries = []
     for row in rows:
@@ -588,7 +590,7 @@ def split_semicolon(s: str) -> list[str]:
 
 def load_rows() -> list[dict]:
     text = DATA_CSV.read_text(encoding="utf-8-sig")
-    return list(csv.DictReader(text.splitlines()))
+    return list(csv.DictReader(text.splitlines(True)))
 
 
 def page_dict(row: dict, line_no: int) -> dict:

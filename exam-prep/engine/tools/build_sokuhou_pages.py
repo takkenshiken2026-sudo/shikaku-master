@@ -83,7 +83,7 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
     if not path.is_file():
         return []
     text = path.read_text(encoding="utf-8-sig")
-    return [dict(row) for row in csv.DictReader(text.splitlines())]
+    return [dict(row) for row in csv.DictReader(text.splitlines(True))]
 
 
 def _jp_date(iso: str) -> str:

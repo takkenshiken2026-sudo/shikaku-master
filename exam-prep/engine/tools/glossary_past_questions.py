@@ -39,7 +39,7 @@ def load_past_question_index(root_key: str = "") -> list[dict]:
     past_csv = root / "data" / "past_questions.csv"
     if not past_csv.is_file():
         return []
-    rows = list(csv.DictReader(past_csv.read_text(encoding="utf-8-sig").splitlines()))
+    rows = list(csv.DictReader(past_csv.read_text(encoding="utf-8-sig").splitlines(True)))
     index: list[dict] = []
     for row in rows:
         year_raw = (row.get("exam_year") or "").strip()

@@ -118,7 +118,7 @@ def load_essays() -> list[dict[str, str]]:
     if not ESSAYS_CSV.is_file():
         return []
     text = ESSAYS_CSV.read_text(encoding="utf-8-sig")
-    rows = [r for r in csv.DictReader(text.splitlines()) if _norm(r.get("theme")) or _norm(r.get("question"))]
+    rows = [r for r in csv.DictReader(text.splitlines(True)) if _norm(r.get("theme")) or _norm(r.get("question"))]
     return rows
 
 

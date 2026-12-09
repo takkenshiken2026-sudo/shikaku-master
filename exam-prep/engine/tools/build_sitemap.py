@@ -37,7 +37,7 @@ def guide_lastmod_by_slug() -> dict[str, str]:
     if not GUIDE_CSV.is_file():
         return out
     text = GUIDE_CSV.read_text(encoding="utf-8-sig")
-    for row in csv.DictReader(text.splitlines()):
+    for row in csv.DictReader(text.splitlines(True)):
         slug = norm(row.get("slug"))
         if not slug:
             continue
@@ -66,7 +66,7 @@ def glossary_lastmod_by_rel() -> dict[str, str]:
         return out
     text = GLOSSARY_CSV.read_text(encoding="utf-8-sig")
     used: dict[str, str] = {}
-    for row in csv.DictReader(text.splitlines()):
+    for row in csv.DictReader(text.splitlines(True)):
         if not norm(row.get("term")):
             continue
         slug_file = _glossary_slug_file(row, used)
@@ -94,7 +94,7 @@ def compare_lastmod_by_rel() -> dict[str, str]:
         return out
     text = COMPARE_CSV.read_text(encoding="utf-8-sig")
     used: dict[str, str] = {}
-    for i, row in enumerate(csv.DictReader(text.splitlines()), start=2):
+    for i, row in enumerate(csv.DictReader(text.splitlines(True)), start=2):
         if not norm(row.get("title")):
             continue
         slug_file = _compare_slug_file(row, used, i)
@@ -112,7 +112,7 @@ def hub_lastmod_by_rel(csv_path: Path, rel_prefix: str, slug_prefix: str) -> dic
         return out
     text = csv_path.read_text(encoding="utf-8-sig")
     used: dict[str, str] = {}
-    for row in csv.DictReader(text.splitlines()):
+    for row in csv.DictReader(text.splitlines(True)):
         title = norm(row.get("title"))
         if not title:
             continue

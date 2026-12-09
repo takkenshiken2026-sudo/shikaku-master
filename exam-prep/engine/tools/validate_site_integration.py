@@ -192,7 +192,7 @@ def _terms_js(js_path: Path) -> Issue | None:
 def _csv_row_count(path: Path, *, skip_invalid: bool = False) -> int:
     if not path.is_file():
         return 0
-    rows = list(csv.DictReader(path.read_text(encoding="utf-8-sig").splitlines()))
+    rows = list(csv.DictReader(path.read_text(encoding="utf-8-sig").splitlines(True)))
     if not skip_invalid:
         return len(rows)
     n = 0

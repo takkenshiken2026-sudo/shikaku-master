@@ -616,6 +616,61 @@ def main() -> int:
          '        ans_part = ""\n',
          done_marker="exam-prep: 正答を伏せる")
 
+    # 30) 組み合わせ問題の記述の記号が「ア〜エ」固定だった。登録販売者試験のように a〜d を使う試験向けに、
+    #     site-config.json の statementLabels（例 ["a","b","c","d"]）で変えられるようにする。
+    for f in ("tools/build_past_question_pages.py", "tools/csv_to_exam_site_past_js.py"):
+        _sub(f, 'LABELS = [("ア", "statement_a"), ("イ", "statement_b"), ("ウ", "statement_c"), ("エ", "statement_d")]\n',
+             'from tools.site_config import CONFIG as _LCFG  # noqa: E402  exam-prep: 記述の記号\n'
+             'LABELS = list(zip((list(_LCFG.get("statementLabels") or []) or ["ア", "イ", "ウ", "エ"])[:4],\n'
+             '                  ["statement_a", "statement_b", "statement_c", "statement_d"]))\n',
+             done_marker="exam-prep: 記述の記号")
+
+    # 31) 実践演習の各問ページの見出し・タイトルが「第101問（第1章）」だけで中身が分からない。
+    #     practice_questions.csv の任意列 title（例「医薬品の本質」）があれば、見出しに入れる。
+    pip = "tools/build_practice_ichimon_pages.py"
+    _sub(pip, '        "rel_path": practice_rel_path(qno),\n',
+         '        "title": norm(row.get("title")),  # exam-prep: 実践演習の見出し\n'
+         '        "rel_path": practice_rel_path(qno),\n',
+         done_marker="exam-prep: 実践演習の見出し")
+    for fn in ("question_h1", "question_page_title"):
+        _sub(pip, f'    {"heading" if fn == "question_h1" else "title"} = {fn}(\n'
+                  '        "practice", qno=page["qno"], category=page["category"]\n    )\n',
+             f'    {"heading" if fn == "question_h1" else "title"} = {fn}(\n'
+             '        "practice", qno=page["qno"],\n'
+             '        category=(f"{page[\'title\']}・{page[\'category\']}" if page.get("title") else page["category"]),\n    )\n')
+    # 32) 実践演習の分野選択に、問題が1問もない分野を出さない（15 の実践演習版）。
+    _sub("index.html",
+         "function buildOrigFieldChips(){\n  const el=document.getElementById('orig-field-chips');\n  if(!el)return;\n"
+         "  el.innerHTML=FIELDS.map(f=>\n",
+         "function buildOrigFieldChips(){\n  const el=document.getElementById('orig-field-chips');\n  if(!el)return;\n"
+         "  /* exam-prep: 問題のない分野は出さない */\n"
+         "  const _pq=collectPracticeQuestionsFlat();\n"
+         "  const _fs=_pq.length?FIELDS.filter(f=>_pq.some(q=>q.field===f.id)):FIELDS;\n"
+         "  if(_pq.length){const _ids=_fs.map(f=>f.id);origState.fields=origState.fields.filter(x=>_ids.includes(x));"
+         "if(!origState.fields.length)origState.fields=_ids;}\n"
+         "  el.innerHTML=_fs.map(f=>\n",
+         done_marker="exam-prep: 問題のない分野は出さない */\n  const _pq")
+
+    # 33) 実践演習の各問ページも MH の方針で一律 noindex だった。"practiceIndex": true で index, follow にする
+    #     （サイトマップは noindex でないページを自動で載せる）。
+    _sub("tools/build_practice_ichimon_pages.py",
+         '{ROBOTS_NOINDEX_FOLLOW}\n<link rel="canonical"',
+         '{(\'<meta name="robots" content="index, follow">\' if __import__("tools.site_config", fromlist=["CONFIG"]).CONFIG.get("practiceIndex") else ROBOTS_NOINDEX_FOLLOW)}\n<link rel="canonical"')
+
+    # 34) CSV を read_text().splitlines() で行に分けてから読むため、セル内の改行が消えていた
+    #     （実践演習の解説が「a 正しい…b 誤り…」と一段落に詰まる）。改行を残して分割する。
+    for py in sorted((ENGINE / "tools").glob("*.py")):
+        t = py.read_text(encoding="utf-8")
+        nt = re.sub(r"(csv\.DictReader\([^\n]*?)\.splitlines\(\)\)", r"\1.splitlines(True))", t)
+        if nt != t:
+            py.write_text(nt, encoding="utf-8")
+    # 35) 問題画面の解説欄はセル内の改行をそのまま表示する（34 と対）。
+    for sel, body in ((".exp-text", "color:var(--text);margin-bottom:10px"),
+                      (".rich-reason-text", "font-size:var(--fs-body);line-height:1.85;color:var(--text)")):
+        _sub("index.html", f"{sel}{{{body}}}", f"{sel}{{{body};white-space:pre-line}}")
+    _sub("index.html", ".rich-detail-body{padding:10px 13px;",
+         ".rich-detail-body{white-space:pre-line;padding:10px 13px;")
+
     for w in _warnings:
         print("engine_patches 警告:", w)
     print(f"engine_patches: 適用完了（警告 {len(_warnings)} 件）")

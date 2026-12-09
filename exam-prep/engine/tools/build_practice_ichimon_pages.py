@@ -177,13 +177,13 @@ def marubatsu_label(correct_answer: bool) -> str:
 def load_practice_rows() -> list[dict]:
     if not PRACTICE_CSV.is_file():
         return []
-    return list(csv.DictReader(PRACTICE_CSV.read_text(encoding="utf-8-sig").splitlines()))
+    return list(csv.DictReader(PRACTICE_CSV.read_text(encoding="utf-8-sig").splitlines(True)))
 
 
 def load_ichimon_rows() -> list[dict]:
     if not ICHIMON_CSV.is_file():
         return []
-    return list(csv.DictReader(ICHIMON_CSV.read_text(encoding="utf-8-sig").splitlines()))
+    return list(csv.DictReader(ICHIMON_CSV.read_text(encoding="utf-8-sig").splitlines(True)))
 
 
 def practice_page_dict(row: dict, line_no: int) -> dict:
@@ -212,6 +212,7 @@ def practice_page_dict(row: dict, line_no: int) -> dict:
         "correct": cor,
         "exp": norm(row.get("explanation")) or "（解説は未入力です。）",
         "tags": parse_tags(norm(row.get("tags"))),
+        "title": norm(row.get("title")),  # exam-prep: 実践演習の見出し
         "rel_path": practice_rel_path(qno),
         "href_rel": f"p{qno:03d}/index.html",
     }
@@ -370,10 +371,12 @@ def build_practice_question_html(
     )
 
     heading = question_h1(
-        "practice", qno=page["qno"], category=page["category"]
+        "practice", qno=page["qno"],
+        category=(f"{page['title']}・{page['category']}" if page.get("title") else page["category"]),
     )
     title = question_page_title(
-        "practice", qno=page["qno"], category=page["category"]
+        "practice", qno=page["qno"],
+        category=(f"{page['title']}・{page['category']}" if page.get("title") else page["category"]),
     )
     stem = page.get("stem_plain") or ""
     desc = question_meta_description(
@@ -455,7 +458,7 @@ def build_practice_question_html(
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-{ROBOTS_NOINDEX_FOLLOW}
+{('<meta name="robots" content="index, follow">' if __import__("tools.site_config", fromlist=["CONFIG"]).CONFIG.get("practiceIndex") else ROBOTS_NOINDEX_FOLLOW)}
 <link rel="canonical" href="{html.escape(canonical)}">
 <meta property="og:type" content="article">
 <meta property="og:title" content="{html.escape(title)}">
