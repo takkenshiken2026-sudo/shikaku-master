@@ -157,6 +157,7 @@ python3 exam-prep/tools/build.py --all
 23. スマホで長い分野名の選択肢を折り返す
 24. **Microsoft Clarity の既定IDがMHのもので、未設定のサイトでもMHの Clarity に計測が送られていた**。既定を空にし、`clarityProjectId` を設定したときだけ動かす
 25. トップの title・description・OGP・PWA の説明に、0問のモード（「実践演習0問」）や問題のない分野を出さない
+26. OGP画像の添え書き（既定「過去問・演習・用語解説」）を `brandTagline` で設定できるようにする
 
 `engine_patches.py` は取り込み直後のエンジンに1回適用する前提です。適用済みのエンジンに再実行すると、正規表現で直す古い項目（1・4〜7）が「対象が見つかりません」と警告します（実害なし）。
 

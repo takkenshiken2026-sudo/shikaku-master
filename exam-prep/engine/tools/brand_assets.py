@@ -201,7 +201,8 @@ def render_og_image():
     top, bottom = brand_logo_lines()
     name = brand_name()
     exam = exam_name()
-    tagline = "過去問・演習・用語解説"
+    from tools.site_config import CONFIG as _CFG  # exam-prep: 添え書き
+    tagline = str(_CFG.get("brandTagline") or "").strip() or "過去問・演習・用語解説"
     bg = theme_page_bg()
     ink = theme_ink()
     text_col = theme_text()

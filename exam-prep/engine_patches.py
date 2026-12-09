@@ -560,6 +560,12 @@ def main() -> int:
     _sub("tools/build_pwa.py", "from tools.site_config import (  # noqa: E402\n",
          "from tools.site_config import (  # noqa: E402\n    CONFIG,\n")
 
+    # 26) OGP画像の添え書きが「過去問・演習・用語解説」で固定だった。brandTagline で設定できるようにする。
+    _sub("tools/brand_assets.py", '    tagline = "過去問・演習・用語解説"\n',
+         '    from tools.site_config import CONFIG as _CFG  # exam-prep: 添え書き\n'
+         '    tagline = str(_CFG.get("brandTagline") or "").strip() or "過去問・演習・用語解説"\n',
+         done_marker="exam-prep: 添え書き")
+
     for w in _warnings:
         print("engine_patches 警告:", w)
     print(f"engine_patches: 適用完了（警告 {len(_warnings)} 件）")
