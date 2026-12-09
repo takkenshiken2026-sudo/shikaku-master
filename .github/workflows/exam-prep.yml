@@ -24,6 +24,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install
-        run: python3 -m pip install --quiet pyyaml
+        run: |
+          # ロゴ・OGP画像の生成に Pillow と日本語フォントが要る
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk
+          python3 -m pip install --quiet pyyaml pillow
       - name: Check
         run: bash exam-prep/tools/ci.sh
