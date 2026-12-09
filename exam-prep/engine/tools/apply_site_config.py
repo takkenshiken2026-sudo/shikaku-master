@@ -192,7 +192,7 @@ def replace_all(text: str) -> str:
         ("◯◯試験（プレースホルダー）", exam_name()),
         ("YOUR-DOMAIN.example", host),
         ("https://YOUR-DOMAIN.example", origin),
-        ("https://example.com/contact", contact_url()),
+        ("https://example.com/contact", contact_url().replace("https://example.com/", "\x00EXAMPLE\x00")),  # exam-prep: 未設定の問い合わせ先を守る
         ("一般社団法人 試験実施団体", official_organization()),
         ("試験実施団体（試験・登録の公式）", official.get("label", official_organization())),
         ("https://example.com/", official.get("url", "https://example.com/")),
@@ -209,6 +209,7 @@ def replace_all(text: str) -> str:
         replacements.append(("◯◯試験", exam_name()))
     for src, dst in replacements:
         text = text.replace(src, dst)
+    text = text.replace("\x00EXAMPLE\x00", "https://example.com/")  # exam-prep
     text = apply_ga4_measurement_ids(text)
 
     marker = '<script src="./site-config.js"></script>'

@@ -257,7 +257,7 @@ def organization_ld() -> dict[str, Any]:
         "@id": organization_id(),
         "name": brand_name(),
         "url": f"{origin}/",
-        "description": (
+        "description": str(CONFIG.get("organizationDescription") or "").strip() or (  # exam-prep: 説明文
             f"{exam_name()}の学習を支援する無料Webサイト「{brand_name()}」の運営・編集主体。"
             "過去問演習・一問一答・用語解説・試験ガイドを制作・公開しています。"
         ),

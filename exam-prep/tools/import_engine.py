@@ -88,6 +88,7 @@ NEUTRALIZE = [
     ("https://mentalhealth-master.jp", "https://YOUR-DOMAIN.example"),
     ("mentalhealth-master.jp", "YOUR-DOMAIN.example"),
     ("https://forms.gle/N4ZcNRjLyxRbSwsv5", "https://example.com/contact"),
+    ("https://forms.gle/XazAUQxqgngAdnwb7", "https://example.com/contact"),
     ("大阪商工会議所", "一般社団法人 試験実施団体"),
 ]
 NEUTRALIZE_TARGETS = ROOT_FILES[:10]

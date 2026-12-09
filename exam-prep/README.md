@@ -4,7 +4,7 @@
 メンタルヘルスマスター（mentalhealth-master.jp）のサイトエンジンを複製し、**1つのエンジン × 試験ごとの設定とデータ** で何試験でも作れる構成にしています。
 
 - 公開先の想定: `<サイトID>.shikaku-master.jp`（例: `itpassport.shikaku-master.jp`）
-- **現在はすべて公開前**です。本番の資格マスター（`site/` と `.github/workflows/pages.yml`）には一切つないでいません。
+- **現在はすべて公開前**です。本番の資格マスター（`site/` と `.github/workflows/pages.yml`）には一切つないでいません（`exam-prep.yml` は検査だけで配信しない）。
 - ビルド結果（`dist/`）は全ページ `noindex`・`robots.txt` で全拒否になります（`prepSite.published` が `false` の間）。
 - メンタルヘルスマスターのリポジトリは**読むだけ**で、書き込みは一切しません。
 
@@ -21,6 +21,8 @@ exam-prep/
     tohan/                登録販売者（第1章の一問一答267問。sources/tohan から生成）
       site-config.json    試験名・色・分野・試験概要・FAQ・公開設定
       data/*.csv          一問一答・実践演習・過去問・記事など
+      sections/           ページの節ごとの文言の差し替え（任意。下記）
+      page-overrides.json ページの文言の差し替え（任意。下記）
   sources/
     tohan/                登録販売者の問題の元データと生成スクリプト（下記）
   tools/
@@ -28,6 +30,7 @@ exam-prep/
     new_site.py           新しい試験のひな形を作る（資格マスターのデータを流し込む）
     build.py              サイトをビルド → dist/<サイトID>/
     check_leaks.py        MHの固有語・未記入欄が残っていないか検査
+    ci.sh                 自動検査一式（GitHub Actions の .github/workflows/exam-prep.yml から実行）
   dist/                   ビルド結果（git管理外）
 ```
 
@@ -53,7 +56,40 @@ cd exam-prep/dist/boki3 && python3 -m http.server 8000   # http://localhost:8000
 
 - 問題データの形式（分野名が `fields` にあるか、正答番号が選択肢の範囲内か等）
 - 内部リンク切れ、サイトマップ、構造化データ
-- MHの固有語（「メンタルヘルス」、MHのGA4・問い合わせURL等）と「（要記入）」の残り
+- MHの固有語（「メンタルヘルス」、MHのGA4・Clarity・AdSense・問い合わせURL等）と「（要記入）」の残り
+
+### ビルド時に自動で行う後処理（`build.py`）
+
+- **中身のない入口を隠す**: 過去問0問・実践演習0問なら、全ページのヘッダーの「過去問」「実践演習」と案内文から外す。試験ガイド記事が0本なら、案内から外し、記事一覧ページを noindex にしてサイトマップから除く。GA4 が未設定なら、プライバシーのアクセス解析の項を「使用していません」にする
+- **発行者の説明文**: `organizationDescription`（構造化データの発行者の説明）・`siteDescription`（サイトの説明・PWA）を設定すると、雛形の「過去問演習・一問一答・用語解説・試験ガイドを制作…」を置き換える
+- **ページ文言の差し替え**（試験ごと。対象が見つからなければビルドを止める）
+  - `sites/<id>/sections/<ページ>/<見出しid>.html`: そのページの `<section aria-labelledby="見出しid">` の中身を置き換える（`main.html` なら `<main>` の中身。404 用）
+  - `sites/<id>/page-overrides.json`: `{"replace": [{"file", "find", "replace"}]}`。find はビルド出力の文字列
+  - 差し替え文の `{{brandName}}` `{{examName}}` `{{contactUrl}}` `{{domain}}` は site-config の値になる
+
+### 公開前検査（公開時の出力の確認）
+
+```bash
+python3 exam-prep/tools/build.py tohan --as-published   # → dist/tohan-published/（配信はしない）
+```
+
+公開時と同じ出力（noindex なし・robots.txt 許可・CNAME あり）を作り、次の項目があれば「公開不可」と表示して終了コード1を返す。
+
+- お問い合わせ先（`contactUrl`）が `example.com` のまま
+- `prepSite.contentReviewed` が `true` でない（問題の確認・監修が済んでいない）
+- 仮のURL（`https://example.com/`）がページに残っている、固有語が残っている
+
+GA4 未設定・CNAME なしは「注意」として表示するだけ。
+
+### 自動検査（GitHub Actions）
+
+`.github/workflows/exam-prep.yml` が `exam-prep/` の変更のたびに `tools/ci.sh` を実行する（配信はしない）。
+手元でも `bash exam-prep/tools/ci.sh` で同じ検査ができる。
+
+1. `sources/*/make_*.py` で作り直した問題データが、置かれている CSV と一致すること
+2. 全サイトのビルドとエンジンの検証
+3. 固有語の検査
+4. `published: true` のサイトは公開前検査
 
 ## 試験ごとの違いへの対応（設定で切り替え）
 
@@ -76,6 +112,7 @@ cd exam-prep/dist/boki3 && python3 -m http.server 8000   # http://localhost:8000
 | キー | 意味 |
 |---|---|
 | `published` | `false` の間は noindex・robots全拒否・CNAMEなし |
+| `contentReviewed` | 問題の確認・監修が済んだら `true`（公開前検査の条件） |
 | `subdomain` | 公開予定のホスト名 |
 | `shikakuMasterSlug` | 資格マスターの資格ID（試験概要の出典） |
 | `factsCheckedAt` | 試験概要の確認日（資格マスター側の確認日） |
@@ -114,6 +151,12 @@ python3 exam-prep/tools/build.py --all
 17. 過去問0問の試験: モード切替タブから「過去問」を外し、`q/index.html`（フッターの問題一覧）は実践演習／一問一答の一覧へ転送するだけのページにする（サイトマップに載せない・検査も転送ページとして扱う）。各問ページの関連リンクの「過去問一覧」も外す
 18. 一問一答の各問ページの見出し・タイトルに、`ichimon_questions.csv` の任意列 `title` を使う（空なら従来どおり id）
 19. スマホの問題一覧で長い id が隣の分野欄に重なる不具合を修正（折り返す）。一覧の検索欄の例からMHの id 形式を削除
+20. 発行者・サイトの説明文を `organizationDescription`・`siteDescription` で設定できるようにする
+21. お問い合わせ先が未設定のとき、公式サイトURLの置換に巻き込まれて「…htmlcontact」という壊れたURLになる不具合を修正
+22. 一問一答の「前の問題／次の問題」に id ではなく `title` を出す
+23. スマホで長い分野名の選択肢を折り返す
+24. **Microsoft Clarity の既定IDがMHのもので、未設定のサイトでもMHの Clarity に計測が送られていた**。既定を空にし、`clarityProjectId` を設定したときだけ動かす
+25. トップの title・description・OGP・PWA の説明に、0問のモード（「実践演習0問」）や問題のない分野を出さない
 
 `engine_patches.py` は取り込み直後のエンジンに1回適用する前提です。適用済みのエンジンに再実行すると、正規表現で直す古い項目（1・4〜7）が「対象が見つかりません」と警告します（実害なし）。
 
@@ -121,7 +164,10 @@ python3 exam-prep/tools/build.py --all
 
 - **試験ガイド記事**: 記事CSV（`guide_articles.csv`）の作成手順・生成ツール（MHの `populate_guide_articles_*` 系）は持ち込んでいない。資格マスター側の記事基盤（`content/articles/*.md`）と寄せるか検討
 - **用語集・知識ハブ**: MHの用語集（`terms/`）は持ち込んでいない（試験ごとにデータ作成が必要）
-- **公開方法**: サブドメインごとに配信先（GitHub Pages は1リポジトリ1サイトのため、別リポジトリ or Cloudflare Pages 等）を決める必要がある
+- **公開方法（未決定）**: このリポジトリの GitHub Pages は資格マスター本体（`site/`）が使っているため、サブドメインのサイトは別の配信先が要る。案は2つ
+  - **Cloudflare Pages（推奨）**: このリポジトリをそのまま接続し、サイトごとに1プロジェクト。ビルドコマンド `python3 exam-prep/tools/build.py <id>`、出力 `exam-prep/dist/<id>`。`engine/_headers`（キャッシュ設定）もそのまま効く。DNS は `<id>.shikaku-master.jp` を CNAME で向ける
+  - **GitHub Pages**: サイトごとに別リポジトリを作り、`dist/<id>` を Actions で送る。リポジトリが試験の数だけ増える
+- **一問一答の各問ページは検索対象外**: MHの方針（薄い設問ページは noindex, follow）をそのまま使っているため、公開してもサイトマップに載るのはトップ・一問一答一覧・このサイトについて等の数ページだけ。手引きの引用つきで内容が厚い試験では index にするか要検討
 - **MH専用のまま残っている機能**: 解答速報（`build_sokuhou_pages.py`。`sokuhou_rounds.csv` にデータを入れたときだけ動く）と、試験ガイドの合格率グラフ（`guide_charts.py`）は文言がMH向け。使う試験が出たら `engine_patches.py` で汎用化する（使った場合は固有語チェックが検出する）
 - **見本サイトの問題**: `sites/itpassport/data/` の問題は画面確認用の独自作成サンプル（一問一答14問・四択7問）。公開前に監修・拡充すること
 
@@ -133,6 +179,7 @@ python3 exam-prep/tools/build.py --all
 |---|---|
 | `ronten_ch1.csv` | 論点一覧（第1章・138論点）。別チャットで厚労省「試験問題の作成に関する手引き（令和8年4月一部改訂）」から機械的に抜き出したもの（Claude Sheets「登録販売者 論点一覧（第1章）」の書き出し）。根拠本文・行番号・重要度（案）・出題の着眼点つき |
 | `batsu_ch1.tsv` | ×問題（誤文と「正しくは」）。重要度A・Bの129論点に1問ずつ手書き。別の論点の年号などを引くときは「参照論点」列に論点番号を書く |
+| `maru_ch1.tsv` | ○問題の書き直し（27論点）。「要点」のままでは主語がない・「③〜⑤」のように単独で読めない論点だけ、手引きの文言で書き直したもの |
 | `make_ichimon.py` | 上の2つから `sites/tohan/data/ichimon_questions.csv` を作る |
 
 ```bash
@@ -140,10 +187,10 @@ python3 exam-prep/sources/tohan/make_ichimon.py   # 生成と検査
 python3 exam-prep/tools/build.py tohan
 ```
 
-- ○問題: 論点の「要点」をそのまま設問文にする（全138問）。×問題: `batsu_ch1.tsv` の誤文（129問）
+- ○問題: 論点の「要点」をそのまま設問文にする（全138問。`maru_ch1.tsv` にある論点はその文）。×問題: `batsu_ch1.tsv` の誤文（129問）
 - 解説: 手引きの根拠本文を行番号・ページつきで引用する
-- 生成時の検査: ×問題が重要度A・Bの論点をすべて覆うこと、「正しくは」の数字・かぎ括弧内の語句が根拠本文にあること、誤文が根拠本文と同一でないこと。1件でも外れたら終了コード1
+- 生成時の検査: ×問題が重要度A・Bの論点をすべて覆うこと、「正しくは」と○問題の書き直しの数字・かぎ括弧内の語句が根拠本文にあること、誤文が根拠本文と同一でないこと。1件でも外れたら終了コード1
 - id は「章-論点の通し番号-問番号」（例: `1-005-2`）。問1・問2 のどちらが○かは論点番号のハッシュで決め、id や見出しから正誤が分からないようにしている。**id は URL になるので、公開後は論点一覧の並びを変えない**（第2章以降は別ファイルで追加する）
 - 全角の英数字は表示用に半角へそろえる
 
-**公開前に必要なこと**: 問題はAI作成で、資格者（薬剤師・登録販売者）の監修を受けていない。生成時の検査は数字と語句の照合だけで、誤文が本当に誤りか・○の文が手引きの趣旨どおりかの確認にはならない。公開前に全件の目視確認か監修を行うこと。
+**公開前に必要なこと**（`build.py tohan --as-published` で確認できる）: お問い合わせ先の設定と、問題の確認。問題はAI作成で、資格者（薬剤師・登録販売者）の監修を受けていない。生成時の検査は数字と語句の照合だけで、誤文が本当に誤りか・○の文が手引きの趣旨どおりかの確認にはならない。公開前に全件の目視確認か監修を行うこと。

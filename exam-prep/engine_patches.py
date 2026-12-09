@@ -455,6 +455,111 @@ def main() -> int:
          '"searchPlaceholder": "例：分野名、問題文…",')
     _sub("tools/q_page_seo.py", 'return "例：2026-01-1、分野、問題文…"', 'return "例：分野、問題文…"')
 
+    # 20) 発行者（Organization）とサイト（WebSite）の説明文が「過去問演習・一問一答・用語解説・試験ガイド」
+    #     「過去問・実践演習・一問一答を網羅」で固定だった。中身が一問一答だけの試験では事実と異なるため、
+    #     site-config.json の organizationDescription / siteDescription があればそれを使う。
+    _sub("tools/site_config.py",
+         '        "description": (\n'
+         '            f"{exam_name()}の学習を支援する無料Webサイト「{brand_name()}」の運営・編集主体。"\n'
+         '            "過去問演習・一問一答・用語解説・試験ガイドを制作・公開しています。"\n'
+         '        ),\n',
+         '        "description": str(CONFIG.get("organizationDescription") or "").strip() or (  # exam-prep: 説明文\n'
+         '            f"{exam_name()}の学習を支援する無料Webサイト「{brand_name()}」の運営・編集主体。"\n'
+         '            "過去問演習・一問一答・用語解説・試験ガイドを制作・公開しています。"\n'
+         '        ),\n',
+         done_marker="exam-prep: 説明文")
+    _sub("tools/index_seo_head.py",
+         '    platform_desc = (\n        f"{exam_name()}の{net}を"\n        "網羅した無料学習プラットフォーム"\n    )\n',
+         '    platform_desc = str(CONFIG.get("siteDescription") or "").strip() or (  # exam-prep: 説明文\n'
+         '        f"{exam_name()}の{net}を"\n        "網羅した無料学習プラットフォーム"\n    )\n',
+         done_marker="exam-prep: 説明文")
+    _sub("tools/index_seo_head.py", "from tools.site_config import (\n    base_path,\n",
+         "from tools.site_config import (\n    CONFIG,\n    base_path,\n")
+
+    # 21) お問い合わせ先が未設定（https://example.com/contact のまま）だと、後続の
+    #     「https://example.com/ → 公式サイトURL」の置換に巻き込まれ「…htmlcontact」という壊れたURLになる。
+    #     未設定のまま残し、公開前検査（build.py --check-publish）で止める。
+    asc = "tools/apply_site_config.py"
+    _sub(asc, '        ("https://example.com/contact", contact_url()),\n',
+         '        ("https://example.com/contact", contact_url().replace("https://example.com/", "\\x00EXAMPLE\\x00")),'
+         '  # exam-prep: 未設定の問い合わせ先を守る\n',
+         done_marker="exam-prep: 未設定の問い合わせ先を守る")
+    _sub(asc, "    for src, dst in replacements:\n        text = text.replace(src, dst)\n    text = apply_ga4_measurement_ids(text)\n",
+         "    for src, dst in replacements:\n        text = text.replace(src, dst)\n"
+         "    text = text.replace(\"\\x00EXAMPLE\\x00\", \"https://example.com/\")  # exam-prep\n"
+         "    text = apply_ga4_measurement_ids(text)\n")
+
+    # 22) 一問一答の「前の問題/次の問題」が id（例 1-113-2）のままだった。title 列があればそれを出す。
+    _sub("tools/q_nav_cta.py", '    return str(page.get("id") or "")\n',
+         '    return str(page.get("title") or page.get("id") or "")  # exam-prep: 見出しを優先\n',
+         done_marker="exam-prep: 見出しを優先")
+    # 23) スマホで分野の選択肢（例「第1章 医薬品に共通する特性と基本的な知識」）が画面幅を超えて切れる。
+    _sub("index.html",
+         ".field-chip{padding:6px 13px;border-radius:20px;font-size:14px;",
+         ".field-chip{max-width:100%;white-space:normal;text-align:left;/* exam-prep: 長い分野名を折り返す */"
+         "padding:6px 13px;border-radius:20px;font-size:14px;",
+         done_marker="exam-prep: 長い分野名を折り返す")
+    _sub("index.html",
+         ".chip{padding:6px 13px;border-radius:20px;font-size:14px;border:1.5px solid var(--border2);",
+         ".chip{max-width:100%;white-space:normal;text-align:left;/* exam-prep: 一問一答の分野名を折り返す */"
+         "padding:6px 13px;border-radius:20px;font-size:14px;border:1.5px solid var(--border2);",
+         done_marker="exam-prep: 一問一答の分野名を折り返す")
+
+    # 24) Microsoft Clarity の既定プロジェクトIDが MH のもの（zgaxqf7chk）で、未設定のサイトでも
+    #     MH の Clarity へ計測が送られていた。既定を空にし、clarityProjectId を設定したときだけ動かす。
+    _sub("site-analytics.js", '  var DEFAULT_PID = "zgaxqf7chk";\n',
+         '  var DEFAULT_PID = "";  // exam-prep: 既定では計測しない（site-config.json の clarityProjectId で有効化）\n')
+
+    # 25) トップの title・description・OGP・PWA の説明が「実践演習0問・一問一答267問」「過去問・一問一答・実践演習」
+    #     「科目別（第1章…第4章）」のように、0問のモードや問題のない分野まで並べていた。
+    #     問題のあるモード・分野だけを並べる。
+    ish = "tools/index_seo_head.py"
+    _sub(ish,
+         'def _past_question_count() -> int:\n    return _data_rows("past_questions.csv")\n',
+         'def _past_question_count() -> int:\n    return _data_rows("past_questions.csv")\n\n\n'
+         'def _mode_counts_label(with_counts: bool = True) -> str:\n'
+         '    """exam-prep: 問題のあるモードだけを「実践演習N問・一問一答M問」の形で並べる。"""\n'
+         '    parts = []\n'
+         '    for label, name in (("実践演習", "practice_questions.csv"), ("一問一答", "ichimon_questions.csv")):\n'
+         '        n = _data_rows(name)\n'
+         '        if n:\n'
+         '            parts.append(f"{label}{n:,}問" if with_counts else label)\n'
+         '    return "・".join(parts) or ("実践演習・一問一答" if not with_counts else "問題")\n\n\n'
+         'def _fields_with_questions() -> list:\n'
+         '    """exam-prep: 実践演習・一問一答に問題がある分野だけ（どれにも無ければ全分野）。"""\n'
+         '    import csv\n    from pathlib import Path\n\n    from tools.site_config import ROOT as _SITE_ROOT\n\n'
+         '    cats = set()\n'
+         '    for name in ("practice_questions.csv", "ichimon_questions.csv"):\n'
+         '        path = Path(_SITE_ROOT) / "data" / name\n'
+         '        if path.is_file():\n'
+         '            with path.open(encoding="utf-8-sig", newline="") as f:\n'
+         '                cats |= {str(r.get("category") or r.get("field") or "").strip() for r in csv.DictReader(f)}\n'
+         '    hit = [f for f in fields() if cats & {str(x) for x in (f.get("id"), f.get("name"), *(f.get("aliases") or [])) if x}]\n'
+         '    return hit or list(fields())\n',
+         done_marker="def _mode_counts_label(")
+    _sub(ish,
+         '    if np_ and ni:\n        return f"{exam_name()}の無料問題集【実践演習{np_:,}問・一問一答{ni:,}問】｜{brand_name()}"\n'
+         '    return f"{exam_name()}の無料問題集【実践演習・一問一答】｜{brand_name()}"\n',
+         '    if np_ and ni:\n        return f"{exam_name()}の無料問題集【実践演習{np_:,}問・一問一答{ni:,}問】｜{brand_name()}"\n'
+         '    return f"{exam_name()}の無料問題集【{_mode_counts_label(False)}】｜{brand_name()}"  # exam-prep\n',
+         done_marker="【{_mode_counts_label(False)}】")
+    _sub(ish,
+         '    head = f"{exam_name()}の実践演習{np_:,}問・一問一答{ni:,}問を全問解説付きでWeb無料公開。"\n',
+         '    head = f"{exam_name()}の{_mode_counts_label()}を全問解説付きでWeb無料公開。"  # exam-prep\n')
+    _sub(ish,
+         '    field_names = "・".join(str(f.get("name") or f.get("id") or "") for f in fields()[:4])\n',
+         '    field_names = "・".join(str(f.get("name") or f.get("id") or "") for f in _fields_with_questions()[:4])  # exam-prep\n')
+    _sub(ish,
+         '    parts = [exam_name(), "過去問", "一問一答"]\n',
+         '    parts = [exam_name(), *([\"過去問\"] if _past_question_count() else []), "一問一答"]  # exam-prep\n')
+    _sub("tools/build_pwa.py",
+         '        "description": f"{exam_name()}の過去問・一問一答・実践演習を無料で学べる学習アプリ。",\n',
+         '        "description": (str(CONFIG.get("siteDescription") or "").strip()  # exam-prep: 説明文\n'
+         '                        or f"{exam_name()}の過去問・一問一答・実践演習を無料で学べる学習アプリ。"),\n',
+         done_marker="exam-prep: 説明文")
+    _sub("tools/build_pwa.py", "from tools.site_config import (  # noqa: E402\n",
+         "from tools.site_config import (  # noqa: E402\n    CONFIG,\n")
+
     for w in _warnings:
         print("engine_patches 警告:", w)
     print(f"engine_patches: 適用完了（警告 {len(_warnings)} 件）")

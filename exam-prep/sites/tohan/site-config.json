@@ -7,7 +7,8 @@
     "leakAllow": [],
     "topBadge": "手引き（令和8年4月一部改訂）対応",
     "factsCheckedAt": "2026-06-20",
-    "note": "第1章の一問一答のみ。問題は手引きから抜き出した論点一覧（exam-prep/sources/tohan/）から生成。AI作成で資格者の監修なし。公開前に監修または全件の目視確認が必要。"
+    "note": "第1章の一問一答のみ。問題は手引きから抜き出した論点一覧（exam-prep/sources/tohan/）から生成。AI作成で資格者の監修なし。公開前に監修または全件の目視確認が必要。",
+    "contentReviewed": false
   },
   "brandName": "登録販売者対策マスター",
   "brandShortName": "対策マスター",
@@ -108,7 +109,7 @@
   "adsenseClientId": "",
   "copyright": "",
   "footerDisclaimer": "学習用のコンテンツです。問題と解説は厚生労働省「試験問題の作成に関する手引き」をもとに作成していますが、正確な内容は手引きと受験する都道府県の公式情報で必ず確認してください。",
-  "officialOrganization": "各都道府県(所管:厚生労働省)",
+  "officialOrganization": "各都道府県",
   "theme": {
     "accent": "#2E7D5B",
     "accentText": "#ffffff",
@@ -133,11 +134,6 @@
         "label": "このサイトについて",
         "href": "about.html",
         "key": "about"
-      },
-      {
-        "label": "試験ガイド",
-        "href": "articles/index.html",
-        "key": "articles"
       },
       {
         "label": "問題一覧",
@@ -165,11 +161,6 @@
         "label": "このサイトについて",
         "href": "about.html",
         "key": "about"
-      },
-      {
-        "label": "試験ガイド",
-        "href": "articles/index.html",
-        "key": "articles"
       },
       {
         "label": "問題一覧",
@@ -322,5 +313,7 @@
       "url": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html",
       "description": "試験問題の作成に関する手引き・各都道府県の試験実施状況などの公式情報です。"
     }
-  ]
+  ],
+  "organizationDescription": "登録販売者試験の学習を支援する無料Webサイト「登録販売者対策マスター」の運営・編集主体。厚生労働省「試験問題の作成に関する手引き」に沿った一問一答を制作・公開しています。",
+  "siteDescription": "登録販売者試験の一問一答を、厚生労働省「試験問題の作成に関する手引き」の該当箇所つきで解ける無料の学習サイト"
 }

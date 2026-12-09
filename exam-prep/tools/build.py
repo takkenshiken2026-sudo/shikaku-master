@@ -8,13 +8,19 @@
      - data/ に無い CSV はエンジンのスキーマ（ヘッダーのみ）が使われる＝空でもビルドできる
      - pages/ のファイルはサイトルートへ上書き配置（about.html 等を試験ごとに差し替えたいとき）
   3) EXAM_SKELETON=1 でエンジンの tools/build_site.py を実行（級が複数あれば副級も生成）
-  4) 公開前（prepSite.published=false）なら全ページ noindex・robots.txt で全拒否にする
-  5) 生成物 public_site/ を dist/<id>/ へ配置し、MH 固有語の混入を検査
+  4) 中身のない入口を隠す（prune_unavailable）：過去問・実践演習が0問、試験ガイド記事が0本、
+     アクセス解析が未設定のときに、そのメニュー・案内文を出さない
+  5) 試験ごとのページ文言の差し替え（apply_page_overrides）：sites/<id>/sections/ と page-overrides.json
+  6) 公開前（prepSite.published=false）なら全ページ noindex・robots.txt で全拒否にする
+     --as-published を付けると公開時と同じ出力を dist/<id>-published/ に作り、公開前検査を行う
+     （止める理由があれば終了コード1。確認用で、これ自体は配信しない）
+  7) 生成物 public_site/ を dist/<id>/ へ配置し、MH 固有語の混入を検査
 
 使い方:
     python3 exam-prep/tools/build.py <site-id>        # 1サイト
     python3 exam-prep/tools/build.py --all            # sites/ 配下の全サイト（_ で始まるものは除く）
     python3 exam-prep/tools/build.py <id> --keep-stage
+    python3 exam-prep/tools/build.py <id> --as-published   # 公開時の出力を確認する
 """
 
 from __future__ import annotations
@@ -109,6 +115,159 @@ def overlay(site_dir: Path, stage: Path) -> None:
     index.write_text(text, encoding="utf-8")
 
 
+_HIDE = ' style="display:none"'
+
+
+def _hide_topnav(text: str, key: str) -> str:
+    # トップの学習アプリの JS が getElementById で参照するため、要素は消さずに隠す
+    return re.sub(rf'(<a class="topnav-link" id="tnav-{key}")(?![^>]*display:none)', rf"\1{_HIDE}", text)
+
+
+def prune_unavailable(out: Path, cfg: dict) -> list[str]:
+    """中身のないモード・ページへの入口を出力から外す。行ったことを文字列で返す。"""
+    done: list[str] = []
+    q_index = out / "q" / "index.html"
+    has_past = q_index.is_file() and 'http-equiv="refresh"' not in q_index.read_text(encoding="utf-8")
+    has_practice = (out / "q" / "practice" / "index.html").is_file()
+    has_articles = any((out / "articles").glob("*/index.html"))
+    has_ga = bool(str(cfg.get("ga4MeasurementId") or "").strip())
+    for p in out.rglob("*.html"):
+        t = p.read_text(encoding="utf-8")
+        t2 = t
+        if not has_past:
+            t2 = _hide_topnav(t2, "past")
+            t2 = re.sub(r"\s*<li><strong>過去問演習</strong>：[^<]*</li>", "", t2)
+            t2 = t2.replace('<a href="q/index.html">過去問一覧</a> ・ ', "")
+            t2 = re.sub(r'\s*<li><a href="(?:\.\./)*/?q/index\.html">過去問一覧[^\n]*?</li>', "", t2)
+        if not has_practice:
+            t2 = _hide_topnav(t2, "orig")
+            t2 = re.sub(r"\s*<li><strong>実践演習</strong>：[^<]*</li>", "", t2)
+            t2 = t2.replace('<a href="q/practice/index.html">実践演習一覧</a> ・ ', "")
+        if not has_articles:
+            t2 = t2.replace(' ・ <a href="articles/index.html">試験ガイド</a>', "")
+            t2 = re.sub(r'\s*<li><a href="(?:\.\./)*/?articles/index\.html">試験ガイド[^\n]*?</li>', "", t2)
+        if not has_ga and p.name == "privacy.html":
+            t2 = re.sub(r"<p><strong>2\. アクセス解析（任意）</strong></p>\s*<p>.*?</p>",
+                        "<p><strong>2. アクセス解析</strong></p>\n        <p>\n          現在、アクセス解析ツールは使用していません。"
+                        "導入する場合は、あらかじめ本ページを改訂してお知らせします。\n        </p>", t2, flags=re.S)
+        if t2 != t:
+            p.write_text(t2, encoding="utf-8")
+    if not has_past:
+        done.append("過去問の入口を非表示")
+    if not has_practice:
+        done.append("実践演習の入口を非表示")
+    if not has_articles:
+        # 記事0本の一覧ページは中身がないため検索対象から外し、サイトマップからも除く
+        hub = out / "articles" / "index.html"
+        if hub.is_file():
+            t = hub.read_text(encoding="utf-8")
+            t = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, follow">', t)
+            hub.write_text(t, encoding="utf-8")
+        sm = out / "sitemap.xml"
+        if sm.is_file():
+            t = sm.read_text(encoding="utf-8")
+            sm.write_text(re.sub(r"\s*<url>\s*<loc>[^<]*/articles/index\.html</loc>.*?</url>", "", t, flags=re.S),
+                          encoding="utf-8")
+        done.append("試験ガイド（0本）を案内から外し noindex")
+    if not has_ga:
+        done.append("プライバシーのアクセス解析を「未使用」表記に")
+    # 発行者の説明文（about.html の構造化データは雛形に直書き）を site-config の説明文に揃える
+    org_desc = str(cfg.get("organizationDescription") or "").strip()
+    if org_desc:
+        default = (f"{cfg.get('examName', '')}の学習を支援する無料Webサイト「{cfg.get('brandName', '')}」の運営・編集主体。"
+                   "過去問演習・一問一答・用語解説・試験ガイドを制作・公開しています。")
+        hit = 0
+        for p in out.rglob("*.html"):
+            t = p.read_text(encoding="utf-8")
+            if default in t:
+                p.write_text(t.replace(default, org_desc), encoding="utf-8")
+                hit += 1
+        if hit:
+            done.append(f"発行者の説明文を差し替え（{hit} ページ）")
+    return done
+
+
+def publish_blockers(out: Path, cfg: dict) -> tuple[list[str], list[str]]:
+    """公開してよいかの検査。(止める理由, 注意) を返す。"""
+    prep = cfg.get("prepSite") or {}
+    stop: list[str] = []
+    warn: list[str] = []
+    if "example.com" in str(cfg.get("contactUrl") or "example.com"):
+        stop.append("お問い合わせ先（contactUrl）が未設定です")
+    if not prep.get("contentReviewed"):
+        stop.append("問題の確認・監修が済んでいません（prepSite.contentReviewed を true にするのは確認後）")
+    if not prep.get("subdomain"):
+        stop.append("配信先のドメイン（prepSite.subdomain）が未設定です")
+    n_example = sum(1 for p in out.rglob("*.html") if "https://example.com/" in p.read_text(encoding="utf-8"))
+    if n_example:
+        stop.append(f"仮のURL（https://example.com/）が {n_example} ページに残っています")
+    leaks = scan(out)
+    if leaks:
+        stop.append(f"複製元の固有語・未記入が {len(leaks)} 箇所あります")
+    if not str(cfg.get("ga4MeasurementId") or "").strip():
+        warn.append("アクセス解析（GA4）が未設定です（公開は可能。プライバシーは「未使用」表記）")
+    if not (out / "CNAME").is_file():
+        warn.append("CNAME がありません（GitHub Pages で独自ドメインを使う場合は必要）")
+    return stop, warn
+
+
+def _section_inner_re(section_id: str) -> re.Pattern:
+    return re.compile(
+        rf'(<section\b[^>]*aria-labelledby="{re.escape(section_id)}"[^>]*>)(.*?)(</section>)', re.S)
+
+
+def _fill(text: str, cfg: dict) -> str:
+    """差し替え文の {{brandName}} {{examName}} {{contactUrl}} {{domain}} を site-config の値にする。"""
+    domain = (cfg.get("prepSite") or {}).get("subdomain") or ""
+    for k, v in (("brandName", cfg.get("brandName", "")), ("examName", cfg.get("examName", "")),
+                 ("contactUrl", cfg.get("contactUrl", "")), ("domain", domain)):
+        text = text.replace("{{" + k + "}}", html.escape(str(v)))
+    if "{{" in text:
+        raise SystemExit(f"差し替え文に未知の置換記号があります: {text[text.index('{{'):][:40]}")
+    return text
+
+
+def apply_page_overrides(out: Path, site_dir: Path, cfg: dict) -> int:
+    """試験ごとのページ文言を差し替える。見つからなければ止める（黙って古い文言を残さない）。
+
+    - sites/<id>/sections/<ページ>/<見出しid>.html … そのページの
+      <section aria-labelledby="見出しid"> の中身を丸ごと置き換える。
+      ファイル名が main.html なら <main> の中身を置き換える（404.html など）。
+    - 差し替え文の {{brandName}} {{examName}} {{contactUrl}} {{domain}} は site-config の値になる。
+    - sites/<id>/page-overrides.json … {"replace": [{"file": "index.html", "find": "…", "replace": "…"}]}
+      find は出力（site-config 適用後）の文字列。1回以上あることを必須とする。
+    """
+    n = 0
+    sec_root = site_dir / "sections"
+    if sec_root.is_dir():
+        for frag in sorted(f for f in sec_root.rglob("*.html") if f.is_file()):
+            page = frag.parent.relative_to(sec_root)
+            target = out / page
+            if not target.is_file():
+                raise SystemExit(f"差し替え先がありません: {page}（{frag}）")
+            body = _fill(frag.read_text(encoding="utf-8").strip("\n"), cfg)
+            t = target.read_text(encoding="utf-8")
+            if frag.stem == "main":
+                pat = re.compile(r"(<main\b[^>]*>)(.*?)(</main>)", re.S)
+            else:
+                pat = _section_inner_re(frag.stem)
+            if not pat.search(t):
+                raise SystemExit(f"{page} に差し替え対象 {frag.stem} が見つかりません")
+            t = pat.sub(lambda m: m.group(1) + "\n" + body + "\n" + m.group(3), t, count=1)
+            target.write_text(t, encoding="utf-8")
+            n += 1
+    ov = site_dir / "page-overrides.json"
+    if ov.is_file():
+        for r in json.loads(ov.read_text(encoding="utf-8")).get("replace", []):
+            target = out / r["file"]
+            t = target.read_text(encoding="utf-8")
+            if r["find"] not in t:
+                raise SystemExit(f"{r['file']} に置換対象が見つかりません: {r['find'][:60]}")
+            target.write_text(t.replace(r["find"], _fill(r["replace"], cfg)), encoding="utf-8")
+            n += 1
+    return n
+
+
 def mark_unpublished(out: Path) -> int:
     n = 0
     for p in out.rglob("*.html"):
@@ -125,13 +284,13 @@ def mark_unpublished(out: Path) -> int:
     return n
 
 
-def build(site_id: str, keep_stage: bool = False) -> Path:
+def build(site_id: str, keep_stage: bool = False, as_published: bool = False) -> Path:
     site_dir = SITES / site_id
     if not (site_dir / "site-config.json").is_file():
         raise SystemExit(f"サイト設定がありません: {site_dir}/site-config.json")
     cfg = load_config(site_dir)
     prep = cfg.get("prepSite") or {}
-    published = bool(prep.get("published", False))
+    published = bool(prep.get("published", False)) or as_published
 
     stage_root = Path(tempfile.mkdtemp(prefix=f"prepbuild-{site_id}-"))
     stage = stage_root / "site"
@@ -145,10 +304,15 @@ def build(site_id: str, keep_stage: bool = False) -> Path:
         out_src = stage / "public_site"
         if not (out_src / "index.html").is_file():
             raise SystemExit(f"[{site_id}] public_site/index.html が生成されませんでした")
+        for msg in prune_unavailable(out_src, cfg):
+            print(f"[{site_id}] {msg}")
+        n_ov = apply_page_overrides(out_src, site_dir, cfg)
+        if n_ov:
+            print(f"[{site_id}] ページ文言の差し替え: {n_ov} 件")
         if not published:
             n = mark_unpublished(out_src)
             print(f"[{site_id}] 公開前: {n} ページに noindex、robots.txt で全拒否、CNAME 除去")
-        dst = DIST / site_id
+        dst = DIST / (f"{site_id}-published" if as_published else site_id)
         if dst.exists():
             shutil.rmtree(dst)
         dst.parent.mkdir(parents=True, exist_ok=True)
@@ -166,6 +330,15 @@ def build(site_id: str, keep_stage: bool = False) -> Path:
             print(f"   {path}: 「{word}」… {ctx}")
     else:
         print(f"[{site_id}] 固有語チェック: OK")
+    if as_published:
+        stop, warn = publish_blockers(dst, cfg)
+        for m in stop:
+            print(f"[{site_id}] 公開不可: {m}")
+        for m in warn:
+            print(f"[{site_id}] 注意: {m}")
+        if not stop:
+            print(f"[{site_id}] 公開前検査: 止める理由なし")
+        build.blocked = bool(stop)  # type: ignore[attr-defined]
     files = sum(1 for _ in dst.rglob("*") if _.is_file())
     print(f"[{site_id}] -> {dst.relative_to(PREP.parent)}（{files} ファイル）")
     return dst
@@ -176,6 +349,8 @@ def main() -> int:
     ap.add_argument("site", nargs="?", help="サイトID（exam-prep/sites/<id>）")
     ap.add_argument("--all", action="store_true", help="全サイトをビルド")
     ap.add_argument("--keep-stage", action="store_true")
+    ap.add_argument("--as-published", action="store_true",
+                    help="公開時と同じ出力（noindex なし・CNAME あり）を dist/<id>-published/ に作る。確認用で配信はしない")
     a = ap.parse_args()
     if a.all:
         ids = sorted(p.name for p in SITES.iterdir()
@@ -184,9 +359,11 @@ def main() -> int:
         ids = [a.site]
     else:
         ap.error("サイトIDか --all を指定してください")
+    blocked = False
     for sid in ids:
-        build(sid, keep_stage=a.keep_stage)
-    return 0
+        build(sid, keep_stage=a.keep_stage, as_published=a.as_published)
+        blocked = blocked or bool(getattr(build, "blocked", False))
+    return 1 if blocked else 0
 
 
 if __name__ == "__main__":

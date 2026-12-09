@@ -10,6 +10,7 @@ import re
 
 from tools.brand_assets import theme_ink
 from tools.site_config import (
+    CONFIG,
     base_path,
     brand_name,
     clean_origin,
@@ -56,6 +57,33 @@ def _past_question_count() -> int:
     return _data_rows("past_questions.csv")
 
 
+def _mode_counts_label(with_counts: bool = True) -> str:
+    """exam-prep: 問題のあるモードだけを「実践演習N問・一問一答M問」の形で並べる。"""
+    parts = []
+    for label, name in (("実践演習", "practice_questions.csv"), ("一問一答", "ichimon_questions.csv")):
+        n = _data_rows(name)
+        if n:
+            parts.append(f"{label}{n:,}問" if with_counts else label)
+    return "・".join(parts) or ("実践演習・一問一答" if not with_counts else "問題")
+
+
+def _fields_with_questions() -> list:
+    """exam-prep: 実践演習・一問一答に問題がある分野だけ（どれにも無ければ全分野）。"""
+    import csv
+    from pathlib import Path
+
+    from tools.site_config import ROOT as _SITE_ROOT
+
+    cats = set()
+    for name in ("practice_questions.csv", "ichimon_questions.csv"):
+        path = Path(_SITE_ROOT) / "data" / name
+        if path.is_file():
+            with path.open(encoding="utf-8-sig", newline="") as f:
+                cats |= {str(r.get("category") or r.get("field") or "").strip() for r in csv.DictReader(f)}
+    hit = [f for f in fields() if cats & {str(x) for x in (f.get("id"), f.get("name"), *(f.get("aliases") or [])) if x}]
+    return hit or list(fields())
+
+
 def index_home_title() -> str:
     """トップ（SPA）の <title>。
 
@@ -67,7 +95,7 @@ def index_home_title() -> str:
     ni = _data_rows("ichimon_questions.csv")
     if np_ and ni:
         return f"{exam_name()}の無料問題集【実践演習{np_:,}問・一問一答{ni:,}問】｜{brand_name()}"
-    return f"{exam_name()}の無料問題集【実践演習・一問一答】｜{brand_name()}"
+    return f"{exam_name()}の無料問題集【{_mode_counts_label(False)}】｜{brand_name()}"  # exam-prep
 
 
 def index_og_title() -> str:
@@ -98,25 +126,25 @@ def index_description() -> str:
     np_ = _data_rows("practice_questions.csv")
     ni = _data_rows("ichimon_questions.csv")
     n = _past_question_count()
-    head = f"{exam_name()}の実践演習{np_:,}問・一問一答{ni:,}問を全問解説付きでWeb無料公開。"
+    head = f"{exam_name()}の{_mode_counts_label()}を全問解説付きでWeb無料公開。"  # exam-prep
     tail = f"過去問{n:,}問も分野別に解けます。" if n else ""
     return head + tail + "スマホ・PCのブラウザですぐ学習できます。"
 
 
 def index_description_long() -> str:
     """トップの meta description。実践演習・一問一答を主に、過去問は過去問一覧への入口として触れる。"""
-    field_names = "・".join(str(f.get("name") or f.get("id") or "") for f in fields()[:4])
+    field_names = "・".join(str(f.get("name") or f.get("id") or "") for f in _fields_with_questions()[:4])  # exam-prep
     subjects = field_names or "主要分野"
     np_ = _data_rows("practice_questions.csv")
     ni = _data_rows("ichimon_questions.csv")
     n = _past_question_count()
-    head = f"{exam_name()}の実践演習{np_:,}問・一問一答{ni:,}問を全問解説付きでWeb無料公開。"
+    head = f"{exam_name()}の{_mode_counts_label()}を全問解説付きでWeb無料公開。"  # exam-prep
     tail = f"過去問{n:,}問も分野別に解けます。" if n else ""
     return head + tail + f"科目別（{subjects}）に絞ってスマホ・PCのブラウザですぐ学習できます。"
 
 
 def index_keywords() -> str:
-    parts = [exam_name(), "過去問", "一問一答"]
+    parts = [exam_name(), *(["過去問"] if _past_question_count() else []), "一問一答"]  # exam-prep
     if _has_terms():
         parts.append("用語集")
     parts += ["資格学習", "合格"]
@@ -132,7 +160,7 @@ def index_json_ld_graph() -> list[dict]:
     home_id = home_url.rstrip("/")
     alt = f"{exam_name()}対策サイト"
     net = "過去問・実践演習・一問一答・用語解説" if _has_terms() else "過去問・実践演習・一問一答"
-    platform_desc = (
+    platform_desc = str(CONFIG.get("siteDescription") or "").strip() or (  # exam-prep: 説明文
         f"{exam_name()}の{net}を"
         "網羅した無料学習プラットフォーム"
     )

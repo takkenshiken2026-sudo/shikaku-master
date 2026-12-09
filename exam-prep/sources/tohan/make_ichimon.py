@@ -5,11 +5,12 @@
 入力:
   ronten_ch1.csv   … 論点一覧（Claude Sheets「登録販売者 論点一覧（第1章）」の書き出し）
   batsu_ch1.tsv    … ×問題（誤文と「正しくは」、任意で参照論点）。重要度A・Bの論点ごとに1問、手書き
+  maru_ch1.tsv     … ○問題の書き直し（任意）。要点のままでは単独の設問文として読めない論点だけ
 出力:
   ../../sites/tohan/data/ichimon_questions.csv
 
 作り方:
-  ○問題 … 論点の「要点」をそのまま設問文にする（全論点）
+  ○問題 … 論点の「要点」をそのまま設問文にする（全論点）。maru_ch1.tsv にある論点はその文を使う
   ×問題 … batsu_ch1.tsv の誤文を設問文にする
   解説   … 手引きの根拠本文（または脚注）を行番号つきで引用する
 
@@ -17,6 +18,7 @@
   - ×問題の論点番号が論点一覧にあり、重要度A・Bの論点をすべて覆っていること
   - 「正しくは」に出てくる数字・かぎ括弧内の語句が、根拠本文・脚注にあること
   - 誤文が根拠本文と同一でないこと
+  - ○問題の書き直しに出てくる数字・かぎ括弧内の語句が、根拠本文・脚注・要点にあること
 
 使い方:
   python3 exam-prep/sources/tohan/make_ichimon.py
@@ -107,7 +109,22 @@ def main() -> int:
     with (HERE / "batsu_ch1.tsv").open(encoding="utf-8") as fh:
         batsu = list(csv.DictReader(fh, delimiter="\t"))
 
+    maru_path = HERE / "maru_ch1.tsv"
+    maru: dict[str, str] = {}
+    if maru_path.exists():
+        with maru_path.open(encoding="utf-8") as fh:
+            for m in csv.DictReader(fh, delimiter="\t"):
+                maru[m["論点番号"]] = m["○の設問文"].strip()
+
     errors: list[str] = []
+    for rid, text in maru.items():
+        if rid not in by_id:
+            errors.append(f"{rid}: ○書き直しの論点が論点一覧にない")
+            continue
+        r = by_id[rid]
+        miss = check_terms(text, basis_text(r) + clean(r["脚注"]) + r["要点"])
+        if miss:
+            errors.append(f"{rid}: ○書き直しに根拠にない語句 {miss}")
     seen = set()
     for b in batsu:
         rid = b["論点番号"]
@@ -162,7 +179,7 @@ def main() -> int:
         rows.append({
             "id": make_id(chapter_no, seq, no_o[-1]),
             "title": f"{name}（{no_o}）" if rid in batsu_by else name,
-            "question": r["要点"],
+            "question": maru.get(rid) or r["要点"],
             "answer": "○",
             "explanation": f"正しい記述です。{label}に書かれている内容です。",
             "explanation_summary": "",

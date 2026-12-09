@@ -74,7 +74,7 @@
 
 // Microsoft Clarity — window.__CLARITY_PROJECT_ID__ / SITE_CONFIG.clarityProjectId で上書き可（未設定・空なら下記の既定ID）
 (function () {
-  var DEFAULT_PID = "zgaxqf7chk";
+  var DEFAULT_PID = "";  // exam-prep: 既定では計測しない（site-config.json の clarityProjectId で有効化）
   var raw = "";
   try {
     if (typeof window !== "undefined" && window.__CLARITY_PROJECT_ID__ != null) {

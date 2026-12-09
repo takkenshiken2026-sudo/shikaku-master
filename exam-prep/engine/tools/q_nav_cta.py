@@ -57,7 +57,7 @@ def _seq_label(mode: str, page: dict) -> str:
     """連番ナビに表示する短いラベル。"""
     if mode in ("past", "practice"):
         return f'第{page.get("qno")}問'
-    return str(page.get("id") or "")
+    return str(page.get("title") or page.get("id") or "")  # exam-prep: 見出しを優先
 
 
 def sequence_neighbors(

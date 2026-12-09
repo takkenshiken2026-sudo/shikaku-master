@@ -32,6 +32,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.site_config import (  # noqa: E402
+    CONFIG,
     brand_logo_lines,
     brand_name,
     exam_name,
@@ -90,7 +91,8 @@ def build_manifest() -> str:
     data = {
         "name": brand_name(),
         "short_name": _short_name(),
-        "description": f"{exam_name()}の過去問・一問一答・実践演習を無料で学べる学習アプリ。",
+        "description": (str(CONFIG.get("siteDescription") or "").strip()  # exam-prep: 説明文
+                        or f"{exam_name()}の過去問・一問一答・実践演習を無料で学べる学習アプリ。"),
         "lang": "ja",
         "dir": "ltr",
         "start_url": "/?utm_source=pwa",
