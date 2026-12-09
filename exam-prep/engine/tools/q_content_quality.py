@@ -155,6 +155,10 @@ def ichimon_robots_meta(row_id: str) -> str:
     再インデックスしたい場合はここを INDEX_ROBOTS_META に戻す。
     """
     del row_id  # 個別 URL はすべて noindex, follow
+    from tools.site_config import CONFIG  # exam-prep: 試験ごとに index 可
+    if CONFIG.get("ichimonIndex"):
+        from tools.seo_utils import INDEX_ROBOTS_META
+        return INDEX_ROBOTS_META
     return NOINDEX_ROBOTS_META
 
 

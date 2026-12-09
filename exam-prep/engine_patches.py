@@ -566,6 +566,35 @@ def main() -> int:
          '    tagline = str(_CFG.get("brandTagline") or "").strip() or "過去問・演習・用語解説"\n',
          done_marker="exam-prep: 添え書き")
 
+    # 27) 一問一答の各問ページは MH の方針で一律 noindex（大量生成の薄いページを避けるため）。
+    #     手引きの引用つきなど1ページの内容が厚い試験では検索に出したいので、
+    #     site-config.json の "ichimonIndex": true で index, follow にする（サイトマップにも載る）。
+    _sub("tools/q_content_quality.py",
+         "    del row_id  # 個別 URL はすべて noindex, follow\n    return NOINDEX_ROBOTS_META\n",
+         "    del row_id  # 個別 URL はすべて noindex, follow\n"
+         "    from tools.site_config import CONFIG  # exam-prep: 試験ごとに index 可\n"
+         "    if CONFIG.get(\"ichimonIndex\"):\n"
+         "        from tools.seo_utils import INDEX_ROBOTS_META\n"
+         "        return INDEX_ROBOTS_META\n"
+         "    return NOINDEX_ROBOTS_META\n",
+         done_marker="exam-prep: 試験ごとに index 可")
+
+    # 28) 一問一答の各問ページの description の末尾（「模試・模擬試験前の確認に。過去問・実践演習・一問一答と
+    #     併用できます。」）を seoCopy.ichimonTail で差し替えられるようにする（無いモードを宣伝しない）。
+    _sub("tools/q_page_seo.py",
+         "        tail = f\"{c['mockExam']}前の確認に。{c['studyModes']}と併用できます。正誤と解説を掲載。\"\n",
+         "        _raw = CONFIG.get(\"seoCopy\") if isinstance(CONFIG.get(\"seoCopy\"), dict) else {}  # exam-prep: 末尾文\n"
+         "        tail = str(_raw.get(\"ichimonTail\") or \"\").strip() or "
+         "f\"{c['mockExam']}前の確認に。{c['studyModes']}と併用できます。正誤と解説を掲載。\"\n",
+         done_marker="exam-prep: 末尾文")
+    # 一問一答一覧の description（「年度・分野別に掲載」）も seoCopy.ichimonIndexDescription（{count} 可）で差し替え可能に。
+    _sub("tools/q_page_seo.py",
+         "    else:\n        base = (\n            f\"{ex}の一問一答{count}問を年度・分野別に掲載。\"\n",
+         "    elif str((CONFIG.get(\"seoCopy\") or {}).get(\"ichimonIndexDescription\") or \"\").strip():  # exam-prep: 一覧説明\n"
+         "        base = str(CONFIG[\"seoCopy\"][\"ichimonIndexDescription\"]).replace(\"{count}\", f\"{count:,}\")\n"
+         "    else:\n        base = (\n            f\"{ex}の一問一答{count}問を年度・分野別に掲載。\"\n",
+         done_marker="exam-prep: 一覧説明")
+
     for w in _warnings:
         print("engine_patches 警告:", w)
     print(f"engine_patches: 適用完了（警告 {len(_warnings)} 件）")

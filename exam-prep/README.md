@@ -106,6 +106,8 @@ GA4 未設定・CNAME なしは「注意」として表示するだけ。
 | トップの帯（例「2027年度試験対応」） | `prepSite.topBadge`（空なら非表示） |
 | お知らせ | `topNoticeLines` |
 | GA4・AdSense | `ga4MeasurementId`・`adsenseClientId`（空なら出力しない） |
+| 一問一答の各問ページを検索に出す | `"ichimonIndex": true`（既定はMHの方針どおり noindex。true でサイトマップにも載る） |
+| 各問・一覧ページの説明文 | `seoCopy.mockExam`・`studyModes`・`ichimonTail`（各問 description の末尾）・`ichimonIndexDescription`（一覧の description。`{count}` 可） |
 
 ## `prepSite`（このリポジトリ独自の設定）
 
@@ -158,6 +160,8 @@ python3 exam-prep/tools/build.py --all
 24. **Microsoft Clarity の既定IDがMHのもので、未設定のサイトでもMHの Clarity に計測が送られていた**。既定を空にし、`clarityProjectId` を設定したときだけ動かす
 25. トップの title・description・OGP・PWA の説明に、0問のモード（「実践演習0問」）や問題のない分野を出さない
 26. OGP画像の添え書き（既定「過去問・演習・用語解説」）を `brandTagline` で設定できるようにする
+27. 一問一答の各問ページを `ichimonIndex: true` で検索対象（index, follow）にできるようにする
+28. 一問一答の各問・一覧ページの description の定型文（「過去問・実践演習・一問一答と併用」「年度・分野別に掲載」）を `seoCopy` で差し替え可能にする
 
 `engine_patches.py` は取り込み直後のエンジンに1回適用する前提です。適用済みのエンジンに再実行すると、正規表現で直す古い項目（1・4〜7）が「対象が見つかりません」と警告します（実害なし）。
 
@@ -168,7 +172,6 @@ python3 exam-prep/tools/build.py --all
 - **公開方法（未決定）**: このリポジトリの GitHub Pages は資格マスター本体（`site/`）が使っているため、サブドメインのサイトは別の配信先が要る。案は2つ
   - **Cloudflare Pages（推奨）**: このリポジトリをそのまま接続し、サイトごとに1プロジェクト。ビルドコマンド `python3 exam-prep/tools/build.py <id>`、出力 `exam-prep/dist/<id>`。`engine/_headers`（キャッシュ設定）もそのまま効く。DNS は `<id>.shikaku-master.jp` を CNAME で向ける
   - **GitHub Pages**: サイトごとに別リポジトリを作り、`dist/<id>` を Actions で送る。リポジトリが試験の数だけ増える
-- **一問一答の各問ページは検索対象外**: MHの方針（薄い設問ページは noindex, follow）をそのまま使っているため、公開してもサイトマップに載るのはトップ・一問一答一覧・このサイトについて等の数ページだけ。手引きの引用つきで内容が厚い試験では index にするか要検討
 - **MH専用のまま残っている機能**: 解答速報（`build_sokuhou_pages.py`。`sokuhou_rounds.csv` にデータを入れたときだけ動く）と、試験ガイドの合格率グラフ（`guide_charts.py`）は文言がMH向け。使う試験が出たら `engine_patches.py` で汎用化する（使った場合は固有語チェックが検出する）
 - **見本サイトの問題**: `sites/itpassport/data/` の問題は画面確認用の独自作成サンプル（一問一答14問・四択7問）。公開前に監修・拡充すること
 

@@ -148,6 +148,8 @@ def index_meta_description(mode: str, *, count: int) -> str:
             f"{c['mockExam']}前の演習として{c['studyModes']}と併用可能。"
             "検索・絞り込みと解説ページに対応。"
         )
+    elif str((CONFIG.get("seoCopy") or {}).get("ichimonIndexDescription") or "").strip():  # exam-prep: 一覧説明
+        base = str(CONFIG["seoCopy"]["ichimonIndexDescription"]).replace("{count}", f"{count:,}")
     else:
         base = (
             f"{ex}の一問一答{count}問を年度・分野別に掲載。"
@@ -187,7 +189,8 @@ def question_meta_description(
             "選択肢と解説を掲載。"
         )
     else:
-        tail = f"{c['mockExam']}前の確認に。{c['studyModes']}と併用できます。正誤と解説を掲載。"
+        _raw = CONFIG.get("seoCopy") if isinstance(CONFIG.get("seoCopy"), dict) else {}  # exam-prep: 末尾文
+        tail = str(_raw.get("ichimonTail") or "").strip() or f"{c['mockExam']}前の確認に。{c['studyModes']}と併用できます。正誤と解説を掲載。"
     ans = (answer_tail or "").strip()
     ans_part = f" 正答: {ans}。" if ans else ""
     core = body.strip() if body.strip() else tail
