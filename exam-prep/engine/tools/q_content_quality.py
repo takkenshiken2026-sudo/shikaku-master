@@ -154,10 +154,12 @@ def ichimon_robots_meta(row_id: str) -> str:
     実質的コンテンツは引き続き index, follow のまま。審査通過後に
     再インデックスしたい場合はここを INDEX_ROBOTS_META に戻す。
     """
-    del row_id  # 個別 URL はすべて noindex, follow
     from tools.site_config import CONFIG  # exam-prep: 試験ごとに index 可
-    if CONFIG.get("ichimonIndex"):
-        from tools.seo_utils import INDEX_ROBOTS_META
+    from tools.seo_utils import INDEX_ROBOTS_META
+    mode = CONFIG.get("ichimonIndex")
+    if mode == "correct":
+        return INDEX_ROBOTS_META if ichimon_is_primary_seo_row(row_id) else NOINDEX_ROBOTS_META
+    if mode:
         return INDEX_ROBOTS_META
     return NOINDEX_ROBOTS_META
 

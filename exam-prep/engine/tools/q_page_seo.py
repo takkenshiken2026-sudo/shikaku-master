@@ -193,6 +193,8 @@ def question_meta_description(
         tail = str(_raw.get("ichimonTail") or "").strip() or f"{c['mockExam']}前の確認に。{c['studyModes']}と併用できます。正誤と解説を掲載。"
     ans = (answer_tail or "").strip()
     ans_part = f" 正答: {ans}。" if ans else ""
+    if (CONFIG.get("seoCopy") or {}).get("hideAnswer"):  # exam-prep: 正答を伏せる
+        ans_part = ""
     core = body.strip() if body.strip() else tail
     if body.strip():
         combo = prefix + core + ans_part

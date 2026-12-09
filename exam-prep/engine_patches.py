@@ -567,17 +567,30 @@ def main() -> int:
          done_marker="exam-prep: 添え書き")
 
     # 27) 一問一答の各問ページは MH の方針で一律 noindex（大量生成の薄いページを避けるため）。
-    #     手引きの引用つきなど1ページの内容が厚い試験では検索に出したいので、
-    #     site-config.json の "ichimonIndex": true で index, follow にする（サイトマップにも載る）。
+    #     site-config.json の "ichimonIndex" で試験ごとに変えられるようにする。
+    #       true      … 全問 index, follow（サイトマップにも載る）
+    #       "correct" … 正答が○の問だけ index（同じ論点の○問と×問で解説がほぼ同じになる試験向け。
+    #                   ×問は誤った文が検索結果に出るのも避けられる）。×問は noindex, follow
     _sub("tools/q_content_quality.py",
          "    del row_id  # 個別 URL はすべて noindex, follow\n    return NOINDEX_ROBOTS_META\n",
-         "    del row_id  # 個別 URL はすべて noindex, follow\n"
          "    from tools.site_config import CONFIG  # exam-prep: 試験ごとに index 可\n"
-         "    if CONFIG.get(\"ichimonIndex\"):\n"
-         "        from tools.seo_utils import INDEX_ROBOTS_META\n"
+         "    from tools.seo_utils import INDEX_ROBOTS_META\n"
+         "    mode = CONFIG.get(\"ichimonIndex\")\n"
+         "    if mode == \"correct\":\n"
+         "        return INDEX_ROBOTS_META if ichimon_is_primary_seo_row(row_id) else NOINDEX_ROBOTS_META\n"
+         "    if mode:\n"
          "        return INDEX_ROBOTS_META\n"
          "    return NOINDEX_ROBOTS_META\n",
          done_marker="exam-prep: 試験ごとに index 可")
+    _sub("tools/build_practice_ichimon_pages.py",
+         "    set_ichimon_primary_ids(build_ichimon_primary_ids(ichimon_rows))\n",
+         "    from tools.site_config import CONFIG as _CFG  # exam-prep: ○の問だけ index\n"
+         "    if _CFG.get(\"ichimonIndex\") == \"correct\":\n"
+         "        set_ichimon_primary_ids({norm(r.get(\"id\")) for r in ichimon_rows\n"
+         "                                 if norm(r.get(\"answer\")) in (\"○\", \"◯\", \"〇\", \"o\", \"O\")})\n"
+         "    else:\n"
+         "        set_ichimon_primary_ids(build_ichimon_primary_ids(ichimon_rows))\n",
+         done_marker="exam-prep: ○の問だけ index")
 
     # 28) 一問一答の各問ページの description の末尾（「模試・模擬試験前の確認に。過去問・実践演習・一問一答と
     #     併用できます。」）を seoCopy.ichimonTail で差し替えられるようにする（無いモードを宣伝しない）。
@@ -594,6 +607,14 @@ def main() -> int:
          "        base = str(CONFIG[\"seoCopy\"][\"ichimonIndexDescription\"]).replace(\"{count}\", f\"{count:,}\")\n"
          "    else:\n        base = (\n            f\"{ex}の一問一答{count}問を年度・分野別に掲載。\"\n",
          done_marker="exam-prep: 一覧説明")
+
+    # 29) 各問ページの description・OGP に「正答: ○」が入り、検索結果だけで答えが分かってしまう
+    #     （ページ本文では正答は「正答・解説を表示」を押すまで隠れている）。seoCopy.hideAnswer で外す。
+    _sub("tools/q_page_seo.py", '    ans_part = f" 正答: {ans}。" if ans else ""\n',
+         '    ans_part = f" 正答: {ans}。" if ans else ""\n'
+         '    if (CONFIG.get("seoCopy") or {}).get("hideAnswer"):  # exam-prep: 正答を伏せる\n'
+         '        ans_part = ""\n',
+         done_marker="exam-prep: 正答を伏せる")
 
     for w in _warnings:
         print("engine_patches 警告:", w)

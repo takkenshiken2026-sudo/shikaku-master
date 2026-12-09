@@ -106,8 +106,8 @@ GA4 未設定・CNAME なしは「注意」として表示するだけ。
 | トップの帯（例「2027年度試験対応」） | `prepSite.topBadge`（空なら非表示） |
 | お知らせ | `topNoticeLines` |
 | GA4・AdSense | `ga4MeasurementId`・`adsenseClientId`（空なら出力しない） |
-| 一問一答の各問ページを検索に出す | `"ichimonIndex": true`（既定はMHの方針どおり noindex。true でサイトマップにも載る） |
-| 各問・一覧ページの説明文 | `seoCopy.mockExam`・`studyModes`・`ichimonTail`（各問 description の末尾）・`ichimonIndexDescription`（一覧の description。`{count}` 可） |
+| 一問一答の各問ページを検索に出す | `"ichimonIndex"`: 既定はMHの方針どおり全問 noindex。`true` で全問 index、`"correct"` で正答が○の問だけ index（×問は noindex, follow）。index のページだけサイトマップに載る |
+| 各問・一覧ページの説明文 | `seoCopy.mockExam`・`studyModes`・`ichimonTail`（各問 description の末尾）・`ichimonIndexDescription`（一覧の description。`{count}` 可）・`hideAnswer`（description・OGP に「正答: ○」を出さない） |
 
 ## `prepSite`（このリポジトリ独自の設定）
 
@@ -160,8 +160,9 @@ python3 exam-prep/tools/build.py --all
 24. **Microsoft Clarity の既定IDがMHのもので、未設定のサイトでもMHの Clarity に計測が送られていた**。既定を空にし、`clarityProjectId` を設定したときだけ動かす
 25. トップの title・description・OGP・PWA の説明に、0問のモード（「実践演習0問」）や問題のない分野を出さない
 26. OGP画像の添え書き（既定「過去問・演習・用語解説」）を `brandTagline` で設定できるようにする
-27. 一問一答の各問ページを `ichimonIndex: true` で検索対象（index, follow）にできるようにする
+27. 一問一答の各問ページを `ichimonIndex` で検索対象（index, follow）にできるようにする（全問 / ○の問だけ）
 28. 一問一答の各問・一覧ページの description の定型文（「過去問・実践演習・一問一答と併用」「年度・分野別に掲載」）を `seoCopy` で差し替え可能にする
+29. 各問ページの description・OGP の「正答: ○」を `seoCopy.hideAnswer` で外せるようにする（本文の正答は元から「正答・解説を表示」で隠れている）
 
 `engine_patches.py` は取り込み直後のエンジンに1回適用する前提です。適用済みのエンジンに再実行すると、正規表現で直す古い項目（1・4〜7）が「対象が見つかりません」と警告します（実害なし）。
 

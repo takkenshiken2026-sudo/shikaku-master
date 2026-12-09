@@ -1093,7 +1093,12 @@ def main() -> int:
         )
 
     ichimon_rows = load_ichimon_rows()
-    set_ichimon_primary_ids(build_ichimon_primary_ids(ichimon_rows))
+    from tools.site_config import CONFIG as _CFG  # exam-prep: ○の問だけ index
+    if _CFG.get("ichimonIndex") == "correct":
+        set_ichimon_primary_ids({norm(r.get("id")) for r in ichimon_rows
+                                 if norm(r.get("answer")) in ("○", "◯", "〇", "o", "O")})
+    else:
+        set_ichimon_primary_ids(build_ichimon_primary_ids(ichimon_rows))
     ichimon_pairs: list[tuple[dict, dict]] = []
     for i, row in enumerate(ichimon_rows, start=2):
         ichimon_pairs.append((ichimon_page_dict(row, i), row))
