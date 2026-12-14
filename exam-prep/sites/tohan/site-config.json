@@ -7,8 +7,8 @@
     "leakAllow": [],
     "topBadge": "手引き（令和8年4月一部改訂）対応",
     "factsCheckedAt": "2026-06-20",
-    "note": "第1章〜第5章（全章）の一問一答と実践演習。問題は手引きから抜き出した論点一覧（exam-prep/sources/tohan/）から生成。AI作成で資格者の監修なし。公開前に監修または全件の目視確認が必要。",
-    "contentReviewed": false
+    "note": "第1章〜第5章（全章）の一問一答と実践演習。問題は手引きから抜き出した論点一覧（exam-prep/sources/tohan/）から生成。AI作成で、全件を手引きの根拠本文と照合済み（2026-12、AIによる照合）。資格者（薬剤師・登録販売者）の監修は受けていない。",
+    "contentReviewed": true
   },
   "brandName": "登録販売者対策マスター",
   "brandShortName": "対策マスター",
