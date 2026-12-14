@@ -109,7 +109,7 @@ def check_terms(fix: str, src: str) -> list[str]:
 
 
 # 問題を書き終えてサイトに載せる章（書きかけの章は入れない）
-CHAPTERS = [1, 2]
+CHAPTERS = [1, 2, 3]
 
 
 def substitute(text: str, before: str, after: str) -> tuple[str, list[str]]:
