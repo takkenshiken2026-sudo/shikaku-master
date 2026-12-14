@@ -2,10 +2,15 @@
 # -*- coding: utf-8 -*-
 """登録販売者：論点一覧（手引きから抽出）→ 一問一答 CSV を作る。
 
-入力:
-  ronten_ch1.csv   … 論点一覧（Claude Sheets「登録販売者 論点一覧（第1章）」の書き出し）
-  batsu_ch1.tsv    … ×問題（誤文と「正しくは」、任意で参照論点）。重要度A・Bの論点ごとに1問、手書き
-  maru_ch1.tsv     … ○問題の書き直し（任意）。要点のままでは単独の設問文として読めない論点だけ
+入力（章ごと。N=1〜5）:
+  ronten_chN.csv   … 論点一覧（Claude Sheets「登録販売者 論点一覧」の各章のシートの書き出し）
+  第1章:
+    batsu_ch1.tsv  … ×問題（誤文と「正しくは」、任意で参照論点）。重要度A・Bの論点ごとに1問、手書き
+    maru_ch1.tsv   … ○問題の書き直し（任意）。要点のままでは単独の設問文として読めない論点だけ
+  第2章以降:
+    mondai_chN.tsv … 論点ごとに ○の設問文（手引きの1文。下書きは draft_mondai.py）と、
+                     ×の作り方（○の文の「置換前」を「置換後」に置き換える。「|」区切りで複数可・同時に置換）。
+                     「正しくは」が空なら置換の内容から作る
 出力:
   ../../sites/tohan/data/ichimon_questions.csv
 
@@ -16,8 +21,9 @@
 
 検査（1件でも引っかかれば終了コード1）:
   - ×問題の論点番号が論点一覧にあり、重要度A・Bの論点をすべて覆っていること
-  - 「正しくは」に出てくる数字・かぎ括弧内の語句が、根拠本文・脚注にあること
-  - 誤文が根拠本文と同一でないこと
+  - 「正しくは」（手書きのもの）に出てくる数字・かぎ括弧内の語句が、根拠本文・脚注にあること
+  - 誤文が根拠本文・○の設問文と同一でないこと
+  - 置換前の語句が○の文にちょうど1回あること（第2章以降）
   - ○問題の書き直しに出てくる数字・かぎ括弧内の語句が、根拠本文・脚注・要点にあること
 
 使い方:
@@ -102,21 +108,84 @@ def check_terms(fix: str, src: str) -> list[str]:
     return missing
 
 
-def main() -> int:
-    with (HERE / "ronten_ch1.csv").open(encoding="utf-8") as fh:
+# 問題を書き終えてサイトに載せる章（書きかけの章は入れない）
+CHAPTERS = [1, 2]
+
+
+def substitute(text: str, before: str, after: str) -> tuple[str, list[str]]:
+    """○の文の語句を置き換えて×の文を作る。「|」区切りの複数の組は同時に置き換える。"""
+    bs = [x for x in before.split("|")]
+    afs = [x for x in after.split("|")]
+    errs = []
+    if len(bs) != len(afs):
+        return text, ["置換前と置換後の数が合わない"]
+    out = text
+    for i, b in enumerate(bs):
+        if not b:
+            errs.append("置換前が空")
+            continue
+        c = out.count(b)
+        if c != 1:
+            errs.append(f"置換前「{b}」が○の文に{c}回ある（1回でなければならない）")
+            continue
+        out = out.replace(b, f"\0{i}\0")
+    for i, a in enumerate(afs):
+        out = out.replace(f"\0{i}\0", a)
+    return out, errs
+
+
+def load_chapter(n: int, errors: list[str] | None = None) -> tuple[list[dict], dict[str, str], list[dict]]:
+    """章ごとの論点一覧・○の設問文（論点番号→文）・×問題（論点番号・誤文・正しくは・参照論点）。"""
+    errors = errors if errors is not None else []
+    with (HERE / f"ronten_ch{n}.csv").open(encoding="utf-8") as fh:
         ronten = list(csv.DictReader(fh))
-    by_id = {r["論点番号"]: r for r in ronten}
-    with (HERE / "batsu_ch1.tsv").open(encoding="utf-8") as fh:
-        batsu = list(csv.DictReader(fh, delimiter="\t"))
-
-    maru_path = HERE / "maru_ch1.tsv"
     maru: dict[str, str] = {}
-    if maru_path.exists():
-        with maru_path.open(encoding="utf-8") as fh:
+    batsu: list[dict] = []
+    mp = HERE / f"mondai_ch{n}.tsv"
+    if mp.exists():
+        with mp.open(encoding="utf-8") as fh:
             for m in csv.DictReader(fh, delimiter="\t"):
-                maru[m["論点番号"]] = m["○の設問文"].strip()
+                rid = m["論点番号"]
+                o = (m["○の設問文"] or "").strip()
+                if not o:
+                    errors.append(f"{rid}: ○の設問文が空")
+                    continue
+                maru[rid] = o
+                before, after = (m["置換前"] or "").strip(), (m["置換後"] or "").strip()
+                if not before and not after:
+                    continue
+                x, errs = substitute(o, before, after)
+                errors.extend(f"{rid}: {e}" for e in errs)
+                fix = (m.get("正しくは") or "").strip()
+                if not fix:
+                    pairs = list(zip(before.split("|"), after.split("|")))
+                    fix = "設問文の" + "、".join(f"「{a}」" for _, a in pairs) + "が誤りで、正しくは" + \
+                        "、".join(f"「{b}」" for b, _ in pairs) + "です。"
+                    fix = fix.replace("「」", "（なし）")
+                batsu.append({"論点番号": rid, "誤文（×の設問文）": x, "正しくは": fix, "参照論点": "", "_auto": "1"})
+    else:
+        with (HERE / f"batsu_ch{n}.tsv").open(encoding="utf-8") as fh:
+            batsu = list(csv.DictReader(fh, delimiter="\t"))
+        maru_path = HERE / f"maru_ch{n}.tsv"
+        if maru_path.exists():
+            with maru_path.open(encoding="utf-8") as fh:
+                for m in csv.DictReader(fh, delimiter="\t"):
+                    maru[m["論点番号"]] = m["○の設問文"].strip()
+    return ronten, maru, batsu
 
+
+def main() -> int:
     errors: list[str] = []
+    rows = []
+    for n in CHAPTERS:
+        rows += build_chapter(n, errors)
+    finish(rows, errors)
+    return 1 if errors else 0
+
+
+def build_chapter(n: int, errors: list[str]) -> list[dict]:
+    ronten, maru, batsu = load_chapter(n, errors)
+    by_id = {r["論点番号"]: r for r in ronten}
     for rid, text in maru.items():
         if rid not in by_id:
             errors.append(f"{rid}: ○書き直しの論点が論点一覧にない")
@@ -142,10 +211,11 @@ def main() -> int:
                 errors.append(f"{rid}: 参照論点 {ref} が論点一覧にない")
                 continue
             src += basis_text(by_id[ref]) + by_id[ref]["要点"]
-        miss = check_terms(b["正しくは"], src)
-        if miss:
-            errors.append(f"{rid}: 根拠に見当たらない語句 {miss}")
-        if nfkc(b["誤文（×の設問文）"]) in nfkc(src):
+        if not b.get("_auto"):
+            miss = check_terms(b["正しくは"], src)
+            if miss:
+                errors.append(f"{rid}: 根拠に見当たらない語句 {miss}")
+        if b["誤文（×の設問文）"] == maru.get(rid) or nfkc(b["誤文（×の設問文）"]) in nfkc(src):
             errors.append(f"{rid}: 誤文が根拠本文と同一")
     need = {r["論点番号"] for r in ronten if r["重要度（案）"] in ("A", "B")}
     for rid in sorted(need - seen):
@@ -210,6 +280,10 @@ def main() -> int:
                 **common,
             })
 
+    return rows
+
+
+def finish(rows: list[dict], errors: list[str]) -> None:
     # 設問文の書き方の検査（本試験の記述らしさ）：矢印の略記・複数の文・体言止め・長すぎる文は不可。
     # 要点のままでは引っかかる論点は maru_ch1.tsv で書き直す。
     for x in rows:
@@ -219,14 +293,14 @@ def main() -> int:
             bad.append("矢印の略記")
         if re.sub(r"（[^）]*）", "", t).count("。") != 1:
             bad.append("1文になっていない")
-        if not re.search(r"(る|い|た|ない|う|す|く)。$", t):
+        if not re.search(r"(る|い|た|ない|う|す|く|む|ぶ|つ|ぐ)。$", t):
             bad.append("文末が述語で終わっていない")
         if len(t) > 140:
             bad.append(f"長すぎる（{len(t)}字）")
         if bad:
             errors.append(f"{x['id']}（{x['answer']}）: {'・'.join(bad)}: {t[:40]}…")
 
-    rows.sort(key=lambda x: x["id"])
+    rows.sort(key=lambda x: (int(x["id"].split("-")[0]), x["id"]))
     ids = [x["id"] for x in rows]
     if len(ids) != len(set(ids)):
         errors.append("id が重複しています")
@@ -239,7 +313,6 @@ def main() -> int:
         w.writerows({k: z2h(v) for k, v in row.items()} for row in rows)
     n_o = sum(1 for x in rows if x["answer"] == "○")
     print(f"書き出し: {OUT}（○{n_o}問・×{len(rows) - n_o}問）")
-    return 1 if errors else 0
 
 
 if __name__ == "__main__":

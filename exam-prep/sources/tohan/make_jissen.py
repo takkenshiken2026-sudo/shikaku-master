@@ -2,10 +2,9 @@
 # -*- coding: utf-8 -*-
 """登録販売者：論点一覧と○×の設問文 → 実践演習（本試験と同じ五肢択一）の CSV を作る。
 
-入力（make_ichimon.py と同じもの）:
-  ronten_ch1.csv  … 論点一覧
-  batsu_ch1.tsv   … ×の設問文（誤文と「正しくは」）
-  maru_ch1.tsv    … ○の設問文の書き直し
+入力（make_ichimon.py と同じもの。章ごと）:
+  ronten_chN.csv  … 論点一覧
+  第1章は batsu_ch1.tsv・maru_ch1.tsv、第2章以降は mondai_chN.tsv（○と×の設問文）
 出力:
   ../../sites/tohan/data/practice_questions.csv
 
@@ -19,8 +18,8 @@
       正誤の組み合わせ   … 記述 a〜d の正誤の組み合わせとして正しいものを選ぶ（誤は1〜3個）
       正しいものの組み合わせ … 記述 a〜d のうち正しいもの2つの組み合わせを選ぶ
       誤っているもの     … 選択肢1〜5の記述のうち、誤っているもの1つを選ぶ
-  - 問題番号は「章×100＋通し番号」（第1章は101〜）。URL（q/practice/p101/）になるので、
-    公開後に第1章の並びを変えないこと。第2章以降は201〜で追加する。
+  - 問題番号は「章×1000＋章内の通し番号」（第1章は1001〜、第3章は3001〜）。
+    URL（q/practice/p1001/）になるので、公開後に並びを変えないこと。
 
 検査（1件でも外れたら終了コード1）:
   - 正答がちょうど1つであること、選択肢が重複しないこと
@@ -43,7 +42,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from make_ichimon import basis_label, clean, z2h  # noqa: E402
+from make_ichimon import CHAPTERS, basis_label, clean, load_chapter, z2h  # noqa: E402
 
 OUT = HERE.parents[1] / "sites" / "tohan" / "data" / "practice_questions.csv"
 HEADER = ["question_no", "title", "type", "category", "tags", "stem", "preamble",
@@ -60,29 +59,42 @@ def rng_for(key: str) -> random.Random:
     return random.Random(int(hashlib.sha1(key.encode("utf-8")).hexdigest()[:12], 16))
 
 
+def heading(s: str, fallback: str = "") -> str:
+    """見出しから番号・記号を除いて、問題文に使える語にする。"""
+    s = clean(s)
+    s = s.split("／")[-1]
+    m = re.match(r"^【([^】]+)】\s*(.*)$", s)
+    if m:
+        s = m.group(2) or m.group(1)
+    s = re.sub(r"\([a-z]\)|[①-⑳]|⚫", " ", s)
+    s = re.sub(r"^[０-９0-9]+(－[０-９0-9]+)?[）．\s]+", "", s.strip())
+    s = re.sub(r"^[ⅠⅡⅢⅣⅤⅥ]+\s*", "", s)
+    s = re.sub(r"（[^）]*(冒頭|導入|見出し)[^）]*）", "", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if " " in s:
+        s = s.split(" ")[-1]
+    if s in ("表", "図") and m:
+        s = m.group(1)
+    return s or fallback
+
+
 def topic_name(rows: list[dict]) -> str:
     subs = {clean(r["小項目"]) for r in rows}
     if len(subs) == 1 and next(iter(subs)):
-        return re.sub(r"^\([a-z]\)\s*", "", next(iter(subs)))
+        h = heading(next(iter(subs)))
+        if h:
+            return h
     mids = []
     for r in rows:
-        m = re.sub(r"^[０-９0-9]+）", "", clean(r["中項目"]))
+        m = heading(r["中項目"]) or heading(r["大項目"])
         if m not in mids:
             mids.append(m)
     return "及び".join(mids)
 
 
-def load() -> tuple[list[dict], dict[str, dict], dict[str, str]]:
-    with (HERE / "ronten_ch1.csv").open(encoding="utf-8") as fh:
-        ronten = list(csv.DictReader(fh))
-    with (HERE / "batsu_ch1.tsv").open(encoding="utf-8") as fh:
-        batsu = {b["論点番号"]: b for b in csv.DictReader(fh, delimiter="\t")}
-    maru: dict[str, str] = {}
-    mp = HERE / "maru_ch1.tsv"
-    if mp.exists():
-        with mp.open(encoding="utf-8") as fh:
-            maru = {m["論点番号"]: m["○の設問文"].strip() for m in csv.DictReader(fh, delimiter="\t")}
-    return ronten, batsu, maru
+def load(n: int) -> tuple[list[dict], dict[str, dict], dict[str, str]]:
+    ronten, maru, batsu = load_chapter(n)
+    return ronten, {b["論点番号"]: b for b in batsu}, maru
 
 
 def groups(ronten: list[dict]) -> list[list[dict]]:
@@ -254,16 +266,23 @@ def make_ayamari(qno: int, rows: list[dict], batsu: dict, maru: dict, rnd: rando
 
 
 def main() -> int:
-    ronten, batsu, maru = load()
     errors: list[str] = []
+    out_rows: list[dict] = []
+    for n in CHAPTERS:
+        out_rows += build_chapter(n, errors)
+    finish(out_rows, errors)
+    return 1 if errors else 0
+
+
+def build_chapter(n: int, errors: list[str]) -> list[dict]:
+    ronten, batsu, maru = load(n)
     out_rows: list[dict] = []
     used: set[str] = set()
     seq = 0
     for g in groups(ronten):
         for ch in chunks(g):
             seq += 1
-            chapter = int(ch[0]["論点番号"].split("-")[0])
-            qno = chapter * 100 + seq
+            qno = n * 1000 + seq
             rnd = rng_for("|".join(r["論点番号"] for r in ch))
             kind = ["seigo", "seigo", "pair", "seigo", "ayamari"][seq % 5]
             q = None
@@ -313,7 +332,7 @@ def main() -> int:
                 p = clean(r["出題の着眼点"])
                 if not truth[k] and p and p not in points:
                     points.append(p)
-            tags = ";".join(x for x in ["第1章", topic_name(rows)] if x)
+            tags = ";".join(x for x in [rows[0]["章"], topic_name(rows)] if x)
             st = q["statements"] + [""] * (4 - len(q["statements"]))
             ch5 = q["choices"] + [""] * (5 - len(q["choices"]))
             out_rows.append({
@@ -337,6 +356,10 @@ def main() -> int:
     missing = [r["論点番号"] for r in ronten if r["論点番号"] not in used]
     if missing:
         errors.append(f"使われていない論点: {missing}")
+    return out_rows
+
+
+def finish(out_rows: list[dict], errors: list[str]) -> None:
     for e in errors:
         print("NG", e)
     OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -349,7 +372,6 @@ def main() -> int:
         k = row["stem"].rsplit("、", 1)[-1]
         kinds[k] = kinds.get(k, 0) + 1
     print(f"書き出し: {OUT}（{len(out_rows)}問）", kinds)
-    return 1 if errors else 0
 
 
 if __name__ == "__main__":
