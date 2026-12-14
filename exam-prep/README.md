@@ -91,6 +91,31 @@ GA4 未設定・CNAME なしは「注意」として表示するだけ。
 3. 固有語の検査
 4. `published: true` のサイトは公開前検査
 
+## 公開の手順（Cloudflare Pages・サブドメイン）
+
+配信は `.github/workflows/exam-prep-deploy.yml` が行う。main に exam-prep/ の変更が入ったとき（と手動実行）に `tools/ci.sh` の検査を通し、`prepSite.published` が `true` のサイトだけを Cloudflare Pages へ送る。資格マスター本体（`site/`・`pages.yml`）には触れない。
+
+### 最初に一度だけ行うこと（Cloudflare とドメインの管理画面での作業）
+
+1. Cloudflare のアカウントを用意し、「アカウントID」を控える（管理画面の右側に表示）
+2. 「マイプロフィール → APIトークン → トークンを作成」で、権限「アカウント / Cloudflare Pages / 編集」だけを持つトークンを作る
+3. GitHub のこのリポジトリの「Settings → Secrets and variables → Actions」に次の2つを登録する
+   - `CLOUDFLARE_API_TOKEN`: 2 のトークン
+   - `CLOUDFLARE_ACCOUNT_ID`: 1 のアカウントID
+
+### サイトごとに行うこと（例: 登録販売者 `tohan`）
+
+1. `sites/tohan/site-config.json` の `contactUrl` を本物のお問い合わせ先にする（`example.com` のままだと公開前検査で止まる）
+2. `python3 exam-prep/tools/build.py tohan --as-published` で「公開前検査: 止める理由なし」になることを確かめる
+3. `prepSite.published` を `true` にして main に取り込む → ワークフローが Cloudflare Pages のプロジェクト `shikaku-master-tohan`（`prepSite.pagesProject` で変更可）を作って配信する。初回の配信後、`https://shikaku-master-tohan.pages.dev/`（名前が使われていれば末尾に文字が付く。Cloudflare の管理画面で確認）で表示を確認する
+4. Cloudflare の管理画面「Workers & Pages → shikaku-master-tohan → カスタムドメイン」で `tohan.shikaku-master.jp` を追加する
+5. shikaku-master.jp の DNS を管理しているところで、`tohan` の CNAME レコードを 3 の `〜.pages.dev` に向ける（DNS が Cloudflare にあれば 4 で自動作成される）。証明書の発行まで数分〜数十分かかる
+6. Google Search Console に `https://tohan.shikaku-master.jp/` を登録し、`sitemap.xml` を送信する
+
+- 公開をやめるときは `published` を `false` に戻して main に取り込み、Cloudflare 側でプロジェクトを削除するかカスタムドメインを外す（`published=false` に戻しただけでは、すでに配信されたものは消えない）
+- 配信物の `site-config.json` からは運用メモ（`prepSite`）を取り除いている
+- `engine/_headers`（長期キャッシュ指定）は配信物に含まれない。ファイル名に版番号がない JS（問題データ等）を1年キャッシュさせると修正が届かなくなるため、含めないままにする（Cloudflare Pages の既定は毎回の再検証）
+
 ## 試験ごとの違いへの対応（設定で切り替え）
 
 | 試験の形 | 設定 |
@@ -179,9 +204,7 @@ python3 exam-prep/tools/build.py --all
 
 - **試験ガイド記事**: 記事CSV（`guide_articles.csv`）の作成手順・生成ツール（MHの `populate_guide_articles_*` 系）は持ち込んでいない。資格マスター側の記事基盤（`content/articles/*.md`）と寄せるか検討
 - **用語集・知識ハブ**: MHの用語集（`terms/`）は持ち込んでいない（試験ごとにデータ作成が必要）
-- **公開方法（未決定）**: このリポジトリの GitHub Pages は資格マスター本体（`site/`）が使っているため、サブドメインのサイトは別の配信先が要る。案は2つ
-  - **Cloudflare Pages（推奨）**: このリポジトリをそのまま接続し、サイトごとに1プロジェクト。ビルドコマンド `python3 exam-prep/tools/build.py <id>`、出力 `exam-prep/dist/<id>`。`engine/_headers`（キャッシュ設定）もそのまま効く。DNS は `<id>.shikaku-master.jp` を CNAME で向ける
-  - **GitHub Pages**: サイトごとに別リポジトリを作り、`dist/<id>` を Actions で送る。リポジトリが試験の数だけ増える
+- **公開方法**: Cloudflare Pages に決定（下の「公開の手順」）。資格マスター本体の GitHub Pages とは別に、サイトごとに Cloudflare Pages のプロジェクトを作り、サブドメインを向ける
 - **MH専用のまま残っている機能**: 解答速報（`build_sokuhou_pages.py`。`sokuhou_rounds.csv` にデータを入れたときだけ動く）と、試験ガイドの合格率グラフ（`guide_charts.py`）は文言がMH向け。使う試験が出たら `engine_patches.py` で汎用化する（使った場合は固有語チェックが検出する）
 - **見本サイトの問題**: `sites/itpassport/data/` の問題は画面確認用の独自作成サンプル（一問一答14問・四択7問）。公開前に監修・拡充すること
 

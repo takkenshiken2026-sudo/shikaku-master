@@ -309,6 +309,12 @@ def build(site_id: str, keep_stage: bool = False, as_published: bool = False) ->
         n_ov = apply_page_overrides(out_src, site_dir, cfg)
         if n_ov:
             print(f"[{site_id}] ページ文言の差し替え: {n_ov} 件")
+        # 公開される site-config.json から運用メモ（prepSite）を外す（ページの表示には使わない）
+        pub_cfg = out_src / "site-config.json"
+        if pub_cfg.is_file():
+            d = json.loads(pub_cfg.read_text(encoding="utf-8"))
+            if d.pop("prepSite", None) is not None:
+                pub_cfg.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if not published:
             n = mark_unpublished(out_src)
             print(f"[{site_id}] 公開前: {n} ページに noindex、robots.txt で全拒否、CNAME 除去")
