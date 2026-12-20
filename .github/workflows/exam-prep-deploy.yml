@@ -1,0 +1,97 @@
+# 試験別対策サイト（exam-prep/）を、サイトごとの配信用リポジトリの GitHub Pages へ配信する。
+# - main への push（exam-prep/ の変更）と手動実行で動く。
+# - 配信するのは site-config.json の prepSite.published が true で、
+#   prepSite.githubPagesRepo（例: takkenshiken2026-sudo/tohan-site）が設定されたサイトだけ。
+#   公開前のサイト（published=false）は何もしない。
+# - 先に tools/ci.sh の検査（問題データの一致・ビルド・固有語・公開前検査）を通し、
+#   1つでも落ちたら配信しない。
+# - ビルド結果（exam-prep/dist/<id>、CNAME 入り）を配信用リポジトリの gh-pages ブランチへ
+#   1コミットにまとめて上書きする（履歴をためず容量を増やさない）。
+# - 必要なリポジトリの Secret: EXAM_SITES_TOKEN（配信用リポジトリへの Contents: Read and write を持つ
+#   fine-grained personal access token）。未設定なら配信の手順を飛ばして警告だけ出す。
+# 資格マスター本体（site/ と pages.yml の GitHub Pages）には一切触れない。
+name: exam-prep deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "exam-prep/**"
+      - ".github/workflows/exam-prep-deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: exam-prep-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          # ロゴ・OGP画像の生成に Pillow と日本語フォントが要る
+          sudo apt-get update -q
+          sudo apt-get install -y -q fonts-noto-cjk
+          python3 -m pip install --quiet pyyaml pillow
+      - name: Check and build
+        run: bash exam-prep/tools/ci.sh
+      - name: List published sites
+        id: sites
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, pathlib, re
+          rows = []
+          for cfg in sorted(pathlib.Path("exam-prep/sites").glob("*/site-config.json")):
+              sid = cfg.parent.name
+              if sid.startswith("_"):
+                  continue
+              prep = json.loads(cfg.read_text(encoding="utf-8")).get("prepSite") or {}
+              repo = (prep.get("githubPagesRepo") or "").strip()
+              if prep.get("published") and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", repo):
+                  rows.append(f"{sid}:{repo}:{prep.get('subdomain') or ''}")
+          print("list=" + " ".join(rows))
+          PY
+      - name: Deploy to GitHub Pages repositories
+        if: steps.sites.outputs.list != ''
+        env:
+          TOKEN: ${{ secrets.EXAM_SITES_TOKEN }}
+          SITES: ${{ steps.sites.outputs.list }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::EXAM_SITES_TOKEN が未設定のため配信しません（公開対象: $SITES）"
+            exit 0
+          fi
+          for row in $SITES; do
+            IFS=: read -r id repo domain <<< "$row"
+            dir="exam-prep/dist/$id"
+            [ -f "$dir/index.html" ] || { echo "::error::$dir がありません"; exit 1; }
+            # 公開前の出力（noindex・robots全拒否）を誤って配信しない
+            if grep -q "^Disallow: /$" "$dir/robots.txt" 2>/dev/null; then
+              echo "::error::$id の robots.txt が全拒否のままです（公開前の出力）"; exit 1
+            fi
+            # 独自ドメインの指定（CNAME）が設定どおりか
+            if [ -n "$domain" ] && [ "$(tr -d '[:space:]' < "$dir/CNAME" 2>/dev/null)" != "$domain" ]; then
+              echo "::error::$id の CNAME が $domain になっていません"; exit 1
+            fi
+            work="$(mktemp -d)"
+            cp -a "$dir/." "$work/"
+            touch "$work/.nojekyll"   # Jekyll の変換を止める（そのまま配信する）
+            (
+              cd "$work"
+              git init -q -b gh-pages
+              git add -A
+              git -c user.name="exam-prep deploy" -c user.email="actions@users.noreply.github.com" \
+                commit -q -m "deploy ${GITHUB_SHA::12}"
+              git push -q -f "https://x-access-token:${TOKEN}@github.com/${repo}.git" gh-pages
+            )
+            rm -rf "$work"
+            echo "$id -> $repo (gh-pages)"
+          done

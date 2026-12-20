@@ -1,0 +1,314 @@
+{
+  "prepSite": {
+    "id": "itpassport",
+    "published": false,
+    "subdomain": "itpassport.shikaku-master.jp",
+    "shikakuMasterSlug": "c-1538",
+    "leakAllow": [],
+    "factsCheckedAt": "2026-06-18",
+    "note": "見本サイト。問題は画面確認用の独自作成サンプル（要監修）で、公開前に差し替え・追加すること。",
+    "topBadge": ""
+  },
+  "brandName": "ITパスポート対策マスター",
+  "brandShortName": "対策マスター",
+  "brandMark": "iP",
+  "brandFaviconMark": "iP",
+  "brandLogoTop": "ITパスポート",
+  "brandLogoBottom": "対策マスター",
+  "examName": "ITパスポート",
+  "examGrade": "",
+  "staticQuestionModes": [
+    "past",
+    "practice",
+    "ichimon"
+  ],
+  "seoAbout": {
+    "overview": "ITパスポート（iパス）は、社会人が備えるべきITの基礎知識を証明する国家資格で、情報処理推進機構（IPA）が実施します。このサイトでは、ストラテジ系・マネジメント系・テクノロジ系の3分野について、独自作成の一問一答と四択の実践演習を解説付きで解けます。",
+    "facts": [
+      [
+        "主催",
+        "独立行政法人 情報処理推進機構(IPA)"
+      ],
+      [
+        "受験資格",
+        "受験資格なし(誰でも受験可)"
+      ],
+      [
+        "試験形式",
+        "CBT方式・四肢択一100問120分"
+      ],
+      [
+        "試験科目",
+        "ストラテジ系・マネジメント系・テクノロジ系（CBT・100問）"
+      ],
+      [
+        "受験料",
+        "7,500円(税込)"
+      ],
+      [
+        "合格率",
+        "48.6%(令和7年度)"
+      ],
+      [
+        "実施時期",
+        "通年・随時(CBT)"
+      ],
+      [
+        "勉強時間の目安",
+        "約100〜180時間"
+      ]
+    ],
+    "scopeHeading": "ITパスポートの出題範囲",
+    "scope": [
+      "ストラテジ系：企業活動・法務・経営戦略・システム戦略",
+      "マネジメント系：開発技術・プロジェクトマネジメント・サービスマネジメント",
+      "テクノロジ系：基礎理論・コンピュータシステム・技術要素（セキュリティ・ネットワーク・データベース等）"
+    ],
+    "studyHeading": "ITパスポート 合格に向けた学習の進め方",
+    "study": [
+      "まず一問一答で3分野の用語と正誤をひととおり確認する。",
+      "実践演習を分野別に解き、間違えた問題は解説で根拠を確認する。",
+      "合格には総合点に加えて分野ごとの基準点もあるため、苦手分野を残さないよう復習モードで解き直す。",
+      "直前期は計算問題（2進数・利益計算・日程計算）とセキュリティ用語を重点的に見直す。"
+    ],
+    "faqHeading": "ITパスポート よくある質問",
+    "faq": [
+      [
+        "ITパスポートは独学で合格できますか？",
+        "受験資格がなく、市販のテキストと問題演習が充実しているため、独学で合格を目指す人が多い試験です。一問一答で用語を固め、四択演習で出題形式に慣れる進め方が効率的です。"
+      ],
+      [
+        "試験はいつ受けられますか？",
+        "CBT方式で通年・随時実施されています。受験日や会場は公式サイトの案内で確認してください。"
+      ],
+      [
+        "合格基準を教えてください。",
+        "総合評価点と、ストラテジ系・マネジメント系・テクノロジ系それぞれの分野別評価点の両方に基準点があります。最新の基準は公式サイトで確認してください。"
+      ]
+    ],
+    "relatedHeading": "ITパスポートの学習に役立つページ",
+    "relatedLinks": [
+      [
+        "../index.html",
+        "ITパスポート 学習アプリ（一問一答・実践演習）"
+      ]
+    ]
+  },
+  "topNoticeLines": [],
+  "siteOrigin": "https://itpassport.shikaku-master.jp",
+  "contactUrl": "https://example.com/contact",
+  "ga4MeasurementId": "",
+  "adsenseClientId": "",
+  "copyright": "",
+  "footerDisclaimer": "学習用のコンテンツです。出題・法令の正確な内容は公式情報で必ず確認してください。",
+  "officialOrganization": "独立行政法人 情報処理推進機構(IPA)",
+  "theme": {
+    "accent": "#1F5FA8",
+    "accentText": "#ffffff",
+    "background": "#f0f0f1",
+    "surface": "#ffffff",
+    "surfaceAlt": "#f4f4f5",
+    "text": "#121212",
+    "textMuted": "#555555",
+    "border": "rgba(0, 0, 0, 0.09)",
+    "radius": "10px",
+    "navWidth": "1080px",
+    "contentWidth": "1080px"
+  },
+  "navigation": {
+    "header": [
+      {
+        "label": "トップ",
+        "href": "index.html",
+        "key": "top"
+      },
+      {
+        "label": "このサイトについて",
+        "href": "about.html",
+        "key": "about"
+      },
+      {
+        "label": "試験ガイド",
+        "href": "articles/index.html",
+        "key": "articles"
+      },
+      {
+        "label": "過去問一覧",
+        "href": "q/index.html",
+        "key": "q"
+      },
+      {
+        "label": "関連リンク",
+        "href": "related-sites.html",
+        "key": "related"
+      },
+      {
+        "label": "プライバシー",
+        "href": "privacy.html",
+        "key": "privacy"
+      }
+    ],
+    "footer": [
+      {
+        "label": "トップ",
+        "href": "index.html",
+        "key": "top"
+      },
+      {
+        "label": "このサイトについて",
+        "href": "about.html",
+        "key": "about"
+      },
+      {
+        "label": "試験ガイド",
+        "href": "articles/index.html",
+        "key": "articles"
+      },
+      {
+        "label": "過去問一覧",
+        "href": "q/index.html",
+        "key": "q"
+      },
+      {
+        "label": "関連リンク",
+        "href": "related-sites.html",
+        "key": "related"
+      },
+      {
+        "label": "プライバシー",
+        "href": "privacy.html",
+        "key": "privacy"
+      },
+      {
+        "label": "お問い合わせ",
+        "href": "__CONTACT__",
+        "key": "contact"
+      }
+    ]
+  },
+  "guideArticleGenres": [
+    {
+      "id": "overview",
+      "label": "試験概要",
+      "phase": "制度を知る",
+      "style": "overview",
+      "hint": "試験の全体像・公式情報の見方・サイトの使い方"
+    },
+    {
+      "id": "application",
+      "label": "受験・申込",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "受験資格・日程・手数料・申込手続き・免除"
+    },
+    {
+      "id": "pass-stats",
+      "label": "合格・難易度",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "合格率・合格点・難易度・統計の読み方"
+    },
+    {
+      "id": "exam-scope",
+      "label": "出題・形式",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "出題範囲・科目構成・試験形式"
+    },
+    {
+      "id": "study-plan",
+      "label": "学習計画",
+      "phase": "学習を設計する",
+      "style": "study",
+      "hint": "学習期間・週間表・働きながら・初学者向け"
+    },
+    {
+      "id": "self-study",
+      "label": "独学対策",
+      "phase": "学習を設計する",
+      "style": "study",
+      "hint": "独学の進め方・教材選び・継続"
+    },
+    {
+      "id": "past-questions",
+      "label": "過去問活用",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "過去問・模試・一問一答・解き直し"
+    },
+    {
+      "id": "field-study",
+      "label": "分野別対策",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "分野ごとの基礎・頻出・セルフケア等"
+    },
+    {
+      "id": "glossary-study",
+      "label": "用語ハブ活用法",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "知識ハブの使い方・回遊（用語の定義記事は書かない）"
+    },
+    {
+      "id": "review-weak",
+      "label": "復習・苦手克服",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "復習サイクル・間違いノート・苦手分野"
+    },
+    {
+      "id": "final-prep",
+      "label": "直前・当日",
+      "phase": "直前と当日",
+      "style": "final",
+      "hint": "直前1〜2週間・当日の持ち物・会場"
+    },
+    {
+      "id": "cautions",
+      "label": "注意点・更新",
+      "phase": "横断",
+      "style": "meta",
+      "hint": "誤解・制度変更・合格後手続き・再受験"
+    }
+  ],
+  "fields": [
+    {
+      "id": "strategy",
+      "name": "ストラテジ系",
+      "aliases": [
+        "ストラテジ系",
+        "企業と法務",
+        "経営戦略",
+        "システム戦略"
+      ]
+    },
+    {
+      "id": "management",
+      "name": "マネジメント系",
+      "aliases": [
+        "マネジメント系",
+        "開発技術",
+        "プロジェクトマネジメント",
+        "サービスマネジメント"
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "テクノロジ系",
+      "aliases": [
+        "テクノロジ系",
+        "基礎理論",
+        "コンピュータシステム",
+        "技術要素"
+      ]
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "ITパスポート（公式）",
+      "url": "https://www3.jitec.ipa.go.jp/JitesCbt/",
+      "description": "試験日程・申込・出題範囲・合格基準などの公式情報です。"
+    }
+  ]
+}
