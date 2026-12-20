@@ -3,6 +3,7 @@
     "id": "tohan",
     "published": false,
     "subdomain": "tohan.shikaku-master.jp",
+    "githubPagesRepo": "takkenshiken2026-sudo/tohan-site",
     "shikakuMasterSlug": "c-4115",
     "leakAllow": [],
     "topBadge": "手引き（令和8年4月一部改訂）対応",
