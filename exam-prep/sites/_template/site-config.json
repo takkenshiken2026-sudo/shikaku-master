@@ -1,0 +1,287 @@
+{
+  "_note": "試験対策サイトの設定ひな形。tools/new_site.py がこのファイルを元に sites/<id>/site-config.json を作る。「要記入」は必ず公式の一次情報で埋めること。",
+  "prepSite": {
+    "id": "_template",
+    "published": false,
+    "subdomain": "example.shikaku-master.jp",
+    "shikakuMasterSlug": "",
+    "leakAllow": [],
+    "topBadge": ""
+  },
+  "brandName": "◯◯対策マスター",
+  "brandShortName": "対策マスター",
+  "brandMark": "◯",
+  "brandFaviconMark": "◯",
+  "brandLogoTop": "◯◯",
+  "brandLogoBottom": "対策マスター",
+  "examName": "◯◯試験",
+  "examGrade": "",
+  "staticQuestionModes": [
+    "past",
+    "practice",
+    "ichimon"
+  ],
+  "seoAbout": {
+    "overview": "（要記入）試験の概要。対象者・主催団体・出題形式を2〜3文で。",
+    "facts": [
+      [
+        "主催",
+        "（要記入）"
+      ],
+      [
+        "試験形式",
+        "（要記入）"
+      ],
+      [
+        "試験時間",
+        "（要記入）"
+      ],
+      [
+        "合格基準",
+        "（要記入）"
+      ],
+      [
+        "受験料",
+        "（要記入）"
+      ],
+      [
+        "実施時期",
+        "（要記入）"
+      ]
+    ],
+    "scopeHeading": "出題範囲",
+    "scope": [
+      "（要記入）分野1",
+      "（要記入）分野2",
+      "（要記入）分野3"
+    ],
+    "studyHeading": "合格に向けた学習の進め方",
+    "study": [
+      "一問一答で用語と正誤をすばやく確認する。",
+      "実践演習を分野別に解き、間違えた問題は解説で根拠を確認する。",
+      "直前期は間違えた問題を復習モードで解き直す。"
+    ],
+    "faqHeading": "よくある質問",
+    "faq": [
+      [
+        "独学で合格できますか？",
+        "（要記入）"
+      ]
+    ],
+    "relatedHeading": "試験の学習に役立つページ",
+    "relatedLinks": [
+      [
+        "../index.html",
+        "学習アプリ（一問一答・実践演習）"
+      ]
+    ]
+  },
+  "topNoticeLines": [],
+  "siteOrigin": "https://example.shikaku-master.jp",
+  "contactUrl": "https://example.com/contact",
+  "ga4MeasurementId": "",
+  "adsenseClientId": "",
+  "copyright": "",
+  "footerDisclaimer": "学習用のコンテンツです。出題・法令の正確な内容は公式情報で必ず確認してください。",
+  "officialOrganization": "（要記入）主催団体",
+  "theme": {
+    "accent": "#1C7A40",
+    "accentText": "#ffffff",
+    "background": "#f0f0f1",
+    "surface": "#ffffff",
+    "surfaceAlt": "#f4f4f5",
+    "text": "#121212",
+    "textMuted": "#555555",
+    "border": "rgba(0, 0, 0, 0.09)",
+    "radius": "10px",
+    "navWidth": "1080px",
+    "contentWidth": "1080px"
+  },
+  "navigation": {
+    "header": [
+      {
+        "label": "トップ",
+        "href": "index.html",
+        "key": "top"
+      },
+      {
+        "label": "このサイトについて",
+        "href": "about.html",
+        "key": "about"
+      },
+      {
+        "label": "試験ガイド",
+        "href": "articles/index.html",
+        "key": "articles"
+      },
+      {
+        "label": "過去問一覧",
+        "href": "q/index.html",
+        "key": "q"
+      },
+      {
+        "label": "関連リンク",
+        "href": "related-sites.html",
+        "key": "related"
+      },
+      {
+        "label": "プライバシー",
+        "href": "privacy.html",
+        "key": "privacy"
+      }
+    ],
+    "footer": [
+      {
+        "label": "トップ",
+        "href": "index.html",
+        "key": "top"
+      },
+      {
+        "label": "このサイトについて",
+        "href": "about.html",
+        "key": "about"
+      },
+      {
+        "label": "試験ガイド",
+        "href": "articles/index.html",
+        "key": "articles"
+      },
+      {
+        "label": "過去問一覧",
+        "href": "q/index.html",
+        "key": "q"
+      },
+      {
+        "label": "関連リンク",
+        "href": "related-sites.html",
+        "key": "related"
+      },
+      {
+        "label": "プライバシー",
+        "href": "privacy.html",
+        "key": "privacy"
+      },
+      {
+        "label": "お問い合わせ",
+        "href": "__CONTACT__",
+        "key": "contact"
+      }
+    ]
+  },
+  "guideArticleGenres": [
+    {
+      "id": "overview",
+      "label": "試験概要",
+      "phase": "制度を知る",
+      "style": "overview",
+      "hint": "試験の全体像・公式情報の見方・サイトの使い方"
+    },
+    {
+      "id": "application",
+      "label": "受験・申込",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "受験資格・日程・手数料・申込手続き・免除"
+    },
+    {
+      "id": "pass-stats",
+      "label": "合格・難易度",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "合格率・合格点・難易度・統計の読み方"
+    },
+    {
+      "id": "exam-scope",
+      "label": "出題・形式",
+      "phase": "制度を知る",
+      "style": "institution",
+      "hint": "出題範囲・科目構成・試験形式"
+    },
+    {
+      "id": "study-plan",
+      "label": "学習計画",
+      "phase": "学習を設計する",
+      "style": "study",
+      "hint": "学習期間・週間表・働きながら・初学者向け"
+    },
+    {
+      "id": "self-study",
+      "label": "独学対策",
+      "phase": "学習を設計する",
+      "style": "study",
+      "hint": "独学の進め方・教材選び・継続"
+    },
+    {
+      "id": "past-questions",
+      "label": "過去問活用",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "過去問・模試・一問一答・解き直し"
+    },
+    {
+      "id": "field-study",
+      "label": "分野別対策",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "分野ごとの基礎・頻出・セルフケア等"
+    },
+    {
+      "id": "glossary-study",
+      "label": "用語ハブ活用法",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "知識ハブの使い方・回遊（用語の定義記事は書かない）"
+    },
+    {
+      "id": "review-weak",
+      "label": "復習・苦手克服",
+      "phase": "演習と定着",
+      "style": "practice",
+      "hint": "復習サイクル・間違いノート・苦手分野"
+    },
+    {
+      "id": "final-prep",
+      "label": "直前・当日",
+      "phase": "直前と当日",
+      "style": "final",
+      "hint": "直前1〜2週間・当日の持ち物・会場"
+    },
+    {
+      "id": "cautions",
+      "label": "注意点・更新",
+      "phase": "横断",
+      "style": "meta",
+      "hint": "誤解・制度変更・合格後手続き・再受験"
+    }
+  ],
+  "fields": [
+    {
+      "id": "field1",
+      "name": "分野1",
+      "aliases": [
+        "分野1"
+      ]
+    },
+    {
+      "id": "field2",
+      "name": "分野2",
+      "aliases": [
+        "分野2"
+      ]
+    },
+    {
+      "id": "field3",
+      "name": "分野3",
+      "aliases": [
+        "分野3"
+      ]
+    }
+  ],
+  "externalLinks": [
+    {
+      "label": "試験の公式サイト",
+      "url": "https://example.com/",
+      "description": "試験日程・申込・合格基準などの公式情報です。"
+    }
+  ]
+}
