@@ -75,7 +75,7 @@ python3 exam-prep/tools/build.py tohan --as-published   # → dist/tohan-publish
 
 公開時と同じ出力（noindex なし・robots.txt 許可・CNAME あり）を作り、次の項目があれば「公開不可」と表示して終了コード1を返す。
 
-- お問い合わせ先（`contactUrl`）が `example.com` のまま
+- お問い合わせ先（`contactUrl`）が `example.com` のまま（置かない場合は `""` にする。リンク・運営者の表の「連絡先」・お問い合わせの節を全ページから外して公開し、取り除き漏れがあればビルドを止める）
 - `prepSite.contentReviewed` が `true` でない（問題の確認・監修が済んでいない）
 - 仮のURL（`https://example.com/`）がページに残っている、固有語が残っている
 
@@ -105,7 +105,7 @@ GitHub Pages は1リポジトリにつき独自ドメインが1つのため、�
 ### サイトごとに行うこと（例: 登録販売者 `tohan`）
 
 1. 公開リポジトリ `tohan-site` を作る（中身は空でよい）。上の1のトークンの対象に加える
-2. `sites/tohan/site-config.json` の `contactUrl` を本物のお問い合わせ先にし、`prepSite.githubPagesRepo` を 1 のリポジトリ名にする
+2. `sites/tohan/site-config.json` の `contactUrl` を本物のお問い合わせ先にし（まだ置かない場合は空にする）、`prepSite.githubPagesRepo` を 1 のリポジトリ名にする
 3. `python3 exam-prep/tools/build.py tohan --as-published` で「公開前検査: 止める理由なし」になることを確かめる
 4. `prepSite.published` を `true` にして main に取り込む → ワークフローが `tohan-site` の `gh-pages` ブランチへ配信する
 5. `tohan-site` の「Settings → Pages」で、Source を「Deploy from a branch」、ブランチを `gh-pages`・`/(root)` にする。Custom domain に `tohan.shikaku-master.jp` が入っていることを確認する（配信物の CNAME で入る）

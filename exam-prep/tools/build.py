@@ -192,8 +192,10 @@ def publish_blockers(out: Path, cfg: dict) -> tuple[list[str], list[str]]:
     prep = cfg.get("prepSite") or {}
     stop: list[str] = []
     warn: list[str] = []
-    if "example.com" in str(cfg.get("contactUrl") or "example.com"):
-        stop.append("お問い合わせ先（contactUrl）が未設定です")
+    if contact_disabled(cfg):
+        warn.append("お問い合わせ先なし（contactUrl が空。リンク・連絡先の行・お問い合わせの節を外して公開）")
+    elif "example.com" in str(cfg.get("contactUrl")):
+        stop.append("お問い合わせ先（contactUrl）が仮の値（example.com）のままです。置かない場合は空にする")
     if not prep.get("contentReviewed"):
         stop.append("問題の確認・監修が済んでいません（prepSite.contentReviewed を true にするのは確認後）")
     if not prep.get("subdomain"):
@@ -284,6 +286,54 @@ def mark_unpublished(out: Path) -> int:
     return n
 
 
+# お問い合わせ先を置かない（contactUrl が空）サイト用。ビルド中だけ仮の住所を入れ、
+# 出力からリンク・連絡先の行・お問い合わせの節を取り除く。1つでも残ればビルドを止める。
+NO_CONTACT = "https://contact.invalid/"
+
+
+def contact_disabled(cfg: dict) -> bool:
+    return not str(cfg.get("contactUrl") or "").strip()
+
+
+def strip_contact(out: Path) -> int:
+    u = re.escape(NO_CONTACT)
+    a = rf'<a href="{u}"[^>]*>[^<]*</a>'
+    pats = [
+        # このサイトについて: お問い合わせの節ごと
+        (re.compile(rf'\n[ \t]*<section\b[^>]*aria-labelledby="sec-contact"[^>]*>(?:(?!</section>).)*?{u}.*?</section>[ \t]*\n', re.S), "\n"),
+        # プライバシー: 「N. お問い合わせ」の見出しと本文
+        (re.compile(rf'\n[ \t]*<p><strong>\d+\. お問い合わせ</strong></p>\s*<p>(?:(?!</p>).)*?{a}(?:(?!</p>).)*?</p>', re.S), ""),
+        # 運営者の表の「連絡先」の行
+        (re.compile(rf'\n[ \t]*<tr><th>連絡先</th><td>{a}</td></tr>'), ""),
+        # フッターの「 ・ お問い合わせ」と、行単位のリンク
+        (re.compile(rf' ・ {a}'), ""),
+        (re.compile(rf'\n[ \t]*{a}(?=[ \t]*\n)'), ""),
+        # 構造化データの contactPoint
+        (re.compile(rf',\s*"contactPoint":\s*\{{[^{{}}]*"url":\s*"{u}"[^{{}}]*\}}'), ""),
+        # ナビゲーション設定の「お問い合わせ」
+        (re.compile(rf',\s*\{{\s*"label":\s*"お問い合わせ",\s*"href":\s*"{u}",\s*"key":\s*"contact"\s*\}}'), ""),
+        (re.compile(rf'"contactUrl":\s*"{u}"'), '"contactUrl": ""'),
+    ]
+    changed = 0
+    left = []
+    for p in out.rglob("*"):
+        if not p.is_file() or p.suffix not in (".html", ".js", ".json", ".xml", ".webmanifest", ".txt"):
+            continue
+        t = p.read_text(encoding="utf-8")
+        if NO_CONTACT not in t:
+            continue
+        for rx, rep in pats:
+            t = rx.sub(rep, t)
+        p.write_text(t, encoding="utf-8")
+        changed += 1
+        if NO_CONTACT in t:
+            i = t.index(NO_CONTACT)
+            left.append(f"{p.relative_to(out)}: …{t[max(0, i - 80):i + 40]}…")
+    if left:
+        raise SystemExit("お問い合わせ先の取り除き漏れ（build.py の strip_contact に型を足す）:\n  " + "\n  ".join(left[:10]))
+    return changed
+
+
 def build(site_id: str, keep_stage: bool = False, as_published: bool = False) -> Path:
     site_dir = SITES / site_id
     if not (site_dir / "site-config.json").is_file():
@@ -297,6 +347,11 @@ def build(site_id: str, keep_stage: bool = False, as_published: bool = False) ->
     try:
         shutil.copytree(ENGINE, stage, ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
         overlay(site_dir, stage)
+        no_contact = contact_disabled(cfg)
+        bcfg = {**cfg, "contactUrl": NO_CONTACT} if no_contact else cfg  # ビルド中だけ使う設定
+        if no_contact:
+            (stage / "site-config.json").write_text(
+                json.dumps(bcfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         env = {**os.environ, "EXAM_SITE_ROOT": str(stage), "EXAM_SKELETON": "1",
                "PYTHONDONTWRITEBYTECODE": "1"}
         print(f"[{site_id}] build (stage: {stage})")
@@ -306,9 +361,12 @@ def build(site_id: str, keep_stage: bool = False, as_published: bool = False) ->
             raise SystemExit(f"[{site_id}] public_site/index.html が生成されませんでした")
         for msg in prune_unavailable(out_src, cfg):
             print(f"[{site_id}] {msg}")
-        n_ov = apply_page_overrides(out_src, site_dir, cfg)
+        n_ov = apply_page_overrides(out_src, site_dir, bcfg)
         if n_ov:
             print(f"[{site_id}] ページ文言の差し替え: {n_ov} 件")
+        if no_contact:
+            n_c = strip_contact(out_src)
+            print(f"[{site_id}] お問い合わせ先なし: {n_c} ファイルからリンク等を除去")
         # 公開される site-config.json から運用メモ（prepSite）を外す（ページの表示には使わない）
         pub_cfg = out_src / "site-config.json"
         if pub_cfg.is_file():

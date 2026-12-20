@@ -1,7 +1,7 @@
 {
   "prepSite": {
     "id": "tohan",
-    "published": false,
+    "published": true,
     "subdomain": "tohan.shikaku-master.jp",
     "githubPagesRepo": "takkenshiken2026-sudo/tohan-site",
     "shikakuMasterSlug": "c-4115",
@@ -106,7 +106,7 @@
     "現在は第1章（医薬品に共通する特性と基本的な知識）、第2章（人体の働きと医薬品）、第3章（主な医薬品とその作用）、第4章（薬事関係法規・制度）、第5章（医薬品の適正使用・安全対策）の実践演習と一問一答を掲載しています。"
   ],
   "siteOrigin": "https://tohan.shikaku-master.jp",
-  "contactUrl": "https://example.com/contact",
+  "contactUrl": "",
   "ga4MeasurementId": "",
   "adsenseClientId": "",
   "copyright": "",
