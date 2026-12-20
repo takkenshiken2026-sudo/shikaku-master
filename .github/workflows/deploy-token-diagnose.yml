@@ -1,5 +1,5 @@
 # 一時的な診断用（配信用の鍵 EXAM_SITES_TOKEN の種類と tohan-site への権限を表示する。鍵の値は出さない）。
-# 原因が分かったら削除する。（再確認 2）
+# 原因が分かったら削除する。（再確認 3）
 name: deploy token diagnose
 
 on:
