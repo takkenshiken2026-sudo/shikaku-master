@@ -30,6 +30,11 @@
       "file": "privacy.html",
       "find": "<p class=\"site-page-note\">\n          本稿は現状の実装に合わせた一般的な表現です。ログイン機能や外部API連携を追加する場合は、本ページを改訂し、必要に応じて法務レビューを行ってください。\n        </p>",
       "replace": ""
+    },
+    {
+      "file": "index.html",
+      "find": "return `セット演習の次は、${lead}で時間配分を確認しませんか？`;",
+      "replace": "return `実践演習の次は、${lead}で本番と同じ120問の時間配分を確かめませんか？`;"
     }
   ]
 }
