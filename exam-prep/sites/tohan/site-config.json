@@ -108,6 +108,18 @@
   "siteOrigin": "https://tohan.shikaku-master.jp",
   "contactUrl": "",
   "ga4MeasurementId": "",
+  "paidMockExam": {
+    "scoreLead": "本試験形式の模擬試験（全360問）",
+    "purchaseNote": "note（外部サイト）で販売しているPDF教材です。本試験と同じ形式・章ごとの問題数で、すべての記述に根拠つき解説があります。",
+    "items": [
+      {
+        "title": "登録販売者試験 模擬試験3回分（全360問）",
+        "meta": "本試験形式PDF・3回分（各120問）・手引き令和8年4月改訂対応",
+        "priceLabel": "¥980",
+        "url": "https://note.com/shikaku_master/n/n1104b3aaa24e"
+      }
+    ]
+  },
   "adsenseClientId": "",
   "copyright": "",
   "footerDisclaimer": "学習用のコンテンツです。問題と解説は厚生労働省「試験問題の作成に関する手引き」をもとに作成していますが、正確な内容は手引きと受験する都道府県の公式情報で必ず確認してください。",
