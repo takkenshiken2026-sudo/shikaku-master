@@ -28,6 +28,8 @@ jobs:
         run: python3 tools/validate.py
       - name: Build site
         run: python3 tools/build_pages.py
+      - name: Build underwriting subsite (/underwriting/)
+        run: python3 subsites/underwriting/tools/build.py --out site/underwriting
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

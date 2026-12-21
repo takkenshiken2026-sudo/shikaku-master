@@ -9,10 +9,16 @@ data/*.csv と site.json から次を生成して dist/ に出力する。
 - サイト名・分野・説明文の差し替え済みの index.html / about.html など
 - sitemap.xml / robots.txt / manifest.webmanifest / CNAME
 
-使い方: python3 tools/build.py
+資格マスター（shikaku-master.jp）の /underwriting/ 配下に置く前提で、
+サイト内の住所はすべて basePath（/underwriting）から始まる形に書き換える。
+
+使い方:
+  python3 tools/build.py                      # dist/ に出力（確認用）
+  python3 tools/build.py --out site/underwriting   # 資格マスター本体の公開物に出力
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import html
 import json
@@ -24,13 +30,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "base"
 DATA = ROOT / "data"
-DIST = ROOT / "dist"
+DIST = ROOT / "dist"  # main() で --out に置き換える
 
 CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 BRAND = CFG["brandName"]
 EXAM = CFG["examName"]
 ORIGIN = CFG["siteOrigin"].rstrip("/")
 DOMAIN = ORIGIN.split("://", 1)[1]
+BASE_PATH = CFG.get("basePath", "").rstrip("/")
 ACCENT = CFG["theme"]["accent"]
 FIELDS = CFG["fields"]
 FIELD_NAME = {f["id"]: f["name"] for f in FIELDS}
@@ -694,7 +701,7 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     write("related-sites.html", s)
 
     # プライバシー・404
-    for name in ("privacy.html", "404.html"):
+    for name in ("privacy.html",):
         s = (BASE / name).read_text(encoding="utf-8")
         s = s.replace("手引きの根拠を確認できます", "解説を確認できます")
         for old, new in GLOBAL_REPLACE:
@@ -726,9 +733,6 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
 <title>問題一覧</title></head>
 <body><p><a href="practice/index.html">問題一覧へ移動します</a></p></body></html>
 """)
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n")
-    write("CNAME", DOMAIN + "\n")
-    write(".nojekyll", "")
     brand_src = ROOT / "brand"
     if brand_src.exists():
         shutil.copytree(brand_src, DIST / "assets" / "brand", dirs_exist_ok=True)
@@ -745,6 +749,55 @@ def build_sitemap() -> None:
         urls.append(rp)
     body = "".join(f"  <url><loc>{ORIGIN}/{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n')
+
+
+def apply_base_path() -> None:
+    """最上位から書かれた住所（/q/... や /#past など）に basePath を付ける。"""
+    if not BASE_PATH:
+        return
+    attr = re.compile(r'((?:href|src|action)=")/(?!/)')
+    for p in DIST.rglob("*.html"):
+        t = p.read_text(encoding="utf-8")
+        t = attr.sub(lambda m: m.group(1) + BASE_PATH + "/", t)
+        t = t.replace("register('/sw.js')", f"register('{BASE_PATH}/sw.js',{{scope:'{BASE_PATH}/'}})")
+        p.write_text(t, encoding="utf-8")
+    sw = DIST / "sw.js"
+    t = sw.read_text(encoding="utf-8")
+    t = re.sub(r"""(['"])/(?!/)""", lambda m: m.group(1) + BASE_PATH + "/", t)
+    sw.write_text(t, encoding="utf-8")
+    man_p = DIST / "manifest.webmanifest"
+    man = json.loads(man_p.read_text(encoding="utf-8"))
+    man["start_url"] = BASE_PATH + "/?utm_source=pwa"
+    man["scope"] = BASE_PATH + "/"
+    for ic in man.get("icons", []):
+        if ic["src"].startswith("/"):
+            ic["src"] = BASE_PATH + ic["src"]
+    man_p.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def check_root_paths() -> None:
+    """basePath の外を指す住所が残っていないか確認する。"""
+    if not BASE_PATH:
+        return
+    bad = []
+    attr = re.compile(r'(?:href|src|action)="(/[^"/][^"]*|/)"')
+    for p in DIST.rglob("*.html"):
+        for u in attr.findall(p.read_text(encoding="utf-8")):
+            if not u.startswith(BASE_PATH + "/"):
+                bad.append(f"{p.relative_to(DIST)}: {u}")
+    if bad:
+        raise SystemExit("basePath の外を指す住所があります:\n" + "\n".join(bad[:20]))
+
+
+def add_root_robots() -> None:
+    """出力先の親（資格マスター本体の公開物）に robots.txt があれば、こちらの sitemap を追記する。"""
+    robots = DIST.parent / "robots.txt"
+    if not robots.exists():
+        return
+    line = f"Sitemap: {ORIGIN}/sitemap.xml"
+    t = robots.read_text(encoding="utf-8")
+    if line not in t:
+        robots.write_text(t.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
 
 
 LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢"]
@@ -766,10 +819,19 @@ def check_leftovers() -> None:
 
 
 def main() -> None:
+    global DIST
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", help="出力先（既定: subsites/underwriting/dist）")
+    args = ap.parse_args()
+    if args.out:
+        DIST = Path(args.out).resolve()
     ichi, prac, mock = load()
     if DIST.exists():
+        # 別のディレクトリを誤って消さないよう、このサイトの生成物があるときだけ作り直す
+        if any(DIST.iterdir()) and not (DIST / "exam-site-data-ichimondou.js").exists():
+            raise SystemExit(f"{DIST} はこのサイトの出力先ではないようです（中身があるため中止）")
         shutil.rmtree(DIST)
-    DIST.mkdir()
+    DIST.mkdir(parents=True)
     n_ichi, n_prac, n_mock = build_data_js(ichi, prac, mock)
     build_ichimon(ichi, prac)
     build_practice(prac)
@@ -777,9 +839,12 @@ def main() -> None:
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
+    apply_base_path()
+    check_root_paths()
+    add_root_robots()
     check_leftovers()
     n_pages = len(list(DIST.rglob("*.html")))
-    print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 予想模試 {n_mock}問 → dist/（HTML {n_pages}ページ）")
+    print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 予想模試 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")
 
 
 if __name__ == "__main__":

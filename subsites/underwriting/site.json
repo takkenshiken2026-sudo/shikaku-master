@@ -86,7 +86,7 @@
   "topNoticeLines": [
     "掲載している問題はすべて編集部が作成したオリジナル問題です。日本アンダーライティング協会の過去問ではなく、協会テキストの内容を再現したものでもありません。"
   ],
-  "siteOrigin": "https://underwriting.shikaku-master.jp",
+  "siteOrigin": "https://shikaku-master.jp/underwriting",
   "contactUrl": "",
   "ga4MeasurementId": "",
   "adsenseClientId": "",
@@ -331,5 +331,6 @@
     "c",
     "d"
   ],
-  "practiceIndex": true
+  "practiceIndex": true,
+  "basePath": "/underwriting"
 }
