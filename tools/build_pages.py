@@ -90,7 +90,7 @@ PARTNER_SITES = [
      "tagline": "AI・データサイエンス系", "certs": []},
     # 本体のディレクトリ（site/underwriting/）として公開。subsites/underwriting で生成する。
     {"name": "アンダーライティング過去問対策サイト", "url": "https://shikaku-master.jp/underwriting/",
-     "tagline": "生命保険の危険選択（一問一答・予想模試）", "certs": []},
+     "tagline": "生命保険の危険選択（過去問形式・一問一答）", "certs": []},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
