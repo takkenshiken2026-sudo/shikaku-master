@@ -56,7 +56,24 @@ LEVEL_NOTE = {"基礎": "用語・基準値・条文を1つ知っていれば解
 FIELD_SLUG = {f["id"]: f["slug"] for f in FIELDS}
 # 以前の分野別ページの住所 → 新しい住所（転送用）
 OLD_FIELD_SLUG = {"igaku-junkanki": "junkanki", "igaku-shokaki-gan": "shokaki"}
-MEDICAL = [f["id"] for f in FIELDS if f["id"] <= "c09"]
+# 級（1=初級, 2=中級, 3=上級）。中級・上級の区分は過去問形式の問題だけを持つ
+FIELD_GRADE = {f["id"]: int(f.get("grade", 1)) for f in FIELDS}
+GRADE_DIR = {1: "kakomon/", 2: "kakomon/chukyu/", 3: "kakomon/jokyu/"}
+G1 = [f for f in FIELD_ORDER if FIELD_GRADE[f] == 1]
+MEDICAL = [f for f in G1 if f <= "c09"]
+
+
+def grade_fields(g: int) -> list[str]:
+    return [f for f in FIELD_ORDER if FIELD_GRADE[f] == g]
+
+
+def exam_g(g: int) -> str:
+    """初級のページは従来どおり「アンダーライティング」、中級・上級は「アンダーライティング中級」などと書く。"""
+    return EXAM if g == 1 else f"{EXAM}{GRADE_NAME[g]}"
+
+
+def grade_hub(g: int) -> str:
+    return GRADE_DIR[g] + "index.html"
 OFFICIAL_URL = CFG["externalLinks"][0]["url"]
 
 esc = html.escape
@@ -84,16 +101,16 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
         ids.add(r["id"])
         if r["answer"] not in ("○", "×"):
             errs.append(f"一問一答 {r['id']} の answer が ○/× ではありません")
-        if r["field"] not in FIELD_NAME:
+        if r["field"] not in FIELD_NAME or FIELD_GRADE[r["field"]] != 1:
             errs.append(f"一問一答 {r['id']} の field が不正: {r['field']}")
         if not r["statement"] or not r["explanation"]:
             errs.append(f"一問一答 {r['id']} が空です")
         if not r.get("source"):
             errs.append(f"一問一答 {r['id']} の根拠（source）が空です")
     for kind, rows in (("実践演習", prac), (KAKO, mock)):
-        nos = [r["no"] for r in rows]
+        nos = [(r.get("set", ""), r["no"]) for r in rows]
         for dup in sorted({n for n in nos if nos.count(n) > 1}):
-            errs.append(f"{kind} の番号が重複: {dup}")
+            errs.append(f"{kind} の番号が重複: {'-'.join(dup)}")
         for r in rows:
             key = r.get("no")
             if r.get("level") not in LEVELS:
@@ -104,6 +121,8 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
                 errs.append(f"{kind} {key} の ans が 1〜4 ではありません")
             if r["field"] not in FIELD_NAME:
                 errs.append(f"{kind} {key} の field が不正: {r['field']}")
+            elif FIELD_GRADE[r["field"]] != int(r.get("set") or 1):
+                errs.append(f"{kind} {key} の field {r['field']} は級（set）と合いません")
             if any(not r[f"opt{k}"] for k in "1234"):
                 errs.append(f"{kind} {key} の選択肢が空です")
             if not r["explanation"].startswith(f"正解は{r['ans']}"):
@@ -548,11 +567,11 @@ def kako_sorted(rows: list[dict]) -> list[dict]:
 
 
 def kako_path(r: dict) -> str:
-    return f"kakomon/q{int(r['no']):03d}/index.html"
+    return f"{GRADE_DIR[int(r['set'])]}q{int(r['no']):03d}/index.html"
 
 
 def field_path(fid: str) -> str:
-    return f"kakomon/{FIELD_SLUG[fid]}/index.html"
+    return f"{GRADE_DIR[FIELD_GRADE[fid]]}{FIELD_SLUG[fid]}/index.html"
 
 
 # 分野ごとの要点（このサイトの問題で扱っている知識。数値・条文は解説と同じ根拠に基づく）
@@ -655,6 +674,161 @@ FIELD_POINTS = {
         "死亡保険は予定死亡率を高く見積もるほど保険料が高く、年金保険は低く見積もるほど保険料が高い。選択効果は加入直後に最も大きく、経過年数とともに薄れる。",
         "超過死亡率が一定なら加齢とともに死亡指数は下がり、死亡指数が一定なら加齢とともに超過死亡率は大きくなる。実際の死亡数÷予定（期待）死亡数で、死亡率の実績を評価する。",
     ],
+    "m01": [
+        "日本の食道がんは扁平上皮がんが大部分で、飲酒・喫煙が主な危険因子。バレット食道（逆流性食道炎に関係）は腺がんの母地となるため、異形成の有無と定期的な内視鏡検査を確認する。",
+        "消化性潰瘍の二大原因はヘリコバクター・ピロリ菌とNSAIDs。除菌に成功し、再発がなく治癒が確認されていれば危険は低い。",
+        "大腸ポリープのうち、がん化の危険があるのは腺腫。胃の切除後には食後の動悸・めまいなどのダンピング症候群が起こることがある。",
+    ],
+    "m02": [
+        "C型肝炎は直接作用型抗ウイルス薬（DAA）の内服でウイルスの排除が期待できる。B型肝炎はHBe抗原陰性・HBe抗体陽性でALTが正常、HBV-DNAが少なければ非活動性キャリアの可能性が高い。",
+        "飲酒が少ないのに肝臓に脂肪がたまる病気は、近年MASLD（代謝機能障害関連脂肪性肝疾患）、炎症を伴うものはMASHと呼ばれ、肝硬変・肝がんに進むことがある。",
+        "肝硬変の重症度はChild-Pugh分類（ビリルビン・アルブミン・プロトロンビン時間・腹水・肝性脳症）で評価する。ALTは含まれない。",
+        "原発性胆汁性胆管炎（PBC）は中年女性に多く、抗ミトコンドリア抗体が特徴。症状のない胆のう結石は、すべてが手術の対象になるわけではない。",
+    ],
+    "m03": [
+        "悪性黒色腫の予後を最も左右するのは腫瘍の厚さ（深さ）。潰瘍の有無・リンパ節転移も重要。",
+        "前立腺がんの悪性度はグリーソンスコアで評価する。低リスクではすぐに治療せず経過をみる監視療法が選ばれることがある。",
+        "乳がんはホルモン受容体陽性のものを中心に、治療後5年を過ぎてから再発することもある。",
+        "大腸がんはリンパ節転移があり遠隔転移がなければステージIII。再発の多くは手術後5年以内（特に3年以内）に起こる。",
+    ],
+    "m04": [
+        "子宮内膜症は子宮内膜に似た組織が子宮以外で増える病気。子宮筋腫は良性の腫瘍。卵巣がんの腫瘍マーカーはCA125。",
+        "子宮頸部の中等度異形成（CIN2）はがんの前段階の病変で、自然に消えることもあるが経過観察や治療が必要。",
+        "妊娠高血圧症候群・妊娠糖尿病の既往がある人は、将来の高血圧・2型糖尿病・心血管病の危険が高い。妊娠中の申込みは経過と合併症を確認し、出産後に改めて評価することもある。",
+    ],
+    "m05": [
+        "髄膜腫は多くが良性でゆっくり大きくなる脳腫瘍。パーキンソン病は中脳の黒質のドパミン神経細胞が減る病気。",
+        "多発性硬化症は中枢神経の脱髄が時間と場所を変えて起こり、再発と寛解をくり返す。ALSは運動神経が障害され、感覚障害は目立たない。重症筋無力症は神経と筋肉のつなぎ目が自己抗体で障害される。",
+        "高齢者が頭を打って数週間〜数か月後に物忘れや歩行障害が出たら慢性硬膜下血腫を考える。てんかんは服薬を続けて長期間発作がなければ危険は低い。",
+    ],
+    "m06": [
+        "統合失調症は思春期から30歳代ころに発症しやすい。双極性障害の代表的な気分安定薬は炭酸リチウム。",
+        "うつ病などの評価で特に重視するのは自殺企図・自傷行為の既往。ほかに入院歴、病気の期間、回復後の安定した期間、就業状況を確認する。",
+        "入院のくり返しや自己判断での服薬中断、退院直後の時期は危険が高い。神経性やせ症は死亡の危険が高い病気。",
+        "長期間の多量飲酒ではγ-GTPとMCV（平均赤血球容積）が上昇しやすい。",
+    ],
+    "m07": [
+        "サルコイドーシスは胸部X線で両側の肺門リンパ節の腫れ（BHL）が特徴。肺血栓塞栓症の血栓の多くは下肢の深部静脈でできる。",
+        "気管支喘息の長期管理の基本は吸入ステロイド薬。発作で気管挿管を受けた既往や救急受診のくり返しは、致死的な発作の危険を示す。",
+        "ばち指は特発性肺線維症などでみられる。非結核性抗酸菌症は中高年の女性に多く、人から人へはうつらないとされる。",
+        "睡眠時無呼吸症候群はAHI 30以上が重症。CPAPを使っていない重症例は、高血圧・肥満とあわせて評価する。",
+    ],
+    "m08": [
+        "多発性嚢胞腎は遺伝する病気で、腎機能が徐々に低下し、脳動脈瘤を合併することがある。腎細胞がんは画像検査で偶然見つかることが多い。",
+        "IgA腎症は尿蛋白が多いほど末期腎不全の危険が高い。小児・若い成人に多くステロイド薬がよく効くネフローゼ症候群は微小変化型。",
+        "膀胱がんの典型的な初発症状は、痛みのない目で見てわかる血尿。",
+        "CKDの重症度はG（eGFR）とA（蛋白尿）の組合せで表す。糖尿病のない人では尿蛋白/クレアチニン比0.15〜0.49g/gCrがA2。精密検査で原因の病気が否定された尿潜血だけなら危険は低い。",
+    ],
+    "m09": [
+        "コルチゾールの過剰はクッシング症候群（満月様顔貌・中心性肥満）、カテコラミンの過剰は褐色細胞腫（発作的な高血圧・動悸・頭痛）、成長ホルモンの過剰は先端巨大症。",
+        "甲状腺がんで最も多く予後も良好なのは乳頭がん。原発性副甲状腺機能亢進症では高カルシウム血症・尿路結石・骨粗しょう症が起こりやすい。",
+        "TSHが高くFT4が基準値内なら潜在性甲状腺機能低下症。糖尿病はHbA1cの高さに加え、網膜症・腎症（尿蛋白）などの合併症があると危険が高い。",
+    ],
+    "m10": [
+        "高齢者の大腿骨近位部骨折は、その後の生命予後と日常生活の自立に大きく影響する。評価では骨折後の歩行能力・自立度・再骨折の危険を確認する。",
+        "強直性脊椎炎は若い男性に多く、HLA-B27との関係が知られる。変形性関節症は軟骨のすり減りが主な原因で、関節リウマチは自己免疫の病気。",
+        "腰椎椎間板ヘルニアの多くは手術をしなくても改善する。骨粗しょう症は、脆弱性骨折がなければ骨密度がYAMの70%以下（または−2.5SD以下）で診断する。",
+    ],
+    "m11": [
+        "僧帽弁狭窄症の主な原因は小児期のリウマチ熱。僧帽弁逸脱症は比較的よくみられ、逆流が軽く症状がなければ予後は良好なことが多い。",
+        "大動脈弁狭窄症は弁口面積1.0cm²未満、最高血流速度4.0m/秒以上などで重症。カテーテルで人工弁を留置するTAVIが広まっている。",
+        "機械弁に置き換えた人はワルファリンなどの抗凝固薬を生涯飲み続ける。感染性心内膜炎は弁膜症・人工弁のある人に起こりやすい。",
+    ],
+    "m12": [
+        "再生不良性貧血は骨髄の造血の低下で赤血球・白血球・血小板がすべて減る。真性多血症は多くの患者でJAK2遺伝子の変異がみられる。",
+        "血友病は凝固因子（Aは第VIII因子、Bは第IX因子）の不足による遺伝性の病気で、ほとんどが男性。溶血性貧血では間接ビリルビン・LDHが上がり、ハプトグロビンは下がる。",
+        "MGUSは症状のないM蛋白血症で、年に約1%が多発性骨髄腫などに進む。喫煙者のヘモグロビン高値は二次性の多血症のことがある。",
+        "免疫性血小板減少症（ITP）は血小板数の推移と、重い出血の既往・治療の状況を確認する。",
+    ],
+    "m13": [
+        "冠動脈疾患の危険因子は喫煙・高血圧・糖尿病・脂質異常症（LDL高値・HDL低値）・家族歴など。HDLが高いことは危険因子ではない。",
+        "運動負荷心電図で水平型・下降型のST低下は虚血を示唆する。冠動脈の石灰化はCTのカルシウムスコアで数値化する。",
+        "急性冠症候群は急性心筋梗塞と不安定狭心症。薬剤溶出性ステントで再狭窄は大きく減った。",
+        "多枝病変・左室駆出率の低下・喫煙の継続は危険が高い。夜間から早朝の安静時の発作は冠攣縮性狭心症を考える。",
+    ],
+    "m14": [
+        "腹部大動脈瘤は男性で最大径約5.5cm（女性は約5cm）が手術やステントグラフト治療の目安。大きさと拡大の速さ、定期的な検査の継続を確認する。",
+        "上行大動脈に解離が及ばないStanford B型で合併症がなければ、降圧と安静による内科的治療が基本。A型は緊急手術の対象。",
+        "頸動脈の狭窄は脳梗塞の原因となり超音波で評価する。閉塞性血栓血管炎（バージャー病）は若い男性の喫煙者に多い。深部静脈血栓症の危険因子は長期臥床・手術・がん・妊娠など。",
+    ],
+    "m15": [
+        "服薬歴から病気を推定する。ワルファリンは心房細動・人工弁・静脈血栓症など、ニトログリセリンの舌下錠は狭心症、フロセミドは心不全や腎臓病などのむくみ。",
+        "レボチロキシンは甲状腺機能低下症の薬。タクロリムス・シクロスポリンなどの免疫抑制薬は、臓器移植後や自己免疫の病気の治療中を示す。",
+        "告知のない薬があれば、その服用理由を確認する（例：低用量アスピリンは心筋梗塞・脳梗塞の既往やステント治療を示すことがある）。",
+    ],
+    "j01": [
+        "抗体はB細胞が変化した形質細胞が作る。HIVはCD4陽性Tリンパ球に感染して減らす。",
+        "アナフィラキシーはIgEを介した即時型アレルギーで、命にかかわることがある。1型糖尿病・バセドウ病・関節リウマチは自己免疫の病気。",
+        "ステロイド薬の長期服用は、服用理由の病気の重さに加え、感染症・骨粗しょう症・糖尿病などの副作用を確認する。低い値の抗核抗体陽性は健康な人にもみられる。",
+    ],
+    "j02": [
+        "潰瘍性大腸炎は粘血便・下痢が典型で、寛解と再燃をくり返す。病気の期間が長く炎症の範囲が広いほど大腸がんの危険が高く、定期的な内視鏡検査が重要。",
+        "クローン病は消化管のどこにでも病変ができ、手術後も再発しやすい。腸切除のくり返しによる短腸症候群や栄養状態にも注意する。",
+        "中等症以上では生物学的製剤（抗TNF-α抗体など）が使われる。免疫を抑えるため感染症の危険に注意する。潰瘍性大腸炎は大腸の全摘で腸の病気としては根治が期待できる。",
+    ],
+    "j03": [
+        "関節リウマチは抗CCP抗体が特異性の高い検査。治療の中心はメトトレキサートで、効果が不十分なら生物学的製剤などを加える。",
+        "関節リウマチの生命予後は、間質性肺炎・感染症・心血管病などの合併症が左右する。",
+        "SLEは若い女性に多く、ループス腎炎や中枢神経の病変が予後を左右する。全身性強皮症は間質性肺炎・肺高血圧症などの肺の病変が予後を最も左右する。",
+    ],
+    "j04": [
+        "HIV感染症は抗HIV薬を続けてウイルスを抑えれば長期生存が期待できる。服薬の継続・ウイルス量・CD4の数・合併症で評価する。感染直後の検査で陽性にならない期間をウインドウ期という。",
+        "IGRAは結核菌の感染を調べる血液検査。陽性でも画像に異常がなく症状がなければ潜在性結核感染症で、発病予防の服薬が検討される。",
+        "C型肝炎はDAAで多くの人からウイルスを排除できるが、B型肝炎は核酸アナログ製剤でも完全な排除は難しい。",
+    ],
+    "j05": [
+        "高齢者の生命予後は年齢や病名だけでなく、ADL（日常生活動作）・認知機能・体重減少・転倒歴で大きく変わる。",
+        "フレイルは要介護の手前の状態で、日本版CHS基準（体重減少・握力低下・疲れやすさ・歩行速度低下・身体活動低下）の3項目以上で判定する。認知機能はHDS-RやMMSEで評価する。",
+        "高齢の被保険者の高額の死亡保険では、被保険者が内容を理解して同意できるか、保険金額が目的に照らして妥当かを確認する。",
+    ],
+    "j06": [
+        "ホルター心電図は日常生活中の不整脈を、冠動脈造影は冠動脈の狭窄を直接、心筋シンチグラフィは虚血の範囲を、心臓MRIの遅延造影は心筋の線維化を評価する。",
+        "運動負荷心電図は中年の女性などで偽陽性が出ることがあり、冠動脈CTなどの結果とあわせて判断する。",
+        "心臓に構造的な病気がない単発の心室期外収縮は、予後は良好なことが多い。",
+    ],
+    "j07": [
+        "P波は心房、QRS波は心室の興奮、T波は心室の再分極を表す。心房粗動は鋸歯状の粗動波が特徴。",
+        "QT延長症候群・ブルガダ症候群は心室細動による突然死の危険がある。失神・心停止の既往や突然死の家族歴があれば危険が高い。",
+        "PQ時間が一定のままQRS波が突然脱落するモビッツII型の房室ブロックは、完全房室ブロックに進みやすい。ICDを植え込んだ人は、原因の病気・心機能・作動の履歴を確認する。",
+    ],
+    "j08": [
+        "小児がんで最も多いのは白血病、固形腫瘍で最も多いのは脳腫瘍。神経芽腫は乳幼児に多い。",
+        "小児がん全体の5年生存率は7〜8割程度まで向上した。",
+        "治療を終えた人では、抗がん剤による心機能の低下や二次がんなどの晩期合併症を確認する。遺伝性の網膜芽細胞腫は骨肉腫などの二次がんの危険が高い。",
+    ],
+    "j09": [
+        "慢性骨髄性白血病（CML）はフィラデルフィア染色体（BCR-ABL）が原因で、チロシンキナーゼ阻害薬により長期の生存が期待できるようになった。服薬の継続とBCR-ABLの量の推移を確認する。",
+        "慢性リンパ性白血病は日本では少なく、高齢者に多くゆっくり進むものが多い。急性前骨髄球性白血病は発症時の出血に注意が必要だが、治癒率は高い。",
+        "ホジキンリンパ腫の治療後は、胸部への放射線治療後の乳がん・肺がんや心臓の病気などの晩期合併症に注意する。",
+    ],
+    "j10": [
+        "がんは低分化（未分化）ほど悪性度が高い傾向がある。診断から年数がたつほど、その後の5年生存率（サバイバー生存率）は高くなる。",
+        "大腸がんの手術後はCEAなどの腫瘍マーカーと画像検査で再発をみる。トリプルネガティブ乳がんは手術後早い時期の再発が多く、ホルモン受容体陽性の乳がんは5年以上たってからの再発もある。",
+        "遺伝性腫瘍：BRCA1・2（乳がん・卵巣がんなど）、リンチ症候群（大腸がん・子宮体がん）、家族性大腸腺腫症（APC）。転移のない1cm以下の甲状腺乳頭がんは経過観察が選ばれることもある。",
+    ],
+    "j11": [
+        "アルツハイマー型認知症ではアミロイドβなどが脳にたまる。レビー小体型認知症は幻視・パーキンソン症状・認知機能の変動が特徴。",
+        "軽度認知障害（MCI）は一部が認知症に進むが、正常に戻る人もいる。",
+        "ハンチントン病は常染色体顕性遺伝の神経の病気。デュシェンヌ型筋ジストロフィーは主に男児に起こり、心筋の障害や呼吸不全が予後を左右する。",
+        "未破裂脳動脈瘤は大きさ7mm以上、前交通動脈などの部位、いびつな形、拡大があると破裂の危険が高い。",
+    ],
+    "j12": [
+        "財務3表：貸借対照表（資産＝負債＋純資産）、損益計算書（売上総利益→営業利益→経常利益→税引前当期純利益→当期純利益）、キャッシュ・フロー計算書（営業・投資・財務活動）。",
+        "安全性の指標：自己資本比率＝純資産÷総資産、流動比率＝流動資産÷流動負債、固定長期適合率＝固定資産÷（自己資本＋固定負債）。負債が資産を上回れば債務超過。",
+        "収益性・効率性の指標：ROE＝当期純利益÷自己資本、総資本回転率＝売上高÷総資本。減価償却費は現金の支出を伴わない費用で、間接法の営業キャッシュ・フローでは足し戻す。",
+        "営業キャッシュ・フローのマイナスが続く会社や、利益が出ていても現金が足りない黒字倒産に注意する。企業価値の評価にはDCF法・純資産法・類似会社比較法などがある。",
+        "法人契約の保険金額は、会社の規模・財務内容・経営者の役割に照らして妥当かを評価する。赤字が続く会社や債務超過の会社からの高額の申込みは慎重に確認する。",
+    ],
+    "j13": [
+        "日本で最も多い先天性心疾患は心室中隔欠損症。小さな穴は自然に閉じることが多い。心房中隔欠損症は成人になって見つかることがある。",
+        "ファロー四徴症は心室中隔欠損・肺動脈狭窄・大動脈騎乗・右室肥大。根治手術後も肺動脈弁の逆流・右心室の拡大・不整脈が問題になることがある。",
+        "短絡が続いて肺高血圧症が進み、血流が逆転してチアノーゼが出た状態がアイゼンメンジャー症候群で、予後は不良。",
+    ],
+    "j14": [
+        "肥大型心筋症は多くが遺伝性で、突然死の危険因子は突然死の家族歴・原因不明の失神・壁の厚さ30mm以上・非持続性心室頻拍など。",
+        "拡張型心筋症は左心室が拡大して収縮力が低下し、心不全や不整脈を起こす。",
+        "トランスサイレチン型心アミロイドーシスは高齢の男性に多い。心筋炎の多くはウイルス感染が原因で、劇症型もある。たこつぼ症候群は強いストレスの後に起こり、多くは数週間で回復する。",
+    ],
 }
 
 
@@ -678,45 +852,67 @@ def kako_inline(depth: int, r: dict) -> str:
 
 
 def build_kakomon_questions(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
-    rows = kako_sorted(mock)
-    for i, r in enumerate(rows):
-        fid = r["field"]
-        fname = FIELD_NAME[fid]
-        h1 = f"{EXAM} {KAKO} 問{r['no']}（{fname}）"
-        prev = (kako_path(rows[i - 1]), f"問{rows[i - 1]['no']}") if i > 0 else None
-        nxt = (kako_path(rows[i + 1]), f"問{rows[i + 1]['no']}") if i + 1 < len(rows) else None
-        sims = [(kako_path(m), f"問{m['no']}　{m['stem']}") for m in rows if m["field"] == fid and m is not r][:3]
-        sims += [(prac_path(m), f"実践演習　{m['stem']}") for m in prac if m["field"] == fid][:2]
-        crumbs = [("過去問対策", "kakomon/index.html"), (f"{fname}の過去問", field_path(fid)), (f"問{r['no']}", None)]
-        write(kako_path(r), choice_page(
-            r, path=kako_path(r), depth=2, mode="kakomon", mode_label=KAKO, anchor="past",
-            list_href="kakomon/index.html", list_label="過去問対策", h1=h1,
-            title=f"{EXAM}の過去問形式 問{r['no']}：{topic(r['stem'])}（{fname}）｜{BRAND}",
-            desc=f"{EXAM}資格試験の過去問形式（択一式）問{r['no']}・{fname}。{short(r['stem'], 60)} 正答と解説つき。",
-            prev=prev, nxt=nxt, sims=sims, crumbs=crumbs))
+    for g in sorted({int(r["set"]) for r in mock}):
+        rows = kako_sorted([r for r in mock if int(r["set"]) == g])
+        ex = exam_g(g)
+        for i, r in enumerate(rows):
+            fid = r["field"]
+            fname = FIELD_NAME[fid]
+            path = kako_path(r)
+            depth = path.count("/")
+            h1 = f"{ex} {KAKO} 問{r['no']}（{fname}）"
+            prev = (kako_path(rows[i - 1]), f"問{rows[i - 1]['no']}") if i > 0 else None
+            nxt = (kako_path(rows[i + 1]), f"問{rows[i + 1]['no']}") if i + 1 < len(rows) else None
+            sims = [(kako_path(m), f"問{m['no']}　{m['stem']}") for m in rows if m["field"] == fid and m is not r][:3]
+            sims += [(prac_path(m), f"実践演習　{m['stem']}") for m in prac if m["field"] == fid][:2]
+            crumbs = [("過去問対策", "kakomon/index.html")]
+            if g > 1:
+                crumbs.append((f"{GRADE_NAME[g]}の過去問", grade_hub(g)))
+            crumbs += [(f"{fname}の過去問", field_path(fid)), (f"問{r['no']}", None)]
+            grade_txt = "" if g == 1 else f"（{GRADE_NAME[g]}）"
+            write(path, choice_page(
+                r, path=path, depth=depth, mode="kakomon", mode_label=KAKO, anchor="past" if g == 1 else f"past-g{g}",
+                list_href=grade_hub(g), list_label="過去問対策", h1=h1,
+                title=f"{ex}の過去問形式 問{r['no']}：{topic(r['stem'])}（{fname}）｜{BRAND}",
+                desc=f"{EXAM}資格試験{grade_txt}の過去問形式（択一式）問{r['no']}・{fname}。{short(r['stem'], 60)} 正答と解説つき。",
+                prev=prev, nxt=nxt, sims=sims, crumbs=crumbs))
 
 
 def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
-    depth = 2
-    p = rel(depth)
     for fid in FIELD_ORDER:
+        g = FIELD_GRADE[fid]
+        ex = exam_g(g)
         fname = FIELD_NAME[fid]
         rows = kako_sorted([r for r in mock if r["field"] == fid])
+        if not rows:
+            continue
+        path = field_path(fid)
+        depth = path.count("/")
+        p = rel(depth)
         n_p = sum(1 for r in prac if r["field"] == fid)
         n_i = sum(1 for r in ichi if r["field"] == fid)
-        path = field_path(fid)
-        title = f"{EXAM}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
-        desc = (f"{EXAM}資格試験の「{fname}」を過去問形式で対策。過去問は公開されていないため、"
+        title = f"{ex}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
+        desc = (f"{EXAM}資格試験{'' if g == 1 else '（' + GRADE_NAME[g] + '）'}の「{fname}」を過去問形式で対策。過去問は公開されていないため、"
                 f"択一式のオリジナル問題{len(rows)}問を正答・解説つきで掲載し、要点もまとめています。")
         points = "".join(f"<li>{esc(t)}</li>" for t in FIELD_POINTS[fid])
-        others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
-                         for o in FIELD_ORDER if o != fid)
-        crumbs = [("過去問対策", "kakomon/index.html"), (f"{fname}の過去問", None)]
+        others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(exam_g(g))}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
+                         for o in grade_fields(g) if o != fid)
+        crumbs = [("過去問対策", "kakomon/index.html")]
+        if g > 1:
+            crumbs.append((f"{GRADE_NAME[g]}の過去問", grade_hub(g)))
+        crumbs.append((f"{fname}の過去問", None))
+        if g == 1:
+            more = f"""<li><a href="{p}q/practice/index.html#{fid}">実践演習（{esc(fname)}・{n_p}問）</a></li>
+<li><a href="{p}q/ichimon/index.html#{fid}">一問一答（{esc(fname)}・{n_i}問）</a></li>"""
+            hub_link = f'<a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（全分野・勉強法・よくある質問）</a>'
+        else:
+            more = f'<li><a href="{p}{grade_hub(g)}">{esc(ex)}の過去問（全{sum(1 for r in mock if int(r["set"]) == g)}問・区分別の一覧）</a></li>'
+            hub_link = f'<a href="{p}{grade_hub(g)}">{esc(ex)}の過去問対策</a> ・ <a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（全級）</a>'
         body = f"""<main class="q-static-main">
 {crumb(depth, crumbs)}
 {tabs("kakomon")}
-<h1 class="q-h1">{esc(EXAM)}の過去問（{esc(fname)}）</h1>
-<p>{esc(EXAM)}資格試験の過去問は、日本アンダーライティング協会が公開していません。このページでは「{esc(fname)}」の分野について、本番と同じ択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
+<h1 class="q-h1">{esc(ex)}の過去問（{esc(fname)}）</h1>
+<p>{esc(EXAM)}資格試験の過去問は、日本アンダーライティング協会が公開していません。このページでは{'' if g == 1 else GRADE_NAME[g] + 'の'}「{esc(fname)}」の分野について、本番と同じ択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
 <section class="q-block" aria-labelledby="k-pt">
 <h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2>
 <ul>{points}</ul>
@@ -728,15 +924,14 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 <section class="q-block" aria-labelledby="k-more">
 <h2 id="k-more" class="q-h2">この分野をさらに演習する</h2>
 <ul>
-<li><a href="{p}q/practice/index.html#{fid}">実践演習（{esc(fname)}・{n_p}問）</a></li>
-<li><a href="{p}q/ichimon/index.html#{fid}">一問一答（{esc(fname)}・{n_i}問）</a></li>
-<li><a href="{p}index.html#past">学習アプリで過去問形式の問題を続けて解く</a>（間違えた問題は「復習」で解き直せます）</li>
+{more}
+<li><a href="{p}index.html#{'past' if g == 1 else f'past-g{g}'}">学習アプリで過去問形式の問題を続けて解く</a>（間違えた問題は「復習」で解き直せます）</li>
 </ul>
 </section>
 <section class="q-block" aria-labelledby="k-oth">
-<h2 id="k-oth" class="q-h2">ほかの分野の過去問</h2>
+<h2 id="k-oth" class="q-h2">{'' if g == 1 else GRADE_NAME[g] + 'の'}ほかの分野の過去問</h2>
 <ul>{others}</ul>
-<p><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（全分野・勉強法・よくある質問）</a></p>
+<p>{hub_link}</p>
 </section>
 </main>
 """
@@ -753,8 +948,9 @@ KAKOMON_FAQ = [
      "協会が過去問を公開していないため、公式の過去問PDFはありません。出所のわからない問題は内容が正しいか確認できないため、"
      "テキストと照らし合わせて使ってください。"),
     ("初級・中級・上級それぞれの過去問はありますか？",
-     "いずれの級も過去問は公開されていません。このサイトの過去問形式の問題は、現在は初級の範囲を対象にしており、医学（検査・血圧・糖尿病・循環器・呼吸器・消化器・腎臓・がん・脳神経）と、"
-     "危険選択の基礎・保険法・財務・環境的危険・査定手法の14区分に分けています。中級・上級は今後対応する予定です。"),
+     "いずれの級も過去問は公開されていません。このサイトでは、初級・中級・上級それぞれの過去問形式の問題を掲載しています。"
+     "初級は医学（検査・血圧・糖尿病・循環器・呼吸器・消化器・腎臓・がん・脳神経）と、危険選択の基礎・保険法・財務・環境的危険・査定手法の14区分、"
+     "中級は医学の15区分、上級は医学の応用13区分と財務諸表分析・企業価値評価の14区分です。区分は編集部が設定したもので、協会テキストの章立てではありません。"),
     ("問題の難しさはどのくらいですか？",
      "各区分の問題を、基礎（用語・基準値・条文を1つ知っていれば解ける）、標準（複数の知識を組み合わせて判断する）、"
      "応用（事例を読んで判断する・計算する）の3つの水準に分け、おおむね3：5：2の割合で掲載しています。各問題に水準と、解説の根拠（法令・学会の基準など）を表示しています。"),
@@ -778,13 +974,15 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     p = rel(depth)
     path = "kakomon/index.html"
     n_i, n_p, n_m = len(ichi), len(prac), len(mock)
-    title = f"{EXAM}の過去問｜公開状況と過去問形式の問題{n_m}問（無料・解説つき）｜{BRAND}"
+    n_g = {g: sum(1 for r in mock if int(r["set"]) == g) for g in GRADE_NAME}
+    mock1 = [r for r in mock if int(r["set"]) == 1]
+    title = f"{EXAM}の過去問｜公開状況と過去問形式の問題{n_m}問（初級・中級・上級／無料・解説つき）｜{BRAND}"
     desc = (f"{EXAM}資格試験（日本アンダーライティング協会）の過去問は公開・販売されていません。"
-            f"過去問の代わりに使える過去問形式の問題{n_m}問・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。分野別の要点と勉強法も紹介します。")
+            f"過去問の代わりに使える過去問形式の問題{n_m}問（初級{n_g[1]}問・中級{n_g[2]}問・上級{n_g[3]}問）・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。分野別の要点と勉強法も紹介します。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
-    rows = sorted(mock, key=lambda r: int(r["no"]))
+    rows = sorted(mock1, key=lambda r: int(r["no"]))
     field_secs = []
-    for fid in FIELD_ORDER:
+    for fid in G1:
         items = [r for r in rows if r["field"] == fid]
         if not items:
             continue
@@ -792,18 +990,23 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <h3 class="q-h2"><a href="{p}{field_path(fid)}">{esc(FIELD_NAME[fid])}の過去問（{len(items)}問）</a></h3>
 <ul class="q-similar-list">{kako_items(depth, items)}</ul>
 </section>""")
-    field_links = "".join(f'<li><a href="{p}{field_path(f)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[f])}）</a></li>' for f in FIELD_ORDER)
+    field_links = "".join(f'<li><a href="{p}{field_path(f)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[f])}）</a></li>' for f in G1)
+    grade_links = "".join(
+        f'<li><a href="{p}{grade_hub(g)}">{esc(exam_g(g))}の過去問（過去問形式{n_g[g]}問・{len(grade_fields(g))}区分）</a></li>'
+        for g in (2, 3))
     faq_html = "".join(f'<section class="q-block"><h3 class="q-h2">{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in KAKOMON_FAQ)
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
-    item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（分野別）", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": f"{EXAM}の過去問（{FIELD_NAME[f]}）",
-         "url": f"{ORIGIN}/{field_path(f)}".replace("/index.html", "/")} for i, f in enumerate(FIELD_ORDER)]}
+    ld_items = [(f"{EXAM}の過去問（{FIELD_NAME[f]}）", field_path(f)) for f in G1]
+    ld_items += [(f"{exam_g(g)}の過去問", grade_hub(g)) for g in (2, 3)]
+    item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（級別・分野別）", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name,
+         "url": f"{ORIGIN}/{u}".replace("/index.html", "/")} for i, (name, u) in enumerate(ld_items)]}
     t = date.today()
-    level_list = "".join(f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（過去問形式{sum(1 for r in mock if r['level'] == lv)}問）</li>" for lv in LEVELS)
+    level_list = "".join(f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（初級の過去問形式{sum(1 for r in mock1 if r['level'] == lv)}問）</li>" for lv in LEVELS)
     mix_rows = "".join(
         f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in mock if r["field"] == f)}問</td>'
-        f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in FIELD_ORDER)
+        f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in G1)
     body = f"""<main class="q-static-main">
 {crumb(depth, [("過去問対策", None)])}
 {tabs("kakomon")}
@@ -820,22 +1023,31 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </div>
 </section>
 
+<section class="q-block" aria-labelledby="k-grade">
+<h2 id="k-grade" class="q-h2">級別の過去問（初級・中級・上級）</h2>
+<p>資格試験は初級・中級・上級の順に受験します。級ごとに過去問形式の問題を用意しています。</p>
+<ul>
+<li><a href="#k-list">{esc(EXAM)}初級の過去問（過去問形式{n_g[1]}問・14区分）</a>：一問一答{n_i}問・実践演習{n_p}問もあります。</li>
+{grade_links}
+</ul>
+</section>
+
 <section class="q-block" aria-labelledby="k-mix">
-<h2 id="k-mix" class="q-h2">問題の構成（初級の範囲・水準別）</h2>
-<p>現在は<strong>初級の範囲</strong>を対象にしています。初級テキストは医学の章が多いと受験者の体験談で紹介されているため、医学9区分・医学以外5区分の14区分に分け、問題の約3分の2を医学にしています（区分は協会テキストの章立てそのものではありません）。各区分の問題は、次の3つの水準をおおむね3：5：2で組み合わせています。</p>
+<h2 id="k-mix" class="q-h2">初級の問題の構成（区分別・水準別）</h2>
+<p>初級テキストは医学の章が多いと受験者の体験談で紹介されているため、医学9区分・医学以外5区分の14区分に分け、問題の約3分の2を医学にしています（区分は協会テキストの章立てそのものではありません）。各区分の問題は、次の3つの水準をおおむね3：5：2で組み合わせています。</p>
 <ul>{level_list}</ul>
 <table class="uw-mix"><thead><tr><th>区分</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead><tbody>{mix_rows}</tbody></table>
 <style>.uw-mix{{width:100%;border-collapse:collapse;font-size:.88em}}.uw-mix th,.uw-mix td{{padding:.35em .3em;border-bottom:1px solid #e5e5e5;text-align:right}}.uw-mix tbody th,.uw-mix thead th:first-child{{text-align:left;font-weight:500}}</style>
 </section>
 
 <section class="q-block" aria-labelledby="k-field">
-<h2 id="k-field" class="q-h2">分野別の過去問（要点まとめつき）</h2>
+<h2 id="k-field" class="q-h2">初級の分野別の過去問（要点まとめつき）</h2>
 <p>分野ごとに、要点のまとめと過去問形式の問題・解説を1ページにまとめています。</p>
 <ul>{field_links}</ul>
 </section>
 
 <section aria-labelledby="k-list" id="k-list">
-<h2 class="q-h2" id="k-list-h">過去問形式の問題 一覧（全{n_m}問）</h2>
+<h2 class="q-h2" id="k-list-h">初級の過去問形式の問題 一覧（全{n_g[1]}問）</h2>
 {''.join(field_secs)}
 </section>
 
@@ -852,7 +1064,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <li><strong>テキストを通読して全体像をつかむ</strong>：出題元は協会のテキストと参考図書です。まず全章に目を通し、医学・法律・財務・査定手法のどこに重点があるかを把握します。</li>
 <li><strong>一問一答で用語と基準値を固める</strong>：血圧・血糖・脂質の基準値、保険法の期間（1か月・5年・3年）など、正誤を分ける細かい知識を1文ずつ確認します。→ <a href="{p}q/ichimon/index.html">一問一答（{n_i}問）</a></li>
 <li><strong>実践演習で択一式に慣れる</strong>：「正しいもの」「誤っているもの」「組合せ」の形式で、選択肢を見比べて判断する練習をします。→ <a href="{p}q/practice/index.html">実践演習（{n_p}問）</a></li>
-<li><strong>過去問形式の問題で全分野を通して解く</strong>：分野をまたいで続けて解き、苦手な分野を見つけます。→ <a href="#k-list">過去問形式の問題（{n_m}問）</a></li>
+<li><strong>過去問形式の問題で全分野を通して解く</strong>：分野をまたいで続けて解き、苦手な分野を見つけます。→ <a href="#k-list">初級（{n_g[1]}問）</a>・<a href="{p}{grade_hub(2)}">中級（{n_g[2]}問）</a>・<a href="{p}{grade_hub(3)}">上級（{n_g[3]}問）</a></li>
 <li><strong>間違えた問題を解き直す</strong>：学習アプリの「復習」では、間違えた問題だけを解き直せます。記録はお使いのブラウザ内にのみ保存されます。</li>
 </ol>
 </section>
@@ -869,6 +1081,139 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </main>
 """
     write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+
+
+# ---------------------------------------------------------------- 中級・上級の過去問の入口
+GRADE_INFO = {
+    2: {
+        "scope": "中級試験教科書",
+        "about": ("中級は、初級で学んだ基礎の上に、病気ごとの詳しい知識と、それを危険の評価にどう結びつけるかが問われる級です。"
+                  "受験者の体験談では、中級の内容はほぼ医学と紹介されています。"),
+        "basis": ("区分は、米国の生命保険の引受担当者向けの教育課程（ALU）の中級医学課程の構成などを参考に編集部が設定した15区分で、"
+                  "協会の中級試験教科書の章立てではありません。"),
+        "study": ["初級の基準値（血圧・血糖・脂質・肝機能など）を一問一答で復習し、土台を固める。",
+                  "区分ごとに、病気のしくみ・検査・治療・予後（危険を左右する要素）をまとめる。",
+                  "事例の問題（応用）で、病歴・検査値・治療の経過から危険の高低を判断する練習をする。",
+                  "間違えた問題を学習アプリの「復習」で解き直す。"],
+    },
+    3: {
+        "scope": "上級試験教科書と参考図書「新版 財務3表図解分析法」（第1・2章・附章）",
+        "about": ("上級は、医学の応用（免疫・感染症・高齢者・小児がん・先天性心疾患など）に加え、"
+                  "法人契約の評価に必要な財務諸表分析が出題範囲に含まれる級です。"),
+        "basis": ("区分は、米国の生命保険の引受担当者向けの教育課程（ALU）の上級課程の構成と、上級の参考図書（財務3表）の範囲を参考に編集部が設定した14区分で、"
+                  "協会の上級試験教科書の章立てではありません。財務の区分は、参考図書が出題範囲に指定されていることから多めにしています。"),
+        "study": ["財務3表（貸借対照表・損益計算書・キャッシュ・フロー計算書）のつながりを、参考図書で図にして理解する。",
+                  "自己資本比率・流動比率・ROEなどの指標は、式を覚えるだけでなく実際に計算して確かめる。",
+                  "医学の区分は、中級の知識を土台に、治療後の長期経過や合併症まで含めて危険を判断する練習をする。",
+                  "間違えた問題を学習アプリの「復習」で解き直す。"],
+    },
+}
+
+
+def build_kakomon_grade_hubs(mock: list[dict]) -> None:
+    for g, info in GRADE_INFO.items():
+        rows = kako_sorted([r for r in mock if int(r["set"]) == g])
+        if not rows:
+            continue
+        ex = exam_g(g)
+        gname = GRADE_NAME[g]
+        path = grade_hub(g)
+        depth = path.count("/")
+        p = rel(depth)
+        n = len(rows)
+        fids = grade_fields(g)
+        title = f"{ex}の過去問｜過去問形式の問題{n}問（無料・解説つき）｜{BRAND}"
+        desc = (f"{EXAM}資格試験（日本アンダーライティング協会）{gname}の過去問は公開されていません。"
+                f"過去問の代わりに使える{gname}の過去問形式の問題{n}問を、{len(fids)}区分・全問解説つきで無料公開。区分別の要点と勉強法も紹介します。")
+        crumbs = [("過去問対策", "kakomon/index.html"), (f"{gname}の過去問", None)]
+        level_list = "".join(
+            f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（{sum(1 for r in rows if r['level'] == lv)}問）</li>" for lv in LEVELS)
+        mix_rows = "".join(
+            f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in rows if r["field"] == f)}問</td></tr>'
+            for f in fids)
+        field_links = "".join(f'<li><a href="{p}{field_path(f)}">{esc(ex)}の過去問（{esc(FIELD_NAME[f])}）</a></li>' for f in fids)
+        secs = []
+        for f in fids:
+            items = [r for r in rows if r["field"] == f]
+            secs.append(f"""<section class="q-block" id="{FIELD_SLUG[f]}">
+<h3 class="q-h2"><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}の過去問（{len(items)}問）</a></h3>
+<ul class="q-similar-list">{kako_items(depth, items)}</ul>
+</section>""")
+        other = 3 if g == 2 else 2
+        faq = [
+            (f"{ex}の過去問はありますか？",
+             f"日本アンダーライティング協会は、{gname}を含むすべての級で過去問・問題集を公開しておらず、販売もしていません（協会の公式FAQより）。"
+             f"このページの問題は、過去問の代わりに使えるよう編集部が作成したオリジナルの過去問形式の問題です。"),
+            (f"{gname}の出題範囲は何ですか？",
+             f"協会の案内では、{gname}は{info['scope']}から出題されます。最新の出題範囲は協会の公式情報で確認してください。"),
+            (f"{gname}はいきなり受験できますか？",
+             "資格試験は初級・中級・上級の順に受験する仕組みです。受験の条件は協会の公式情報で確認してください。"),
+            ("区分はテキストの章と同じですか？", info["basis"]),
+        ]
+        faq_html = "".join(f'<section class="q-block"><h3 class="q-h2">{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in faq)
+        faq_ld = {"@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]}
+        item_ld = {"@type": "ItemList", "name": f"{ex}の過去問（区分別）", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": f"{ex}の過去問（{FIELD_NAME[f]}）",
+             "url": f"{ORIGIN}/{field_path(f)}".replace("/index.html", "/")} for i, f in enumerate(fids)]}
+        study = "".join(f"<li>{esc(t)}</li>" for t in info["study"])
+        t = date.today()
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon")}
+<h1 class="q-h1">{esc(ex)}の過去問対策</h1>
+<p class="q-meta-line">最終更新：{t.year}年{t.month}月{t.day}日</p>
+
+<section class="q-block" aria-labelledby="g-ans">
+<h2 id="g-ans" class="q-h2">結論：{gname}の過去問は公開されていません</h2>
+<p>日本アンダーライティング協会は、{gname}を含む資格試験の<strong>過去問や問題集を公開しておらず、販売もしていません</strong>（協会の公式FAQより）。{gname}の出題範囲は、協会の案内では<strong>{esc(info['scope'])}</strong>です。</p>
+<p>{esc(info['about'])}このページでは、過去問の代わりに使える<strong>{gname}の過去問形式（択一式）の問題{n}問</strong>を、全問解説つきで無料公開しています。</p>
+<div class="q-solve-cta-actions">
+<a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past-g{g}">{gname}の過去問形式を解く ▶</a>
+<a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#g-list">問題の一覧を見る</a>
+</div>
+<p class="site-page-note">学習アプリの過去問形式では、「級を選ぶ」で{gname}を選ぶと{gname}の問題だけを続けて解けます（上のボタンからは{gname}を選んだ状態で開きます）。</p>
+</section>
+
+<section class="q-block" aria-labelledby="g-mix">
+<h2 id="g-mix" class="q-h2">{gname}の問題の構成</h2>
+<p>{esc(info['basis'])}各区分の問題は、次の3つの水準を組み合わせています。</p>
+<ul>{level_list}</ul>
+<table class="uw-mix"><thead><tr><th>区分</th><th>問題数</th></tr></thead><tbody>{mix_rows}</tbody></table>
+<style>.uw-mix{{width:100%;border-collapse:collapse;font-size:.88em}}.uw-mix th,.uw-mix td{{padding:.35em .3em;border-bottom:1px solid #e5e5e5;text-align:right}}.uw-mix tbody th,.uw-mix thead th:first-child{{text-align:left;font-weight:500}}</style>
+</section>
+
+<section class="q-block" aria-labelledby="g-field">
+<h2 id="g-field" class="q-h2">{gname}の区分別の過去問（要点まとめつき）</h2>
+<ul>{field_links}</ul>
+</section>
+
+<section aria-labelledby="g-list-h" id="g-list">
+<h2 class="q-h2" id="g-list-h">{gname}の過去問形式の問題 一覧（全{n}問）</h2>
+{''.join(secs)}
+</section>
+
+<section class="q-block" aria-labelledby="g-how">
+<h2 id="g-how" class="q-h2">{gname}の勉強法</h2>
+<ol>{study}</ol>
+</section>
+
+<section aria-labelledby="g-faq">
+<h2 id="g-faq" class="q-h2">{esc(ex)}の過去問に関するよくある質問</h2>
+{faq_html}
+</section>
+
+<section class="q-block">
+<h2 class="q-h2">ほかの級の過去問</h2>
+<ul>
+<li><a href="{p}kakomon/index.html">{esc(EXAM)}初級の過去問・過去問対策（全級の案内）</a></li>
+<li><a href="{p}{grade_hub(other)}">{esc(exam_g(other))}の過去問</a></li>
+</ul>
+<p class="site-page-note">掲載している問題は、医学の学会の基準や診療ガイドライン、会計の一般的な考え方など公開されている情報をもとに編集部が作成したオリジナル問題です。協会テキストの内容を再現したものではなく、実際の引受基準は保険会社ごとに異なります。</p>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs, extra_ld=[faq_ld, item_ld]) + body + foot(depth))
 
 
 def build_old_mock_redirects(mock: list[dict]) -> None:
@@ -933,7 +1278,11 @@ def build_data_js(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
           f"const CSV_IMPORTED_QUESTIONS = {json.dumps(mq, ensure_ascii=False, indent=2)};\n\n"
           "if (typeof applyCsvImportedQuestions === 'function') {\n  applyCsvImportedQuestions();\n}\n")
 
-    write("site-config.js", f"window.SITE_CONFIG = {json.dumps(CFG, ensure_ascii=False, indent=2)};\n")
+    # 学習画面の分野の選択肢では、中級・上級の区分に級名を付けて初級と見分けられるようにする
+    cfg = dict(CFG)
+    cfg["fields"] = [dict(f, name=f["name"] if FIELD_GRADE[f["id"]] == 1 else f"【{GRADE_NAME[FIELD_GRADE[f['id']]]}】{f['name']}")
+                     for f in FIELDS]
+    write("site-config.js", f"window.SITE_CONFIG = {json.dumps(cfg, ensure_ascii=False, indent=2)};\n")
     return len(rows), len(pq), len(mq)
 
 
@@ -1006,7 +1355,8 @@ def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
 
 
 def index_noscript() -> str:
-    fl = "".join(f"<li>{esc(f['name'])}</li>" for f in FIELDS)
+    fl = "".join(f"<li>{esc(FIELD_NAME[f])}</li>" for f in G1)
+    fl += "".join(f'<li><a href="{grade_hub(g)}">{esc(exam_g(g))}の過去問（{len(grade_fields(g))}区分）</a></li>' for g in (2, 3))
     return f"""    <noscript>
       <div style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8">
         <h1>{esc(BRAND)}｜{esc(EXAM)} 無料学習プラットフォーム</h1>
@@ -1044,7 +1394,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     # 分野の既定値（SITE_CONFIG が無い場合の予備）
     fields_js = ",\n".join(
         f'      {{ id: "{f["id"]}", name: "{f["name"]}", aliases: {json.dumps(f["aliases"], ensure_ascii=False)}, legacyGlossaryCat: "{f["id"]}" }}'
-        for f in FIELDS)
+        for f in FIELDS if FIELD_GRADE[f["id"]] == 1)
     s = re.sub(r'      \{ id: "ch1".*?legacyGlossaryCat: "ch5" \}', lambda m: fields_js, s, flags=re.S)
     # トップの版表示タグ
     s = re.sub(r'(<span class="exam-ready-tag"[^>]*>)手引き（令和8年4月一部改訂）対応(</span>)',
@@ -1091,7 +1441,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <ul>
           <li><strong>一問一答</strong>：用語・基準値・法令の内容を1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題です（{n_prac}問）。</li>
-          <li><strong>過去問形式</strong>：本番と同じ択一式で全分野から出題するオリジナル問題です（{n_mock}問）。分野別の要点まとめつき。</li>
+          <li><strong>過去問形式</strong>：本番と同じ択一式で全分野から出題するオリジナル問題です（初級・中級・上級の計{n_mock}問）。分野別の要点まとめつき。</li>
           <li><strong>問題ごとのページ</strong>：各問題に個別のURLがあり、解説をそのまま確認できます。</li>
           <li><strong>学習の記録</strong>：復習リストなどの記録は、お使いのブラウザ内にのみ保存されます。</li>
         </ul>
@@ -1129,7 +1479,7 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     i, j = s.find('    <main class="site-page-main">'), s.find("    </main>") + len("    </main>")
     t = date.today()
     s = s[:i] + ABOUT_MAIN.format(brand=BRAND, n_ichi=n_ichi, n_prac=n_prac, n_mock=n_mock,
-                                  fields="・".join(f["name"] for f in FIELDS), official=OFFICIAL_URL,
+                                  fields="・".join(FIELD_NAME[f] for f in G1) + "（初級）。中級15区分・上級14区分は過去問形式のみ", official=OFFICIAL_URL,
                                   domain=DOMAIN, today=f"{t.year}年{t.month}月{t.day}日") + s[j:]
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
@@ -1197,9 +1547,9 @@ def build_sitemap() -> None:
     def prio(u: str) -> str:
         if u == "":
             return "1.0"
-        if u == "kakomon/index.html":
+        if u in ("kakomon/index.html", "kakomon/chukyu/index.html", "kakomon/jokyu/index.html"):
             return "0.9"
-        if u.startswith("kakomon/") and not re.match(r"kakomon/q\d+/", u):
+        if u.startswith("kakomon/") and not re.match(r"kakomon/(?:chukyu/|jokyu/)?q\d+/", u):
             return "0.8"
         if u.endswith("q/practice/index.html") or u.endswith("q/ichimon/index.html"):
             return "0.8"
@@ -1266,7 +1616,7 @@ def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> No
     # 正解が違うもの（○×の対になった一問一答、数値を変えた計算問題）は意図した類題なので対象外
     items = [(f"一問一答 {r['id']}", r["statement"], r["answer"]) for r in ichi]
     items += [(f"実践演習 {r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in prac]
-    items += [(f"{KAKO} {r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in mock]
+    items += [(f"{KAKO}（{GRADE_NAME[int(r['set'])]}）{r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in mock]
     hits = []
     for i in range(len(items)):
         for j in range(i + 1, len(items)):
@@ -1295,7 +1645,7 @@ def check_leftovers() -> None:
                 continue
             # 問題データ（厚生労働省の統計・外務省の情報などを根拠にした問題）から作るページは対象外
             rel_p = p.relative_to(DIST).as_posix()
-            if w in ("厚生労働", "都道府県") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
+            if w in ("厚生労働", "都道府県", "医薬品", "手引き") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
                 continue
             n = text.count(w)
             if n:
@@ -1325,6 +1675,7 @@ def main() -> None:
     build_kakomon_questions(mock, prac, ichi)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    build_kakomon_grade_hubs(mock)
     build_old_mock_redirects(mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
