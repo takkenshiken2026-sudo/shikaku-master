@@ -2015,5 +2015,1925 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": true,
     "exp": "正しい記述です。年齢が高いほど死亡率が高くなるためです。",
     "publicPath": "q/ichimon/s/f6-025/index.html"
+  },
+  {
+    "id": "m01-001",
+    "field": "m01",
+    "statement": "胃がんの多くは、ヘリコバクター・ピロリ菌の持続感染が関係している。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。ピロリ菌の持続感染による慢性胃炎が、胃がんの主な背景です。除菌で危険は下がりますが、ゼロにはなりません。",
+    "publicPath": "q/ichimon/s/m01-001/index.html"
+  },
+  {
+    "id": "m01-002",
+    "field": "m01",
+    "statement": "食道がんの危険因子として、飲酒と喫煙は関係がない。",
+    "correctAnswer": false,
+    "exp": "誤りです。飲酒と喫煙は食道がん（扁平上皮がん）の主な危険因子です。飲酒で顔が赤くなる体質の人は、特に危険が高いとされます。",
+    "publicPath": "q/ichimon/s/m01-002/index.html"
+  },
+  {
+    "id": "m01-003",
+    "field": "m01",
+    "statement": "大腸がん検診の便潜血検査は、便に混じった目に見えない血液を調べる検査である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。便潜血検査が陽性の場合は、大腸内視鏡検査などの精密検査を受けることが勧められます。",
+    "publicPath": "q/ichimon/s/m01-003/index.html"
+  },
+  {
+    "id": "m01-004",
+    "field": "m01",
+    "statement": "胃を全部切除した人でも、ビタミンB12の吸収は影響を受けない。",
+    "correctAnswer": false,
+    "exp": "誤りです。ビタミンB12の吸収には胃から出る内因子が必要なため、胃を全部切除するとビタミンB12が不足し、数年後に貧血（巨赤芽球性貧血）が起こることがあります。",
+    "publicPath": "q/ichimon/s/m01-004/index.html"
+  },
+  {
+    "id": "m01-005",
+    "field": "m01",
+    "statement": "慢性膵炎の最大の原因は、長期間の多量飲酒である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。慢性膵炎は飲酒を続けると進行し、糖尿病や脂肪便、膵がんの危険の上昇につながります。",
+    "publicPath": "q/ichimon/s/m01-005/index.html"
+  },
+  {
+    "id": "m01-006",
+    "field": "m01",
+    "statement": "膵がんは早い段階で見つかることが多く、5年生存率はがんの中で最も高い部類である。",
+    "correctAnswer": false,
+    "exp": "誤りです。膵がんは症状が出にくく早期発見が難しいため、5年生存率はがんの中で最も低い部類です。",
+    "publicPath": "q/ichimon/s/m01-006/index.html"
+  },
+  {
+    "id": "m01-007",
+    "field": "m01",
+    "statement": "逆流性食道炎が長く続くと、食道の粘膜が胃の粘膜に似た状態（バレット食道）になることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。バレット食道は食道の腺がんの母地となるため、定期的な内視鏡検査で経過をみます。",
+    "publicPath": "q/ichimon/s/m01-007/index.html"
+  },
+  {
+    "id": "m01-008",
+    "field": "m01",
+    "statement": "早期胃がんは、すべて胃を切除する外科手術でなければ治療できない。",
+    "correctAnswer": false,
+    "exp": "誤りです。リンパ節転移の可能性が極めて低い早期胃がんは、内視鏡治療（ESDなど）で切除できます。",
+    "publicPath": "q/ichimon/s/m01-008/index.html"
+  },
+  {
+    "id": "m02-001",
+    "field": "m02",
+    "statement": "B型肝炎ウイルスは、母子感染や血液・体液を介して感染する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。B型肝炎にはワクチンがあり、日本では乳児の定期接種に含まれています。",
+    "publicPath": "q/ichimon/s/m02-001/index.html"
+  },
+  {
+    "id": "m02-002",
+    "field": "m02",
+    "statement": "C型肝炎には、予防のためのワクチンが広く使われている。",
+    "correctAnswer": false,
+    "exp": "誤りです。C型肝炎ウイルスに対するワクチンは実用化されていません。ワクチンがあるのはA型とB型です。",
+    "publicPath": "q/ichimon/s/m02-002/index.html"
+  },
+  {
+    "id": "m02-003",
+    "field": "m02",
+    "statement": "肝硬変では、食道・胃静脈瘤が破裂して大量に出血することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。静脈瘤の破裂は肝硬変の命にかかわる合併症の一つで、内視鏡による予防的な治療が行われます。",
+    "publicPath": "q/ichimon/s/m02-003/index.html"
+  },
+  {
+    "id": "m02-004",
+    "field": "m02",
+    "statement": "AST・ALTが基準値内であれば、肝硬変は否定できる。",
+    "correctAnswer": false,
+    "exp": "誤りです。進行した肝硬変では、AST・ALTが正常〜軽度の上昇にとどまることがあります。血小板数の低下や画像検査が手がかりになります。",
+    "publicPath": "q/ichimon/s/m02-004/index.html"
+  },
+  {
+    "id": "m02-005",
+    "field": "m02",
+    "statement": "自己免疫性肝炎は中年の女性に多く、ステロイド薬がよく効く。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。治療で炎症を抑えられれば予後は良好ですが、治療をやめると再燃しやすいため、治療の継続状況を確認します。",
+    "publicPath": "q/ichimon/s/m02-005/index.html"
+  },
+  {
+    "id": "m02-006",
+    "field": "m02",
+    "statement": "胆のうポリープは、大きさにかかわらずすべてがんの前段階である。",
+    "correctAnswer": false,
+    "exp": "誤りです。胆のうポリープの多くはコレステロールポリープで、がんになることはありません。大きさが10mm以上のものや大きくなるものは、精密検査や手術が検討されます。",
+    "publicPath": "q/ichimon/s/m02-006/index.html"
+  },
+  {
+    "id": "m02-007",
+    "field": "m02",
+    "statement": "MASLD（代謝機能障害関連脂肪性肝疾患）の人では、肝臓の病気よりも心血管病で亡くなる人が多いとされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。脂肪性肝疾患は肥満・糖尿病・脂質異常症と関係が深く、死因としては心血管病が多いことが知られています。",
+    "publicPath": "q/ichimon/s/m02-007/index.html"
+  },
+  {
+    "id": "m02-008",
+    "field": "m02",
+    "statement": "肝細胞がんのほとんどは、慢性肝炎や肝硬変のない健康な肝臓から発生する。",
+    "correctAnswer": false,
+    "exp": "誤りです。肝細胞がんの多くは、B型・C型肝炎や脂肪性肝疾患などの慢性の肝臓病を背景に発生します。",
+    "publicPath": "q/ichimon/s/m02-008/index.html"
+  },
+  {
+    "id": "m03-001",
+    "field": "m03",
+    "statement": "前立腺がんの多くはゆっくり進行し、高齢で見つかる低リスクのものは生命予後への影響が小さいことがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。低リスクの前立腺がんでは、すぐに治療せず経過をみる監視療法が選ばれることもあります。",
+    "publicPath": "q/ichimon/s/m03-001/index.html"
+  },
+  {
+    "id": "m03-002",
+    "field": "m03",
+    "statement": "PSAが基準値より高ければ、前立腺がんと確定する。",
+    "correctAnswer": false,
+    "exp": "誤りです。PSAは前立腺肥大症や前立腺炎でも上がります。前立腺がんの確定診断には生検が必要です。",
+    "publicPath": "q/ichimon/s/m03-002/index.html"
+  },
+  {
+    "id": "m03-003",
+    "field": "m03",
+    "statement": "乳がんは、ホルモン受容体やHER2の有無によって治療法や予後が異なる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。ホルモン受容体陽性ならホルモン療法、HER2陽性なら抗HER2薬が使われます。どちらも陰性のものはトリプルネガティブと呼ばれます。",
+    "publicPath": "q/ichimon/s/m03-003/index.html"
+  },
+  {
+    "id": "m03-004",
+    "field": "m03",
+    "statement": "男性が乳がんになることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。乳がんの患者の大部分は女性ですが、まれに男性にも発生します。",
+    "publicPath": "q/ichimon/s/m03-004/index.html"
+  },
+  {
+    "id": "m03-005",
+    "field": "m03",
+    "statement": "日本人の悪性黒色腫は、足の裏や手のひら、爪に発生するものが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。日本人では、足の裏などに発生する末端黒子型が多いことが知られています。",
+    "publicPath": "q/ichimon/s/m03-005/index.html"
+  },
+  {
+    "id": "m03-006",
+    "field": "m03",
+    "statement": "大腸がんの手術後の5年生存率は、ステージにかかわらずほぼ同じである。",
+    "correctAnswer": false,
+    "exp": "誤りです。大腸がんの5年生存率はステージが進むほど低くなります。ステージIでは高く、遠隔転移のあるステージIVでは大きく下がります。",
+    "publicPath": "q/ichimon/s/m03-006/index.html"
+  },
+  {
+    "id": "m03-007",
+    "field": "m03",
+    "statement": "大腸がんの手術後は、腫瘍マーカーやCTなどで再発の有無を経過観察する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。再発の多くは手術後5年以内に起こるため、この期間は定期的な検査が勧められます。",
+    "publicPath": "q/ichimon/s/m03-007/index.html"
+  },
+  {
+    "id": "m03-008",
+    "field": "m03",
+    "statement": "乳管の中にとどまる非浸潤性乳管がんは、浸潤がんよりも予後が悪い。",
+    "correctAnswer": false,
+    "exp": "誤りです。非浸潤性乳管がんはがん細胞が乳管の外に広がっていないため、転移はほとんどなく、適切な治療で予後は非常に良好です。",
+    "publicPath": "q/ichimon/s/m03-008/index.html"
+  },
+  {
+    "id": "m04-001",
+    "field": "m04",
+    "statement": "子宮頸がんは、HPVワクチンと検診によって予防と早期発見が期待できる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。検診で前がん病変の段階で見つかれば、子宮を残す治療も可能です。",
+    "publicPath": "q/ichimon/s/m04-001/index.html"
+  },
+  {
+    "id": "m04-002",
+    "field": "m04",
+    "statement": "子宮筋腫は、閉経後に大きくなることが多い。",
+    "correctAnswer": false,
+    "exp": "誤りです。子宮筋腫は女性ホルモンの影響で大きくなるため、閉経後は小さくなることが多いです。閉経後に大きくなる場合は、肉腫などとの区別が必要になります。",
+    "publicPath": "q/ichimon/s/m04-002/index.html"
+  },
+  {
+    "id": "m04-003",
+    "field": "m04",
+    "statement": "子宮内膜症は、不妊の原因となることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。子宮内膜症は月経痛や不妊の原因となり、卵巣にできる内膜症性のう胞はまれにがん化することがあります。",
+    "publicPath": "q/ichimon/s/m04-003/index.html"
+  },
+  {
+    "id": "m04-004",
+    "field": "m04",
+    "statement": "卵巣がんは早い段階で症状が出やすく、多くが早期に見つかる。",
+    "correctAnswer": false,
+    "exp": "誤りです。卵巣がんは初期には症状が出にくく、おなかの張りなどで気づいたときには進行していることが多いです。",
+    "publicPath": "q/ichimon/s/m04-004/index.html"
+  },
+  {
+    "id": "m04-005",
+    "field": "m04",
+    "statement": "精巣腫瘍は20〜30歳代の若い男性に多く、治療による治癒率が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。精巣腫瘍は転移があっても抗がん剤がよく効くことが多く、治癒が期待できるがんの一つです。",
+    "publicPath": "q/ichimon/s/m04-005/index.html"
+  },
+  {
+    "id": "m04-006",
+    "field": "m04",
+    "statement": "子宮体がんは、子宮頸がんと同じくHPVの感染が主な原因である。",
+    "correctAnswer": false,
+    "exp": "誤りです。子宮体がんの主な危険因子は、エストロゲンの影響、肥満、出産経験がないことなどで、HPVが主な原因なのは子宮頸がんです。",
+    "publicPath": "q/ichimon/s/m04-006/index.html"
+  },
+  {
+    "id": "m04-007",
+    "field": "m04",
+    "statement": "妊娠糖尿病になった人は、出産後に血糖が正常に戻っても、将来2型糖尿病になる危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。そのため、出産後も定期的に血糖の検査を受けることが勧められます。",
+    "publicPath": "q/ichimon/s/m04-007/index.html"
+  },
+  {
+    "id": "m04-008",
+    "field": "m04",
+    "statement": "異常のない帝王切開による出産の既往は、それだけで危険が高いと評価される。",
+    "correctAnswer": false,
+    "exp": "誤りです。合併症なく回復していれば、帝王切開の既往が生命予後に与える影響は一般に小さいと考えられます。手術の理由となった合併症の有無を確認します。",
+    "publicPath": "q/ichimon/s/m04-008/index.html"
+  },
+  {
+    "id": "m05-001",
+    "field": "m05",
+    "statement": "くも膜下出血の多くは、脳動脈瘤の破裂によって起こる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。くも膜下出血は死亡率が高く、助かっても後遺症が残ることがあります。",
+    "publicPath": "q/ichimon/s/m05-001/index.html"
+  },
+  {
+    "id": "m05-002",
+    "field": "m05",
+    "statement": "脳出血の最大の危険因子は低血圧である。",
+    "correctAnswer": false,
+    "exp": "誤りです。脳出血の最大の危険因子は高血圧です。血圧の管理で脳出血の危険は大きく下がります。",
+    "publicPath": "q/ichimon/s/m05-002/index.html"
+  },
+  {
+    "id": "m05-003",
+    "field": "m05",
+    "statement": "心房細動は、心原性脳塞栓症の主な原因である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。心房細動では心房の中に血栓ができやすく、それが脳の動脈に流れて詰まります。抗凝固薬で予防します。",
+    "publicPath": "q/ichimon/s/m05-003/index.html"
+  },
+  {
+    "id": "m05-004",
+    "field": "m05",
+    "statement": "てんかんは、一度発作を起こせば一生薬をやめることはできない。",
+    "correctAnswer": false,
+    "exp": "誤りです。長期間発作がない人では、医師の判断で薬を減らしたりやめたりすることもあります。",
+    "publicPath": "q/ichimon/s/m05-004/index.html"
+  },
+  {
+    "id": "m05-005",
+    "field": "m05",
+    "statement": "片頭痛は、若い女性に多い頭痛である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。片頭痛は脳の病気によらない一次性頭痛で、生命予後への影響はほとんどありません。",
+    "publicPath": "q/ichimon/s/m05-005/index.html"
+  },
+  {
+    "id": "m05-006",
+    "field": "m05",
+    "statement": "多発性硬化症は、高齢の男性に最も多い病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。多発性硬化症は20〜40歳代の若い成人に多く、女性に多い病気です。",
+    "publicPath": "q/ichimon/s/m05-006/index.html"
+  },
+  {
+    "id": "m05-007",
+    "field": "m05",
+    "statement": "正常圧水頭症では、歩行障害・認知機能の低下・尿失禁がみられ、手術で改善することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。髄液の流れを変える手術（シャント術）で症状が改善することがあるため、治療できる認知症の原因の一つとされます。",
+    "publicPath": "q/ichimon/s/m05-007/index.html"
+  },
+  {
+    "id": "m05-008",
+    "field": "m05",
+    "statement": "脳腫瘍は、すべて悪性である。",
+    "correctAnswer": false,
+    "exp": "誤りです。髄膜腫や下垂体腺腫など、良性の脳腫瘍も多くあります。種類・場所・治療の結果で予後は大きく異なります。",
+    "publicPath": "q/ichimon/s/m05-008/index.html"
+  },
+  {
+    "id": "m06-001",
+    "field": "m06",
+    "statement": "うつ病の人は、一般の人より自殺の危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。そのため、うつ病の評価では自殺企図や自傷行為の既往を特に重視します。",
+    "publicPath": "q/ichimon/s/m06-001/index.html"
+  },
+  {
+    "id": "m06-002",
+    "field": "m06",
+    "statement": "統合失調症は、治療をしなくても必ず自然に治る。",
+    "correctAnswer": false,
+    "exp": "誤りです。統合失調症は再発しやすく、抗精神病薬による治療の継続が再発予防に重要です。",
+    "publicPath": "q/ichimon/s/m06-002/index.html"
+  },
+  {
+    "id": "m06-003",
+    "field": "m06",
+    "statement": "アルコール依存症の人は、肝臓病や事故・自殺による死亡の危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。飲酒量、断酒の期間、肝機能などの検査値をあわせて評価します。",
+    "publicPath": "q/ichimon/s/m06-003/index.html"
+  },
+  {
+    "id": "m06-004",
+    "field": "m06",
+    "statement": "炭酸リチウムは、血液中の濃度を測る必要のない安全な薬である。",
+    "correctAnswer": false,
+    "exp": "誤りです。炭酸リチウムは効果の出る濃度と中毒を起こす濃度が近いため、定期的に血液中の濃度を測りながら使います。",
+    "publicPath": "q/ichimon/s/m06-004/index.html"
+  },
+  {
+    "id": "m06-005",
+    "field": "m06",
+    "statement": "神経性やせ症では、低栄養による不整脈などで死亡することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。神経性やせ症は精神疾患の中でも死亡率が高い病気の一つです。体重やBMIの推移を確認します。",
+    "publicPath": "q/ichimon/s/m06-005/index.html"
+  },
+  {
+    "id": "m06-006",
+    "field": "m06",
+    "statement": "パニック障害の発作は、心筋梗塞と同じく心臓の血管が詰まって起こる。",
+    "correctAnswer": false,
+    "exp": "誤りです。パニック発作では動悸や胸の苦しさが起こりますが、心臓の血管が詰まっているわけではありません。",
+    "publicPath": "q/ichimon/s/m06-006/index.html"
+  },
+  {
+    "id": "m06-007",
+    "field": "m06",
+    "statement": "精神疾患の評価では、病名だけでなく、症状の重さ・経過・治療の継続・就労や生活の状況をあわせて判断する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同じ病名でも、安定して就労している人と入院をくり返している人とでは危険が大きく異なります。",
+    "publicPath": "q/ichimon/s/m06-007/index.html"
+  },
+  {
+    "id": "m06-008",
+    "field": "m06",
+    "statement": "睡眠薬を服用していることは、それだけで重い精神疾患があることを意味する。",
+    "correctAnswer": false,
+    "exp": "誤りです。睡眠薬は不眠症だけで処方されることも多く、服用の理由と期間を確認して判断します。",
+    "publicPath": "q/ichimon/s/m06-008/index.html"
+  },
+  {
+    "id": "m07-001",
+    "field": "m07",
+    "statement": "COPDの最大の原因は喫煙で、禁煙が最も重要な治療である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。禁煙によって肺機能の低下の速さを抑えられます。",
+    "publicPath": "q/ichimon/s/m07-001/index.html"
+  },
+  {
+    "id": "m07-002",
+    "field": "m07",
+    "statement": "気管支喘息は子どもだけの病気で、大人になってから発症することはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。気管支喘息は大人になってから発症することも多くあります。",
+    "publicPath": "q/ichimon/s/m07-002/index.html"
+  },
+  {
+    "id": "m07-003",
+    "field": "m07",
+    "statement": "サルコイドーシスは、自然に改善することも多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。肺門リンパ節の腫れだけの人では自然に改善することが多い一方、心臓に病変がある場合は不整脈などで予後に影響します。",
+    "publicPath": "q/ichimon/s/m07-003/index.html"
+  },
+  {
+    "id": "m07-004",
+    "field": "m07",
+    "statement": "特発性肺線維症は、肺がんの危険とは関係がない。",
+    "correctAnswer": false,
+    "exp": "誤りです。特発性肺線維症の人は肺がんを合併しやすいことが知られています。",
+    "publicPath": "q/ichimon/s/m07-004/index.html"
+  },
+  {
+    "id": "m07-005",
+    "field": "m07",
+    "statement": "肺血栓塞栓症は、長時間同じ姿勢でいることや手術後の安静が誘因となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。脚の深部静脈にできた血栓が肺の動脈に詰まって起こり、重い場合は突然死の原因になります。",
+    "publicPath": "q/ichimon/s/m07-005/index.html"
+  },
+  {
+    "id": "m07-006",
+    "field": "m07",
+    "statement": "自然気胸は、一度治れば再発することはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。自然気胸は再発しやすく、くり返す場合は手術が検討されます。",
+    "publicPath": "q/ichimon/s/m07-006/index.html"
+  },
+  {
+    "id": "m07-007",
+    "field": "m07",
+    "statement": "非結核性抗酸菌症は、結核と違って人から人へはうつらないとされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。非結核性抗酸菌は土や水など環境中にいる菌で、ゆっくり進行することが多い病気です。",
+    "publicPath": "q/ichimon/s/m07-007/index.html"
+  },
+  {
+    "id": "m07-008",
+    "field": "m07",
+    "statement": "睡眠時無呼吸症候群の重症度は、いびきの音の大きさで判定する。",
+    "correctAnswer": false,
+    "exp": "誤りです。重症度は、睡眠1時間あたりの無呼吸・低呼吸の回数（AHI）で判定します。",
+    "publicPath": "q/ichimon/s/m07-008/index.html"
+  },
+  {
+    "id": "m08-001",
+    "field": "m08",
+    "statement": "慢性腎臓病は、末期腎不全だけでなく心血管病の危険も高める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。CKDの人は、透析に至る前に心筋梗塞や脳卒中で亡くなることも少なくありません。",
+    "publicPath": "q/ichimon/s/m08-001/index.html"
+  },
+  {
+    "id": "m08-002",
+    "field": "m08",
+    "statement": "尿蛋白の量は、腎臓病の進行の危険とは関係がない。",
+    "correctAnswer": false,
+    "exp": "誤りです。尿蛋白が多いほど腎機能が低下しやすく、心血管病の危険も高くなります。",
+    "publicPath": "q/ichimon/s/m08-002/index.html"
+  },
+  {
+    "id": "m08-003",
+    "field": "m08",
+    "statement": "尿路結石は再発しやすい病気である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。再発予防には水分を多くとることや、食事の見直しが勧められます。",
+    "publicPath": "q/ichimon/s/m08-003/index.html"
+  },
+  {
+    "id": "m08-004",
+    "field": "m08",
+    "statement": "膀胱がんの最大の危険因子は飲酒である。",
+    "correctAnswer": false,
+    "exp": "誤りです。膀胱がんの最大の危険因子は喫煙です。一部の化学物質を扱う職業も危険因子とされます。",
+    "publicPath": "q/ichimon/s/m08-004/index.html"
+  },
+  {
+    "id": "m08-005",
+    "field": "m08",
+    "statement": "腎細胞がんは、早期に見つかって手術で切除できれば予後が良いことが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。画像検査で偶然見つかる小さな腎細胞がんは、早期のことが多いです。",
+    "publicPath": "q/ichimon/s/m08-005/index.html"
+  },
+  {
+    "id": "m08-006",
+    "field": "m08",
+    "statement": "血液透析を受けている人の生命予後は、一般の人と変わらない。",
+    "correctAnswer": false,
+    "exp": "誤りです。透析を受けている人は、心血管病や感染症などで亡くなる危険が一般の人より高くなります。",
+    "publicPath": "q/ichimon/s/m08-006/index.html"
+  },
+  {
+    "id": "m08-007",
+    "field": "m08",
+    "statement": "IgA腎症は、健康診断の尿検査（血尿・蛋白尿）をきっかけに見つかることが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。IgA腎症は日本で最も多い慢性糸球体腎炎で、尿蛋白の量が予後を左右します。",
+    "publicPath": "q/ichimon/s/m08-007/index.html"
+  },
+  {
+    "id": "m08-008",
+    "field": "m08",
+    "statement": "急性腎盂腎炎では、発熱を伴うことはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。急性腎盂腎炎は高熱と腰の痛みが典型的な症状です。発熱を伴わない膀胱炎とは区別されます。",
+    "publicPath": "q/ichimon/s/m08-008/index.html"
+  },
+  {
+    "id": "m09-001",
+    "field": "m09",
+    "statement": "バセドウ病は、若い〜中年の女性に多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。バセドウ病の治療には、抗甲状腺薬・放射性ヨウ素治療・手術があります。",
+    "publicPath": "q/ichimon/s/m09-001/index.html"
+  },
+  {
+    "id": "m09-002",
+    "field": "m09",
+    "statement": "甲状腺機能亢進症では、脈が遅くなり、寒がりになる。",
+    "correctAnswer": false,
+    "exp": "誤りです。甲状腺機能亢進症では脈が速くなり、暑がりになります。脈が遅くなり寒がりになるのは機能低下症です。",
+    "publicPath": "q/ichimon/s/m09-002/index.html"
+  },
+  {
+    "id": "m09-003",
+    "field": "m09",
+    "statement": "甲状腺機能亢進症では、心房細動を合併することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。特に高齢者では、心房細動や心不全が甲状腺機能亢進症の手がかりになることがあります。",
+    "publicPath": "q/ichimon/s/m09-003/index.html"
+  },
+  {
+    "id": "m09-004",
+    "field": "m09",
+    "statement": "甲状腺の乳頭がんは、甲状腺がんの中で最も予後が悪い。",
+    "correctAnswer": false,
+    "exp": "誤りです。乳頭がんは甲状腺がんの中で最も多く、予後は良好です。最も予後が悪いのは未分化がんです。",
+    "publicPath": "q/ichimon/s/m09-004/index.html"
+  },
+  {
+    "id": "m09-005",
+    "field": "m09",
+    "statement": "クッシング症候群では、高血圧・糖尿病・骨粗しょう症を合併しやすい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。コルチゾールの過剰によって、代謝や骨に多くの影響が出ます。",
+    "publicPath": "q/ichimon/s/m09-005/index.html"
+  },
+  {
+    "id": "m09-006",
+    "field": "m09",
+    "statement": "褐色細胞腫は、副腎の腫瘍がインスリンを過剰に分泌する病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。褐色細胞腫はカテコラミン（アドレナリンなど）を過剰に分泌し、発作的な高血圧などを起こします。インスリンを過剰に分泌するのは膵臓のインスリノーマです。",
+    "publicPath": "q/ichimon/s/m09-006/index.html"
+  },
+  {
+    "id": "m09-007",
+    "field": "m09",
+    "statement": "下垂体の腫瘍が大きくなると、視神経を圧迫して視野が狭くなることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。両目の外側の視野が欠けるのが典型的です。",
+    "publicPath": "q/ichimon/s/m09-007/index.html"
+  },
+  {
+    "id": "m09-008",
+    "field": "m09",
+    "statement": "橋本病（慢性甲状腺炎）の人は、全員が甲状腺ホルモンの薬を飲む必要がある。",
+    "correctAnswer": false,
+    "exp": "誤りです。橋本病でも甲状腺機能が正常であれば、治療をせずに経過をみることが多いです。",
+    "publicPath": "q/ichimon/s/m09-008/index.html"
+  },
+  {
+    "id": "m10-001",
+    "field": "m10",
+    "statement": "痛風発作は、足の親指の付け根に起こることが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。激しい痛みと腫れが急に起こり、数日〜2週間ほどでおさまります。",
+    "publicPath": "q/ichimon/s/m10-001/index.html"
+  },
+  {
+    "id": "m10-002",
+    "field": "m10",
+    "statement": "変形性膝関節症は、若い男性に最も多い。",
+    "correctAnswer": false,
+    "exp": "誤りです。変形性膝関節症は中高年の女性や肥満の人に多い病気です。",
+    "publicPath": "q/ichimon/s/m10-002/index.html"
+  },
+  {
+    "id": "m10-003",
+    "field": "m10",
+    "statement": "骨粗しょう症は、閉経後の女性に多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。女性ホルモンの減少で骨の量が急に減るためです。",
+    "publicPath": "q/ichimon/s/m10-003/index.html"
+  },
+  {
+    "id": "m10-004",
+    "field": "m10",
+    "statement": "背骨の圧迫骨折は、必ず強い痛みを伴うので見逃されることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。骨粗しょう症による背骨の骨折は、痛みがなく、背が縮んだことなどで気づくこともあります。",
+    "publicPath": "q/ichimon/s/m10-004/index.html"
+  },
+  {
+    "id": "m10-005",
+    "field": "m10",
+    "statement": "高齢者の転倒による骨折は、要介護状態になるきっかけになることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。特に大腿骨近位部の骨折は、歩行能力や生命予後に大きく影響します。",
+    "publicPath": "q/ichimon/s/m10-005/index.html"
+  },
+  {
+    "id": "m10-006",
+    "field": "m10",
+    "statement": "腰椎椎間板ヘルニアは、高齢者だけに起こる病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。腰椎椎間板ヘルニアは20〜40歳代に多い病気です。",
+    "publicPath": "q/ichimon/s/m10-006/index.html"
+  },
+  {
+    "id": "m10-007",
+    "field": "m10",
+    "statement": "強直性脊椎炎では、背骨が固まって動きにくくなることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。炎症を抑える薬（生物学的製剤など）で進行を抑える治療が行われます。",
+    "publicPath": "q/ichimon/s/m10-007/index.html"
+  },
+  {
+    "id": "m10-008",
+    "field": "m10",
+    "statement": "骨肉腫は、高齢者に最も多い骨の腫瘍である。",
+    "correctAnswer": false,
+    "exp": "誤りです。骨肉腫は10歳代に多い悪性の骨腫瘍です。高齢者に多い骨の悪性腫瘍としては、多発性骨髄腫やがんの骨転移があります。",
+    "publicPath": "q/ichimon/s/m10-008/index.html"
+  },
+  {
+    "id": "m11-001",
+    "field": "m11",
+    "statement": "高齢者の大動脈弁狭窄症の主な原因は、加齢による弁の硬化（石灰化）である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。高齢化に伴い、大動脈弁狭窄症の患者は増えています。",
+    "publicPath": "q/ichimon/s/m11-001/index.html"
+  },
+  {
+    "id": "m11-002",
+    "field": "m11",
+    "statement": "大動脈弁狭窄症は、症状が出てからも長い期間、予後は良好である。",
+    "correctAnswer": false,
+    "exp": "誤りです。重症の大動脈弁狭窄症は、症状が出ると予後が急に悪くなるため、弁の治療が検討されます。",
+    "publicPath": "q/ichimon/s/m11-002/index.html"
+  },
+  {
+    "id": "m11-003",
+    "field": "m11",
+    "statement": "僧帽弁狭窄症では、心房細動や脳塞栓症を合併しやすい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。左心房が拡大して心房細動が起こりやすくなり、血栓が脳に飛ぶ危険があります。",
+    "publicPath": "q/ichimon/s/m11-003/index.html"
+  },
+  {
+    "id": "m11-004",
+    "field": "m11",
+    "statement": "機械弁は、生体弁よりも耐久性が低い。",
+    "correctAnswer": false,
+    "exp": "誤りです。機械弁は耐久性が高い一方、抗凝固薬を生涯飲む必要があります。",
+    "publicPath": "q/ichimon/s/m11-004/index.html"
+  },
+  {
+    "id": "m11-005",
+    "field": "m11",
+    "statement": "生まれつき大動脈弁が2枚しかない二尖弁は、大動脈弁狭窄症や閉鎖不全症の原因になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。二尖弁の人は、大動脈の拡大を伴うこともあります。",
+    "publicPath": "q/ichimon/s/m11-005/index.html"
+  },
+  {
+    "id": "m11-006",
+    "field": "m11",
+    "statement": "心雑音があれば、必ず重い弁膜症がある。",
+    "correctAnswer": false,
+    "exp": "誤りです。心雑音には、病気によらない機能性の雑音もあります。心エコーで弁の状態を確認して判断します。",
+    "publicPath": "q/ichimon/s/m11-006/index.html"
+  },
+  {
+    "id": "m11-007",
+    "field": "m11",
+    "statement": "人工弁を入れた人は、感染性心内膜炎を起こす危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。歯科治療の前に抗菌薬を飲むなどの予防が勧められることがあります。",
+    "publicPath": "q/ichimon/s/m11-007/index.html"
+  },
+  {
+    "id": "m11-008",
+    "field": "m11",
+    "statement": "TAVIは、胸を大きく開いて行う手術である。",
+    "correctAnswer": false,
+    "exp": "誤りです。TAVIはカテーテルで人工弁を留置する治療で、胸を大きく開かずに行えるため、高齢者などで多く行われています。",
+    "publicPath": "q/ichimon/s/m11-008/index.html"
+  },
+  {
+    "id": "m12-001",
+    "field": "m12",
+    "statement": "多発性骨髄腫は、高齢者に多い血液のがんである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。形質細胞ががん化する病気で、骨の痛みや骨折、腎障害などで見つかることがあります。",
+    "publicPath": "q/ichimon/s/m12-001/index.html"
+  },
+  {
+    "id": "m12-002",
+    "field": "m12",
+    "statement": "血友病は、主に女性に起こる病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。血友病の遺伝子はX染色体にあるため、患者のほとんどは男性です。",
+    "publicPath": "q/ichimon/s/m12-002/index.html"
+  },
+  {
+    "id": "m12-003",
+    "field": "m12",
+    "statement": "MGUS（意義不明の単クローン性ガンマグロブリン血症）は、症状がなくても定期的な経過観察が勧められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一部が多発性骨髄腫などに進むため、M蛋白の量の推移を確認します。",
+    "publicPath": "q/ichimon/s/m12-003/index.html"
+  },
+  {
+    "id": "m12-004",
+    "field": "m12",
+    "statement": "再生不良性貧血では、白血球だけが減り、赤血球と血小板は正常である。",
+    "correctAnswer": false,
+    "exp": "誤りです。再生不良性貧血では、赤血球・白血球・血小板のすべてが減ります。",
+    "publicPath": "q/ichimon/s/m12-004/index.html"
+  },
+  {
+    "id": "m12-005",
+    "field": "m12",
+    "statement": "真性多血症では、血栓症（脳梗塞・心筋梗塞など）の危険が高まる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。血液を抜く治療（瀉血）やアスピリンで血栓症を予防します。",
+    "publicPath": "q/ichimon/s/m12-005/index.html"
+  },
+  {
+    "id": "m12-006",
+    "field": "m12",
+    "statement": "免疫性血小板減少症（ITP）は、血小板が増えすぎて血栓ができる病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。ITPは自己抗体によって血小板が壊され、血小板が減って出血しやすくなる病気です。",
+    "publicPath": "q/ichimon/s/m12-006/index.html"
+  },
+  {
+    "id": "m12-007",
+    "field": "m12",
+    "statement": "若い女性の鉄欠乏性貧血は、月経による出血が原因のことが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。月経のない男性や閉経後の女性では、消化管からの出血などの原因を調べることが重要です。",
+    "publicPath": "q/ichimon/s/m12-007/index.html"
+  },
+  {
+    "id": "m12-008",
+    "field": "m12",
+    "statement": "骨髄異形成症候群が、急性白血病に移行することはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。骨髄異形成症候群の一部は急性骨髄性白血病に移行します。",
+    "publicPath": "q/ichimon/s/m12-008/index.html"
+  },
+  {
+    "id": "m13-001",
+    "field": "m13",
+    "statement": "糖尿病の人の心筋梗塞は、胸の痛みがはっきりしないことがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。神経障害のため痛みを感じにくく、発見が遅れることがあります。",
+    "publicPath": "q/ichimon/s/m13-001/index.html"
+  },
+  {
+    "id": "m13-002",
+    "field": "m13",
+    "statement": "狭心症の発作は、ニトログリセリンで改善しないのが特徴である。",
+    "correctAnswer": false,
+    "exp": "誤りです。狭心症の発作はニトログリセリンで速やかに改善することが多く、改善しない場合は心筋梗塞を疑います。",
+    "publicPath": "q/ichimon/s/m13-002/index.html"
+  },
+  {
+    "id": "m13-003",
+    "field": "m13",
+    "statement": "不安定狭心症は、心筋梗塞に移行する危険が高い状態である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。不安定狭心症と急性心筋梗塞をあわせて急性冠症候群といいます。",
+    "publicPath": "q/ichimon/s/m13-003/index.html"
+  },
+  {
+    "id": "m13-004",
+    "field": "m13",
+    "statement": "ステント治療を受けた人は、抗血小板薬をすぐにやめても問題はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。治療後早い時期に抗血小板薬を自己判断でやめると、ステントの中に血栓ができる危険があります。",
+    "publicPath": "q/ichimon/s/m13-004/index.html"
+  },
+  {
+    "id": "m13-005",
+    "field": "m13",
+    "statement": "家族性高コレステロール血症の人は、若い年齢で冠動脈疾患を起こす危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。早い時期からのLDLを下げる治療で危険を減らせます。",
+    "publicPath": "q/ichimon/s/m13-005/index.html"
+  },
+  {
+    "id": "m13-006",
+    "field": "m13",
+    "statement": "冠動脈カルシウムスコアが高いほど、心血管病の危険は低い。",
+    "correctAnswer": false,
+    "exp": "誤りです。冠動脈の石灰化が多いほど動脈硬化が進んでおり、心血管病の危険は高くなります。",
+    "publicPath": "q/ichimon/s/m13-006/index.html"
+  },
+  {
+    "id": "m13-007",
+    "field": "m13",
+    "statement": "心筋梗塞の後に左室駆出率が低下している人は、心不全や突然死の危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。左室駆出率は心筋梗塞後の予後を左右する重要な指標です。",
+    "publicPath": "q/ichimon/s/m13-007/index.html"
+  },
+  {
+    "id": "m13-008",
+    "field": "m13",
+    "statement": "冠攣縮性狭心症の発作は、運動中に最も起こりやすい。",
+    "correctAnswer": false,
+    "exp": "誤りです。冠攣縮性狭心症の発作は、夜間から早朝の安静時に起こりやすいのが特徴です。",
+    "publicPath": "q/ichimon/s/m13-008/index.html"
+  },
+  {
+    "id": "m14-001",
+    "field": "m14",
+    "statement": "閉塞性動脈硬化症の人は、冠動脈疾患や脳血管疾患を合併していることが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。そのため、心臓や脳の血管の状態もあわせて評価します。",
+    "publicPath": "q/ichimon/s/m14-001/index.html"
+  },
+  {
+    "id": "m14-002",
+    "field": "m14",
+    "statement": "腹部大動脈瘤は、破裂する前に必ず強い腹痛が出るので見つけやすい。",
+    "correctAnswer": false,
+    "exp": "誤りです。腹部大動脈瘤の多くは症状がなく、健康診断や他の病気の検査で偶然見つかります。",
+    "publicPath": "q/ichimon/s/m14-002/index.html"
+  },
+  {
+    "id": "m14-003",
+    "field": "m14",
+    "statement": "大動脈瘤は、大きいほど破裂の危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。大きさと大きくなる速さが、治療を行うかどうかの判断材料になります。",
+    "publicPath": "q/ichimon/s/m14-003/index.html"
+  },
+  {
+    "id": "m14-004",
+    "field": "m14",
+    "statement": "深部静脈血栓症は、脚の表面の静脈がこぶ状にふくらむ病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。脚の表面の静脈がこぶ状にふくらむのは下肢静脈瘤です。深部静脈血栓症は脚の深い静脈に血栓ができる病気で、肺血栓塞栓症の原因になります。",
+    "publicPath": "q/ichimon/s/m14-004/index.html"
+  },
+  {
+    "id": "m14-005",
+    "field": "m14",
+    "statement": "高安動脈炎は、若い女性に多い、大動脈とその枝の血管の炎症である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。血管が狭くなったり拡大したりし、大動脈弁閉鎖不全症などを起こすことがあります。",
+    "publicPath": "q/ichimon/s/m14-005/index.html"
+  },
+  {
+    "id": "m14-006",
+    "field": "m14",
+    "statement": "喫煙は、閉塞性動脈硬化症の危険因子ではない。",
+    "correctAnswer": false,
+    "exp": "誤りです。喫煙は閉塞性動脈硬化症の最も重要な危険因子の一つです。",
+    "publicPath": "q/ichimon/s/m14-006/index.html"
+  },
+  {
+    "id": "m14-007",
+    "field": "m14",
+    "statement": "頸動脈の狭窄が強い場合には、内膜を取り除く手術やステント治療が行われることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。脳梗塞の予防を目的に行われます。",
+    "publicPath": "q/ichimon/s/m14-007/index.html"
+  },
+  {
+    "id": "m14-008",
+    "field": "m14",
+    "statement": "大動脈解離は、すべて内科的治療だけで治療する。",
+    "correctAnswer": false,
+    "exp": "誤りです。上行大動脈に解離が及ぶStanford A型は、多くが緊急手術の対象です。",
+    "publicPath": "q/ichimon/s/m14-008/index.html"
+  },
+  {
+    "id": "m15-001",
+    "field": "m15",
+    "statement": "スタチンは、LDLコレステロールを下げる薬である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。心筋梗塞や脳梗塞の予防のために使われます。",
+    "publicPath": "q/ichimon/s/m15-001/index.html"
+  },
+  {
+    "id": "m15-002",
+    "field": "m15",
+    "statement": "β遮断薬は、血糖を下げるための薬である。",
+    "correctAnswer": false,
+    "exp": "誤りです。β遮断薬は、高血圧・狭心症・心不全・不整脈などの治療に使われます。",
+    "publicPath": "q/ichimon/s/m15-002/index.html"
+  },
+  {
+    "id": "m15-003",
+    "field": "m15",
+    "statement": "抗てんかん薬を服用している人では、最後の発作の時期と発作の頻度を確認する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。抗てんかん薬は、てんかんのほか双極性障害などに使われるものもあります。",
+    "publicPath": "q/ichimon/s/m15-003/index.html"
+  },
+  {
+    "id": "m15-004",
+    "field": "m15",
+    "statement": "直接経口抗凝固薬（DOAC）は、ワルファリンと違って出血の危険がまったくない。",
+    "correctAnswer": false,
+    "exp": "誤りです。DOACも抗凝固薬であり、出血の危険があります。服用の理由（心房細動・静脈血栓症など）を確認します。",
+    "publicPath": "q/ichimon/s/m15-004/index.html"
+  },
+  {
+    "id": "m15-005",
+    "field": "m15",
+    "statement": "SGLT2阻害薬は、糖尿病のほか心不全や慢性腎臓病の治療にも使われる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。服薬歴にSGLT2阻害薬があっても、糖尿病とは限らないことに注意します。",
+    "publicPath": "q/ichimon/s/m15-005/index.html"
+  },
+  {
+    "id": "m15-006",
+    "field": "m15",
+    "statement": "吸入ステロイド薬は、主に高血圧の治療に使われる。",
+    "correctAnswer": false,
+    "exp": "誤りです。吸入ステロイド薬は、気管支喘息の長期管理の基本となる薬です。",
+    "publicPath": "q/ichimon/s/m15-006/index.html"
+  },
+  {
+    "id": "m15-007",
+    "field": "m15",
+    "statement": "副腎皮質ステロイド薬を長期間多く服用すると、骨粗しょう症や糖尿病の原因になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。長期服用の場合は、服用の理由とともに副作用の有無を確認します。",
+    "publicPath": "q/ichimon/s/m15-007/index.html"
+  },
+  {
+    "id": "m15-008",
+    "field": "m15",
+    "statement": "抗うつ薬の服用歴があっても、服用の理由や期間を確認する必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。抗うつ薬はうつ病のほか不安障害や痛みの治療にも使われるため、服用の理由・期間・症状の経過を確認します。",
+    "publicPath": "q/ichimon/s/m15-008/index.html"
+  },
+  {
+    "id": "j01-001",
+    "field": "j01",
+    "statement": "IgGは、胎盤を通って母親から胎児に移行する抗体である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。そのため、生まれたばかりの赤ちゃんは母親からもらった抗体で感染から守られます。",
+    "publicPath": "q/ichimon/s/j01-001/index.html"
+  },
+  {
+    "id": "j01-002",
+    "field": "j01",
+    "statement": "アナフィラキシーは、命にかかわることのない軽いアレルギー反応である。",
+    "correctAnswer": false,
+    "exp": "誤りです。アナフィラキシーは血圧低下や呼吸困難を起こし、命にかかわることがあります。",
+    "publicPath": "q/ichimon/s/j01-002/index.html"
+  },
+  {
+    "id": "j01-003",
+    "field": "j01",
+    "statement": "免疫抑制薬を服用している人は、感染症にかかりやすく、重症化しやすい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。臓器移植後や自己免疫の病気の治療中の人では、感染症の既往も確認します。",
+    "publicPath": "q/ichimon/s/j01-003/index.html"
+  },
+  {
+    "id": "j01-004",
+    "field": "j01",
+    "statement": "ワクチンは、すでに発病した感染症を治療するための薬である。",
+    "correctAnswer": false,
+    "exp": "誤りです。ワクチンは感染や発病を予防するためのものです。",
+    "publicPath": "q/ichimon/s/j01-004/index.html"
+  },
+  {
+    "id": "j01-005",
+    "field": "j01",
+    "statement": "自己免疫の病気には、女性に多いものが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。全身性エリテマトーデス・関節リウマチ・橋本病・バセドウ病などは女性に多い病気です。",
+    "publicPath": "q/ichimon/s/j01-005/index.html"
+  },
+  {
+    "id": "j01-006",
+    "field": "j01",
+    "statement": "抗核抗体が陽性であれば、必ず膠原病である。",
+    "correctAnswer": false,
+    "exp": "誤りです。抗核抗体は、低い値であれば健康な人にもみられます。症状や他の検査とあわせて判断します。",
+    "publicPath": "q/ichimon/s/j01-006/index.html"
+  },
+  {
+    "id": "j01-007",
+    "field": "j01",
+    "statement": "HIV感染症でCD4陽性リンパ球が大きく減ると、日和見感染症を起こしやすくなる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。抗HIV薬でウイルスを抑えると、CD4の数は回復していきます。",
+    "publicPath": "q/ichimon/s/j01-007/index.html"
+  },
+  {
+    "id": "j01-008",
+    "field": "j01",
+    "statement": "花粉症は、IV型（遅延型）アレルギーの代表である。",
+    "correctAnswer": false,
+    "exp": "誤りです。花粉症はIgEによるI型（即時型）アレルギーの代表です。",
+    "publicPath": "q/ichimon/s/j01-008/index.html"
+  },
+  {
+    "id": "j02-001",
+    "field": "j02",
+    "statement": "潰瘍性大腸炎とクローン病は、いずれも若い人に発症することが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。10〜30歳代の発症が多く、長い経過をたどる病気です。",
+    "publicPath": "q/ichimon/s/j02-001/index.html"
+  },
+  {
+    "id": "j02-002",
+    "field": "j02",
+    "statement": "潰瘍性大腸炎の炎症は、盲腸から始まり、肛門側へとびとびに広がる。",
+    "correctAnswer": false,
+    "exp": "誤りです。潰瘍性大腸炎の炎症は直腸から始まり、口側へ連続して広がります。正常な部分をはさんでとびとびに病変ができるのは、クローン病の特徴です。",
+    "publicPath": "q/ichimon/s/j02-002/index.html"
+  },
+  {
+    "id": "j02-003",
+    "field": "j02",
+    "statement": "潰瘍性大腸炎は、寛解と再燃をくり返すことが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。寛解を保つため、症状がないときも薬を続けることが大切です。",
+    "publicPath": "q/ichimon/s/j02-003/index.html"
+  },
+  {
+    "id": "j02-004",
+    "field": "j02",
+    "statement": "潰瘍性大腸炎の人に、大腸がんが起こることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。病気の期間が長く、炎症の範囲が広いほど大腸がんの危険が高くなります。",
+    "publicPath": "q/ichimon/s/j02-004/index.html"
+  },
+  {
+    "id": "j02-005",
+    "field": "j02",
+    "statement": "クローン病では、喫煙が病状を悪化させる要因とされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。クローン病の人には禁煙が強く勧められます。",
+    "publicPath": "q/ichimon/s/j02-005/index.html"
+  },
+  {
+    "id": "j02-006",
+    "field": "j02",
+    "statement": "クローン病は、手術で病変を切除すれば再発することはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。クローン病は手術後も再発することが多い病気です。",
+    "publicPath": "q/ichimon/s/j02-006/index.html"
+  },
+  {
+    "id": "j02-007",
+    "field": "j02",
+    "statement": "潰瘍性大腸炎とクローン病は、国の指定難病に含まれている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。医療費の助成の対象となっています。",
+    "publicPath": "q/ichimon/s/j02-007/index.html"
+  },
+  {
+    "id": "j02-008",
+    "field": "j02",
+    "statement": "生物学的製剤による治療中は、結核などの感染症に注意する必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。生物学的製剤は免疫を抑えるため、結核などの感染症に注意が必要です。",
+    "publicPath": "q/ichimon/s/j02-008/index.html"
+  },
+  {
+    "id": "j03-001",
+    "field": "j03",
+    "statement": "関節リウマチは、女性に多い病気である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。30〜50歳代の女性に多く発症します。",
+    "publicPath": "q/ichimon/s/j03-001/index.html"
+  },
+  {
+    "id": "j03-002",
+    "field": "j03",
+    "statement": "関節リウマチの関節のこわばりは、夕方に最も強くなるのが特徴である。",
+    "correctAnswer": false,
+    "exp": "誤りです。関節リウマチでは、朝に関節がこわばるのが特徴です。",
+    "publicPath": "q/ichimon/s/j03-002/index.html"
+  },
+  {
+    "id": "j03-003",
+    "field": "j03",
+    "statement": "リウマトイド因子は、関節リウマチ以外の病気や健康な人でも陽性になることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。関節リウマチに特異性が高いのは抗CCP抗体です。",
+    "publicPath": "q/ichimon/s/j03-003/index.html"
+  },
+  {
+    "id": "j03-004",
+    "field": "j03",
+    "statement": "全身性エリテマトーデスは、主に高齢の男性に発症する。",
+    "correctAnswer": false,
+    "exp": "誤りです。全身性エリテマトーデスは20〜40歳代の女性に多い病気です。",
+    "publicPath": "q/ichimon/s/j03-004/index.html"
+  },
+  {
+    "id": "j03-005",
+    "field": "j03",
+    "statement": "全身性強皮症では、寒さなどで手指が白や紫色に変わるレイノー現象がよくみられる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。レイノー現象は、全身性強皮症の初期症状として多くみられます。",
+    "publicPath": "q/ichimon/s/j03-005/index.html"
+  },
+  {
+    "id": "j03-006",
+    "field": "j03",
+    "statement": "シェーグレン症候群では、目や口がうるおいすぎることが特徴である。",
+    "correctAnswer": false,
+    "exp": "誤りです。シェーグレン症候群では、涙や唾液が減って目や口が乾燥します。",
+    "publicPath": "q/ichimon/s/j03-006/index.html"
+  },
+  {
+    "id": "j03-007",
+    "field": "j03",
+    "statement": "治療の進歩により、関節リウマチで関節の破壊を防げる人が増えている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。早期からメトトレキサートや生物学的製剤などで治療することで、関節の破壊を抑えられるようになりました。",
+    "publicPath": "q/ichimon/s/j03-007/index.html"
+  },
+  {
+    "id": "j03-008",
+    "field": "j03",
+    "statement": "メトトレキサートは、関節リウマチの治療にはほとんど使われない。",
+    "correctAnswer": false,
+    "exp": "誤りです。メトトレキサートは関節リウマチの治療の中心となる薬です。",
+    "publicPath": "q/ichimon/s/j03-008/index.html"
+  },
+  {
+    "id": "j04-001",
+    "field": "j04",
+    "statement": "結核の治療を途中でやめると、薬が効かない耐性菌ができることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。そのため、決められた期間、服薬を続けることが重要です。",
+    "publicPath": "q/ichimon/s/j04-001/index.html"
+  },
+  {
+    "id": "j04-002",
+    "field": "j04",
+    "statement": "潜在性結核感染症の人は、周りの人に結核をうつす。",
+    "correctAnswer": false,
+    "exp": "誤りです。潜在性結核感染症は発病していない状態で、人にうつすことはありません。",
+    "publicPath": "q/ichimon/s/j04-002/index.html"
+  },
+  {
+    "id": "j04-003",
+    "field": "j04",
+    "statement": "HIVは、性的接触・血液・母子感染でうつる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。日常生活での接触ではうつりません。",
+    "publicPath": "q/ichimon/s/j04-003/index.html"
+  },
+  {
+    "id": "j04-004",
+    "field": "j04",
+    "statement": "HIVは、蚊に刺されることでうつる。",
+    "correctAnswer": false,
+    "exp": "誤りです。HIVは蚊などの虫を介してうつることはありません。",
+    "publicPath": "q/ichimon/s/j04-004/index.html"
+  },
+  {
+    "id": "j04-005",
+    "field": "j04",
+    "statement": "治療で血液中のHIVの量が検出できないほど抑えられている人からは、性的接触でHIVがうつることはないとされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。このことは「U=U（検出限界未満なら感染しない）」と呼ばれ、治療の継続の重要性を示しています。",
+    "publicPath": "q/ichimon/s/j04-005/index.html"
+  },
+  {
+    "id": "j04-006",
+    "field": "j04",
+    "statement": "C型肝炎は、治療でウイルスを排除した後に、再び感染することはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。C型肝炎ウイルスに対する免疫はできにくく、ウイルスの排除後も再び感染することがあります。",
+    "publicPath": "q/ichimon/s/j04-006/index.html"
+  },
+  {
+    "id": "j04-007",
+    "field": "j04",
+    "statement": "敗血症は、高齢者や免疫が低下した人で起こりやすく、死亡率の高い状態である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。肺炎や尿路感染症などがきっかけになります。",
+    "publicPath": "q/ichimon/s/j04-007/index.html"
+  },
+  {
+    "id": "j04-008",
+    "field": "j04",
+    "statement": "梅毒は、一度治療すれば二度とかかることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。梅毒は治療後も再び感染することがあります。",
+    "publicPath": "q/ichimon/s/j04-008/index.html"
+  },
+  {
+    "id": "j05-001",
+    "field": "j05",
+    "statement": "高齢者では、病気の典型的な症状が出にくいことがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。肺炎で熱が出なかったり、心筋梗塞で胸痛がなかったりすることがあります。",
+    "publicPath": "q/ichimon/s/j05-001/index.html"
+  },
+  {
+    "id": "j05-002",
+    "field": "j05",
+    "statement": "高齢者の転倒は、生命予後とは関係がない。",
+    "correctAnswer": false,
+    "exp": "誤りです。転倒による骨折や頭部外傷は、要介護や死亡のきっかけになることがあります。",
+    "publicPath": "q/ichimon/s/j05-002/index.html"
+  },
+  {
+    "id": "j05-003",
+    "field": "j05",
+    "statement": "握力の低下は、高齢者の生命予後の悪化と関係がある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。握力はサルコペニアやフレイルの評価に用いられます。",
+    "publicPath": "q/ichimon/s/j05-003/index.html"
+  },
+  {
+    "id": "j05-004",
+    "field": "j05",
+    "statement": "フレイルは、一度なると健康な状態に戻ることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。フレイルは運動や栄養の改善で健康な状態に戻ることもあるとされます。",
+    "publicPath": "q/ichimon/s/j05-004/index.html"
+  },
+  {
+    "id": "j05-005",
+    "field": "j05",
+    "statement": "高齢者の多剤服用は、副作用や転倒の原因となることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。服薬の数と内容から、持病と生活への影響を確認します。",
+    "publicPath": "q/ichimon/s/j05-005/index.html"
+  },
+  {
+    "id": "j05-006",
+    "field": "j05",
+    "statement": "認知症の人の生命予後は、日常生活の自立度にかかわらず同じである。",
+    "correctAnswer": false,
+    "exp": "誤りです。認知症が進んで日常生活の自立度が低下するほど、生命予後は悪くなります。",
+    "publicPath": "q/ichimon/s/j05-006/index.html"
+  },
+  {
+    "id": "j05-007",
+    "field": "j05",
+    "statement": "高齢者の誤嚥性肺炎は、くり返すことが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。飲み込む力の低下が続く限り、再び起こりやすいためです。",
+    "publicPath": "q/ichimon/s/j05-007/index.html"
+  },
+  {
+    "id": "j05-008",
+    "field": "j05",
+    "statement": "高齢者の危険度は、年齢だけで決まる。",
+    "correctAnswer": false,
+    "exp": "誤りです。身体機能・認知機能・生活の自立度・持病の管理状況などで、同じ年齢でも危険度は大きく異なります。",
+    "publicPath": "q/ichimon/s/j05-008/index.html"
+  },
+  {
+    "id": "j06-001",
+    "field": "j06",
+    "statement": "ホルター心電図は、日常生活の中で起こる不整脈をとらえるのに役立つ。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。記録中の行動や症状をメモしておき、心電図の変化と照らし合わせます。",
+    "publicPath": "q/ichimon/s/j06-001/index.html"
+  },
+  {
+    "id": "j06-002",
+    "field": "j06",
+    "statement": "安静時の心電図が正常であれば、冠動脈疾患は完全に否定できる。",
+    "correctAnswer": false,
+    "exp": "誤りです。安定した狭心症では、発作のないときの心電図は正常であることが多いです。",
+    "publicPath": "q/ichimon/s/j06-002/index.html"
+  },
+  {
+    "id": "j06-003",
+    "field": "j06",
+    "statement": "冠動脈CTは、カテーテルを入れずに冠動脈の狭窄の有無を調べられる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。造影剤を静脈から注射して撮影します。",
+    "publicPath": "q/ichimon/s/j06-003/index.html"
+  },
+  {
+    "id": "j06-004",
+    "field": "j06",
+    "statement": "心筋シンチグラフィは、心臓の弁の形を詳しく見るための検査である。",
+    "correctAnswer": false,
+    "exp": "誤りです。心筋シンチグラフィは、心筋の血流や虚血の範囲を評価する検査です。弁の形は心エコーで評価します。",
+    "publicPath": "q/ichimon/s/j06-004/index.html"
+  },
+  {
+    "id": "j06-005",
+    "field": "j06",
+    "statement": "運動負荷心電図は、偽陽性や偽陰性があるため、ほかの検査とあわせて判断する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。中年の女性などでは、冠動脈に狭窄がないのに陽性になることがあります。",
+    "publicPath": "q/ichimon/s/j06-005/index.html"
+  },
+  {
+    "id": "j06-006",
+    "field": "j06",
+    "statement": "心エコー検査は放射線を使うため、妊娠中には行えない。",
+    "correctAnswer": false,
+    "exp": "誤りです。心エコーは超音波を使う検査で、放射線は使いません。",
+    "publicPath": "q/ichimon/s/j06-006/index.html"
+  },
+  {
+    "id": "j06-007",
+    "field": "j06",
+    "statement": "FFRは、冠動脈の狭窄が心筋の虚血を起こしているかどうかの判断に用いられる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。虚血を起こしている狭窄を治療の対象にします。",
+    "publicPath": "q/ichimon/s/j06-007/index.html"
+  },
+  {
+    "id": "j06-008",
+    "field": "j06",
+    "statement": "冠動脈造影は、体への負担や合併症の危険がまったくない検査である。",
+    "correctAnswer": false,
+    "exp": "誤りです。冠動脈造影はカテーテルを使う検査で、まれに出血や血管の損傷などの合併症があります。",
+    "publicPath": "q/ichimon/s/j06-008/index.html"
+  },
+  {
+    "id": "j07-001",
+    "field": "j07",
+    "statement": "心電図のT波は、心室の興奮が元に戻る過程（再分極）を表す。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。P波は心房の興奮、QRS波は心室の興奮を表します。",
+    "publicPath": "q/ichimon/s/j07-001/index.html"
+  },
+  {
+    "id": "j07-002",
+    "field": "j07",
+    "statement": "心房細動は、脳梗塞の危険とは関係がない。",
+    "correctAnswer": false,
+    "exp": "誤りです。心房細動では心房内に血栓ができやすく、心原性脳塞栓症の主な原因になります。",
+    "publicPath": "q/ichimon/s/j07-002/index.html"
+  },
+  {
+    "id": "j07-003",
+    "field": "j07",
+    "statement": "QT時間は、薬の影響で延びることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一部の抗不整脈薬・抗菌薬・抗精神病薬などでQT時間が延び、危険な不整脈の原因になることがあります。",
+    "publicPath": "q/ichimon/s/j07-003/index.html"
+  },
+  {
+    "id": "j07-004",
+    "field": "j07",
+    "statement": "1度房室ブロックは、すぐにペースメーカーが必要な危険な不整脈である。",
+    "correctAnswer": false,
+    "exp": "誤りです。1度房室ブロックはPQ時間が延びるだけで、健康な人にもみられ、通常は治療を必要としません。",
+    "publicPath": "q/ichimon/s/j07-004/index.html"
+  },
+  {
+    "id": "j07-005",
+    "field": "j07",
+    "statement": "AED（自動体外式除細動器）は、心室細動に電気ショックを与えて正常なリズムに戻す機器である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一般の人も使えるよう、公共の場所に設置されています。",
+    "publicPath": "q/ichimon/s/j07-005/index.html"
+  },
+  {
+    "id": "j07-006",
+    "field": "j07",
+    "statement": "ブルガダ症候群は、高齢の女性に最も多い。",
+    "correctAnswer": false,
+    "exp": "誤りです。ブルガダ症候群は若い〜中年の男性に多い病気です。",
+    "publicPath": "q/ichimon/s/j07-006/index.html"
+  },
+  {
+    "id": "j07-007",
+    "field": "j07",
+    "statement": "洞性不整脈は、呼吸に伴って脈の間隔が変わるもので、若い人によくみられる正常な変化である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。病気ではないため、治療の必要はありません。",
+    "publicPath": "q/ichimon/s/j07-007/index.html"
+  },
+  {
+    "id": "j07-008",
+    "field": "j07",
+    "statement": "ペースメーカーを植え込んでいる人は、原因の病気にかかわらず突然死の危険が最も高い。",
+    "correctAnswer": false,
+    "exp": "誤りです。徐脈に対するペースメーカーで治療されていれば、徐脈による危険は小さくなります。原因となった病気や心機能を確認して評価します。",
+    "publicPath": "q/ichimon/s/j07-008/index.html"
+  },
+  {
+    "id": "j08-001",
+    "field": "j08",
+    "statement": "小児がんには、大人のがんに比べて抗がん剤や放射線治療が効きやすいものが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。そのため、小児がんの多くは治癒が期待できるようになっています。",
+    "publicPath": "q/ichimon/s/j08-001/index.html"
+  },
+  {
+    "id": "j08-002",
+    "field": "j08",
+    "statement": "小児がんで最も多いのは胃がんである。",
+    "correctAnswer": false,
+    "exp": "誤りです。小児がんで最も多いのは白血病です。胃がんなどの上皮性のがんは子どもにはまれです。",
+    "publicPath": "q/ichimon/s/j08-002/index.html"
+  },
+  {
+    "id": "j08-003",
+    "field": "j08",
+    "statement": "網膜芽細胞腫は、乳幼児の目に発生するがんである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。瞳が白く光ることなどで気づかれます。",
+    "publicPath": "q/ichimon/s/j08-003/index.html"
+  },
+  {
+    "id": "j08-004",
+    "field": "j08",
+    "statement": "小児がんの治療を終えた人には、長期の経過観察は必要ない。",
+    "correctAnswer": false,
+    "exp": "誤りです。晩期合併症が何年もたってから現れることがあるため、長期の経過観察が勧められます。",
+    "publicPath": "q/ichimon/s/j08-004/index.html"
+  },
+  {
+    "id": "j08-005",
+    "field": "j08",
+    "statement": "小児の急性リンパ性白血病は、現在では多くが治癒を期待できる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。治療の進歩で、約9割が長期生存できるようになりました。",
+    "publicPath": "q/ichimon/s/j08-005/index.html"
+  },
+  {
+    "id": "j08-006",
+    "field": "j08",
+    "statement": "神経芽腫は、高齢者に多い腫瘍である。",
+    "correctAnswer": false,
+    "exp": "誤りです。神経芽腫は乳幼児に多い腫瘍です。",
+    "publicPath": "q/ichimon/s/j08-006/index.html"
+  },
+  {
+    "id": "j08-007",
+    "field": "j08",
+    "statement": "小児がんの治療後には、成長や生殖機能への影響が出ることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。抗がん剤や放射線治療の内容によって、影響の出かたが異なります。",
+    "publicPath": "q/ichimon/s/j08-007/index.html"
+  },
+  {
+    "id": "j08-008",
+    "field": "j08",
+    "statement": "骨肉腫は、主に乳児期に発生する。",
+    "correctAnswer": false,
+    "exp": "誤りです。骨肉腫は10歳代の成長の盛んな時期に多い腫瘍です。",
+    "publicPath": "q/ichimon/s/j08-008/index.html"
+  },
+  {
+    "id": "j09-001",
+    "field": "j09",
+    "statement": "急性白血病は、治療しなければ短期間で命にかかわる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。診断後すぐに抗がん剤治療が始められます。",
+    "publicPath": "q/ichimon/s/j09-001/index.html"
+  },
+  {
+    "id": "j09-002",
+    "field": "j09",
+    "statement": "慢性骨髄性白血病は、現在でも治療法がなく短期間で死亡する病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。チロシンキナーゼ阻害薬の登場で、多くの人が長期の生存を期待できるようになりました。",
+    "publicPath": "q/ichimon/s/j09-002/index.html"
+  },
+  {
+    "id": "j09-003",
+    "field": "j09",
+    "statement": "悪性リンパ腫は、首やわきの下などのリンパ節が痛みなく腫れることで見つかることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。発熱・寝汗・体重減少を伴うこともあります。",
+    "publicPath": "q/ichimon/s/j09-003/index.html"
+  },
+  {
+    "id": "j09-004",
+    "field": "j09",
+    "statement": "日本の悪性リンパ腫のほとんどは、ホジキンリンパ腫である。",
+    "correctAnswer": false,
+    "exp": "誤りです。日本の悪性リンパ腫の大部分は非ホジキンリンパ腫です。",
+    "publicPath": "q/ichimon/s/j09-004/index.html"
+  },
+  {
+    "id": "j09-005",
+    "field": "j09",
+    "statement": "成人T細胞白血病・リンパ腫（ATL）は、HTLV-1というウイルスの感染が関係している。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。HTLV-1の感染者のごく一部が、長い年月を経てATLを発症します。",
+    "publicPath": "q/ichimon/s/j09-005/index.html"
+  },
+  {
+    "id": "j09-006",
+    "field": "j09",
+    "statement": "造血幹細胞移植を受けた人には、移植後の合併症はほとんど起こらない。",
+    "correctAnswer": false,
+    "exp": "誤りです。移植後はGVHDや感染症、晩期合併症などに注意が必要です。",
+    "publicPath": "q/ichimon/s/j09-006/index.html"
+  },
+  {
+    "id": "j09-007",
+    "field": "j09",
+    "statement": "急性前骨髄球性白血病は、発症時に出血を起こしやすい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一方で、治療による治癒率は白血病の中でも高い病気です。",
+    "publicPath": "q/ichimon/s/j09-007/index.html"
+  },
+  {
+    "id": "j09-008",
+    "field": "j09",
+    "statement": "慢性リンパ性白血病は、日本で最も多い白血病である。",
+    "correctAnswer": false,
+    "exp": "誤りです。慢性リンパ性白血病は欧米では多いものの、日本では少ない白血病です。",
+    "publicPath": "q/ichimon/s/j09-008/index.html"
+  },
+  {
+    "id": "j10-001",
+    "field": "j10",
+    "statement": "がんの病期（ステージ）は、主に腫瘍の大きさや広がり・リンパ節転移・遠隔転移で決まる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。病期は、がんの予後を左右する最も重要な情報の一つです。",
+    "publicPath": "q/ichimon/s/j10-001/index.html"
+  },
+  {
+    "id": "j10-002",
+    "field": "j10",
+    "statement": "腫瘍マーカーが正常であれば、がんは完全に否定できる。",
+    "correctAnswer": false,
+    "exp": "誤りです。早期のがんなどでは、腫瘍マーカーが上がらないことも多くあります。",
+    "publicPath": "q/ichimon/s/j10-002/index.html"
+  },
+  {
+    "id": "j10-003",
+    "field": "j10",
+    "statement": "早期に見つかった胃がんや大腸がんは、治療による治癒率が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。早期発見のため、検診の受診が勧められます。",
+    "publicPath": "q/ichimon/s/j10-003/index.html"
+  },
+  {
+    "id": "j10-004",
+    "field": "j10",
+    "statement": "がんの再発の危険は、診断からの年数がたっても変わらない。",
+    "correctAnswer": false,
+    "exp": "誤りです。多くのがんで、診断から年数がたつほど再発の危険は下がり、その後の生存率は高くなります。",
+    "publicPath": "q/ichimon/s/j10-004/index.html"
+  },
+  {
+    "id": "j10-005",
+    "field": "j10",
+    "statement": "遺伝性腫瘍では、血縁者に同じ種類のがんが多く、若い年齢で発症することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。家族歴は、遺伝性腫瘍を疑う手がかりになります。",
+    "publicPath": "q/ichimon/s/j10-005/index.html"
+  },
+  {
+    "id": "j10-006",
+    "field": "j10",
+    "statement": "上皮内がんは、浸潤がんよりも転移しやすい。",
+    "correctAnswer": false,
+    "exp": "誤りです。上皮内がんは上皮の中にとどまっており、転移することはほとんどありません。",
+    "publicPath": "q/ichimon/s/j10-006/index.html"
+  },
+  {
+    "id": "j10-007",
+    "field": "j10",
+    "statement": "同じ臓器のがんでも、組織型によって予後が大きく異なることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。たとえば甲状腺がんでは、乳頭がんと未分化がんで予後が大きく異なります。",
+    "publicPath": "q/ichimon/s/j10-007/index.html"
+  },
+  {
+    "id": "j10-008",
+    "field": "j10",
+    "statement": "ホルモン受容体陽性の乳がんは、手術後5年を過ぎれば再発することはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。ホルモン受容体陽性の乳がんは、5年以上たってから再発することがあります。",
+    "publicPath": "q/ichimon/s/j10-008/index.html"
+  },
+  {
+    "id": "j11-001",
+    "field": "j11",
+    "statement": "認知症の原因として最も多いのは、アルツハイマー型認知症である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。次いで血管性認知症、レビー小体型認知症などが多いとされます。",
+    "publicPath": "q/ichimon/s/j11-001/index.html"
+  },
+  {
+    "id": "j11-002",
+    "field": "j11",
+    "statement": "軽度認知障害（MCI）の人は、全員が数年以内に認知症になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。MCIの一部は認知症に進みますが、正常な状態に戻る人もいます。",
+    "publicPath": "q/ichimon/s/j11-002/index.html"
+  },
+  {
+    "id": "j11-003",
+    "field": "j11",
+    "statement": "パーキンソン病では、病気が進むと転倒や誤嚥性肺炎を起こしやすくなる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。評価では、病気の進行度（重症度）や日常生活の自立度を確認します。",
+    "publicPath": "q/ichimon/s/j11-003/index.html"
+  },
+  {
+    "id": "j11-004",
+    "field": "j11",
+    "statement": "ハンチントン病は、遺伝とは関係のない病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。ハンチントン病は常染色体顕性（優性）遺伝の病気で、親から子へ50%の確率で遺伝します。",
+    "publicPath": "q/ichimon/s/j11-004/index.html"
+  },
+  {
+    "id": "j11-005",
+    "field": "j11",
+    "statement": "未破裂脳動脈瘤は、大きいほど破裂の危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。大きさに加え、場所や形、大きくなっているかどうかも破裂の危険に関係します。",
+    "publicPath": "q/ichimon/s/j11-005/index.html"
+  },
+  {
+    "id": "j11-006",
+    "field": "j11",
+    "statement": "レビー小体型認知症では、幻視がみられることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。レビー小体型認知症では、実際にはないものがありありと見える幻視が特徴的です。",
+    "publicPath": "q/ichimon/s/j11-006/index.html"
+  },
+  {
+    "id": "j11-007",
+    "field": "j11",
+    "statement": "頭部外傷の後に、記憶や注意力が低下する高次脳機能障害が残ることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。外見からはわかりにくい障害で、日常生活や就労に影響することがあります。",
+    "publicPath": "q/ichimon/s/j11-007/index.html"
+  },
+  {
+    "id": "j11-008",
+    "field": "j11",
+    "statement": "前頭側頭型認知症は、初めに記憶障害だけが目立つのが特徴である。",
+    "correctAnswer": false,
+    "exp": "誤りです。前頭側頭型認知症は、記憶障害より人格や行動の変化が先に目立つのが特徴です。",
+    "publicPath": "q/ichimon/s/j11-008/index.html"
+  },
+  {
+    "id": "j12-001",
+    "field": "j12",
+    "statement": "当座資産には、現金・預金や売掛金が含まれ、棚卸資産は含まれない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。棚卸資産はすぐに現金化できるとは限らないため、当座資産には含めません。",
+    "publicPath": "q/ichimon/s/j12-001/index.html"
+  },
+  {
+    "id": "j12-002",
+    "field": "j12",
+    "statement": "売上総利益は、売上高から販売費及び一般管理費を引いて求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。売上総利益は、売上高から売上原価を引いて求めます。販売費及び一般管理費を引くのは、営業利益を求めるときです。",
+    "publicPath": "q/ichimon/s/j12-002/index.html"
+  },
+  {
+    "id": "j12-003",
+    "field": "j12",
+    "statement": "有利子負債には、借入金や社債が含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。利息を支払う必要のある負債を有利子負債といいます。買掛金は通常含めません。",
+    "publicPath": "q/ichimon/s/j12-003/index.html"
+  },
+  {
+    "id": "j12-004",
+    "field": "j12",
+    "statement": "当座比率は、棚卸資産を含めた流動資産全体を使って計算する。",
+    "correctAnswer": false,
+    "exp": "誤りです。当座比率は、棚卸資産を除いた当座資産を使って計算します。流動資産全体を使うのは流動比率です。",
+    "publicPath": "q/ichimon/s/j12-004/index.html"
+  },
+  {
+    "id": "j12-005",
+    "field": "j12",
+    "statement": "決算書は1期分だけでなく、複数期を並べて推移をみることが重要である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。売上や利益、借入金などの変化の方向から、会社の実態がわかることが多くあります。",
+    "publicPath": "q/ichimon/s/j12-005/index.html"
+  },
+  {
+    "id": "j12-006",
+    "field": "j12",
+    "statement": "営業利益がプラスであれば、営業活動によるキャッシュ・フローも必ずプラスになる。",
+    "correctAnswer": false,
+    "exp": "誤りです。売掛金や在庫が大きく増えると、利益が出ていても営業活動によるキャッシュ・フローがマイナスになることがあります。",
+    "publicPath": "q/ichimon/s/j12-006/index.html"
+  },
+  {
+    "id": "j12-007",
+    "field": "j12",
+    "statement": "粉飾決算では、売上の水増しや在庫の過大計上が行われることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。売掛金や在庫の急な増加は、粉飾を疑う手がかりの一つです。",
+    "publicPath": "q/ichimon/s/j12-007/index.html"
+  },
+  {
+    "id": "j12-008",
+    "field": "j12",
+    "statement": "固定費が多い会社ほど、損益分岐点売上高は低くなる。",
+    "correctAnswer": false,
+    "exp": "誤りです。固定費が多いほど、利益を出すために必要な売上高が増えるため、損益分岐点売上高は高くなります。",
+    "publicPath": "q/ichimon/s/j12-008/index.html"
+  },
+  {
+    "id": "j12-009",
+    "field": "j12",
+    "statement": "損益分岐点比率（損益分岐点売上高 ÷ 実際の売上高）が低いほど、売上が減っても赤字になりにくい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。実際の売上高が損益分岐点売上高を大きく上回っているほど、経営の余裕があるといえます。",
+    "publicPath": "q/ichimon/s/j12-009/index.html"
+  },
+  {
+    "id": "j12-010",
+    "field": "j12",
+    "statement": "棚卸資産回転期間が長くなるほど、在庫が早く売れていることを示す。",
+    "correctAnswer": false,
+    "exp": "誤りです。棚卸資産回転期間が長くなるほど、在庫が売れるまでに時間がかかっていることを示します。",
+    "publicPath": "q/ichimon/s/j12-010/index.html"
+  },
+  {
+    "id": "j12-011",
+    "field": "j12",
+    "statement": "インタレスト・カバレッジ・レシオは、利息を支払う余力をみる指標である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。営業利益と受取利息などの合計を支払利息で割って求め、高いほど利息の支払いに余裕があります。",
+    "publicPath": "q/ichimon/s/j12-011/index.html"
+  },
+  {
+    "id": "j12-012",
+    "field": "j12",
+    "statement": "D/Eレシオが高いほど、借入金への依存度は低い。",
+    "correctAnswer": false,
+    "exp": "誤りです。D/Eレシオは有利子負債 ÷ 自己資本で求め、高いほど借入金への依存度が高いことを示します。",
+    "publicPath": "q/ichimon/s/j12-012/index.html"
+  },
+  {
+    "id": "j12-013",
+    "field": "j12",
+    "statement": "利益剰余金は、会社が過去に稼いだ利益のうち、社内に残してきたものの積み重ねである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。利益剰余金が厚い会社は、過去に安定して利益を出してきたと考えられます。",
+    "publicPath": "q/ichimon/s/j12-013/index.html"
+  },
+  {
+    "id": "j12-014",
+    "field": "j12",
+    "statement": "特別利益は、毎期くり返し発生する本業の利益である。",
+    "correctAnswer": false,
+    "exp": "誤りです。特別利益は、固定資産の売却益など、臨時的に発生する利益です。本業の利益は営業利益で表されます。",
+    "publicPath": "q/ichimon/s/j12-014/index.html"
+  },
+  {
+    "id": "j12-015",
+    "field": "j12",
+    "statement": "法人契約の死亡保険金額の検討では、会社の規模や財務の状況に比べて過大でないかを確認する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。売上や利益、借入金の額などに比べて保険金額が大きすぎる場合は、契約の目的を確認します。",
+    "publicPath": "q/ichimon/s/j12-015/index.html"
+  },
+  {
+    "id": "j12-016",
+    "field": "j12",
+    "statement": "売掛金が増えると、営業活動によるキャッシュ・フローは増える。",
+    "correctAnswer": false,
+    "exp": "誤りです。売掛金の増加は、売上を計上しても現金をまだ受け取っていないことを意味するため、営業活動によるキャッシュ・フローを減らします。",
+    "publicPath": "q/ichimon/s/j12-016/index.html"
+  },
+  {
+    "id": "j13-001",
+    "field": "j13",
+    "statement": "先天性心疾患の多くは、現在では手術などの治療で成人まで生存できる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。日本では、成人の先天性心疾患の患者が増えています。",
+    "publicPath": "q/ichimon/s/j13-001/index.html"
+  },
+  {
+    "id": "j13-002",
+    "field": "j13",
+    "statement": "心房中隔欠損症は、必ず乳児期に重い症状が出る。",
+    "correctAnswer": false,
+    "exp": "誤りです。心房中隔欠損症は症状が乏しく、成人になって見つかることもあります。",
+    "publicPath": "q/ichimon/s/j13-002/index.html"
+  },
+  {
+    "id": "j13-003",
+    "field": "j13",
+    "statement": "小さな心室中隔欠損は、自然に閉じることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。大きな欠損は、乳幼児期に手術で閉じます。",
+    "publicPath": "q/ichimon/s/j13-003/index.html"
+  },
+  {
+    "id": "j13-004",
+    "field": "j13",
+    "statement": "アイゼンメンジャー症候群になっても、穴を閉じる手術で完全に治る。",
+    "correctAnswer": false,
+    "exp": "誤りです。アイゼンメンジャー症候群では肺高血圧症が進んでおり、穴を閉じる手術はできません。",
+    "publicPath": "q/ichimon/s/j13-004/index.html"
+  },
+  {
+    "id": "j13-005",
+    "field": "j13",
+    "statement": "先天性心疾患の手術を受けた成人には、不整脈が起こることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。手術の傷あとが不整脈の原因になることがあります。",
+    "publicPath": "q/ichimon/s/j13-005/index.html"
+  },
+  {
+    "id": "j13-006",
+    "field": "j13",
+    "statement": "ファロー四徴症は、チアノーゼを起こさない先天性心疾患である。",
+    "correctAnswer": false,
+    "exp": "誤りです。ファロー四徴症は、代表的なチアノーゼ性の先天性心疾患です。",
+    "publicPath": "q/ichimon/s/j13-006/index.html"
+  },
+  {
+    "id": "j13-007",
+    "field": "j13",
+    "statement": "卵円孔開存は、若い人の原因のはっきりしない脳梗塞の原因となることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。カテーテルで卵円孔を閉じる治療が行われることがあります。",
+    "publicPath": "q/ichimon/s/j13-007/index.html"
+  },
+  {
+    "id": "j13-008",
+    "field": "j13",
+    "statement": "動脈管開存症は、成人になってから初めて生じる病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。動脈管開存症は、生まれた後に閉じるはずの動脈管が閉じずに残る、生まれつきの病気です。",
+    "publicPath": "q/ichimon/s/j13-008/index.html"
+  },
+  {
+    "id": "j14-001",
+    "field": "j14",
+    "statement": "肥大型心筋症は、遺伝することが多い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。家族に同じ病気の人がいないかを確認することが勧められます。",
+    "publicPath": "q/ichimon/s/j14-001/index.html"
+  },
+  {
+    "id": "j14-002",
+    "field": "j14",
+    "statement": "拡張型心筋症では、心臓の壁が厚くなり、心臓の内腔が小さくなる。",
+    "correctAnswer": false,
+    "exp": "誤りです。拡張型心筋症では、左心室が拡大し、壁は薄くなって収縮する力が落ちます。壁が厚くなるのは肥大型心筋症です。",
+    "publicPath": "q/ichimon/s/j14-002/index.html"
+  },
+  {
+    "id": "j14-003",
+    "field": "j14",
+    "statement": "心アミロイドーシスでは、心臓の壁が厚くなることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。肥大型心筋症との区別が必要になります。",
+    "publicPath": "q/ichimon/s/j14-003/index.html"
+  },
+  {
+    "id": "j14-004",
+    "field": "j14",
+    "statement": "たこつぼ症候群は、若い男性に最も多い。",
+    "correctAnswer": false,
+    "exp": "誤りです。たこつぼ症候群は、高齢の女性に多い病気です。",
+    "publicPath": "q/ichimon/s/j14-004/index.html"
+  },
+  {
+    "id": "j14-005",
+    "field": "j14",
+    "statement": "心筋炎が治った後に、心機能の低下が残ることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。回復後の心機能を確認して評価します。",
+    "publicPath": "q/ichimon/s/j14-005/index.html"
+  },
+  {
+    "id": "j14-006",
+    "field": "j14",
+    "statement": "肥大型心筋症の人は、全員が突然死の危険が高い。",
+    "correctAnswer": false,
+    "exp": "誤りです。肥大型心筋症の多くは経過が良好で、突然死の危険が高いのは危険因子をもつ一部の人です。",
+    "publicPath": "q/ichimon/s/j14-006/index.html"
+  },
+  {
+    "id": "j14-007",
+    "field": "j14",
+    "statement": "不整脈原性右室心筋症は、若い人の運動中の突然死の原因となることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。激しい運動を控えることが勧められます。",
+    "publicPath": "q/ichimon/s/j14-007/index.html"
+  },
+  {
+    "id": "j14-008",
+    "field": "j14",
+    "statement": "心不全のNYHA分類は、血液検査の値だけで決める分類である。",
+    "correctAnswer": false,
+    "exp": "誤りです。NYHA分類は、息切れなどの症状が日常生活のどの程度の活動で現れるかで決める分類です。",
+    "publicPath": "q/ichimon/s/j14-008/index.html"
   }
 ];
