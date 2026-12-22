@@ -33,3 +33,11 @@ body {
   border-color: var(--accent-border);
   color: var(--accent-emphasis);
 }
+
+/* exam-prep: サイト名「アンダーライティング対策マスター」は長く、スマホでは右側のタイマー・メニューのボタンが画面の外に出てしまう。
+   タブレット幅でも上部メニューと並ぶと横にはみ出すため、900px以下では左のマーク（同じサイト名を2行で表示）だけを出し、
+   横並びの文字のサイト名は隠す。 */
+@media (max-width:900px){
+  .topnav .topnav-logo{min-width:0;flex-shrink:1;margin-right:8px}
+  .topnav .topnav-logo-stack{display:none}
+}
