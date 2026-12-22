@@ -44,7 +44,7 @@ CSV の本文には半角カンマ・半角の二重引用符を使わない。
 - 各ページの正規の住所（canonical）とサイトマップは、末尾 `/` の形でそろえる。
 - CSS・JS の住所には中身から作る `?v=…` を生成時に付け、Service Worker の控えの名前も中身から決める（公開直後に古い見た目が残らないようにするため。`version_assets()`）。
 - 学習アプリの過去問形式は「級を選ぶ」で1つの級を選ぶ（既定は初級）。`index.html#past-g2` で中級、`#past-g3` で上級を選んだ状態で開く。一問一答（`#ichimondou-g2`）・実践演習（`#orig-g2`）も同じで、選んだ級は3つのモードで共通（ブラウザに保存）。
-- トップの版表示（「2027年版｜2027年度試験対策」）は `site.json` の `editionYear`・`editionLabel` で決める。毎年、年度が変わる前に `editionYear` を更新する。
+- トップの版表示（「2027年版｜2027年度試験対応」）は `site.json` の `editionYear`・`editionLabel` で決める。毎年、年度が変わる前に `editionYear` を更新する。
 - 分野別ページの住所は `tools/build.py` の `FIELD_SLUG`、要点は `FIELD_POINTS`、題名に使う論点の言い換えは `TOPIC_OVERRIDE` で決める。
 
 ## ビルドと公開
