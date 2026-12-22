@@ -49,7 +49,7 @@
       ],
       [
         "このサイトの対象",
-        "初級の範囲（医学と医学以外の比率を、初級テキストの構成に合わせています）"
+        "初級・中級・上級（初級は一問一答・実践演習・過去問形式、中級・上級は過去問形式）"
       ]
     ],
     "scopeHeading": "このサイトで扱う分野",
@@ -67,7 +67,9 @@
       "保険契約と法律",
       "財務・モラルリスク",
       "環境的危険",
-      "死亡率と査定手法"
+      "死亡率と査定手法",
+      "中級：消化器・肝臓・がん・神経・精神・呼吸器・腎臓・内分泌・筋骨格・心臓弁膜症・血液・冠動脈疾患・血管・薬など15区分",
+      "上級：免疫・炎症性腸疾患・膠原病・感染症・高齢者・心臓の検査・不整脈・小児がん・白血病・先天性心疾患・心筋症・財務諸表分析など14区分"
     ],
     "studyHeading": "アンダーライティング 学習の進め方",
     "study": [
@@ -92,7 +94,7 @@
       ],
       [
         "どの級に対応していますか？",
-        "現在は初級の範囲を対象にしています。初級テキストは医学の章が多いと受験者の体験談で紹介されているため、問題の約3分の2を医学にしています。中級・上級は今後対応する予定です。"
+        "初級・中級・上級に対応しています。初級は一問一答・実践演習・過去問形式で、問題の約3分の2を医学にしています。中級（医学が中心）と上級（医学の応用と財務諸表分析）は、過去問形式の問題を各100問掲載しています。区分は編集部が設定したもので、協会テキストの章立てではありません。"
       ]
     ],
     "relatedHeading": "アンダーライティングの学習に役立つページ",
@@ -385,6 +387,209 @@
       "aliases": [
         "数理"
       ]
+    },
+    {
+      "id": "m01",
+      "name": "消化器",
+      "slug": "shokaki",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m02",
+      "name": "肝臓・胆道",
+      "slug": "kanzo-tando",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m03",
+      "name": "がん（悪性黒色腫・前立腺・乳房・大腸）",
+      "slug": "gan",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m04",
+      "name": "生殖器・妊娠",
+      "slug": "seishokuki",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m05",
+      "name": "神経",
+      "slug": "shinkei",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m06",
+      "name": "精神疾患",
+      "slug": "seishin",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m07",
+      "name": "呼吸器",
+      "slug": "kokyuki",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m08",
+      "name": "腎臓・尿路",
+      "slug": "jinzo",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m09",
+      "name": "内分泌",
+      "slug": "naibunpi",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m10",
+      "name": "筋骨格",
+      "slug": "kinkokkaku",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m11",
+      "name": "心臓弁膜症",
+      "slug": "benmakusho",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m12",
+      "name": "血液疾患",
+      "slug": "ketsueki",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m13",
+      "name": "冠動脈疾患",
+      "slug": "kandomyaku",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m14",
+      "name": "血管疾患（心臓以外）",
+      "slug": "kekkan",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "m15",
+      "name": "薬（薬理）",
+      "slug": "kusuri",
+      "aliases": [],
+      "grade": 2
+    },
+    {
+      "id": "j01",
+      "name": "免疫",
+      "slug": "meneki",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j02",
+      "name": "炎症性腸疾患",
+      "slug": "enshosei-chokkan",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j03",
+      "name": "関節リウマチ・膠原病",
+      "slug": "riumachi",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j04",
+      "name": "感染症",
+      "slug": "kansensho",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j05",
+      "name": "高齢者の査定",
+      "slug": "koreisha",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j06",
+      "name": "心臓の検査",
+      "slug": "shinzo-kensa",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j07",
+      "name": "心電図・不整脈",
+      "slug": "shindenzu",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j08",
+      "name": "小児がん",
+      "slug": "shoni-gan",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j09",
+      "name": "白血病・リンパ腫",
+      "slug": "hakketsubyo",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j10",
+      "name": "がんの査定（応用）",
+      "slug": "gan-oyo",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j11",
+      "name": "神経疾患（応用）",
+      "slug": "shinkei",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j12",
+      "name": "財務諸表分析・企業価値評価",
+      "slug": "zaimu",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j13",
+      "name": "先天性心疾患",
+      "slug": "sentensei",
+      "aliases": [],
+      "grade": 3
+    },
+    {
+      "id": "j14",
+      "name": "心筋症・心筋炎",
+      "slug": "shinkinsho",
+      "aliases": [],
+      "grade": 3
     }
   ],
   "externalLinks": [
