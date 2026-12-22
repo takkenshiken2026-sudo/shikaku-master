@@ -1993,8 +1993,8 @@ body.is-solving .site-footer{display:none!important}
     </footer>
 </div>
 
-<link rel="stylesheet" href="site-theme.css">
-<script src="site-config.js"></script>
+<link rel="stylesheet" href="site-theme.css?v=8da9b34757">
+<script src="site-config.js?v=c3834ba3b2"></script>
 <!-- CSV 取り込みデータを QUESTIONS 等へ反映する（exam-site-data-past.js の末尾から呼ばれる） -->
 <script>
 var SITE_CONFIG = window.SITE_CONFIG || {};
@@ -2052,9 +2052,9 @@ function applyCsvImportedQuestions() {
   YEARS = Array.from(yset).sort(function (a, b) { return b - a; });
 }
 </script>
-<script defer src="exam-site-data-practice.js"></script>
-<script defer src="exam-site-data-past.js"></script>
-<script defer src="exam-site-data-ichimondou.js"></script>
+<script defer src="exam-site-data-practice.js?v=1c5c54b85f"></script>
+<script defer src="exam-site-data-past.js?v=1d3f8a6aeb"></script>
+<script defer src="exam-site-data-ichimondou.js?v=667bb5b5a2"></script>
 <script>
 
 // ===== GAMIFICATION ENGINE =====
@@ -8678,6 +8678,6 @@ if(document.readyState==='loading'){
 </script>
 <!-- GA4: tools/html_footer.analytics_snippet と同内容（トップ SPA） -->
 <script>window.__GA4_MEASUREMENT_ID__="";</script>
-<script defer src="site-analytics.js"></script>
+<script defer src="site-analytics.js?v=e481b7d416"></script>
 </body>
 </html>
