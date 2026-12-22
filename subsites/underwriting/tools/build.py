@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import html
 import json
 import re
@@ -1681,6 +1682,30 @@ def apply_base_path() -> None:
     man_p.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+ASSETS = ["site-theme.css", "site-pages.css", "seo-editorial.css", "site-q-index.js", "site-analytics.js", "site-config.js",
+          "exam-site-data-ichimondou.js", "exam-site-data-practice.js", "exam-site-data-past.js"]
+
+
+def version_assets() -> None:
+    """CSS・JS の住所に中身の要約値（?v=…）を付け、公開のたびに端末や Service Worker の古い控えが使われないようにする。
+    Service Worker の控えの名前も中身から決め、更新があれば古い控えを消させる（同じ日に2回公開しても入れ替わる）。"""
+    ver = {}
+    for name in ASSETS:
+        f = DIST / name
+        if f.exists():
+            ver[name] = hashlib.md5(f.read_bytes()).hexdigest()[:10]
+    pat = re.compile(r'((?:href|src)="[^"?#]*?(?<![\w.-])(' + "|".join(re.escape(n) for n in ver) + r'))"')
+    for p in DIST.rglob("*.html"):
+        t = p.read_text(encoding="utf-8")
+        t2 = pat.sub(lambda m: f'{m.group(1)}?v={ver[m.group(2)]}"', t)
+        if t2 != t:
+            p.write_text(t2, encoding="utf-8")
+    sw = DIST / "sw.js"
+    t = sw.read_text(encoding="utf-8")
+    key = hashlib.md5((t + json.dumps(ver, sort_keys=True)).encode("utf-8")).hexdigest()[:10]
+    sw.write_text(re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'uw-pwa-{key}';", t), encoding="utf-8")
+
+
 def check_root_paths() -> None:
     """basePath の外を指す住所が残っていないか確認する。"""
     if not BASE_PATH:
@@ -1780,6 +1805,7 @@ def main() -> None:
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
     apply_base_path()
+    version_assets()
     check_root_paths()
     add_root_robots()
     check_leftovers()
