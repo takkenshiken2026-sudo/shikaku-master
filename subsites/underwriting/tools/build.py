@@ -5,7 +5,8 @@
 data/*.csv と site.json から次を生成して dist/ に出力する。
 
 - exam-site-data-ichimondou.js / -practice.js / -past.js / site-config.js
-- 静的な問題ページ（q/ichimon, q/practice, q/mock）と一覧ページ
+- 静的な問題ページ（q/ichimon, q/practice, kakomon）と一覧ページ
+- 過去問対策の入口（kakomon/）と分野別の過去問ページ（kakomon/<分野>/）
 - サイト名・分野・説明文の差し替え済みの index.html / about.html など
 - sitemap.xml / robots.txt / manifest.webmanifest / CNAME
 
@@ -43,7 +44,11 @@ FIELDS = CFG["fields"]
 FIELD_NAME = {f["id"]: f["name"] for f in FIELDS}
 FIELD_ORDER = [f["id"] for f in FIELDS]
 TODAY = date.today().isoformat()
-MOCK_LABEL = "過去問形式の予想模試 第{n}回"
+KAKO = "過去問形式"
+KAKO_LABEL = "過去問形式 第{n}回"
+# 分野別の過去問ページの住所（/kakomon/<slug>/）
+FIELD_SLUG = {"f1": "kiken-sentaku", "f2": "hokenho", "f3": "igaku-junkanki",
+              "f4": "igaku-shokaki-gan", "f5": "zaimu-moral", "f6": "shibouritsu"}
 OFFICIAL_URL = CFG["externalLinks"][0]["url"]
 
 esc = html.escape
@@ -62,7 +67,7 @@ def read_csv(name: str) -> list[dict]:
 def load() -> tuple[list[dict], list[dict], list[dict]]:
     ichi = read_csv("ichimon.csv")
     prac = read_csv("practice.csv")
-    mock = read_csv("mock.csv")
+    mock = read_csv("kakomon.csv")
     errs = []
     ids = set()
     for r in ichi:
@@ -75,7 +80,7 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
             errs.append(f"一問一答 {r['id']} の field が不正: {r['field']}")
         if not r["statement"] or not r["explanation"]:
             errs.append(f"一問一答 {r['id']} が空です")
-    for kind, rows in (("実践演習", prac), ("模試", mock)):
+    for kind, rows in (("実践演習", prac), (KAKO, mock)):
         for r in rows:
             key = r.get("no")
             if r["ans"] not in ("1", "2", "3", "4"):
@@ -108,7 +113,7 @@ def rel(depth: int) -> str:
 def head(depth: int, title: str, desc: str, path: str, *, robots: str = "index, follow",
          crumbs: list[tuple[str, str | None]] | None = None, extra_ld: list[dict] | None = None) -> str:
     p = rel(depth)
-    url = f"{ORIGIN}/{path}"
+    url = f"{ORIGIN}/{path[:-len('index.html')] if path.endswith('index.html') else path}"
     graph = [{
         "@type": "WebPage",
         "@id": url + "#webpage",
@@ -149,6 +154,7 @@ def head(depth: int, title: str, desc: str, path: str, *, robots: str = "index, 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}site-pages.css">
 <link rel="stylesheet" href="{p}site-theme.css">
+<style>.q-static-main .q-block>ul,.q-static-main .q-block>ol{{padding-left:1.4em}}.q-static-main .q-block li{{margin:.2em 0}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -161,10 +167,9 @@ def head(depth: int, title: str, desc: str, path: str, *, robots: str = "index, 
       <span class="topnav-logo-stack"><span class="topnav-logo-text">{esc(BRAND)}</span><span class="topnav-logo-sub">{esc(EXAM)}</span></span>
     </a>
     <nav class="topnav-links" aria-label="メインナビゲーション">
-      <a class="topnav-link" href="/kakomon/index.html">過去問対策</a>
+      <a class="topnav-link" href="/kakomon/index.html">過去問</a>
       <a class="topnav-link" href="/#ichimondou">一問一答</a>
       <a class="topnav-link" href="/#orig">実践演習</a>
-      <a class="topnav-link" href="/#past">予想模試</a>
       <a class="topnav-link" href="/#review">復習</a>
     </nav>
   </div>
@@ -206,7 +211,7 @@ def crumb(depth: int, items: list[tuple[str, str | None]]) -> str:
     return f'<nav class="site-page-header-crumb" aria-label="パンくず"><ol class="q-breadcrumb">{"".join(lis)}</ol></nav>'
 
 
-MODES = [("practice", "実践演習", "q/practice/index.html"), ("ichimon", "一問一答", "q/ichimon/index.html"), ("mock", "予想模試", "q/mock/index.html")]
+MODES = [("kakomon", "過去問形式", "kakomon/index.html"), ("practice", "実践演習", "q/practice/index.html"), ("ichimon", "一問一答", "q/ichimon/index.html")]
 
 
 def tabs(current: str) -> str:
@@ -217,6 +222,20 @@ def tabs(current: str) -> str:
         else:
             lis.append(f'<li class="q-hub-tab" data-mode="{key}"><a class="q-hub-tab-label" href="/{href}">{label}</a></li>')
     return f'<nav class="q-hub-links q-hub-links--tabs" aria-label="問題タイプ"><ul class="q-hub-tabs-list">{"".join(lis)}</ul></nav>'
+
+
+def kakomon_band(depth: int, field: str) -> str:
+    """一問一答・実践演習のページから、分野別の過去問ページと過去問対策の入口へつなぐ。"""
+    p = rel(depth)
+    fname = FIELD_NAME[field]
+    return f"""<aside class="q-block" aria-label="過去問対策">
+<h2 class="q-h2">{esc(EXAM)}の過去問対策</h2>
+<p>日本アンダーライティング協会は過去問を公開していません。このサイトでは、本番と同じ択一式の<strong>過去問形式の問題</strong>を全問解説つきで無料公開しています。</p>
+<ul>
+<li><a href="{p}kakomon/{FIELD_SLUG[field]}/index.html">{esc(EXAM)}の過去問（{esc(fname)}）</a></li>
+<li><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（過去問形式の問題・勉強法）</a></li>
+</ul>
+</aside>"""
 
 
 def nl2br(s: str) -> str:
@@ -268,6 +287,45 @@ def write(path: str, text: str) -> None:
     out.write_text(text, encoding="utf-8")
 
 
+# 問題文から自動で取り出すと長すぎる・短すぎる論点の言い換え（題名に使う）
+TOPIC_OVERRIDE = {
+    "生命保険の保険料計算の基礎となる原則・法則として、誤っているものはどれか。": "保険料計算の原則（大数の法則・収支相等の原則）",
+    "引受判断として「延期」が最も適切と考えられるケースはどれか。": "「延期」が適切な引受判断",
+    "優良体（健康体）料率の適用を判断する際に、一般に確認される項目として、最も適切でないものはどれか。": "優良体料率の判定項目",
+    "保険法上、保険給付を請求する権利の消滅時効の期間として、正しいものはどれか。": "保険給付請求権の消滅時効（保険法第95条）",
+    "歩くと足が痛み、休むと回復する「間欠性跛行」がみられる代表的な病気はどれか。": "間欠性跛行がみられる病気",
+    "COPD（慢性閉塞性肺疾患）の診断に用いられる、気管支拡張薬吸入後の1秒率（FEV1/FVC）の基準として正しいものはどれか。": "COPDの診断基準（1秒率）",
+    "個人の死亡保険の保険金額の妥当性を評価する際に考慮する要素として、最も適切でないものはどれか。": "死亡保険の保険金額の妥当性",
+    "法人契約の保険金額の妥当性を評価する際に考慮する要素として、最も適切でないものはどれか。": "法人契約の保険金額の妥当性",
+    "告知義務違反があった場合に、保険会社が保険法に基づいて契約を解除できるものはどれか。": "告知義務違反で契約を解除できる場合（保険法第55条）",
+    "保険契約者と被保険者が異なる死亡保険契約（他人の生命の保険契約）に関する次の記述のうち、正しいものはどれか。": "他人の生命の保険契約と被保険者の同意",
+    "日本高血圧学会のガイドラインにおける、診察室血圧による高血圧の基準として正しいものはどれか。": "高血圧の基準（診察室血圧）",
+    "がんに関する次の記述のうち、誤っているものはどれか。": "がんの危険因子と腫瘍マーカー",
+    "引受判断に関する次の記述のうち、正しいものの組合せはどれか。": "引受判断（延期・謝絶・条件付き・優良体）",
+}
+TOPIC_PREFIX = [
+    ("保険法では、告知義務違反による解除権は", "告知義務違反の解除権が消滅する期間（保険法第55条）"),
+    ("標準死亡率が千分の2.5、ある集団の実際の死亡率", "死亡指数の計算"),
+    ("標準死亡率が千分の1.5、ある集団の実際の死亡率", "死亡指数の計算"),
+    ("標準死亡率が千分の2.0、ある集団の死亡指数", "超過死亡率の計算"),
+    ("30歳の標準死亡率が千分の1、60歳", "超過死亡率が一定のときの死亡指数の変化"),
+]
+
+
+def topic(stem: str) -> str:
+    """問題文から論点（「〜に関する次の記述のうち」の前など）を取り出す。"""
+    if stem in TOPIC_OVERRIDE:
+        return TOPIC_OVERRIDE[stem]
+    for pre, t in TOPIC_PREFIX:
+        if stem.startswith(pre):
+            return t
+    t = re.sub(r"\s+", "", stem)
+    m = re.match(r"^(.+?)(?:に関する次の記述|に関する記述|の説明として|の組合せとして|として、|として正しい|として最も|の例として|はどれか|のうち)", t)
+    t = m.group(1) if m else t
+    t = re.sub(r"^(日本の|次のうち、?)", "", t)
+    return short(t, 30)
+
+
 def short(s: str, n: int = 38) -> str:
     s = re.sub(r"\s+", "", s)
     return s if len(s) <= n else s[: n - 1] + "…"
@@ -309,6 +367,7 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
 {cta(depth, "一問一答", "ichimondou", "q/ichimon/index.html", r["field"])}
 {seq_nav(depth, prev, nxt)}
 {similar(depth, sims)}
+{kakomon_band(depth, r["field"])}
 </main>
 """
         write(ichi_path(r), head(depth, title, desc, ichi_path(r), crumbs=[("一問一答一覧", "q/ichimon/index.html"), (short(r['statement'], 30), None)]) + body + foot(depth))
@@ -363,10 +422,11 @@ def choice_body(r: dict) -> tuple[str, str]:
 
 
 def choice_page(r: dict, *, path: str, depth: int, mode: str, mode_label: str, anchor: str, list_href: str,
-                list_label: str, h1: str, title: str, desc: str, prev, nxt, sims) -> str:
+                list_label: str, h1: str, title: str, desc: str, prev, nxt, sims, crumbs=None) -> str:
     stmts, opts = choice_body(r)
+    crumbs = crumbs or [(list_label, list_href), (h1, None)]
     body = f"""<main class="q-static-main">
-{crumb(depth, [(list_label, list_href), (h1, None)])}
+{crumb(depth, crumbs)}
 {tabs(mode)}
 <p class="q-meta-line">{mode_label} · {esc(FIELD_NAME[r['field']])}</p>
 <h1 class="q-h1">{esc(h1)}</h1>
@@ -389,9 +449,10 @@ def choice_page(r: dict, *, path: str, depth: int, mode: str, mode_label: str, a
 {cta(depth, mode_label, anchor, list_href, r['field'])}
 {seq_nav(depth, prev, nxt)}
 {similar(depth, sims)}
+{kakomon_band(depth, r['field']) if mode != "kakomon" else ""}
 </main>
 """
-    return head(depth, title, desc, path, crumbs=[(list_label, list_href), (h1, None)]) + body + foot(depth)
+    return head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth)
 
 
 def prac_path(r: dict) -> str:
@@ -408,7 +469,8 @@ def build_practice(prac: list[dict]) -> None:
         sims = [(prac_path(p), p["stem"]) for p in rows if p["field"] == r["field"] and p is not r][:4]
         write(prac_path(r), choice_page(
             r, path=prac_path(r), depth=3, mode="practice", mode_label="実践演習", anchor="orig",
-            list_href="q/practice/index.html", list_label="実践演習一覧", h1=h1, title=f"{h1}｜{BRAND}",
+            list_href="q/practice/index.html", list_label="実践演習一覧", h1=h1,
+            title=f"{EXAM} 実践演習 第{r['no']}問：{topic(r['stem'])}（{fname}）｜{BRAND}",
             desc=f"{EXAM}の実践演習 第{r['no']}問（{fname}）。{short(r['stem'], 70)} 選択肢と解説を掲載。",
             prev=prev, nxt=nxt, sims=sims))
     depth = 2
@@ -434,113 +496,225 @@ def build_practice(prac: list[dict]) -> None:
     write("q/practice/index.html", head(depth, title, desc, "q/practice/index.html", crumbs=[("実践演習一覧", None)]) + body + foot(depth))
 
 
-def mock_path(r: dict) -> str:
-    return f"q/mock/m{int(r['set'])}/q{int(r['no']):03d}/index.html"
+def kako_path(r: dict) -> str:
+    return f"kakomon/q{int(r['no']):03d}/index.html"
 
 
-def build_mock(mock: list[dict]) -> None:
-    sets = sorted({int(r["set"]) for r in mock})
-    for s in sets:
-        rows = sorted([r for r in mock if int(r["set"]) == s], key=lambda r: int(r["no"]))
-        label = MOCK_LABEL.format(n=s)
-        for i, r in enumerate(rows):
-            h1 = f"{EXAM} {label} 問{r['no']}（{FIELD_NAME[r['field']]}）"
-            prev = (mock_path(rows[i - 1]), f"問{rows[i - 1]['no']}") if i > 0 else None
-            nxt = (mock_path(rows[i + 1]), f"問{rows[i + 1]['no']}") if i + 1 < len(rows) else None
-            write(mock_path(r), choice_page(
-                r, path=mock_path(r), depth=4, mode="mock", mode_label="予想模試", anchor="past",
-                list_href="q/mock/index.html", list_label="予想模試一覧", h1=h1, title=f"{h1}｜{BRAND}",
-                desc=f"{EXAM}の{label} 問{r['no']}。{short(r['stem'], 70)} 選択肢と解説を掲載。",
-                prev=prev, nxt=nxt, sims=[]))
+def field_path(fid: str) -> str:
+    return f"kakomon/{FIELD_SLUG[fid]}/index.html"
+
+
+# 分野ごとの要点（このサイトの問題で扱っている知識。数値・条文は解説と同じ根拠に基づく）
+FIELD_POINTS = {
+    "f1": [
+        "危険選択の目的は、契約者間の公平性を保ち、収支相等の原則を維持し、逆選択を防ぐこと。",
+        "被保険者の危険は、身体的危険（病歴・身体の状態）・環境的危険（職業・居住地・趣味など）・道徳的危険（モラルリスク）に分けられる。",
+        "引受判断には、標準体での引受・条件付きの引受・延期・謝絶がある。標準体より危険度が低い人には優良体料率を適用することがある。",
+        "危険の型は、時間とともに危険が減る逓減型・一定の恒常型・増える逓増型に分ける。保険金削減支払法は逓減型、特別保険料徴収法は恒常型・逓増型に用いられることが多い。",
+        "危険選択は、募集人の観察、診査医・生命保険面接士による診査・面接、本社の査定、契約確認など複数の段階で行われる。",
+    ],
+    "f2": [
+        "告知義務は、保険会社が告知を求めた事項に答える質問応答義務（保険法第37条）。",
+        "故意・重大な過失による不告知・不実告知で解除できる（第55条第1項）。保険会社が知っていた・過失で知らなかった、募集人の告知妨害・不告知教唆があった場合は原則として解除できない（同条第2項）。",
+        "解除権は、原因を知った時から1か月、契約締結の時から5年で消滅する（同条第4項）。多くの約款は2年と定める。",
+        "告知しなかった事実と因果関係のない保険事故には、解除しても保険金が支払われる（第59条第2項第1号ただし書）。",
+        "他人の生命の死亡保険は被保険者の同意が必要（第38条）。免責事由（第51条）、重大事由による解除（第57条）、請求権の時効3年（第95条）。告知義務などの規定は片面的強行規定（第41条・第65条）。",
+        "一般に診査医には告知受領権があり、募集人（営業職員）にはない。契約内容登録制度には病名などの健康情報は登録されない。",
+    ],
+    "f3": [
+        "BMI＝体重（kg）÷身長（m）の2乗。日本肥満学会の基準では25以上が肥満。",
+        "高血圧は診察室血圧140/90mmHg以上、家庭血圧135/85mmHg以上（日本高血圧学会）。",
+        "糖尿病型は空腹時血糖126mg/dL以上・随時血糖200mg/dL以上・HbA1c 6.5%以上など。空腹時110〜125mg/dLは境界型。HbA1cは過去1〜2か月の血糖を反映する。",
+        "脂質異常症はLDL 140mg/dL以上、HDL 40mg/dL未満、空腹時中性脂肪150mg/dL以上。高尿酸血症は7.0mg/dL超。メタボリックシンドロームの腹囲は男性85cm・女性90cm以上。",
+        "狭心症は一時的な虚血、心筋梗塞は心筋の壊死。心房細動は心原性脳塞栓症の原因、WPW症候群は心電図のデルタ波、くも膜下出血の主な原因は脳動脈瘤の破裂。",
+    ],
+    "f4": [
+        "ALTはASTより肝臓に特異的。γ-GTPは飲酒の影響を受けやすい。HBs抗原陽性は現在の感染、HBs抗体陽性は免疫。HCV抗体陽性だけでは現在の感染と判断できない（HCV-RNAで確認）。",
+        "がんのTNM分類は、T＝原発腫瘍、N＝所属リンパ節転移、M＝遠隔転移。上皮内がんは基底膜を越えて浸潤していない状態。腫瘍マーカーだけでがんの有無は確定できない。",
+        "慢性腎臓病（CKD）は、eGFR 60未満または腎障害の所見が3か月以上続く状態。",
+        "COPDの最大の原因は喫煙で、気管支拡張薬吸入後の1秒率70%未満が診断の基準。睡眠時無呼吸症候群は高血圧・心血管疾患の危険を高める。",
+        "潰瘍性大腸炎は主に大腸、クローン病は消化管のどこにでも炎症が起こりうる。慢性膵炎の主な原因は長期間の多量飲酒。",
+    ],
+    "f5": [
+        "財務アンダーライティングは、保険金額が収入・資産・年齢・他社加入分と合わせて妥当かを評価すること。",
+        "法人契約では、売上・利益・借入金・役員退職金の規程などから保険金額の妥当性を確認する。",
+        "モラルリスクの兆候には、短期間の複数社への高額申込み、受取人との関係の薄さ、被保険者が契約を知らないこと、多額の借金などがある。",
+        "職業・危険な趣味・海外渡航は環境的危険として評価する。",
+        "所得補償では収入を大きく上回る補償を避ける。他社の加入状況は契約内容登録制度、支払時の照会は支払査定時照会制度で確認する。",
+    ],
+    "f6": [
+        "死亡指数＝実際の死亡率÷標準死亡率×100。超過死亡率＝実際の死亡率−標準死亡率。超過死亡指数＝死亡指数−100。",
+        "数理査定法は、標準体を100として危険を高める要因に加点・下げる要因に減点し、合計で評価する方法（1919年頃に米国で考案）。",
+        "死亡保険は予定死亡率を高く見積もるほど保険料が高く、年金保険は低く見積もるほど保険料が高い。",
+        "選択効果は加入直後に最も大きく、経過年数とともに薄れる。",
+        "超過死亡率が一定なら加齢とともに死亡指数は下がり、死亡指数が一定なら加齢とともに超過死亡率は大きくなる。",
+    ],
+}
+
+
+def kako_items(depth: int, rows: list[dict]) -> str:
+    p = rel(depth)
+    return "".join(
+        f'<li class="q-similar-item"><a class="q-similar-card" href="{p}{kako_path(r)}"><span class="q-similar-text">問{r["no"]}　{esc(r["stem"])}</span></a></li>'
+        for r in rows)
+
+
+def kako_inline(depth: int, r: dict) -> str:
+    """分野別ページに載せる問題（問題文・選択肢・正答と解説の開閉）。"""
+    stmts, opts = choice_body(r)
+    return f"""<section class="q-block">
+<h3 class="q-h2">問{r['no']}　<a href="{rel(depth)}{kako_path(r)}">{esc(short(r['stem'], 60))}</a></h3>
+<div class="q-stem"><p>{esc(r['stem'])}</p>{stmts}</div>
+<ol class="q-opts">{opts}</ol>
+<details class="q-answer-acc"><summary class="q-answer-acc-summary">正答・解説を表示</summary>
+<div class="q-answer-acc-body"><p>正答は <strong>（{r['ans']}）</strong> です。</p><p>{nl2br(r['explanation'])}</p></div></details>
+</section>"""
+
+
+def build_kakomon_questions(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
+    rows = sorted(mock, key=lambda r: (int(r["set"]), int(r["no"])))
+    for i, r in enumerate(rows):
+        fid = r["field"]
+        fname = FIELD_NAME[fid]
+        h1 = f"{EXAM} {KAKO} 問{r['no']}（{fname}）"
+        prev = (kako_path(rows[i - 1]), f"問{rows[i - 1]['no']}") if i > 0 else None
+        nxt = (kako_path(rows[i + 1]), f"問{rows[i + 1]['no']}") if i + 1 < len(rows) else None
+        sims = [(kako_path(m), f"問{m['no']}　{m['stem']}") for m in rows if m["field"] == fid and m is not r][:3]
+        sims += [(prac_path(m), f"実践演習　{m['stem']}") for m in prac if m["field"] == fid][:2]
+        crumbs = [("過去問対策", "kakomon/index.html"), (f"{fname}の過去問", field_path(fid)), (f"問{r['no']}", None)]
+        write(kako_path(r), choice_page(
+            r, path=kako_path(r), depth=2, mode="kakomon", mode_label=KAKO, anchor="past",
+            list_href="kakomon/index.html", list_label="過去問対策", h1=h1,
+            title=f"{EXAM}の過去問形式 問{r['no']}：{topic(r['stem'])}（{fname}）｜{BRAND}",
+            desc=f"{EXAM}資格試験の過去問形式（択一式）問{r['no']}・{fname}。{short(r['stem'], 60)} 正答と解説つき。",
+            prev=prev, nxt=nxt, sims=sims, crumbs=crumbs))
+
+
+def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
     depth = 2
-    secs = []
-    for s in sets:
-        rows = sorted([r for r in mock if int(r["set"]) == s], key=lambda r: int(r["no"]))
-        lis = "".join(
-            f'<li class="q-similar-item"><a class="q-similar-card" href="{rel(depth)}{mock_path(r)}"><span class="q-similar-text">問{r["no"]}　{esc(r["stem"])}</span></a></li>'
-            for r in rows)
-        secs.append(f'<section class="q-block"><h2 class="q-h2">{MOCK_LABEL.format(n=s)}（{len(rows)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
-    title = f"{EXAM}の過去問形式の予想模試【無料・全問解説】｜{BRAND}"
-    desc = (f"{EXAM}資格試験の過去問は公開されていないため、過去問形式（択一式）のオリジナル予想模試を用意しました。"
-            "保険法・医学・財務・査定手法の全分野から出題し、全問に解説つきで無料で解けます。")
-    body = f"""<main class="q-static-main">
-{crumb(depth, [("予想模試一覧", None)])}
-{tabs("mock")}
-<h1 class="q-h1">{esc(EXAM)} 過去問形式の予想模試</h1>
-<p>{esc(desc)}</p>
-<p>過去問が公開されていない理由と、過去問の代わりにどう対策すればよいかは「<a href="{rel(depth)}kakomon/index.html">{esc(EXAM)}の過去問対策</a>」で解説しています。</p>
-<p class="site-page-note">日本アンダーライティング協会は過去問を公開・販売していません。この予想模試は、本試験の過去問を再現したものではなく、編集部が作成したオリジナル問題です。学習アプリの「予想模試」から、時間を計って通しで解けます。</p>
-{''.join(secs)}
+    p = rel(depth)
+    for fid in FIELD_ORDER:
+        fname = FIELD_NAME[fid]
+        rows = sorted([r for r in mock if r["field"] == fid], key=lambda r: int(r["no"]))
+        n_p = sum(1 for r in prac if r["field"] == fid)
+        n_i = sum(1 for r in ichi if r["field"] == fid)
+        path = field_path(fid)
+        title = f"{EXAM}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
+        desc = (f"{EXAM}資格試験の「{fname}」を過去問形式で対策。過去問は公開されていないため、"
+                f"択一式のオリジナル問題{len(rows)}問を正答・解説つきで掲載し、要点もまとめています。")
+        points = "".join(f"<li>{esc(t)}</li>" for t in FIELD_POINTS[fid])
+        others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
+                         for o in FIELD_ORDER if o != fid)
+        crumbs = [("過去問対策", "kakomon/index.html"), (f"{fname}の過去問", None)]
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon")}
+<h1 class="q-h1">{esc(EXAM)}の過去問（{esc(fname)}）</h1>
+<p>{esc(EXAM)}資格試験の過去問は、日本アンダーライティング協会が公開していません。このページでは「{esc(fname)}」の分野について、本番と同じ択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
+<section class="q-block" aria-labelledby="k-pt">
+<h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2>
+<ul>{points}</ul>
+</section>
+<section aria-labelledby="k-q">
+<h2 id="k-q" class="q-h2">{esc(fname)}の過去問形式の問題（{len(rows)}問）</h2>
+{''.join(kako_inline(depth, r) for r in rows)}
+</section>
+<section class="q-block" aria-labelledby="k-more">
+<h2 id="k-more" class="q-h2">この分野をさらに演習する</h2>
+<ul>
+<li><a href="{p}q/practice/index.html#{fid}">実践演習（{esc(fname)}・{n_p}問）</a></li>
+<li><a href="{p}q/ichimon/index.html#{fid}">一問一答（{esc(fname)}・{n_i}問）</a></li>
+<li><a href="{p}index.html#past">学習アプリで過去問形式の問題を続けて解く</a>（間違えた問題は「復習」で解き直せます）</li>
+</ul>
+</section>
+<section class="q-block" aria-labelledby="k-oth">
+<h2 id="k-oth" class="q-h2">ほかの分野の過去問</h2>
+<ul>{others}</ul>
+<p><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（全分野・勉強法・よくある質問）</a></p>
+</section>
 </main>
 """
-    write("q/mock/index.html", head(depth, title, desc, "q/mock/index.html", crumbs=[("予想模試一覧", None)]) + body + foot(depth))
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
 
 
-
-# ---------------------------------------------------------------- 過去問対策ページ（「過去問」で検索する人向けの入口）
+# ---------------------------------------------------------------- 過去問対策の入口（「過去問」で検索する人向け）
 KAKOMON_FAQ = [
     ("アンダーライティング資格試験の過去問はどこで手に入りますか？",
      "日本アンダーライティング協会は、資格試験の過去問や問題集を公開しておらず、販売もしていないと公式FAQで案内しています。"
-     "そのため、市販や公式の過去問で対策することはできません。協会発行のテキストと参考図書を学習の中心にし、"
-     "問題演習には過去問形式の予想問題を使うのが現実的です。"),
+     "そのため、公式の過去問で対策することはできません。協会発行のテキストと参考図書を学習の中心にし、"
+     "問題演習には過去問形式の問題を使うのが現実的です。"),
+    ("過去問のPDFはありますか？",
+     "協会が過去問を公開していないため、公式の過去問PDFはありません。出所のわからない問題は内容が正しいか確認できないため、"
+     "テキストと照らし合わせて使ってください。"),
+    ("初級・中級・上級それぞれの過去問はありますか？",
+     "いずれの級も過去問は公開されていません。このサイトの過去問形式の問題は級を分けておらず、保険法・医学・財務・査定手法の基本を幅広く扱っています。"),
     ("過去問がなくても合格できますか？",
      "出題は協会発行のテキストと参考図書から行われると公式に案内されているため、テキストの内容を理解することが合格の基本です。"
      "合格率や難易度は一般に公表されていないため、どの程度の学習で合格できるかはわかりません。"
-     "知識の定着を確かめる手段として、一問一答や予想模試で繰り返し解くことをおすすめします。"),
+     "知識の定着を確かめる手段として、一問一答や過去問形式の問題で繰り返し解くことをおすすめします。"),
     ("試験はどのような形式ですか？",
      "2022年度からCBT方式（会場のパソコンで受験する方式）で実施されています。CBTの申込サイトの案内では択一式100問・120分とされていますが、"
      "級や回によって変わる可能性があるため、受験前に協会の公式情報で確認してください。"),
     ("誰でも受験できますか？",
      "公式FAQによると、受験には協会の法人会員に所属しているか、個人会員であることが必要です。会員でない人も、申込締切までに入会と申込を済ませれば受験できます。"),
-    ("このサイトの予想模試は本番と同じ問題ですか？",
+    ("このサイトの過去問形式の問題は、本番と同じ問題ですか？",
      "いいえ。掲載している問題はすべて編集部が作成したオリジナル問題で、本番の過去問や協会テキストの内容を再現したものではありません。"
      "保険法などの法令、医学の学会基準、生命保険の一般的な仕組みなど、公開されている情報をもとに作成し、全問に解説を付けています。"),
 ]
 
 
-def build_kakomon(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
     depth = 1
     p = rel(depth)
     path = "kakomon/index.html"
     n_i, n_p, n_m = len(ichi), len(prac), len(mock)
-    title = f"{EXAM}の過去問は公開されている？過去問形式の予想問題で無料対策｜{BRAND}"
+    title = f"{EXAM}の過去問｜公開状況と過去問形式の問題{n_m}問（無料・解説つき）｜{BRAND}"
     desc = (f"{EXAM}資格試験（日本アンダーライティング協会）の過去問は公開・販売されていません。"
-            f"過去問がない試験の勉強法と、過去問形式の予想模試{n_m}問・実践演習{n_p}問・一問一答{n_i}問（全問解説つき）を紹介します。")
+            f"過去問の代わりに使える過去問形式の問題{n_m}問・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。分野別の要点と勉強法も紹介します。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
-
-    # 分野ごとに1問ずつ例題（予想模試から）
-    samples = []
+    rows = sorted(mock, key=lambda r: int(r["no"]))
+    field_secs = []
     for fid in FIELD_ORDER:
-        r = next((m for m in sorted(mock, key=lambda m: int(m["no"])) if m["field"] == fid), None)
-        if not r:
+        items = [r for r in rows if r["field"] == fid]
+        if not items:
             continue
-        stmts, opts = choice_body(r)
-        samples.append(f"""<section class="q-block">
-<h3 class="q-h2">例題：{esc(FIELD_NAME[fid])}（予想模試 第{int(r['set'])}回 問{r['no']}）</h3>
-<div class="q-stem"><p>{esc(r['stem'])}</p>{stmts}</div>
-<ol class="q-opts">{opts}</ol>
-<details class="q-answer-acc"><summary class="q-answer-acc-summary">正答・解説を表示</summary>
-<div class="q-answer-acc-body"><p>正答は <strong>（{r['ans']}）</strong> です。</p><p>{nl2br(r['explanation'])}</p>
-<p><a href="{p}{mock_path(r)}">この問題のページを開く</a></p></div></details>
+        field_secs.append(f"""<section class="q-block" id="{FIELD_SLUG[fid]}">
+<h3 class="q-h2"><a href="{p}{field_path(fid)}">{esc(FIELD_NAME[fid])}の過去問（{len(items)}問）</a></h3>
+<ul class="q-similar-list">{kako_items(depth, items)}</ul>
 </section>""")
-
+    field_links = "".join(f'<li><a href="{p}{field_path(f)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[f])}）</a></li>' for f in FIELD_ORDER)
     faq_html = "".join(f'<section class="q-block"><h3 class="q-h2">{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in KAKOMON_FAQ)
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
+    item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（分野別）", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": f"{EXAM}の過去問（{FIELD_NAME[f]}）",
+         "url": f"{ORIGIN}/{field_path(f)}".replace("/index.html", "/")} for i, f in enumerate(FIELD_ORDER)]}
     t = date.today()
     body = f"""<main class="q-static-main">
 {crumb(depth, [("過去問対策", None)])}
+{tabs("kakomon")}
 <h1 class="q-h1">{esc(EXAM)}資格試験の過去問対策</h1>
 <p class="q-meta-line">最終更新：{t.year}年{t.month}月{t.day}日</p>
 
 <section class="q-block" aria-labelledby="k-ans">
 <h2 id="k-ans" class="q-h2">結論：過去問は公開されていません</h2>
 <p>日本アンダーライティング協会は、資格試験（初級・中級・上級）の<strong>過去問や問題集を公開しておらず、販売もしていません</strong>（協会の公式FAQより）。合格率も一般には公表されていません。</p>
-<p>出題は協会発行のテキストと参考図書から行われるため、<strong>テキストの理解を学習の中心にし、問題演習で知識を定着させる</strong>のが基本の対策です。このサイトでは、過去問の代わりに使える<strong>過去問形式（択一式）の予想模試</strong>と、一問一答・実践演習を無料で公開しています。</p>
+<p>出題は協会発行のテキストと参考図書から行われるため、<strong>テキストの理解を学習の中心にし、問題演習で知識を定着させる</strong>のが基本の対策です。このサイトでは、過去問の代わりに使える<strong>過去問形式（択一式）の問題{n_m}問</strong>と、実践演習{n_p}問・一問一答{n_i}問を、全問解説つきで無料公開しています。</p>
 <div class="q-solve-cta-actions">
-<a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">予想模試を解く ▶</a>
-<a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="{p}q/mock/index.html">予想模試の問題一覧</a>
+<a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
+<a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-list">問題の一覧を見る</a>
 </div>
+</section>
+
+<section class="q-block" aria-labelledby="k-field">
+<h2 id="k-field" class="q-h2">分野別の過去問（要点まとめつき）</h2>
+<p>分野ごとに、要点のまとめと過去問形式の問題・解説を1ページにまとめています。</p>
+<ul>{field_links}</ul>
+</section>
+
+<section aria-labelledby="k-list" id="k-list">
+<h2 class="q-h2" id="k-list-h">過去問形式の問題 一覧（全{n_m}問）</h2>
+{''.join(field_secs)}
 </section>
 
 <section class="q-block" aria-labelledby="k-exam">
@@ -555,16 +729,10 @@ def build_kakomon(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
 <ol>
 <li><strong>テキストを通読して全体像をつかむ</strong>：出題元は協会のテキストと参考図書です。まず全章に目を通し、医学・法律・財務・査定手法のどこに重点があるかを把握します。</li>
 <li><strong>一問一答で用語と基準値を固める</strong>：血圧・血糖・脂質の基準値、保険法の期間（1か月・5年・3年）など、正誤を分ける細かい知識を1文ずつ確認します。→ <a href="{p}q/ichimon/index.html">一問一答（{n_i}問）</a></li>
-<li><strong>実践演習で択一形式に慣れる</strong>：「正しいもの」「誤っているもの」「組合せ」の形式で、選択肢を見比べて判断する練習をします。→ <a href="{p}q/practice/index.html">実践演習（{n_p}問）</a></li>
-<li><strong>予想模試で全分野を通して解く</strong>：分野をまたいで続けて解き、苦手な分野を見つけます。→ <a href="{p}q/mock/index.html">過去問形式の予想模試（{n_m}問）</a></li>
+<li><strong>実践演習で択一式に慣れる</strong>：「正しいもの」「誤っているもの」「組合せ」の形式で、選択肢を見比べて判断する練習をします。→ <a href="{p}q/practice/index.html">実践演習（{n_p}問）</a></li>
+<li><strong>過去問形式の問題で全分野を通して解く</strong>：分野をまたいで続けて解き、苦手な分野を見つけます。→ <a href="#k-list">過去問形式の問題（{n_m}問）</a></li>
 <li><strong>間違えた問題を解き直す</strong>：学習アプリの「復習」では、間違えた問題だけを解き直せます。記録はお使いのブラウザ内にのみ保存されます。</li>
 </ol>
-</section>
-
-<section aria-labelledby="k-sample">
-<h2 id="k-sample" class="q-h2">分野別の例題（過去問形式の予想模試より）</h2>
-<p>このサイトで扱う6分野から1問ずつ紹介します。本番の過去問ではなく、編集部が作成したオリジナル問題です。</p>
-{''.join(samples)}
 </section>
 
 <section aria-labelledby="k-faq">
@@ -578,7 +746,25 @@ def build_kakomon(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
 </section>
 </main>
 """
-    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld]) + body + foot(depth))
+    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+
+
+def build_old_mock_redirects(mock: list[dict]) -> None:
+    """旧住所（q/mock/…、以前の予想模試）から新しい住所へ転送する。"""
+    pairs = [("q/mock/index.html", "kakomon/index.html")]
+    pairs += [(f"q/mock/m{int(r['set'])}/q{int(r['no']):03d}/index.html", kako_path(r)) for r in mock]
+    for old, new in pairs:
+        depth = old.count("/")
+        target = rel(depth) + new
+        write(old, f"""<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta http-equiv="refresh" content="0;url={target}">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="{ORIGIN}/{new.replace('index.html', '')}">
+<title>ページを移動しました</title></head>
+<body><p><a href="{target}">ページを移動しました</a></p></body></html>
+""")
+
 
 # ---------------------------------------------------------------- SPA データ
 def build_data_js(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
@@ -604,12 +790,12 @@ def build_data_js(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
     labels = {}
     for r in sorted(mock, key=lambda r: (int(r["set"]), int(r["no"]))):
         s = int(r["set"])
-        labels[str(s)] = MOCK_LABEL.format(n=s)
+        labels[str(s)] = KAKO_LABEL.format(n=s)
         mq.append({"id": s * 1000 + int(r["no"]), "year": s, "num": int(r["no"]), "field": r["field"],
                    "text": stem_text(r), "opts": [r[f"opt{k}"] for k in "1234"], "ans": int(r["ans"]) - 1,
-                   "exp": r["explanation"], "publicPath": mock_path(r)})
+                   "exp": r["explanation"], "publicPath": kako_path(r)})
     write("exam-site-data-past.js",
-          "// AUTO-GENERATED by tools/build.py — data/mock.csv を編集し再生成（予想模試は年度の代わりに回数で管理）\n"
+          "// AUTO-GENERATED by tools/build.py — data/kakomon.csv を編集し再生成（過去問形式の問題。年度の代わりに回数で管理）\n"
           f"const CSV_IMPORTED_PAST_YEAR_COUNT = {len(labels)};\n"
           f"const CSV_IMPORTED_YEAR_LABELS = {json.dumps(labels, ensure_ascii=False)};\n"
           'const CSV_IMPORTED_PRACTICE_POOL_YEARS = ["orig"];\n'
@@ -650,9 +836,9 @@ def must_sub(s: str, old: str, new: str, label: str) -> str:
 
 
 def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
-    title = f"{EXAM}過去問対策の無料問題集【予想模試・一問一答{n_ichi}問】｜{BRAND}"
+    title = f"{EXAM}の過去問対策｜過去問形式・実践演習・一問一答{n_ichi}問（無料・解説つき）｜{BRAND}"
     desc = (f"{EXAM}資格試験（日本アンダーライティング協会）の過去問対策に。過去問は公開されていないため、"
-            f"過去問形式の予想模試{n_mock}問・実践演習{n_prac}問・一問一答{n_ichi}問を全問解説つきで無料公開。"
+            f"過去問形式の問題{n_mock}問・実践演習{n_prac}問・一問一答{n_ichi}問を全問解説つきで無料公開。"
             "保険法・医学・財務・査定手法をスマホですぐ学習できます。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": BRAND, "url": f"{ORIGIN}/",
@@ -669,7 +855,7 @@ def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="keywords" content="アンダーライティング,過去問,予想問題,危険選択,生命保険,一問一答,日本アンダーライティング協会,資格試験">
+<meta name="keywords" content="アンダーライティング,過去問,過去問形式,危険選択,生命保険,一問一答,日本アンダーライティング協会,資格試験">
 <meta name="robots" content="index, follow">
 <meta name="application-name" content="{esc(BRAND)}">
 <link rel="canonical" href="{ORIGIN}/" id="canonical-link">
@@ -698,20 +884,27 @@ def index_noscript() -> str:
         <ul>
           <li><strong>一問一答</strong>：用語・基準値・法令を1文ずつ○×で確認する問題</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題（オリジナル問題）</li>
-          <li><strong>予想模試</strong>：全分野から出題するオリジナルの模擬試験</li>
+          <li><strong>過去問形式</strong>：本番と同じ択一式で全分野から出題するオリジナル問題（<a href="kakomon/index.html">過去問対策</a>）</li>
         </ul>
         <h2>対応分野</h2>
         <ul>{fl}</ul>
-        <p style="margin-top:24px;font-size:14px;line-height:2"><a href="about.html">このサイトについて</a> ・ <a href="q/practice/index.html">実践演習一覧</a> ・ <a href="q/ichimon/index.html">一問一答一覧</a> ・ <a href="q/mock/index.html">予想模試一覧</a> ・ <a href="related-sites.html">関連リンク</a> ・ <a href="privacy.html">プライバシー</a></p>
+        <p style="margin-top:24px;font-size:14px;line-height:2"><a href="about.html">このサイトについて</a> ・ <a href="q/practice/index.html">実践演習一覧</a> ・ <a href="q/ichimon/index.html">一問一答一覧</a> ・ <a href="kakomon/index.html">過去問対策</a> ・ <a href="related-sites.html">関連リンク</a> ・ <a href="privacy.html">プライバシー</a></p>
       </div>
     </noscript>"""
 
 
 def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = (BASE / "index.html").read_text(encoding="utf-8")
-    # 土台の「過去問」モードは予想模試として使う（協会は過去問を公開していないため）。
+    # 土台の「過去問」モードは「過去問形式」の問題として使う（協会は過去問を公開していないため）。
     # このサイト独自の文言（題名・説明・注意書き）を入れる前に置き換える。
-    s = s.replace("過去問を年度別・分野別", "予想模試を回ごと・分野別").replace("過去問", "予想模試")
+    s = s.replace("（過去問）ではありません", "\0KEEP\0")
+    s = s.replace("_pageSeo('過去問演習', '{exam}の過去問を年度別・分野別に絞り込んで学習。'",
+                  "_pageSeo('過去問形式の問題', '{exam}資格試験の過去問形式（択一式）の問題を、分野別に絞り込んで解けます。'")
+    s = s.replace("過去問を年度別・分野別", "過去問形式の問題を分野別")
+    s = s.replace("過去問を味方につけましょう", "過去問形式の問題で力試ししましょう")
+    s = s.replace("過去問を解く", "過去問形式の問題を解く")
+    s = re.sub(r"過去問(?!形式)", "過去問形式", s)
+    s = s.replace("\0KEEP\0", "（過去問）ではありません")
     seo, title = index_seo_head(n_ichi, n_prac, n_mock)
     s = replace_block(s, "<!--INDEX_SEO_HEAD-->", "<!--/INDEX_SEO_HEAD-->", seo)
     s = replace_block(s, "<!--INDEX_NOSCRIPT-->", "<!--/INDEX_NOSCRIPT-->", index_noscript())
@@ -735,10 +928,9 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
                  "分野を選び、四肢択一（正しいもの・誤っているもの・組合せ）で演習できます。", "実践演習の説明")
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
-    s = s.replace("' + years + '年分掲載）'", "' + years + '回分掲載）'")
-    s = s.replace("本番の出題傾向を押さえたい", "過去問形式で全分野を通して解きたい")
-    s = s.replace("_pageSeo('予想模試演習', '{exam}の予想模試を回ごと・分野別に絞り込んで学習。'",
-                  "_pageSeo('過去問形式の予想模試', '{exam}資格試験の過去問形式（択一式）のオリジナル予想模試を、回ごと・分野別に解けます。'")
+    s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
+                 f"'本番と同じ択一式で全分野を解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
+    s = s.replace("本番の出題傾向を押さえたい", "本番と同じ択一式で全分野を解きたい")
     # トップから過去問対策ページへの導線
     s = s.replace("の公式情報をご確認ください。\n      </div>",
                   "の公式情報をご確認ください。"
@@ -755,7 +947,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
     </nav>
       <h1>このサイトについて</h1>
       <p class="site-page-lead">
-        「<strong>{brand}</strong>」は、生命保険の<strong>アンダーライティング（危険選択）</strong>の学習を支援する無料のWebサイトです。一問一答・実践演習（四肢択一）・オリジナル予想模試をブラウザ上で利用できます。
+        「<strong>{brand}</strong>」は、生命保険の<strong>アンダーライティング（危険選択）</strong>の学習を支援する無料のWebサイトです。過去問形式の問題・実践演習（四肢択一）・一問一答をブラウザ上で利用できます。
       </p>
 
       <section class="site-page-section" aria-labelledby="sec-purpose">
@@ -768,7 +960,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <ul>
           <li><strong>一問一答</strong>：用語・基準値・法令の内容を1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題です（{n_prac}問）。</li>
-          <li><strong>予想模試</strong>：全分野から出題するオリジナルの模擬試験です（{n_mock}問）。</li>
+          <li><strong>過去問形式</strong>：本番と同じ択一式で全分野から出題するオリジナル問題です（{n_mock}問）。分野別の要点まとめつき。</li>
           <li><strong>問題ごとのページ</strong>：各問題に個別のURLがあり、解説をそのまま確認できます。</li>
           <li><strong>学習の記録</strong>：復習リストなどの記録は、お使いのブラウザ内にのみ保存されます。</li>
         </ul>
@@ -868,14 +1060,16 @@ def build_sitemap() -> None:
     urls = ["", "about.html", "related-sites.html", "privacy.html"]
     for p in sorted(DIST.rglob("index.html")):
         rp = p.relative_to(DIST).as_posix()
-        if rp in ("index.html", "q/index.html"):
+        if rp in ("index.html", "q/index.html") or rp.startswith("q/mock/"):
             continue
         urls.append(rp)
     def prio(u: str) -> str:
         if u == "":
             return "1.0"
-        if u in ("kakomon/index.html", "q/mock/index.html"):
+        if u == "kakomon/index.html":
             return "0.9"
+        if u.startswith("kakomon/") and not re.match(r"kakomon/q\d+/", u):
+            return "0.8"
         if u.endswith("q/practice/index.html") or u.endswith("q/ichimon/index.html"):
             return "0.8"
         return "0.5"
@@ -932,7 +1126,7 @@ def add_root_robots() -> None:
         robots.write_text(t.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
 
 
-LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢"]
+LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式"]
 
 
 def check_leftovers() -> None:
@@ -942,6 +1136,9 @@ def check_leftovers() -> None:
             continue
         text = p.read_text(encoding="utf-8")
         for w in LEFTOVER:
+            # 学習画面の有料模試の案内欄（設定したときだけ表示）の既定文言は対象外
+            if w == "予想模試" and p.name == "index.html" and p.parent == DIST:
+                continue
             n = text.count(w)
             if n:
                 bad.append(f"{p.relative_to(DIST)}: 「{w}」{n}件")
@@ -967,8 +1164,10 @@ def main() -> None:
     n_ichi, n_prac, n_mock = build_data_js(ichi, prac, mock)
     build_ichimon(ichi, prac)
     build_practice(prac)
-    build_mock(mock)
-    build_kakomon(ichi, prac, mock)
+    build_kakomon_questions(mock, prac, ichi)
+    build_kakomon_fields(mock, prac, ichi)
+    build_kakomon_hub(ichi, prac, mock)
+    build_old_mock_redirects(mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
@@ -977,7 +1176,7 @@ def main() -> None:
     add_root_robots()
     check_leftovers()
     n_pages = len(list(DIST.rglob("*.html")))
-    print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 予想模試 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")
+    print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 過去問形式 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")
 
 
 if __name__ == "__main__":
