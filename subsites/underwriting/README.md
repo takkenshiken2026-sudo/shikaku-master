@@ -10,9 +10,10 @@
 
 ```
 site.json            サイト名・分野・説明文・試験情報
-data/ichimon.csv     一問一答   id,field,answer(○/×),statement,explanation
-data/practice.csv    実践演習   no,field,stem,a,b,c,d,opt1..opt4,ans(1-4),explanation
-data/kakomon.csv     過去問形式 set(回),no,field,stem,a,b,c,d,opt1..opt4,ans(1-4),explanation
+data/ichimon.csv     一問一答   id,field,answer(○/×),statement,explanation,source(根拠)
+data/practice.csv    実践演習   no,field,level(基礎/標準/応用),stem,a,b,c,d,opt1..opt4,ans(1-4),explanation,source
+data/kakomon.csv     過去問形式 set(級。1=初級),no,field,level,stem,a,b,c,d,opt1..opt4,ans(1-4),explanation,source
+data/renumber.csv    2026年12月の番号の振り直しの対応表（旧住所からの転送に使う）
 base/                登録販売者サイトの公開版（画面・学習機能の土台。手で編集しない）
 brand/               ロゴ・ファビコン・OGP画像
 tools/build.py       生成スクリプト
@@ -58,4 +59,10 @@ cd site && python3 -m http.server 8000   # http://localhost:8000/underwriting/
 
 - 日本アンダーライティング協会は過去問・問題集を公開・販売していない（公式FAQ）。掲載問題はすべてオリジナルで、「過去問」とは表示しない。
 - 協会テキストの文章・構成を再現しない。保険法・保険業法の条文、学会の診断基準、生命保険の一般的な仕組みなど、公開情報を根拠にする。
-- 分野（f1〜f6）はこのサイト独自の区分で、協会テキストの章立てとは一致しない。
+- 分野（c01〜c14）はこのサイト独自の区分で、協会テキストの章立てとは一致しない。初級テキストは医学の章が多い（受験者の体験談）ため、医学9区分（c01〜c09）・医学以外5区分（c10〜c14）とし、問題の約3分の2を医学にしている。
+- 現在は初級の範囲が対象。過去問形式・実践演習は各区分10問で、水準は基礎3・標準5・応用2を目安にする。
+  - 基礎：用語・基準値・条文を1つ知っていれば解ける／標準：複数の知識を組み合わせる／応用：事例の判断・計算。
+  - 応用でも、特定の会社の査定基準（評点・倍率など）に依存する問題は作らない。計算問題は問題文の中で条件を示す。
+- 全問に根拠（source）を書く。空欄は生成時にエラーになる。
+- 生成時に、問題文と正解がほぼ同じ問題（一致率90%以上）を警告する。数値を変えた計算問題のように正解が違うものは対象外。
+- 実践演習・過去問形式の解説は「正解は{ans}です。」で始める（組合せ問題は「正解は{ans}（a・b・d）です。」）。正解の番号や、組合せ問題の正しい記述の並びが偏らないようにする。

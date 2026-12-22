@@ -737,7 +737,11 @@ KAKOMON_FAQ = [
      "協会が過去問を公開していないため、公式の過去問PDFはありません。出所のわからない問題は内容が正しいか確認できないため、"
      "テキストと照らし合わせて使ってください。"),
     ("初級・中級・上級それぞれの過去問はありますか？",
-     "いずれの級も過去問は公開されていません。このサイトの過去問形式の問題は級を分けておらず、保険法・医学・財務・査定手法の基本を幅広く扱っています。"),
+     "いずれの級も過去問は公開されていません。このサイトの過去問形式の問題は、現在は初級の範囲を対象にしており、医学（検査・血圧・糖尿病・循環器・呼吸器・消化器・腎臓・がん・脳神経）と、"
+     "危険選択の基礎・保険法・財務・環境的危険・査定手法の14区分に分けています。中級・上級は今後対応する予定です。"),
+    ("問題の難しさはどのくらいですか？",
+     "各区分の問題を、基礎（用語・基準値・条文を1つ知っていれば解ける）、標準（複数の知識を組み合わせて判断する）、"
+     "応用（事例を読んで判断する・計算する）の3つの水準に分け、おおむね3：5：2の割合で掲載しています。各問題に水準と、解説の根拠（法令・学会の基準など）を表示しています。"),
     ("過去問がなくても合格できますか？",
      "出題は協会発行のテキストと参考図書から行われると公式に案内されているため、テキストの内容を理解することが合格の基本です。"
      "合格率や難易度は一般に公表されていないため、どの程度の学習で合格できるかはわかりません。"
@@ -780,6 +784,10 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
         {"@type": "ListItem", "position": i + 1, "name": f"{EXAM}の過去問（{FIELD_NAME[f]}）",
          "url": f"{ORIGIN}/{field_path(f)}".replace("/index.html", "/")} for i, f in enumerate(FIELD_ORDER)]}
     t = date.today()
+    level_list = "".join(f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（過去問形式{sum(1 for r in mock if r['level'] == lv)}問）</li>" for lv in LEVELS)
+    mix_rows = "".join(
+        f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in mock if r["field"] == f)}問</td>'
+        f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in FIELD_ORDER)
     body = f"""<main class="q-static-main">
 {crumb(depth, [("過去問対策", None)])}
 {tabs("kakomon")}
@@ -794,6 +802,14 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-list">問題の一覧を見る</a>
 </div>
+</section>
+
+<section class="q-block" aria-labelledby="k-mix">
+<h2 id="k-mix" class="q-h2">問題の構成（初級の範囲・水準別）</h2>
+<p>現在は<strong>初級の範囲</strong>を対象にしています。初級テキストは医学の章が多いと受験者の体験談で紹介されているため、医学9区分・医学以外5区分の14区分に分け、問題の約3分の2を医学にしています（区分は協会テキストの章立てそのものではありません）。各区分の問題は、次の3つの水準をおおむね3：5：2で組み合わせています。</p>
+<ul>{level_list}</ul>
+<table class="uw-mix"><thead><tr><th>区分</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead><tbody>{mix_rows}</tbody></table>
+<style>.uw-mix{{width:100%;border-collapse:collapse;font-size:.88em}}.uw-mix th,.uw-mix td{{padding:.35em .3em;border-bottom:1px solid #e5e5e5;text-align:right}}.uw-mix tbody th,.uw-mix thead th:first-child{{text-align:left;font-weight:500}}</style>
 </section>
 
 <section class="q-block" aria-labelledby="k-field">
@@ -842,8 +858,13 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 def build_old_mock_redirects(mock: list[dict]) -> None:
     """旧住所（q/mock/…、以前の予想模試）から新しい住所へ転送する。"""
     pairs = [("q/mock/index.html", "kakomon/index.html")]
-    pairs += [(f"q/mock/m{int(r['set'])}/q{int(r['no']):03d}/index.html", kako_path(r)) for r in mock
-              if int(r["set"]) == 1 and int(r["no"]) <= 30]
+    # 2026年12月に問題番号を振り直した。旧番号 → 新番号は data/renumber.csv
+    renum = read_csv("renumber.csv")
+    kmap = {r["old"]: r["new"] for r in renum if r["kind"] == "kakomon"}
+    pmap = {r["old"]: r["new"] for r in renum if r["kind"] == "practice"}
+    by_no = {r["no"]: r for r in mock if int(r["set"]) == 1}
+    pairs += [(f"q/mock/m1/q{int(o):03d}/index.html", kako_path(by_no[n])) for o, n in kmap.items()]
+    pairs += [(f"q/practice/p{o}/index.html", prac_path({"no": n})) for o, n in pmap.items()]
     # 6分野だったころの分野別ページの住所
     for old_slug, new_slug in OLD_FIELD_SLUG.items():
         pairs.append((f"kakomon/{old_slug}/index.html", f"kakomon/{new_slug}/index.html"))
@@ -1223,6 +1244,29 @@ def add_root_robots() -> None:
 LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式"]
 
 
+def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    """問題文と正解がほぼ同じ問題を警告する（言い回しを変えただけの重複を防ぐ）。"""
+    from difflib import SequenceMatcher
+    # 正解が違うもの（○×の対になった一問一答、数値を変えた計算問題）は意図した類題なので対象外
+    items = [(f"一問一答 {r['id']}", r["statement"], r["answer"]) for r in ichi]
+    items += [(f"実践演習 {r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in prac]
+    items += [(f"{KAKO} {r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in mock]
+    hits = []
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i][2] != items[j][2]:
+                continue
+            a, b = items[i][1], items[j][1]
+            if abs(len(a) - len(b)) > 0.2 * max(len(a), len(b)):
+                continue
+            ratio = SequenceMatcher(None, a, b).ratio()
+            if ratio >= 0.9:
+                hits.append(f"  {items[i][0]} と {items[j][0]}（一致率{ratio:.0%}）")
+    if hits:
+        print("【要確認】ほぼ同じ問題があります:")
+        print("\n".join(hits))
+
+
 def check_leftovers() -> None:
     bad = []
     for p in DIST.rglob("*"):
@@ -1232,6 +1276,10 @@ def check_leftovers() -> None:
         for w in LEFTOVER:
             # 学習画面の有料模試の案内欄（設定したときだけ表示）の既定文言は対象外
             if w == "予想模試" and p.name == "index.html" and p.parent == DIST:
+                continue
+            # 問題データ（厚生労働省の統計・外務省の情報などを根拠にした問題）から作るページは対象外
+            rel_p = p.relative_to(DIST).as_posix()
+            if w in ("厚生労働", "都道府県") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
                 continue
             n = text.count(w)
             if n:
@@ -1269,6 +1317,7 @@ def main() -> None:
     check_root_paths()
     add_root_robots()
     check_leftovers()
+    check_duplicates(ichi, prac, mock)
     n_pages = len(list(DIST.rglob("*.html")))
     print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 過去問形式 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")
 
