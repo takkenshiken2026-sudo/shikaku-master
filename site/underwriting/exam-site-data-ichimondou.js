@@ -217,22 +217,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-007/index.html"
   },
   {
-    "id": "f3-008",
-    "field": "c03",
-    "statement": "糖尿病の三大合併症は、網膜症・腎症・神経障害である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。いずれも細い血管の障害による合併症です。このほか心筋梗塞や脳梗塞など太い血管の病気（動脈硬化性疾患）の危険も高まります。",
-    "publicPath": "q/ichimon/s/f3-008/index.html"
-  },
-  {
-    "id": "f3-009",
-    "field": "c03",
-    "statement": "脂質異常症の診断基準では、LDLコレステロール140mg/dL以上を高LDLコレステロール血症としている。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。ほかにHDLコレステロール40mg/dL未満、空腹時の中性脂肪150mg/dL以上なども脂質異常症の基準です。",
-    "publicPath": "q/ichimon/s/f3-009/index.html"
-  },
-  {
     "id": "f3-010",
     "field": "c03",
     "statement": "HDLコレステロールは、値が高いほど動脈硬化の危険因子となる。",
@@ -241,28 +225,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-010/index.html"
   },
   {
-    "id": "f3-011",
+    "id": "f3-008",
     "field": "c03",
-    "statement": "血清尿酸値が7.0mg/dLを超えるものを高尿酸血症という。",
+    "statement": "糖尿病の三大合併症は、網膜症・腎症・神経障害である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。高尿酸血症は痛風の原因になるほか、腎臓の障害や高血圧などとの関係も指摘されています。",
-    "publicPath": "q/ichimon/s/f3-011/index.html"
-  },
-  {
-    "id": "f3-012",
-    "field": "c03",
-    "statement": "日本のメタボリックシンドロームの診断基準では、腹囲が男性85cm以上・女性90cm以上であることを必須項目としている。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。腹囲の基準に加え、血圧・血糖・脂質のうち2つ以上が基準に当てはまるとメタボリックシンドロームと診断されます。",
-    "publicPath": "q/ichimon/s/f3-012/index.html"
-  },
-  {
-    "id": "f3-021",
-    "field": "c03",
-    "statement": "甲状腺機能亢進症の代表的な疾患はバセドウ病であり、動悸や体重減少などがみられる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。甲状腺ホルモンが過剰になり、代謝が高まることで動悸・発汗・体重減少などが起こります。",
-    "publicPath": "q/ichimon/s/f3-021/index.html"
+    "exp": "正しい記述です。いずれも細い血管の障害による合併症です。このほか心筋梗塞や脳梗塞など太い血管の病気（動脈硬化性疾患）の危険も高まります。",
+    "publicPath": "q/ichimon/s/f3-008/index.html"
   },
   {
     "id": "f3-022",
@@ -273,12 +241,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-022/index.html"
   },
   {
-    "id": "f3-024",
+    "id": "f3-009",
     "field": "c03",
-    "statement": "家族性高コレステロール血症は遺伝性の病気で、若いうちから冠動脈疾患を起こす危険が高い。",
+    "statement": "脂質異常症の診断基準では、LDLコレステロール140mg/dL以上を高LDLコレステロール血症としている。",
     "correctAnswer": true,
-    "exp": "正しい記述です。生まれつきLDLコレステロールが非常に高く、早い時期から動脈硬化が進みます。",
-    "publicPath": "q/ichimon/s/f3-024/index.html"
+    "exp": "正しい記述です。ほかにHDLコレステロール40mg/dL未満、空腹時の中性脂肪150mg/dL以上なども脂質異常症の基準です。",
+    "publicPath": "q/ichimon/s/f3-009/index.html"
   },
   {
     "id": "f3-102",
@@ -289,12 +257,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-102/index.html"
   },
   {
+    "id": "f3-011",
+    "field": "c03",
+    "statement": "血清尿酸値が7.0mg/dLを超えるものを高尿酸血症という。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。高尿酸血症は痛風の原因になるほか、腎臓の障害や高血圧などとの関係も指摘されています。",
+    "publicPath": "q/ichimon/s/f3-011/index.html"
+  },
+  {
     "id": "f3-103",
     "field": "c03",
     "statement": "糖尿病の三大合併症は、網膜症・腎症・肝硬変である。",
     "correctAnswer": false,
     "exp": "誤りです。三大合併症は網膜症・腎症・神経障害です。",
     "publicPath": "q/ichimon/s/f3-103/index.html"
+  },
+  {
+    "id": "f3-012",
+    "field": "c03",
+    "statement": "日本のメタボリックシンドロームの診断基準では、腹囲が男性85cm以上・女性90cm以上であることを必須項目としている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。腹囲の基準に加え、血圧・血糖・脂質のうち2つ以上が基準に当てはまるとメタボリックシンドロームと診断されます。",
+    "publicPath": "q/ichimon/s/f3-012/index.html"
   },
   {
     "id": "f3-104",
@@ -305,12 +289,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-104/index.html"
   },
   {
+    "id": "f3-021",
+    "field": "c03",
+    "statement": "甲状腺機能亢進症の代表的な疾患はバセドウ病であり、動悸や体重減少などがみられる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。甲状腺ホルモンが過剰になり、代謝が高まることで動悸・発汗・体重減少などが起こります。",
+    "publicPath": "q/ichimon/s/f3-021/index.html"
+  },
+  {
     "id": "f3-105",
     "field": "c03",
     "statement": "日本のメタボリックシンドロームの診断基準では、腹囲の基準は男性90cm以上・女性85cm以上である。",
     "correctAnswer": false,
     "exp": "誤りです。腹囲の基準は男性85cm以上・女性90cm以上です。男女の値が逆になっています。",
     "publicPath": "q/ichimon/s/f3-105/index.html"
+  },
+  {
+    "id": "f3-024",
+    "field": "c03",
+    "statement": "家族性高コレステロール血症は遺伝性の病気で、若いうちから冠動脈疾患を起こす危険が高い。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。生まれつきLDLコレステロールが非常に高く、早い時期から動脈硬化が進みます。",
+    "publicPath": "q/ichimon/s/f3-024/index.html"
   },
   {
     "id": "f3-109",
@@ -321,14 +321,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-109/index.html"
   },
   {
-    "id": "f3-013",
-    "field": "c04",
-    "statement": "狭心症は心筋が壊死した状態であり、心筋梗塞は心筋が一時的に血流不足になった状態である。",
-    "correctAnswer": false,
-    "exp": "誤りです。説明が逆です。狭心症は心筋が一時的に血流不足（虚血）になる状態、心筋梗塞は冠動脈が詰まって心筋が壊死した状態です。",
-    "publicPath": "q/ichimon/s/f3-013/index.html"
-  },
-  {
     "id": "f3-014",
     "field": "c04",
     "statement": "心房細動は、心臓内にできた血栓が脳に流れて起こる心原性脳塞栓症の原因となる。",
@@ -337,12 +329,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-014/index.html"
   },
   {
+    "id": "f3-013",
+    "field": "c04",
+    "statement": "狭心症は心筋が壊死した状態であり、心筋梗塞は心筋が一時的に血流不足になった状態である。",
+    "correctAnswer": false,
+    "exp": "誤りです。説明が逆です。狭心症は心筋が一時的に血流不足（虚血）になる状態、心筋梗塞は冠動脈が詰まって心筋が壊死した状態です。",
+    "publicPath": "q/ichimon/s/f3-013/index.html"
+  },
+  {
     "id": "f3-015",
     "field": "c04",
     "statement": "WPW症候群は、心房と心室の間に副伝導路がある状態で、心電図でデルタ波がみられる。",
     "correctAnswer": true,
     "exp": "正しい記述です。副伝導路によって頻拍発作を起こすことがあります。",
     "publicPath": "q/ichimon/s/f3-015/index.html"
+  },
+  {
+    "id": "f3-106",
+    "field": "c04",
+    "statement": "心房細動は、脳の血管が破れて起こる脳出血の主な原因である。",
+    "correctAnswer": false,
+    "exp": "誤りです。心房細動は、心臓内にできた血栓が脳の血管を詰まらせる心原性脳塞栓症（脳梗塞の一種）の原因です。",
+    "publicPath": "q/ichimon/s/f3-106/index.html"
   },
   {
     "id": "f3-016",
@@ -361,30 +369,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-019/index.html"
   },
   {
-    "id": "f3-020",
-    "field": "c04",
-    "statement": "喫煙は、虚血性心疾患や脳卒中の危険因子である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。喫煙は動脈硬化を進め、心筋梗塞や脳卒中のほか、がんやCOPDの危険も高めます。",
-    "publicPath": "q/ichimon/s/f3-020/index.html"
-  },
-  {
-    "id": "f3-025",
-    "field": "c04",
-    "statement": "閉塞性動脈硬化症（末梢動脈疾患）の代表的な症状として、歩くと足が痛み休むと回復する間欠性跛行がある。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。足の動脈が動脈硬化で狭くなって起こり、心臓や脳の血管にも動脈硬化があることが多いとされます。",
-    "publicPath": "q/ichimon/s/f3-025/index.html"
-  },
-  {
-    "id": "f3-106",
-    "field": "c04",
-    "statement": "心房細動は、脳の血管が破れて起こる脳出血の主な原因である。",
-    "correctAnswer": false,
-    "exp": "誤りです。心房細動は、心臓内にできた血栓が脳の血管を詰まらせる心原性脳塞栓症（脳梗塞の一種）の原因です。",
-    "publicPath": "q/ichimon/s/f3-106/index.html"
-  },
-  {
     "id": "f3-108",
     "field": "c04",
     "statement": "喫煙は、虚血性心疾患の危険因子ではない。",
@@ -393,12 +377,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-108/index.html"
   },
   {
+    "id": "f3-020",
+    "field": "c04",
+    "statement": "喫煙は、虚血性心疾患や脳卒中の危険因子である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。喫煙は動脈硬化を進め、心筋梗塞や脳卒中のほか、がんやCOPDの危険も高めます。",
+    "publicPath": "q/ichimon/s/f3-020/index.html"
+  },
+  {
     "id": "f3-110",
     "field": "c04",
     "statement": "間欠性跛行は、心臓の弁の病気に特徴的な症状である。",
     "correctAnswer": false,
     "exp": "誤りです。間欠性跛行は、足の動脈が狭くなる閉塞性動脈硬化症（末梢動脈疾患）に特徴的な症状です。",
     "publicPath": "q/ichimon/s/f3-110/index.html"
+  },
+  {
+    "id": "f3-025",
+    "field": "c04",
+    "statement": "閉塞性動脈硬化症（末梢動脈疾患）の代表的な症状として、歩くと足が痛み休むと回復する間欠性跛行がある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。足の動脈が動脈硬化で狭くなって起こり、心臓や脳の血管にも動脈硬化があることが多いとされます。",
+    "publicPath": "q/ichimon/s/f3-025/index.html"
   },
   {
     "id": "c05-001",
@@ -441,20 +441,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c05-005/index.html"
   },
   {
-    "id": "c05-006",
-    "field": "c05",
-    "statement": "間質性肺炎は、1秒率が低下する閉塞性換気障害を起こす代表的な病気である。",
-    "correctAnswer": false,
-    "exp": "誤りです。間質性肺炎は肺が硬く縮むため、%肺活量が低下する拘束性換気障害を起こします。閉塞性換気障害の代表はCOPDや気管支喘息です。",
-    "publicPath": "q/ichimon/s/c05-006/index.html"
-  },
-  {
     "id": "f4-017",
     "field": "c05",
     "statement": "慢性閉塞性肺疾患（COPD）の最大の原因は喫煙である。",
     "correctAnswer": true,
     "exp": "正しい記述です。COPDは長年の喫煙などで肺に慢性の炎症が起き、空気の通り道が狭くなる病気です。",
     "publicPath": "q/ichimon/s/f4-017/index.html"
+  },
+  {
+    "id": "c05-006",
+    "field": "c05",
+    "statement": "間質性肺炎は、1秒率が低下する閉塞性換気障害を起こす代表的な病気である。",
+    "correctAnswer": false,
+    "exp": "誤りです。間質性肺炎は肺が硬く縮むため、%肺活量が低下する拘束性換気障害を起こします。閉塞性換気障害の代表はCOPDや気管支喘息です。",
+    "publicPath": "q/ichimon/s/c05-006/index.html"
   },
   {
     "id": "f4-018",
@@ -465,28 +465,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-018/index.html"
   },
   {
-    "id": "f4-019",
-    "field": "c05",
-    "statement": "睡眠時無呼吸症候群は、高血圧や心血管疾患の危険を高めることが知られている。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。重症度は1時間あたりの無呼吸・低呼吸の回数（AHI）で評価され、治療の状況も評価のポイントになります。",
-    "publicPath": "q/ichimon/s/f4-019/index.html"
-  },
-  {
-    "id": "f4-020",
-    "field": "c05",
-    "statement": "気管支喘息は、気道の慢性的な炎症によって、発作的に気道が狭くなる病気である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。発作の頻度、入院歴、治療の状況などから重症度を評価します。",
-    "publicPath": "q/ichimon/s/f4-020/index.html"
-  },
-  {
     "id": "f4-107",
     "field": "c05",
     "statement": "COPDの診断基準は、1秒率（FEV1/FVC）が80%未満であることである。",
     "correctAnswer": false,
     "exp": "誤りです。COPDの診断基準は、気管支拡張薬吸入後の1秒率が70%未満であることです。",
     "publicPath": "q/ichimon/s/f4-107/index.html"
+  },
+  {
+    "id": "f4-019",
+    "field": "c05",
+    "statement": "睡眠時無呼吸症候群は、高血圧や心血管疾患の危険を高めることが知られている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。重症度は1時間あたりの無呼吸・低呼吸の回数（AHI）で評価され、治療の状況も評価のポイントになります。",
+    "publicPath": "q/ichimon/s/f4-019/index.html"
   },
   {
     "id": "f4-108",
@@ -497,28 +489,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-108/index.html"
   },
   {
+    "id": "f4-020",
+    "field": "c05",
+    "statement": "気管支喘息は、気道の慢性的な炎症によって、発作的に気道が狭くなる病気である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。発作の頻度、入院歴、治療の状況などから重症度を評価します。",
+    "publicPath": "q/ichimon/s/f4-020/index.html"
+  },
+  {
     "id": "f4-001",
     "field": "c06",
     "statement": "ALT（GPT）は主に肝臓に含まれる酵素で、AST（GOT）より肝臓に特異的な指標とされる。",
     "correctAnswer": true,
     "exp": "正しい記述です。ASTは肝臓のほか心筋や骨格筋などにも多く含まれるため、ALTのほうが肝臓の障害をより直接的に反映します。",
     "publicPath": "q/ichimon/s/f4-001/index.html"
-  },
-  {
-    "id": "f4-002",
-    "field": "c06",
-    "statement": "γ-GTPは、飲酒の影響を受けやすい検査項目である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。γ-GTPはアルコール性肝障害や胆道の病気で上昇しやすく、飲酒習慣の評価にも用いられます。",
-    "publicPath": "q/ichimon/s/f4-002/index.html"
-  },
-  {
-    "id": "f4-003",
-    "field": "c06",
-    "statement": "HBs抗原陽性は、B型肝炎ウイルスに現在感染していることを示す。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。なおHBs抗体陽性は、過去の感染やワクチン接種によって免疫があることを示します。",
-    "publicPath": "q/ichimon/s/f4-003/index.html"
   },
   {
     "id": "f4-004",
@@ -529,20 +513,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-004/index.html"
   },
   {
-    "id": "f4-005",
+    "id": "f4-002",
     "field": "c06",
-    "statement": "慢性肝炎が進行して肝硬変になると、肝細胞がんが発生する危険が高まる。",
+    "statement": "γ-GTPは、飲酒の影響を受けやすい検査項目である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。B型・C型肝炎ウイルスや飲酒などによる慢性的な肝障害は、肝硬変を経て肝細胞がんにつながることがあります。",
-    "publicPath": "q/ichimon/s/f4-005/index.html"
-  },
-  {
-    "id": "f4-007",
-    "field": "c06",
-    "statement": "潰瘍性大腸炎は、長期間経過すると大腸がんの危険が高まることが知られている。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。炎症の範囲が広く、罹患期間が長いほど大腸がんの危険が高くなるとされます。",
-    "publicPath": "q/ichimon/s/f4-007/index.html"
+    "exp": "正しい記述です。γ-GTPはアルコール性肝障害や胆道の病気で上昇しやすく、飲酒習慣の評価にも用いられます。",
+    "publicPath": "q/ichimon/s/f4-002/index.html"
   },
   {
     "id": "f4-008",
@@ -553,6 +529,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-008/index.html"
   },
   {
+    "id": "f4-003",
+    "field": "c06",
+    "statement": "HBs抗原陽性は、B型肝炎ウイルスに現在感染していることを示す。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。なおHBs抗体陽性は、過去の感染やワクチン接種によって免疫があることを示します。",
+    "publicPath": "q/ichimon/s/f4-003/index.html"
+  },
+  {
     "id": "f4-022",
     "field": "c06",
     "statement": "胆石症は、生命保険の引受においては常に謝絶の対象となる。",
@@ -561,12 +545,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-022/index.html"
   },
   {
-    "id": "f4-024",
+    "id": "f4-005",
     "field": "c06",
-    "statement": "慢性膵炎の主な原因として、長期間の多量飲酒がある。",
+    "statement": "慢性肝炎が進行して肝硬変になると、肝細胞がんが発生する危険が高まる。",
     "correctAnswer": true,
-    "exp": "正しい記述です。慢性膵炎は糖尿病（膵性糖尿病）や膵がんの危険とも関係があります。",
-    "publicPath": "q/ichimon/s/f4-024/index.html"
+    "exp": "正しい記述です。B型・C型肝炎ウイルスや飲酒などによる慢性的な肝障害は、肝硬変を経て肝細胞がんにつながることがあります。",
+    "publicPath": "q/ichimon/s/f4-005/index.html"
   },
   {
     "id": "f4-101",
@@ -577,12 +561,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-101/index.html"
   },
   {
+    "id": "f4-007",
+    "field": "c06",
+    "statement": "潰瘍性大腸炎は、長期間経過すると大腸がんの危険が高まることが知られている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。炎症の範囲が広く、罹患期間が長いほど大腸がんの危険が高くなるとされます。",
+    "publicPath": "q/ichimon/s/f4-007/index.html"
+  },
+  {
     "id": "f4-102",
     "field": "c06",
     "statement": "HBs抗体陽性は、B型肝炎ウイルスに現在感染していることを示す。",
     "correctAnswer": false,
     "exp": "誤りです。HBs抗体陽性は、過去の感染やワクチン接種によって免疫があることを示します。現在の感染を示すのはHBs抗原陽性です。",
     "publicPath": "q/ichimon/s/f4-102/index.html"
+  },
+  {
+    "id": "f4-024",
+    "field": "c06",
+    "statement": "慢性膵炎の主な原因として、長期間の多量飲酒がある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。慢性膵炎は糖尿病（膵性糖尿病）や膵がんの危険とも関係があります。",
+    "publicPath": "q/ichimon/s/f4-024/index.html"
   },
   {
     "id": "f4-110",
@@ -665,20 +665,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-009/index.html"
   },
   {
-    "id": "f4-010",
-    "field": "c07",
-    "statement": "慢性腎臓病（CKD）は、eGFRが60mL/分/1.73㎡未満の状態、または尿蛋白などの腎障害を示す所見が3か月以上続く状態をいう。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。CKDは末期腎不全だけでなく、心血管疾患の危険も高めることが知られています。",
-    "publicPath": "q/ichimon/s/f4-010/index.html"
-  },
-  {
     "id": "f4-011",
     "field": "c07",
     "statement": "尿潜血が陽性であっても、腎臓や尿路の病気の可能性は考えなくてよい。",
     "correctAnswer": false,
     "exp": "誤りです。尿潜血陽性は、腎炎や尿路結石、膀胱がんなど腎臓・尿路の病気の手がかりになるため、精密検査の結果などを確認します。",
     "publicPath": "q/ichimon/s/f4-011/index.html"
+  },
+  {
+    "id": "f4-010",
+    "field": "c07",
+    "statement": "慢性腎臓病（CKD）は、eGFRが60mL/分/1.73㎡未満の状態、または尿蛋白などの腎障害を示す所見が3か月以上続く状態をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。CKDは末期腎不全だけでなく、心血管疾患の危険も高めることが知られています。",
+    "publicPath": "q/ichimon/s/f4-010/index.html"
   },
   {
     "id": "f4-104",
@@ -713,22 +713,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-013/index.html"
   },
   {
-    "id": "f4-014",
-    "field": "c08",
-    "statement": "子宮頸がんの主な原因は、ヒトパピローマウイルス（HPV）の持続感染である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。HPVワクチンと検診によって予防や早期発見が可能ながんです。",
-    "publicPath": "q/ichimon/s/f4-014/index.html"
-  },
-  {
-    "id": "f4-015",
-    "field": "c08",
-    "statement": "一般に、がんは診断時の病期（ステージ）が進んでいるほど5年生存率は低くなる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。がんの評価では、部位・組織型・病期・治療内容・治療後の経過年数などが重視されます。",
-    "publicPath": "q/ichimon/s/f4-015/index.html"
-  },
-  {
     "id": "f4-016",
     "field": "c08",
     "statement": "腫瘍マーカーが基準値内であれば、がんは存在しないと確定できる。",
@@ -737,20 +721,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-016/index.html"
   },
   {
-    "id": "f4-023",
+    "id": "f4-014",
     "field": "c08",
-    "statement": "良性腫瘍は、周囲の組織に浸潤したり遠隔転移したりしないのが一般的である。",
+    "statement": "子宮頸がんの主な原因は、ヒトパピローマウイルス（HPV）の持続感染である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。ただし発生した部位や大きさによっては、周囲の臓器を圧迫するなどの問題を起こすことがあります。",
-    "publicPath": "q/ichimon/s/f4-023/index.html"
-  },
-  {
-    "id": "f4-025",
-    "field": "c08",
-    "statement": "貧血の評価には、血液検査のヘモグロビン値が用いられる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。貧血がある場合は、鉄欠乏・出血・血液の病気など原因を確認することが重要です。",
-    "publicPath": "q/ichimon/s/f4-025/index.html"
+    "exp": "正しい記述です。HPVワクチンと検診によって予防や早期発見が可能ながんです。",
+    "publicPath": "q/ichimon/s/f4-014/index.html"
   },
   {
     "id": "f4-103",
@@ -761,6 +737,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-103/index.html"
   },
   {
+    "id": "f4-015",
+    "field": "c08",
+    "statement": "一般に、がんは診断時の病期（ステージ）が進んでいるほど5年生存率は低くなる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。がんの評価では、部位・組織型・病期・治療内容・治療後の経過年数などが重視されます。",
+    "publicPath": "q/ichimon/s/f4-015/index.html"
+  },
+  {
     "id": "f4-105",
     "field": "c08",
     "statement": "がんのTNM分類で、Nは遠隔転移の有無を表す。",
@@ -769,12 +753,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f4-105/index.html"
   },
   {
+    "id": "f4-023",
+    "field": "c08",
+    "statement": "良性腫瘍は、周囲の組織に浸潤したり遠隔転移したりしないのが一般的である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。ただし発生した部位や大きさによっては、周囲の臓器を圧迫するなどの問題を起こすことがあります。",
+    "publicPath": "q/ichimon/s/f4-023/index.html"
+  },
+  {
     "id": "f4-106",
     "field": "c08",
     "statement": "上皮内がんは、がん細胞が基底膜を越えて周囲の組織に浸潤している状態である。",
     "correctAnswer": false,
     "exp": "誤りです。上皮内がんは、がん細胞が上皮内にとどまり、基底膜を越えて浸潤していない状態です。",
     "publicPath": "q/ichimon/s/f4-106/index.html"
+  },
+  {
+    "id": "f4-025",
+    "field": "c08",
+    "statement": "貧血の評価には、血液検査のヘモグロビン値が用いられる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。貧血がある場合は、鉄欠乏・出血・血液の病気など原因を確認することが重要です。",
+    "publicPath": "q/ichimon/s/f4-025/index.html"
   },
   {
     "id": "f4-109",
@@ -865,20 +865,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f3-018/index.html"
   },
   {
-    "id": "f3-107",
-    "field": "c09",
-    "statement": "くも膜下出血の主な原因は、心房細動によってできた血栓である。",
-    "correctAnswer": false,
-    "exp": "誤りです。くも膜下出血の主な原因は脳動脈瘤の破裂です。",
-    "publicPath": "q/ichimon/s/f3-107/index.html"
-  },
-  {
     "id": "f4-021",
     "field": "c09",
     "statement": "うつ病などの精神疾患は、自殺の危険との関係から、生命保険の引受において評価の対象となる。",
     "correctAnswer": true,
     "exp": "正しい記述です。病名だけでなく、重症度、入院歴、治療の状況、自殺企図の有無などが評価されます。",
     "publicPath": "q/ichimon/s/f4-021/index.html"
+  },
+  {
+    "id": "f3-107",
+    "field": "c09",
+    "statement": "くも膜下出血の主な原因は、心房細動によってできた血栓である。",
+    "correctAnswer": false,
+    "exp": "誤りです。くも膜下出血の主な原因は脳動脈瘤の破裂です。",
+    "publicPath": "q/ichimon/s/f3-107/index.html"
   },
   {
     "id": "f1-001",
@@ -905,6 +905,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-003/index.html"
   },
   {
+    "id": "f1-005",
+    "field": "c10",
+    "statement": "大数の法則とは、個々の被保険者がいつ死亡するかを正確に予測できるという法則である。",
+    "correctAnswer": false,
+    "exp": "誤りです。個々の人がいつ死亡するかは予測できませんが、多数の人を集めると死亡の発生率は一定の値に近づきます。これが大数の法則で、生命保険が成り立つ前提です。",
+    "publicPath": "q/ichimon/s/f1-005/index.html"
+  },
+  {
     "id": "f1-004",
     "field": "c10",
     "statement": "保険料は、収支相等の原則に基づき、契約者全体が払い込む保険料の総額（運用益を含む）と、保険会社が支払う保険金等の総額（経費を含む）が等しくなるように計算される。",
@@ -913,12 +921,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-004/index.html"
   },
   {
-    "id": "f1-005",
+    "id": "f1-007",
     "field": "c10",
-    "statement": "大数の法則とは、個々の被保険者がいつ死亡するかを正確に予測できるという法則である。",
+    "statement": "道徳的危険（モラルリスク）とは、被保険者の病歴や現在の身体の状態による危険のことである。",
     "correctAnswer": false,
-    "exp": "誤りです。個々の人がいつ死亡するかは予測できませんが、多数の人を集めると死亡の発生率は一定の値に近づきます。これが大数の法則で、生命保険が成り立つ前提です。",
-    "publicPath": "q/ichimon/s/f1-005/index.html"
+    "exp": "誤りです。病歴や身体の状態による危険は身体的危険です。道徳的危険は、保険金の不正取得を目的とした加入など、人の意図や行動に起因する危険をいいます。",
+    "publicPath": "q/ichimon/s/f1-007/index.html"
   },
   {
     "id": "f1-006",
@@ -929,12 +937,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-006/index.html"
   },
   {
-    "id": "f1-007",
+    "id": "f1-012",
     "field": "c10",
-    "statement": "道徳的危険（モラルリスク）とは、被保険者の病歴や現在の身体の状態による危険のことである。",
+    "statement": "引受査定の結果は、標準体での引受か謝絶のどちらかしかない。",
     "correctAnswer": false,
-    "exp": "誤りです。病歴や身体の状態による危険は身体的危険です。道徳的危険は、保険金の不正取得を目的とした加入など、人の意図や行動に起因する危険をいいます。",
-    "publicPath": "q/ichimon/s/f1-007/index.html"
+    "exp": "誤りです。標準体での引受と謝絶のほかに、特別保険料の徴収や保険金の削減などを付けた条件付きの引受、一定期間後に再評価する延期などの判断があります。",
+    "publicPath": "q/ichimon/s/f1-012/index.html"
   },
   {
     "id": "f1-008",
@@ -953,12 +961,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-009/index.html"
   },
   {
+    "id": "f1-015",
+    "field": "c10",
+    "statement": "保険金削減支払法は、一般に、時間の経過とともに危険が増加する（逓増型の）被保険者に適した方法とされる。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険金削減支払法は、契約後一定期間内（削減期間）の死亡について保険金を削減して支払う方法で、時間の経過とともに危険が減少する逓減型の危険に適した方法とされます。危険が後になるほど高まる逓増型では、削減期間が終わった後の危険をまかなえません。",
+    "publicPath": "q/ichimon/s/f1-015/index.html"
+  },
+  {
     "id": "f1-010",
     "field": "c10",
     "statement": "生命保険面接士は、生命保険協会が認定する資格で、被保険者と面接して外観の観察や告知内容の確認を行う。",
     "correctAnswer": true,
     "exp": "正しい記述です。生命保険協会が実施する生命保険面接士試験に合格して認定を受けます。医師ではありませんが、面接によって被保険者の外観を観察し、告知の確認を行う役割を担います。",
     "publicPath": "q/ichimon/s/f1-010/index.html"
+  },
+  {
+    "id": "f1-019",
+    "field": "c10",
+    "statement": "高血圧や糖尿病のように、加齢とともに危険が増していくものは恒常型に分類される。",
+    "correctAnswer": false,
+    "exp": "誤りです。加齢や病状の進行とともに危険が増していくものは逓増型に分類されます。",
+    "publicPath": "q/ichimon/s/f1-019/index.html"
   },
   {
     "id": "f1-011",
@@ -969,12 +993,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-011/index.html"
   },
   {
-    "id": "f1-012",
+    "id": "f1-101",
     "field": "c10",
-    "statement": "引受査定の結果は、標準体での引受か謝絶のどちらかしかない。",
+    "statement": "危険選択を行わなければ、健康な人ほど割安な保険料で加入できるようになる。",
     "correctAnswer": false,
-    "exp": "誤りです。標準体での引受と謝絶のほかに、特別保険料の徴収や保険金の削減などを付けた条件付きの引受、一定期間後に再評価する延期などの判断があります。",
-    "publicPath": "q/ichimon/s/f1-012/index.html"
+    "exp": "誤りです。危険選択を行わないと危険度の高い人が多く加入し、保険金の支払いが増えて保険料全体が上がります。結果として健康な人が割高な負担をすることになります。",
+    "publicPath": "q/ichimon/s/f1-101/index.html"
   },
   {
     "id": "f1-013",
@@ -993,12 +1017,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-014/index.html"
   },
   {
-    "id": "f1-015",
+    "id": "f1-102",
     "field": "c10",
-    "statement": "保険金削減支払法は、一般に、時間の経過とともに危険が増加する（逓増型の）被保険者に適した方法とされる。",
+    "statement": "環境的危険とは、保険金の不正取得を目的とした加入など、人の意図に起因する危険をいう。",
     "correctAnswer": false,
-    "exp": "誤りです。保険金削減支払法は、契約後一定期間内（削減期間）の死亡について保険金を削減して支払う方法で、時間の経過とともに危険が減少する逓減型の危険に適した方法とされます。危険が後になるほど高まる逓増型では、削減期間が終わった後の危険をまかなえません。",
-    "publicPath": "q/ichimon/s/f1-015/index.html"
+    "exp": "誤りです。人の意図に起因する危険は道徳的危険（モラルリスク）です。環境的危険は職業・居住地・趣味などに起因する危険をいいます。",
+    "publicPath": "q/ichimon/s/f1-102/index.html"
   },
   {
     "id": "f1-016",
@@ -1009,12 +1033,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-016/index.html"
   },
   {
+    "id": "f1-103",
+    "field": "c10",
+    "statement": "告知書扱い（いわゆる無診査）の契約では、告知の内容が引受の判断に用いられることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。医師の診査を行わない告知書扱いでは、告知書の記載内容が危険評価の中心になります。",
+    "publicPath": "q/ichimon/s/f1-103/index.html"
+  },
+  {
     "id": "f1-017",
     "field": "c10",
     "statement": "特定部位不担保法とは、医療保険などで、特定の部位や疾病について一定期間給付の対象外とする引受方法である。",
     "correctAnswer": true,
     "exp": "正しい記述です。特定の部位の既往症がある場合に、その部位に関する入院・手術などを一定期間（または全期間）保障しない条件で引き受ける方法です。",
     "publicPath": "q/ichimon/s/f1-017/index.html"
+  },
+  {
+    "id": "f1-104",
+    "field": "c10",
+    "statement": "延期とは、申込者が保険料を払い込めないときに、払込みを一定期間猶予する取扱いである。",
+    "correctAnswer": false,
+    "exp": "誤りです。延期は、現時点では危険度を評価できないため、一定期間が経過した後に改めて評価する引受上の判断です。保険料の払込猶予とは異なります。",
+    "publicPath": "q/ichimon/s/f1-104/index.html"
   },
   {
     "id": "f1-018",
@@ -1025,12 +1065,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-018/index.html"
   },
   {
-    "id": "f1-019",
+    "id": "f1-105",
     "field": "c10",
-    "statement": "高血圧や糖尿病のように、加齢とともに危険が増していくものは恒常型に分類される。",
+    "statement": "特別保険料徴収法は、時間の経過とともに危険が減少する逓減型の危険にのみ用いられる。",
     "correctAnswer": false,
-    "exp": "誤りです。加齢や病状の進行とともに危険が増していくものは逓増型に分類されます。",
-    "publicPath": "q/ichimon/s/f1-019/index.html"
+    "exp": "誤りです。特別保険料徴収法は、危険が契約期間を通じて続く恒常型や、増加していく逓増型の危険に用いられることが多い方法です。逓減型には保険金削減支払法が適しています。",
+    "publicPath": "q/ichimon/s/f1-105/index.html"
   },
   {
     "id": "f1-020",
@@ -1049,76 +1089,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-021/index.html"
   },
   {
-    "id": "f1-023",
-    "field": "c10",
-    "statement": "契約確認とは、保険会社の確認担当者などが契約者や被保険者に面談するなどして、告知内容などを確認するものである。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。契約の成立前後に、告知内容や契約の経緯を確認することで、告知義務違反や不正な契約を防ぎます。",
-    "publicPath": "q/ichimon/s/f1-023/index.html"
-  },
-  {
-    "id": "f1-024",
-    "field": "c10",
-    "statement": "標準体とは、保険料計算の基礎となる死亡率がそのまま適用できる、危険度が標準的な被保険者のことである。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。標準体には通常の保険料が適用され、標準体より危険度が高い場合は条件付き引受などの対象になります。",
-    "publicPath": "q/ichimon/s/f1-024/index.html"
-  },
-  {
-    "id": "f1-025",
-    "field": "c10",
-    "statement": "優良体（健康体）料率とは、標準体より危険度が低いと評価された被保険者に、標準より割安な保険料を適用するものである。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。喫煙の有無、血圧、体格（BMI）などの基準を満たした被保険者に割安な保険料を適用する商品があります。",
-    "publicPath": "q/ichimon/s/f1-025/index.html"
-  },
-  {
-    "id": "f1-101",
-    "field": "c10",
-    "statement": "危険選択を行わなければ、健康な人ほど割安な保険料で加入できるようになる。",
-    "correctAnswer": false,
-    "exp": "誤りです。危険選択を行わないと危険度の高い人が多く加入し、保険金の支払いが増えて保険料全体が上がります。結果として健康な人が割高な負担をすることになります。",
-    "publicPath": "q/ichimon/s/f1-101/index.html"
-  },
-  {
-    "id": "f1-102",
-    "field": "c10",
-    "statement": "環境的危険とは、保険金の不正取得を目的とした加入など、人の意図に起因する危険をいう。",
-    "correctAnswer": false,
-    "exp": "誤りです。人の意図に起因する危険は道徳的危険（モラルリスク）です。環境的危険は職業・居住地・趣味などに起因する危険をいいます。",
-    "publicPath": "q/ichimon/s/f1-102/index.html"
-  },
-  {
-    "id": "f1-103",
-    "field": "c10",
-    "statement": "告知書扱い（いわゆる無診査）の契約では、告知の内容が引受の判断に用いられることはない。",
-    "correctAnswer": false,
-    "exp": "誤りです。医師の診査を行わない告知書扱いでは、告知書の記載内容が危険評価の中心になります。",
-    "publicPath": "q/ichimon/s/f1-103/index.html"
-  },
-  {
-    "id": "f1-104",
-    "field": "c10",
-    "statement": "延期とは、申込者が保険料を払い込めないときに、払込みを一定期間猶予する取扱いである。",
-    "correctAnswer": false,
-    "exp": "誤りです。延期は、現時点では危険度を評価できないため、一定期間が経過した後に改めて評価する引受上の判断です。保険料の払込猶予とは異なります。",
-    "publicPath": "q/ichimon/s/f1-104/index.html"
-  },
-  {
-    "id": "f1-105",
-    "field": "c10",
-    "statement": "特別保険料徴収法は、時間の経過とともに危険が減少する逓減型の危険にのみ用いられる。",
-    "correctAnswer": false,
-    "exp": "誤りです。特別保険料徴収法は、危険が契約期間を通じて続く恒常型や、増加していく逓増型の危険に用いられることが多い方法です。逓減型には保険金削減支払法が適しています。",
-    "publicPath": "q/ichimon/s/f1-105/index.html"
-  },
-  {
     "id": "f1-106",
     "field": "c10",
     "statement": "特定部位不担保法は、主に死亡保険の保険金額を削減するために用いられる方法である。",
     "correctAnswer": false,
     "exp": "誤りです。特定部位不担保法は、主に医療保険で、特定の部位や疾病について一定期間給付の対象外とする方法です。",
     "publicPath": "q/ichimon/s/f1-106/index.html"
+  },
+  {
+    "id": "f1-023",
+    "field": "c10",
+    "statement": "契約確認とは、保険会社の確認担当者などが契約者や被保険者に面談するなどして、告知内容などを確認するものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。契約の成立前後に、告知内容や契約の経緯を確認することで、告知義務違反や不正な契約を防ぎます。",
+    "publicPath": "q/ichimon/s/f1-023/index.html"
   },
   {
     "id": "f1-107",
@@ -1129,12 +1113,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f1-107/index.html"
   },
   {
+    "id": "f1-024",
+    "field": "c10",
+    "statement": "標準体とは、保険料計算の基礎となる死亡率がそのまま適用できる、危険度が標準的な被保険者のことである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。標準体には通常の保険料が適用され、標準体より危険度が高い場合は条件付き引受などの対象になります。",
+    "publicPath": "q/ichimon/s/f1-024/index.html"
+  },
+  {
     "id": "f1-109",
     "field": "c10",
     "statement": "生命保険面接士は医師の資格を持ち、被保険者の血液検査や心電図検査を行う。",
     "correctAnswer": false,
     "exp": "誤りです。生命保険面接士は医師ではなく、面接によって被保険者の外観を観察し、告知内容を確認する役割を担います。",
     "publicPath": "q/ichimon/s/f1-109/index.html"
+  },
+  {
+    "id": "f1-025",
+    "field": "c10",
+    "statement": "優良体（健康体）料率とは、標準体より危険度が低いと評価された被保険者に、標準より割安な保険料を適用するものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。喫煙の有無、血圧、体格（BMI）などの基準を満たした被保険者に割安な保険料を適用する商品があります。",
+    "publicPath": "q/ichimon/s/f1-025/index.html"
   },
   {
     "id": "f1-110",
@@ -1161,22 +1161,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-001/index.html"
   },
   {
-    "id": "f2-002",
-    "field": "c11",
-    "statement": "保険法は、それまで商法に規定されていた保険契約に関するルールを独立させた法律である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険契約のルールは商法に定められていましたが、内容を現代化して独立した法律として保険法が制定されました。",
-    "publicPath": "q/ichimon/s/f2-002/index.html"
-  },
-  {
-    "id": "f2-003",
-    "field": "c11",
-    "statement": "保険法上、生命保険契約の告知義務は、保険会社が告知を求めた事項について事実を告知する義務（質問応答義務）とされている。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険法第37条は、危険に関する重要な事項のうち保険者になる者が告知を求めたものについて、事実の告知をしなければならないと定めています。",
-    "publicPath": "q/ichimon/s/f2-003/index.html"
-  },
-  {
     "id": "f2-004",
     "field": "c11",
     "statement": "保険法上、保険契約者または被保険者は、保険会社から質問されていない事項であっても、危険に関する重要な事項はすべて自発的に告知しなければならない。",
@@ -1185,28 +1169,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-004/index.html"
   },
   {
-    "id": "f2-005",
+    "id": "f2-002",
     "field": "c11",
-    "statement": "告知義務違反による解除は、保険契約者または被保険者が故意または重大な過失によって事実を告知しなかった場合や、不実の告知をした場合に認められる。",
+    "statement": "保険法は、それまで商法に規定されていた保険契約に関するルールを独立させた法律である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。保険法第55条第1項は、故意または重大な過失による不告知・不実告知があったときに、保険者が契約を解除できると定めています。",
-    "publicPath": "q/ichimon/s/f2-005/index.html"
-  },
-  {
-    "id": "f2-006",
-    "field": "c11",
-    "statement": "告知義務違反があった場合でも、保険会社が契約締結時にその事実を知っていた、または過失によって知らなかったときは、保険会社は契約を解除できない。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険法第55条第2項第1号に定められています。保険会社側が知っていた（または知ることができた）場合まで解除を認めるのは公平でないためです。",
-    "publicPath": "q/ichimon/s/f2-006/index.html"
-  },
-  {
-    "id": "f2-007",
-    "field": "c11",
-    "statement": "保険募集人が告知を妨害した場合、保険会社は原則として告知義務違反を理由に契約を解除できない。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険法第55条第2項は、保険媒介者による告知妨害や不告知・不実告知を勧めた場合（不告知教唆）には、原則として解除できないと定めています。",
-    "publicPath": "q/ichimon/s/f2-007/index.html"
+    "exp": "正しい記述です。保険契約のルールは商法に定められていましたが、内容を現代化して独立した法律として保険法が制定されました。",
+    "publicPath": "q/ichimon/s/f2-002/index.html"
   },
   {
     "id": "f2-008",
@@ -1217,20 +1185,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-008/index.html"
   },
   {
-    "id": "f2-009",
+    "id": "f2-003",
     "field": "c11",
-    "statement": "保険法上、告知義務違反による解除権は、契約締結の時から5年を経過したときも消滅する。",
+    "statement": "保険法上、生命保険契約の告知義務は、保険会社が告知を求めた事項について事実を告知する義務（質問応答義務）とされている。",
     "correctAnswer": true,
-    "exp": "正しい記述です。保険法第55条第4項に定められています。なお多くの約款では、責任開始日から2年以内に支払事由が発生しなかった場合は解除しないなど、契約者に有利な定めを置いています。",
-    "publicPath": "q/ichimon/s/f2-009/index.html"
-  },
-  {
-    "id": "f2-010",
-    "field": "c11",
-    "statement": "多くの生命保険会社の約款では、責任開始日から2年以内に保険金等の支払事由が発生しなかった場合は、告知義務違反による解除を行わないと定めている。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険法の5年より短い期間を約款で定めることは、契約者に有利な変更なので有効です。ただし詐欺による取消しなどは別に扱われます。",
-    "publicPath": "q/ichimon/s/f2-010/index.html"
+    "exp": "正しい記述です。保険法第37条は、危険に関する重要な事項のうち保険者になる者が告知を求めたものについて、事実の告知をしなければならないと定めています。",
+    "publicPath": "q/ichimon/s/f2-003/index.html"
   },
   {
     "id": "f2-011",
@@ -1241,28 +1201,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-011/index.html"
   },
   {
-    "id": "f2-012",
+    "id": "f2-005",
     "field": "c11",
-    "statement": "保険契約者と被保険者が異なる死亡保険契約は、被保険者の同意がなければ効力を生じない。",
+    "statement": "告知義務違反による解除は、保険契約者または被保険者が故意または重大な過失によって事実を告知しなかった場合や、不実の告知をした場合に認められる。",
     "correctAnswer": true,
-    "exp": "正しい記述です。保険法第38条に定められています。他人の生命に保険をかけることによる不正やモラルリスクを防ぐための規定です。",
-    "publicPath": "q/ichimon/s/f2-012/index.html"
-  },
-  {
-    "id": "f2-013",
-    "field": "c11",
-    "statement": "保険法上、保険金受取人が故意に被保険者を死亡させた場合、保険会社はその受取人に保険金を支払う責任を負わない。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険法第51条は、被保険者の自殺、保険契約者または保険金受取人による故意の死亡、戦争その他の変乱による死亡を免責事由として定めています。",
-    "publicPath": "q/ichimon/s/f2-013/index.html"
-  },
-  {
-    "id": "f2-014",
-    "field": "c11",
-    "statement": "重大事由による解除とは、保険金を取得する目的で事故を起こした場合や保険金の請求に詐欺があった場合などに、保険会社が契約を解除できる制度である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険法第57条に定められており、保険会社との信頼関係を損ない契約の継続を困難にする重大な事由がある場合も対象になります。",
-    "publicPath": "q/ichimon/s/f2-014/index.html"
+    "exp": "正しい記述です。保険法第55条第1項は、故意または重大な過失による不告知・不実告知があったときに、保険者が契約を解除できると定めています。",
+    "publicPath": "q/ichimon/s/f2-005/index.html"
   },
   {
     "id": "f2-015",
@@ -1273,12 +1217,124 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-015/index.html"
   },
   {
+    "id": "f2-006",
+    "field": "c11",
+    "statement": "告知義務違反があった場合でも、保険会社が契約締結時にその事実を知っていた、または過失によって知らなかったときは、保険会社は契約を解除できない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法第55条第2項第1号に定められています。保険会社側が知っていた（または知ることができた）場合まで解除を認めるのは公平でないためです。",
+    "publicPath": "q/ichimon/s/f2-006/index.html"
+  },
+  {
+    "id": "f2-023",
+    "field": "c11",
+    "statement": "契約内容登録制度で登録される情報には、被保険者の病名や既往歴が含まれる。",
+    "correctAnswer": false,
+    "exp": "誤りです。登録されるのは、被保険者の氏名・生年月日・性別・住所（市区郡まで）、死亡保険金額、入院給付金の日額、契約日、取扱会社などの契約内容で、病名などの健康情報は含まれません。2024年4月以降の申込みからは、がん給付金の一時金額などの項目も追加されています。",
+    "publicPath": "q/ichimon/s/f2-023/index.html"
+  },
+  {
+    "id": "f2-007",
+    "field": "c11",
+    "statement": "保険募集人が告知を妨害した場合、保険会社は原則として告知義務違反を理由に契約を解除できない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法第55条第2項は、保険媒介者による告知妨害や不告知・不実告知を勧めた場合（不告知教唆）には、原則として解除できないと定めています。",
+    "publicPath": "q/ichimon/s/f2-007/index.html"
+  },
+  {
+    "id": "f2-009",
+    "field": "c11",
+    "statement": "保険法上、告知義務違反による解除権は、契約締結の時から5年を経過したときも消滅する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法第55条第4項に定められています。なお多くの約款では、責任開始日から2年以内に支払事由が発生しなかった場合は解除しないなど、契約者に有利な定めを置いています。",
+    "publicPath": "q/ichimon/s/f2-009/index.html"
+  },
+  {
+    "id": "f2-025",
+    "field": "c11",
+    "statement": "保険会社は、引受審査に使う目的であれば、本人の同意なしに要配慮個人情報を取得することが一般的に認められている。",
+    "correctAnswer": false,
+    "exp": "誤りです。要配慮個人情報の取得には、法令に基づく場合などを除き、原則として本人の同意が必要です。保険会社は告知書などで同意を得て取得します。",
+    "publicPath": "q/ichimon/s/f2-025/index.html"
+  },
+  {
+    "id": "f2-010",
+    "field": "c11",
+    "statement": "多くの生命保険会社の約款では、責任開始日から2年以内に保険金等の支払事由が発生しなかった場合は、告知義務違反による解除を行わないと定めている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法の5年より短い期間を約款で定めることは、契約者に有利な変更なので有効です。ただし詐欺による取消しなどは別に扱われます。",
+    "publicPath": "q/ichimon/s/f2-010/index.html"
+  },
+  {
+    "id": "f2-101",
+    "field": "c11",
+    "statement": "保険法は、平成12年（2000年）に施行された。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険法は平成20年（2008年）に成立し、平成22年（2010年）4月1日に施行されました。",
+    "publicPath": "q/ichimon/s/f2-101/index.html"
+  },
+  {
+    "id": "f2-012",
+    "field": "c11",
+    "statement": "保険契約者と被保険者が異なる死亡保険契約は、被保険者の同意がなければ効力を生じない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法第38条に定められています。他人の生命に保険をかけることによる不正やモラルリスクを防ぐための規定です。",
+    "publicPath": "q/ichimon/s/f2-012/index.html"
+  },
+  {
+    "id": "f2-102",
+    "field": "c11",
+    "statement": "告知義務違反による解除は、保険契約者または被保険者に過失があれば、軽い過失であっても認められる。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険法第55条第1項により、解除が認められるのは故意または重大な過失による不告知・不実告知の場合です。軽い過失では解除できません。",
+    "publicPath": "q/ichimon/s/f2-102/index.html"
+  },
+  {
+    "id": "f2-013",
+    "field": "c11",
+    "statement": "保険法上、保険金受取人が故意に被保険者を死亡させた場合、保険会社はその受取人に保険金を支払う責任を負わない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法第51条は、被保険者の自殺、保険契約者または保険金受取人による故意の死亡、戦争その他の変乱による死亡を免責事由として定めています。",
+    "publicPath": "q/ichimon/s/f2-013/index.html"
+  },
+  {
+    "id": "f2-103",
+    "field": "c11",
+    "statement": "保険募集人が被保険者に既往症を告知しないよう勧めた場合でも、保険会社は告知義務違反を理由に契約を解除できる。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険法第55条第2項第3号により、保険媒介者が不告知や不実告知を勧めた場合は、原則として解除できません。",
+    "publicPath": "q/ichimon/s/f2-103/index.html"
+  },
+  {
+    "id": "f2-014",
+    "field": "c11",
+    "statement": "重大事由による解除とは、保険金を取得する目的で事故を起こした場合や保険金の請求に詐欺があった場合などに、保険会社が契約を解除できる制度である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険法第57条に定められており、保険会社との信頼関係を損ない契約の継続を困難にする重大な事由がある場合も対象になります。",
+    "publicPath": "q/ichimon/s/f2-014/index.html"
+  },
+  {
+    "id": "f2-104",
+    "field": "c11",
+    "statement": "保険法上、告知義務違反による解除権は、契約締結の時から2年を経過したときに消滅する。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険法では契約締結の時から5年です。2年としているのは多くの約款の定めで、保険法より契約者に有利な取扱いです。",
+    "publicPath": "q/ichimon/s/f2-104/index.html"
+  },
+  {
     "id": "f2-016",
     "field": "c11",
     "statement": "保険法上、保険給付を請求する権利は、行使できる時から3年間行使しないときは時効によって消滅する。",
     "correctAnswer": true,
     "exp": "正しい記述です。保険法第95条に定められています。",
     "publicPath": "q/ichimon/s/f2-016/index.html"
+  },
+  {
+    "id": "f2-105",
+    "field": "c11",
+    "statement": "保険契約者と被保険者が異なる死亡保険契約は、保険金受取人の同意があれば効力を生じる。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険法第38条により、必要なのは被保険者の同意です。",
+    "publicPath": "q/ichimon/s/f2-105/index.html"
   },
   {
     "id": "f2-017",
@@ -1297,108 +1353,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-018/index.html"
   },
   {
-    "id": "f2-019",
-    "field": "c11",
-    "statement": "保険会社の診査医は、一般に告知受領権を有している。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。診査医に告知した事実は保険会社に告知したものとして扱われます。そのため診査医が知った事実は保険会社が知ったものとされます。",
-    "publicPath": "q/ichimon/s/f2-019/index.html"
-  },
-  {
-    "id": "f2-020",
-    "field": "c11",
-    "statement": "失効した契約を復活する場合、一般に改めて告知（または診査）が必要となる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。失効期間中に健康状態が変わっている可能性があるため、復活時にも危険選択が行われます。",
-    "publicPath": "q/ichimon/s/f2-020/index.html"
-  },
-  {
-    "id": "f2-021",
-    "field": "c11",
-    "statement": "保険業法では、保険募集人が保険契約者や被保険者に対して、重要な事項について告知しないことや不実の告知をすることを勧める行為を禁止している。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険業法第300条第1項で、告知妨害や不告知・不実告知を勧める行為が禁止されています。",
-    "publicPath": "q/ichimon/s/f2-021/index.html"
-  },
-  {
-    "id": "f2-022",
-    "field": "c11",
-    "statement": "契約内容登録制度は、生命保険協会に加盟する各社が契約内容の一部を登録し、他社との重複契約の状況などを確認するための制度である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。過大な保険金額の契約やモラルリスクを防ぐため、引受や支払の判断の参考に利用されます。登録された内容は、それ以外の目的には使わないこととされています。",
-    "publicPath": "q/ichimon/s/f2-022/index.html"
-  },
-  {
-    "id": "f2-023",
-    "field": "c11",
-    "statement": "契約内容登録制度で登録される情報には、被保険者の病名や既往歴が含まれる。",
-    "correctAnswer": false,
-    "exp": "誤りです。登録されるのは、被保険者の氏名・生年月日・性別・住所（市区郡まで）、死亡保険金額、入院給付金の日額、契約日、取扱会社などの契約内容で、病名などの健康情報は含まれません。2024年4月以降の申込みからは、がん給付金の一時金額などの項目も追加されています。",
-    "publicPath": "q/ichimon/s/f2-023/index.html"
-  },
-  {
-    "id": "f2-024",
-    "field": "c11",
-    "statement": "被保険者の病歴は、個人情報保護法上の「要配慮個人情報」に該当する。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。病歴は不当な差別や偏見が生じないよう特に配慮が必要な情報として、要配慮個人情報に定められています。",
-    "publicPath": "q/ichimon/s/f2-024/index.html"
-  },
-  {
-    "id": "f2-025",
-    "field": "c11",
-    "statement": "保険会社は、引受審査に使う目的であれば、本人の同意なしに要配慮個人情報を取得することが一般的に認められている。",
-    "correctAnswer": false,
-    "exp": "誤りです。要配慮個人情報の取得には、法令に基づく場合などを除き、原則として本人の同意が必要です。保険会社は告知書などで同意を得て取得します。",
-    "publicPath": "q/ichimon/s/f2-025/index.html"
-  },
-  {
-    "id": "f2-101",
-    "field": "c11",
-    "statement": "保険法は、平成12年（2000年）に施行された。",
-    "correctAnswer": false,
-    "exp": "誤りです。保険法は平成20年（2008年）に成立し、平成22年（2010年）4月1日に施行されました。",
-    "publicPath": "q/ichimon/s/f2-101/index.html"
-  },
-  {
-    "id": "f2-102",
-    "field": "c11",
-    "statement": "告知義務違反による解除は、保険契約者または被保険者に過失があれば、軽い過失であっても認められる。",
-    "correctAnswer": false,
-    "exp": "誤りです。保険法第55条第1項により、解除が認められるのは故意または重大な過失による不告知・不実告知の場合です。軽い過失では解除できません。",
-    "publicPath": "q/ichimon/s/f2-102/index.html"
-  },
-  {
-    "id": "f2-103",
-    "field": "c11",
-    "statement": "保険募集人が被保険者に既往症を告知しないよう勧めた場合でも、保険会社は告知義務違反を理由に契約を解除できる。",
-    "correctAnswer": false,
-    "exp": "誤りです。保険法第55条第2項第3号により、保険媒介者が不告知や不実告知を勧めた場合は、原則として解除できません。",
-    "publicPath": "q/ichimon/s/f2-103/index.html"
-  },
-  {
-    "id": "f2-104",
-    "field": "c11",
-    "statement": "保険法上、告知義務違反による解除権は、契約締結の時から2年を経過したときに消滅する。",
-    "correctAnswer": false,
-    "exp": "誤りです。保険法では契約締結の時から5年です。2年としているのは多くの約款の定めで、保険法より契約者に有利な取扱いです。",
-    "publicPath": "q/ichimon/s/f2-104/index.html"
-  },
-  {
-    "id": "f2-105",
-    "field": "c11",
-    "statement": "保険契約者と被保険者が異なる死亡保険契約は、保険金受取人の同意があれば効力を生じる。",
-    "correctAnswer": false,
-    "exp": "誤りです。保険法第38条により、必要なのは被保険者の同意です。",
-    "publicPath": "q/ichimon/s/f2-105/index.html"
-  },
-  {
     "id": "f2-106",
     "field": "c11",
     "statement": "保険法上、戦争その他の変乱によって被保険者が死亡した場合も、保険会社は必ず保険金を支払わなければならない。",
     "correctAnswer": false,
     "exp": "誤りです。保険法第51条は戦争その他の変乱による死亡を免責事由としています。ただし約款で、契約者に有利な支払いの取扱いを定めている場合があります。",
     "publicPath": "q/ichimon/s/f2-106/index.html"
+  },
+  {
+    "id": "f2-019",
+    "field": "c11",
+    "statement": "保険会社の診査医は、一般に告知受領権を有している。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。診査医に告知した事実は保険会社に告知したものとして扱われます。そのため診査医が知った事実は保険会社が知ったものとされます。",
+    "publicPath": "q/ichimon/s/f2-019/index.html"
   },
   {
     "id": "f2-107",
@@ -1409,12 +1377,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-107/index.html"
   },
   {
+    "id": "f2-020",
+    "field": "c11",
+    "statement": "失効した契約を復活する場合、一般に改めて告知（または診査）が必要となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。失効期間中に健康状態が変わっている可能性があるため、復活時にも危険選択が行われます。",
+    "publicPath": "q/ichimon/s/f2-020/index.html"
+  },
+  {
     "id": "f2-108",
     "field": "c11",
     "statement": "一般に、生命保険の募集人（営業職員）に口頭で病歴を伝えれば、保険会社に告知したことになる。",
     "correctAnswer": false,
     "exp": "誤りです。一般に募集人には告知受領権がないため、募集人に伝えただけでは保険会社への告知にはなりません。告知は告知書や診査医に対して行います。",
     "publicPath": "q/ichimon/s/f2-108/index.html"
+  },
+  {
+    "id": "f2-021",
+    "field": "c11",
+    "statement": "保険業法では、保険募集人が保険契約者や被保険者に対して、重要な事項について告知しないことや不実の告知をすることを勧める行為を禁止している。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険業法第300条第1項で、告知妨害や不告知・不実告知を勧める行為が禁止されています。",
+    "publicPath": "q/ichimon/s/f2-021/index.html"
   },
   {
     "id": "f2-109",
@@ -1425,12 +1409,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f2-109/index.html"
   },
   {
+    "id": "f2-022",
+    "field": "c11",
+    "statement": "契約内容登録制度は、生命保険協会に加盟する各社が契約内容の一部を登録し、他社との重複契約の状況などを確認するための制度である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。過大な保険金額の契約やモラルリスクを防ぐため、引受や支払の判断の参考に利用されます。登録された内容は、それ以外の目的には使わないこととされています。",
+    "publicPath": "q/ichimon/s/f2-022/index.html"
+  },
+  {
     "id": "f2-110",
     "field": "c11",
     "statement": "保険業法は、保険募集人が不実の告知を勧める行為を禁止していない。",
     "correctAnswer": false,
     "exp": "誤りです。保険業法第300条第1項で、告知妨害や不告知・不実告知を勧める行為が禁止されています。",
     "publicPath": "q/ichimon/s/f2-110/index.html"
+  },
+  {
+    "id": "f2-024",
+    "field": "c11",
+    "statement": "被保険者の病歴は、個人情報保護法上の「要配慮個人情報」に該当する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。病歴は不当な差別や偏見が生じないよう特に配慮が必要な情報として、要配慮個人情報に定められています。",
+    "publicPath": "q/ichimon/s/f2-024/index.html"
   },
   {
     "id": "f5-001",
@@ -1441,14 +1441,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-001/index.html"
   },
   {
-    "id": "f5-002",
-    "field": "c12",
-    "statement": "保険金額が被保険者の経済的価値に比べて著しく大きい場合は、モラルリスクの可能性を検討する必要がある。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。死亡によって経済的な利益が生じる契約は、不正な保険金取得の動機になりうるためです。",
-    "publicPath": "q/ichimon/s/f5-002/index.html"
-  },
-  {
     "id": "f5-003",
     "field": "c12",
     "statement": "保険金額の妥当性を評価する際、被保険者の年齢は考慮する必要がない。",
@@ -1457,44 +1449,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-003/index.html"
   },
   {
-    "id": "f5-004",
+    "id": "f5-002",
     "field": "c12",
-    "statement": "収入のない専業主婦（主夫）であっても、家事や育児などの経済的な価値を考慮して死亡保障の必要性を検討することがある。",
+    "statement": "保険金額が被保険者の経済的価値に比べて著しく大きい場合は、モラルリスクの可能性を検討する必要がある。",
     "correctAnswer": true,
-    "exp": "正しい記述です。家事・育児を外部に頼む費用などを考えると、収入がなくても一定の経済的価値があると考えられます。",
-    "publicPath": "q/ichimon/s/f5-004/index.html"
-  },
-  {
-    "id": "f5-005",
-    "field": "c12",
-    "statement": "法人契約では、保険金額が事業保障や役員退職金などの目的に照らして妥当かどうかを、会社の売上や利益などの財務内容から評価する。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。決算書などの資料から、会社の規模や財務状態に見合った保険金額かどうかを確認します。",
-    "publicPath": "q/ichimon/s/f5-005/index.html"
-  },
-  {
-    "id": "f5-006",
-    "field": "c12",
-    "statement": "保険金受取人が被保険者と経済的・親族的な関係を持たない場合は、契約の動機を確認する必要性が高まる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。受取人に保険の対象となる正当な利益（被保険利益に相当する関係）があるかを確認することは、モラルリスク対策の基本です。",
-    "publicPath": "q/ichimon/s/f5-006/index.html"
-  },
-  {
-    "id": "f5-007",
-    "field": "c12",
-    "statement": "短期間に複数の保険会社へ高額の保険を申し込む行為は、モラルリスクの兆候として注意すべき点である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。契約内容登録制度などを利用して、他社の加入状況を確認することがあります。",
-    "publicPath": "q/ichimon/s/f5-007/index.html"
-  },
-  {
-    "id": "f5-008",
-    "field": "c12",
-    "statement": "被保険者の保険加入状況を他社分も含めて把握する方法の一つとして、契約内容登録制度がある。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。生命保険協会加盟各社が契約内容の一部を登録し、引受や支払の判断の参考として利用しています。",
-    "publicPath": "q/ichimon/s/f5-008/index.html"
+    "exp": "正しい記述です。死亡によって経済的な利益が生じる契約は、不正な保険金取得の動機になりうるためです。",
+    "publicPath": "q/ichimon/s/f5-002/index.html"
   },
   {
     "id": "f5-009",
@@ -1505,36 +1465,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-009/index.html"
   },
   {
-    "id": "f5-013",
+    "id": "f5-004",
     "field": "c12",
-    "statement": "就業不能や所得を補償する保障では、補償額が実際の収入を大きく上回ると、働く意欲が下がるなどの危険が生じるおそれがある。",
+    "statement": "収入のない専業主婦（主夫）であっても、家事や育児などの経済的な価値を考慮して死亡保障の必要性を検討することがある。",
     "correctAnswer": true,
-    "exp": "正しい記述です。過大な補償は回復や職場復帰の意欲を下げるおそれがあるため、収入に見合った補償額かどうかを評価します。",
-    "publicPath": "q/ichimon/s/f5-013/index.html"
-  },
-  {
-    "id": "f5-014",
-    "field": "c12",
-    "statement": "未成年者を被保険者とする死亡保険では、モラルリスクの観点から保険金額に一定の配慮が求められる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。未成年者には収入がなく、死亡保険金の必要性は限られるため、過大な保険金額を引き受けない取組みが行われています。",
-    "publicPath": "q/ichimon/s/f5-014/index.html"
-  },
-  {
-    "id": "f5-015",
-    "field": "c12",
-    "statement": "保険金の不正請求を防ぐために保険会社の間で情報を照会する仕組みとして、支払査定時照会制度がある。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。生命保険協会の制度で、保険金や給付金の支払いの判断の参考とするために利用されます。",
-    "publicPath": "q/ichimon/s/f5-015/index.html"
-  },
-  {
-    "id": "f5-016",
-    "field": "c12",
-    "statement": "被保険者本人が契約内容を知らない契約や、本人に加入の意思がない契約は、モラルリスクの観点から問題となる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。被保険者の同意が必要とされているのも、本人の知らない契約による不正を防ぐためです。",
-    "publicPath": "q/ichimon/s/f5-016/index.html"
+    "exp": "正しい記述です。家事・育児を外部に頼む費用などを考えると、収入がなくても一定の経済的価値があると考えられます。",
+    "publicPath": "q/ichimon/s/f5-004/index.html"
   },
   {
     "id": "f5-017",
@@ -1545,12 +1481,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-017/index.html"
   },
   {
-    "id": "f5-018",
+    "id": "f5-005",
     "field": "c12",
-    "statement": "財務アンダーライティングでは、申込者が申告した収入を、必要に応じて源泉徴収票や確定申告書などの資料で確認することがある。",
+    "statement": "法人契約では、保険金額が事業保障や役員退職金などの目的に照らして妥当かどうかを、会社の売上や利益などの財務内容から評価する。",
     "correctAnswer": true,
-    "exp": "正しい記述です。高額の契約では、申告内容を客観的な資料で確認することが重要です。",
-    "publicPath": "q/ichimon/s/f5-018/index.html"
+    "exp": "正しい記述です。決算書などの資料から、会社の規模や財務状態に見合った保険金額かどうかを確認します。",
+    "publicPath": "q/ichimon/s/f5-005/index.html"
   },
   {
     "id": "f5-019",
@@ -1561,6 +1497,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-019/index.html"
   },
   {
+    "id": "f5-006",
+    "field": "c12",
+    "statement": "保険金受取人が被保険者と経済的・親族的な関係を持たない場合は、契約の動機を確認する必要性が高まる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。受取人に保険の対象となる正当な利益（被保険利益に相当する関係）があるかを確認することは、モラルリスク対策の基本です。",
+    "publicPath": "q/ichimon/s/f5-006/index.html"
+  },
+  {
     "id": "f5-020",
     "field": "c12",
     "statement": "被保険者が多額の借金を抱えていることは、引受判断において考慮する必要のない事情である。",
@@ -1569,20 +1513,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-020/index.html"
   },
   {
-    "id": "f5-021",
+    "id": "f5-007",
     "field": "c12",
-    "statement": "保険契約者と被保険者が同一で、受取人が配偶者や子である契約は、一般に保険の目的との整合性が説明しやすい。",
+    "statement": "短期間に複数の保険会社へ高額の保険を申し込む行為は、モラルリスクの兆候として注意すべき点である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。家族の生活保障という目的が明確で、受取人との関係も自然なためです。",
-    "publicPath": "q/ichimon/s/f5-021/index.html"
-  },
-  {
-    "id": "f5-024",
-    "field": "c12",
-    "statement": "道徳的危険は医学的な検査で直接見つけることが難しいため、申込みの経緯や契約内容の不自然さなどから判断することが重要である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。保険金額と収入のつり合い、受取人との関係、短期間の複数申込みなどを総合的に確認します。",
-    "publicPath": "q/ichimon/s/f5-024/index.html"
+    "exp": "正しい記述です。契約内容登録制度などを利用して、他社の加入状況を確認することがあります。",
+    "publicPath": "q/ichimon/s/f5-007/index.html"
   },
   {
     "id": "f5-025",
@@ -1593,12 +1529,36 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-025/index.html"
   },
   {
+    "id": "f5-008",
+    "field": "c12",
+    "statement": "被保険者の保険加入状況を他社分も含めて把握する方法の一つとして、契約内容登録制度がある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。生命保険協会加盟各社が契約内容の一部を登録し、引受や支払の判断の参考として利用しています。",
+    "publicPath": "q/ichimon/s/f5-008/index.html"
+  },
+  {
+    "id": "f5-013",
+    "field": "c12",
+    "statement": "就業不能や所得を補償する保障では、補償額が実際の収入を大きく上回ると、働く意欲が下がるなどの危険が生じるおそれがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。過大な補償は回復や職場復帰の意欲を下げるおそれがあるため、収入に見合った補償額かどうかを評価します。",
+    "publicPath": "q/ichimon/s/f5-013/index.html"
+  },
+  {
     "id": "f5-101",
     "field": "c12",
     "statement": "保険金額が被保険者の収入に比べて著しく大きくても、本人が希望していれば引受上の問題はない。",
     "correctAnswer": false,
     "exp": "誤りです。経済的な必要性を超える保険金額は、モラルリスクや逆選択の危険を高めるため、財務面からの評価が必要です。",
     "publicPath": "q/ichimon/s/f5-101/index.html"
+  },
+  {
+    "id": "f5-014",
+    "field": "c12",
+    "statement": "未成年者を被保険者とする死亡保険では、モラルリスクの観点から保険金額に一定の配慮が求められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。未成年者には収入がなく、死亡保険金の必要性は限られるため、過大な保険金額を引き受けない取組みが行われています。",
+    "publicPath": "q/ichimon/s/f5-014/index.html"
   },
   {
     "id": "f5-102",
@@ -1609,12 +1569,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-102/index.html"
   },
   {
+    "id": "f5-015",
+    "field": "c12",
+    "statement": "保険金の不正請求を防ぐために保険会社の間で情報を照会する仕組みとして、支払査定時照会制度がある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。生命保険協会の制度で、保険金や給付金の支払いの判断の参考とするために利用されます。",
+    "publicPath": "q/ichimon/s/f5-015/index.html"
+  },
+  {
     "id": "f5-105",
     "field": "c12",
     "statement": "支払査定時照会制度は、保険の募集活動を調整するための制度である。",
     "correctAnswer": false,
     "exp": "誤りです。支払査定時照会制度は、保険金や給付金の支払いの判断の参考とするために、保険会社の間で情報を照会する生命保険協会の制度です。",
     "publicPath": "q/ichimon/s/f5-105/index.html"
+  },
+  {
+    "id": "f5-016",
+    "field": "c12",
+    "statement": "被保険者本人が契約内容を知らない契約や、本人に加入の意思がない契約は、モラルリスクの観点から問題となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。被保険者の同意が必要とされているのも、本人の知らない契約による不正を防ぐためです。",
+    "publicPath": "q/ichimon/s/f5-016/index.html"
   },
   {
     "id": "f5-106",
@@ -1625,6 +1601,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-106/index.html"
   },
   {
+    "id": "f5-018",
+    "field": "c12",
+    "statement": "財務アンダーライティングでは、申込者が申告した収入を、必要に応じて源泉徴収票や確定申告書などの資料で確認することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。高額の契約では、申告内容を客観的な資料で確認することが重要です。",
+    "publicPath": "q/ichimon/s/f5-018/index.html"
+  },
+  {
     "id": "f5-107",
     "field": "c12",
     "statement": "法人契約の保険金額の妥当性は、会社の財務内容とは無関係に、経営者の希望だけで決めてよい。",
@@ -1633,12 +1617,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-107/index.html"
   },
   {
+    "id": "f5-021",
+    "field": "c12",
+    "statement": "保険契約者と被保険者が同一で、受取人が配偶者や子である契約は、一般に保険の目的との整合性が説明しやすい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。家族の生活保障という目的が明確で、受取人との関係も自然なためです。",
+    "publicPath": "q/ichimon/s/f5-021/index.html"
+  },
+  {
     "id": "f5-108",
     "field": "c12",
     "statement": "財務アンダーライティングでは、申込者が申告した収入を資料で確認することはない。",
     "correctAnswer": false,
     "exp": "誤りです。高額の契約などでは、源泉徴収票や確定申告書、決算書などの資料で収入や財務内容を確認することがあります。",
     "publicPath": "q/ichimon/s/f5-108/index.html"
+  },
+  {
+    "id": "f5-024",
+    "field": "c12",
+    "statement": "道徳的危険は医学的な検査で直接見つけることが難しいため、申込みの経緯や契約内容の不自然さなどから判断することが重要である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保険金額と収入のつり合い、受取人との関係、短期間の複数申込みなどを総合的に確認します。",
+    "publicPath": "q/ichimon/s/f5-024/index.html"
   },
   {
     "id": "c13-001",
@@ -1681,20 +1681,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c13-005/index.html"
   },
   {
-    "id": "c13-006",
-    "field": "c13",
-    "statement": "職業による危険は業種名だけで決まり、実際の作業内容は評価に影響しない。",
-    "correctAnswer": false,
-    "exp": "誤りです。同じ業種でも、現場作業か事務作業かなど実際の作業内容で危険は大きく異なるため、作業内容を確認して評価します。",
-    "publicPath": "q/ichimon/s/c13-006/index.html"
-  },
-  {
     "id": "f5-010",
     "field": "c13",
     "statement": "職業による危険の評価では、高所作業や危険物を扱う業務などが考慮される。",
     "correctAnswer": true,
     "exp": "正しい記述です。職業によって事故による死亡や障害の危険が異なるため、環境的危険として評価されます。",
     "publicPath": "q/ichimon/s/f5-010/index.html"
+  },
+  {
+    "id": "c13-006",
+    "field": "c13",
+    "statement": "職業による危険は業種名だけで決まり、実際の作業内容は評価に影響しない。",
+    "correctAnswer": false,
+    "exp": "誤りです。同じ業種でも、現場作業か事務作業かなど実際の作業内容で危険は大きく異なるため、作業内容を確認して評価します。",
+    "publicPath": "q/ichimon/s/c13-006/index.html"
   },
   {
     "id": "f5-011",
@@ -1705,28 +1705,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-011/index.html"
   },
   {
-    "id": "f5-012",
-    "field": "c13",
-    "statement": "海外渡航や海外居住は、渡航先の治安や医療事情によって危険の評価に影響することがある。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。渡航先の地域、滞在期間、目的などが評価されます。",
-    "publicPath": "q/ichimon/s/f5-012/index.html"
-  },
-  {
-    "id": "f5-022",
-    "field": "c13",
-    "statement": "飲酒運転や重大な交通違反の履歴は、引受判断において考慮されることがある。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。交通事故による死亡の危険が高いと考えられるためです。",
-    "publicPath": "q/ichimon/s/f5-022/index.html"
-  },
-  {
     "id": "f5-103",
     "field": "c13",
     "statement": "職業は身体的危険に分類され、環境的危険としては評価されない。",
     "correctAnswer": false,
     "exp": "誤りです。職業は環境的危険として評価されます。身体的危険は病歴や身体の状態による危険です。",
     "publicPath": "q/ichimon/s/f5-103/index.html"
+  },
+  {
+    "id": "f5-012",
+    "field": "c13",
+    "statement": "海外渡航や海外居住は、渡航先の治安や医療事情によって危険の評価に影響することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。渡航先の地域、滞在期間、目的などが評価されます。",
+    "publicPath": "q/ichimon/s/f5-012/index.html"
   },
   {
     "id": "f5-104",
@@ -1737,12 +1729,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f5-104/index.html"
   },
   {
+    "id": "f5-022",
+    "field": "c13",
+    "statement": "飲酒運転や重大な交通違反の履歴は、引受判断において考慮されることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。交通事故による死亡の危険が高いと考えられるためです。",
+    "publicPath": "q/ichimon/s/f5-022/index.html"
+  },
+  {
     "id": "f6-001",
     "field": "c14",
     "statement": "死亡指数は、ある集団の実際の死亡率を標準死亡率で割り、100を掛けて求める。",
     "correctAnswer": true,
     "exp": "正しい記述です。死亡指数＝実際の死亡率÷標準死亡率×100で、標準体と比べてどの程度死亡率が高いかを表します。",
     "publicPath": "q/ichimon/s/f6-001/index.html"
+  },
+  {
+    "id": "f6-004",
+    "field": "c14",
+    "statement": "標準死亡率が千分の2、ある集団の死亡率が千分の5のとき、超過死亡率は千分の2.5である。",
+    "correctAnswer": false,
+    "exp": "誤りです。超過死亡率は実際の死亡率から標準死亡率を引いたもので、5−2＝千分の3です。",
+    "publicPath": "q/ichimon/s/f6-004/index.html"
   },
   {
     "id": "f6-002",
@@ -1753,6 +1761,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-002/index.html"
   },
   {
+    "id": "f6-007",
+    "field": "c14",
+    "statement": "数理査定法では、標準体の評価点を0として評価する。",
+    "correctAnswer": false,
+    "exp": "誤りです。数理査定法では標準体を100（死亡指数100）として評価します。",
+    "publicPath": "q/ichimon/s/f6-007/index.html"
+  },
+  {
     "id": "f6-003",
     "field": "c14",
     "statement": "標準死亡率が千分の2、ある集団の死亡率が千分の5のとき、この集団の死亡指数は250である。",
@@ -1761,12 +1777,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-003/index.html"
   },
   {
-    "id": "f6-004",
+    "id": "f6-012",
     "field": "c14",
-    "statement": "標準死亡率が千分の2、ある集団の死亡率が千分の5のとき、超過死亡率は千分の2.5である。",
+    "statement": "予定死亡率を高く見積もるほど、死亡保険の保険料は安くなる。",
     "correctAnswer": false,
-    "exp": "誤りです。超過死亡率は実際の死亡率から標準死亡率を引いたもので、5−2＝千分の3です。",
-    "publicPath": "q/ichimon/s/f6-004/index.html"
+    "exp": "誤りです。死亡保険では、予定死亡率を高く見積もるほど支払う保険金が多くなると見込むため、保険料は高くなります。",
+    "publicPath": "q/ichimon/s/f6-012/index.html"
   },
   {
     "id": "f6-005",
@@ -1785,12 +1801,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-006/index.html"
   },
   {
-    "id": "f6-007",
+    "id": "f6-015",
     "field": "c14",
-    "statement": "数理査定法では、標準体の評価点を0として評価する。",
+    "statement": "保険金削減支払法では、削減期間を経過した後に死亡した場合でも、保険金は削減されたまま支払われる。",
     "correctAnswer": false,
-    "exp": "誤りです。数理査定法では標準体を100（死亡指数100）として評価します。",
-    "publicPath": "q/ichimon/s/f6-007/index.html"
+    "exp": "誤りです。削減されるのは削減期間内の死亡だけで、削減期間を経過した後は保険金が全額支払われます。なお、削減期間内でも不慮の事故による死亡は削減しない取扱いが一般的です。",
+    "publicPath": "q/ichimon/s/f6-015/index.html"
   },
   {
     "id": "f6-008",
@@ -1801,12 +1817,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-008/index.html"
   },
   {
+    "id": "f6-020",
+    "field": "c14",
+    "statement": "選択効果は、契約後の経過年数が長くなるほど強くなる。",
+    "correctAnswer": false,
+    "exp": "誤りです。選択効果は加入直後に最も大きく、経過年数が長くなるにつれて薄れていきます。",
+    "publicPath": "q/ichimon/s/f6-020/index.html"
+  },
+  {
     "id": "f6-009",
     "field": "c14",
     "statement": "数理査定法では、危険を高める要因には加点（プラス）、危険を下げる要因には減点（マイナス）を付ける。",
     "correctAnswer": true,
     "exp": "正しい記述です。たとえば良好な検査結果や健康的な生活習慣は減点の要素になりえます。",
     "publicPath": "q/ichimon/s/f6-009/index.html"
+  },
+  {
+    "id": "f6-101",
+    "field": "c14",
+    "statement": "死亡指数は、標準死亡率を実際の死亡率で割り、100を掛けて求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。死亡指数は、実際の死亡率を標準死亡率で割り、100を掛けて求めます。",
+    "publicPath": "q/ichimon/s/f6-101/index.html"
   },
   {
     "id": "f6-010",
@@ -1825,12 +1857,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-011/index.html"
   },
   {
-    "id": "f6-012",
+    "id": "f6-102",
     "field": "c14",
-    "statement": "予定死亡率を高く見積もるほど、死亡保険の保険料は安くなる。",
+    "statement": "超過死亡率は、実際の死亡率を標準死亡率で割ったものである。",
     "correctAnswer": false,
-    "exp": "誤りです。死亡保険では、予定死亡率を高く見積もるほど支払う保険金が多くなると見込むため、保険料は高くなります。",
-    "publicPath": "q/ichimon/s/f6-012/index.html"
+    "exp": "誤りです。超過死亡率は、実際の死亡率から標準死亡率を引いたものです。比率で表すのは死亡指数です。",
+    "publicPath": "q/ichimon/s/f6-102/index.html"
   },
   {
     "id": "f6-013",
@@ -1841,6 +1873,14 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-013/index.html"
   },
   {
+    "id": "f6-103",
+    "field": "c14",
+    "statement": "死亡指数が200の集団は、標準体の半分の死亡率であることを示す。",
+    "correctAnswer": false,
+    "exp": "誤りです。死亡指数200は、標準体の2倍の死亡率であることを示します。",
+    "publicPath": "q/ichimon/s/f6-103/index.html"
+  },
+  {
     "id": "f6-014",
     "field": "c14",
     "statement": "年齢加算法とは、被保険者の実際の年齢に一定の年数を加えた年齢の保険料を適用する方法である。",
@@ -1849,12 +1889,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-014/index.html"
   },
   {
-    "id": "f6-015",
+    "id": "f6-104",
     "field": "c14",
-    "statement": "保険金削減支払法では、削減期間を経過した後に死亡した場合でも、保険金は削減されたまま支払われる。",
+    "statement": "超過死亡指数は、死亡指数に100を加えたものである。",
     "correctAnswer": false,
-    "exp": "誤りです。削減されるのは削減期間内の死亡だけで、削減期間を経過した後は保険金が全額支払われます。なお、削減期間内でも不慮の事故による死亡は削減しない取扱いが一般的です。",
-    "publicPath": "q/ichimon/s/f6-015/index.html"
+    "exp": "誤りです。超過死亡指数は、死亡指数から100を引いたものです。",
+    "publicPath": "q/ichimon/s/f6-104/index.html"
   },
   {
     "id": "f6-016",
@@ -1873,12 +1913,28 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-017/index.html"
   },
   {
+    "id": "f6-105",
+    "field": "c14",
+    "statement": "数理査定法では、危険を下げる要因にも加点をする。",
+    "correctAnswer": false,
+    "exp": "誤りです。数理査定法では、危険を高める要因には加点、危険を下げる要因には減点をします。",
+    "publicPath": "q/ichimon/s/f6-105/index.html"
+  },
+  {
     "id": "f6-018",
     "field": "c14",
     "statement": "給付・反対給付均等の原則とは、個々の契約者の保険料が、その契約者の危険度と保険金額に見合ったものでなければならないという原則である。",
     "correctAnswer": true,
     "exp": "正しい記述です。危険度の異なる人に同じ保険料を適用すると不公平になるため、危険選択はこの原則を守るためにも必要です。",
     "publicPath": "q/ichimon/s/f6-018/index.html"
+  },
+  {
+    "id": "f6-106",
+    "field": "c14",
+    "statement": "年金保険では、予定死亡率を高く見積もるほど保険料は高くなる。",
+    "correctAnswer": false,
+    "exp": "誤りです。年金保険では、死亡率が低い（長生きする）と見込むほど支払いが増えるため、予定死亡率を低く見積もるほど保険料は高くなります。",
+    "publicPath": "q/ichimon/s/f6-106/index.html"
   },
   {
     "id": "f6-019",
@@ -1889,12 +1945,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-019/index.html"
   },
   {
-    "id": "f6-020",
+    "id": "f6-107",
     "field": "c14",
-    "statement": "選択効果は、契約後の経過年数が長くなるほど強くなる。",
+    "statement": "年齢加算法とは、被保険者の実際の年齢より若い年齢の保険料を適用する方法である。",
     "correctAnswer": false,
-    "exp": "誤りです。選択効果は加入直後に最も大きく、経過年数が長くなるにつれて薄れていきます。",
-    "publicPath": "q/ichimon/s/f6-020/index.html"
+    "exp": "誤りです。年齢加算法は、実際の年齢に一定の年数を加えた年齢の保険料を適用し、危険度に見合った保険料とする方法です。",
+    "publicPath": "q/ichimon/s/f6-107/index.html"
   },
   {
     "id": "f6-021",
@@ -1913,92 +1969,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-022/index.html"
   },
   {
-    "id": "f6-023",
-    "field": "c14",
-    "statement": "死亡指数が一定の場合、加齢とともに超過死亡率は大きくなる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。標準死亡率が高くなるほど、同じ倍率でも上乗せされる死亡率の差（超過死亡率）は大きくなります。",
-    "publicPath": "q/ichimon/s/f6-023/index.html"
-  },
-  {
-    "id": "f6-024",
-    "field": "c14",
-    "statement": "平均余命とは、ある年齢の人がその後生きられる年数の平均である。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。0歳の平均余命が平均寿命にあたります。",
-    "publicPath": "q/ichimon/s/f6-024/index.html"
-  },
-  {
-    "id": "f6-025",
-    "field": "c14",
-    "statement": "定期保険の保険料は、同じ保険金額であれば、一般に加入年齢が高いほど高くなる。",
-    "correctAnswer": true,
-    "exp": "正しい記述です。年齢が高いほど死亡率が高くなるためです。",
-    "publicPath": "q/ichimon/s/f6-025/index.html"
-  },
-  {
-    "id": "f6-101",
-    "field": "c14",
-    "statement": "死亡指数は、標準死亡率を実際の死亡率で割り、100を掛けて求める。",
-    "correctAnswer": false,
-    "exp": "誤りです。死亡指数は、実際の死亡率を標準死亡率で割り、100を掛けて求めます。",
-    "publicPath": "q/ichimon/s/f6-101/index.html"
-  },
-  {
-    "id": "f6-102",
-    "field": "c14",
-    "statement": "超過死亡率は、実際の死亡率を標準死亡率で割ったものである。",
-    "correctAnswer": false,
-    "exp": "誤りです。超過死亡率は、実際の死亡率から標準死亡率を引いたものです。比率で表すのは死亡指数です。",
-    "publicPath": "q/ichimon/s/f6-102/index.html"
-  },
-  {
-    "id": "f6-103",
-    "field": "c14",
-    "statement": "死亡指数が200の集団は、標準体の半分の死亡率であることを示す。",
-    "correctAnswer": false,
-    "exp": "誤りです。死亡指数200は、標準体の2倍の死亡率であることを示します。",
-    "publicPath": "q/ichimon/s/f6-103/index.html"
-  },
-  {
-    "id": "f6-104",
-    "field": "c14",
-    "statement": "超過死亡指数は、死亡指数に100を加えたものである。",
-    "correctAnswer": false,
-    "exp": "誤りです。超過死亡指数は、死亡指数から100を引いたものです。",
-    "publicPath": "q/ichimon/s/f6-104/index.html"
-  },
-  {
-    "id": "f6-105",
-    "field": "c14",
-    "statement": "数理査定法では、危険を下げる要因にも加点をする。",
-    "correctAnswer": false,
-    "exp": "誤りです。数理査定法では、危険を高める要因には加点、危険を下げる要因には減点をします。",
-    "publicPath": "q/ichimon/s/f6-105/index.html"
-  },
-  {
-    "id": "f6-106",
-    "field": "c14",
-    "statement": "年金保険では、予定死亡率を高く見積もるほど保険料は高くなる。",
-    "correctAnswer": false,
-    "exp": "誤りです。年金保険では、死亡率が低い（長生きする）と見込むほど支払いが増えるため、予定死亡率を低く見積もるほど保険料は高くなります。",
-    "publicPath": "q/ichimon/s/f6-106/index.html"
-  },
-  {
-    "id": "f6-107",
-    "field": "c14",
-    "statement": "年齢加算法とは、被保険者の実際の年齢より若い年齢の保険料を適用する方法である。",
-    "correctAnswer": false,
-    "exp": "誤りです。年齢加算法は、実際の年齢に一定の年数を加えた年齢の保険料を適用し、危険度に見合った保険料とする方法です。",
-    "publicPath": "q/ichimon/s/f6-107/index.html"
-  },
-  {
     "id": "f6-108",
     "field": "c14",
     "statement": "死亡指数が一定の場合、加齢とともに超過死亡率は小さくなる。",
     "correctAnswer": false,
     "exp": "誤りです。標準死亡率は加齢とともに高くなるため、死亡指数が一定なら、超過死亡率は加齢とともに大きくなります。",
     "publicPath": "q/ichimon/s/f6-108/index.html"
+  },
+  {
+    "id": "f6-023",
+    "field": "c14",
+    "statement": "死亡指数が一定の場合、加齢とともに超過死亡率は大きくなる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。標準死亡率が高くなるほど、同じ倍率でも上乗せされる死亡率の差（超過死亡率）は大きくなります。",
+    "publicPath": "q/ichimon/s/f6-023/index.html"
   },
   {
     "id": "f6-109",
@@ -2009,11 +1993,27 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/f6-109/index.html"
   },
   {
+    "id": "f6-024",
+    "field": "c14",
+    "statement": "平均余命とは、ある年齢の人がその後生きられる年数の平均である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。0歳の平均余命が平均寿命にあたります。",
+    "publicPath": "q/ichimon/s/f6-024/index.html"
+  },
+  {
     "id": "f6-110",
     "field": "c14",
     "statement": "生命表は、年齢ごとの平均収入を表したものである。",
     "correctAnswer": false,
     "exp": "誤りです。生命表は、年齢ごとの死亡率や平均余命などを表したものです。",
     "publicPath": "q/ichimon/s/f6-110/index.html"
+  },
+  {
+    "id": "f6-025",
+    "field": "c14",
+    "statement": "定期保険の保険料は、同じ保険金額であれば、一般に加入年齢が高いほど高くなる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。年齢が高いほど死亡率が高くなるためです。",
+    "publicPath": "q/ichimon/s/f6-025/index.html"
   }
 ];
