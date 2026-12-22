@@ -576,6 +576,11 @@ def build_category_pages(indexable):
     return pages
 
 
+# 資格マスター内の問題演習サイト（subsites/ で別に生成し、site/ の下に置く）
+STUDY_SITES = [
+    ("underwriting/", "アンダーライティング資格試験の過去問対策（一問一答・予想模試）"),
+]
+
 # 特集・ランキングページの定義（トップのナビとも共有）
 FEATURE_NAV = [
     ("popular", "受験者数が多い人気資格ランキング"),
@@ -1519,6 +1524,8 @@ def build_index(rows, articles=None) -> str:
     hub_links = "".join(
         f'<li><a href="feature/{slug}.html">{esc(label)}</a></li>'
         for slug, label in INTENT_HUB_NAV)
+    study_links = "".join(
+        f'<li><a href="{href}">{esc(label)}</a></li>' for href, label in STUDY_SITES)
     article_block = ""
     if articles:
         art_lis = "".join(
@@ -1572,6 +1579,8 @@ def build_index(rows, articles=None) -> str:
 <div id="cmpbar" class="cmpbar"></div>
 <section class="feature-nav">
   {article_block}
+  <h2>無料の問題集（過去問対策）</h2>
+  <ul class="feat-list">{study_links}</ul>
   <h2>目的から探す</h2>
   <ul class="feat-list">{hub_links}</ul>
   <h2>資格を比べる（人気の比較）</h2>
