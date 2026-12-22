@@ -46,7 +46,7 @@ FIELD_NAME = {f["id"]: f["name"] for f in FIELDS}
 FIELD_ORDER = [f["id"] for f in FIELDS]
 TODAY = date.today().isoformat()
 KAKO = "過去問形式"
-# トップの版表示（例「2027年版｜2027年度試験対策」）。毎年 site.json の editionYear を更新する
+# トップの版表示（例「2027年版｜2027年度試験対応」）。毎年 site.json の editionYear を更新する
 EDITION_LABEL = CFG.get("editionLabel", "{year}年版").replace("{year}", str(CFG.get("editionYear", date.today().year + 1)))
 # 過去問形式の set 列は級（1=初級）。学習画面の「年度」の代わりに表示する
 GRADE_NAME = {1: "初級", 2: "中級", 3: "上級"}
