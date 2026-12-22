@@ -45,10 +45,18 @@ FIELD_NAME = {f["id"]: f["name"] for f in FIELDS}
 FIELD_ORDER = [f["id"] for f in FIELDS]
 TODAY = date.today().isoformat()
 KAKO = "過去問形式"
-KAKO_LABEL = "過去問形式 第{n}回"
+# 過去問形式の set 列は級（1=初級）。学習画面の「年度」の代わりに表示する
+GRADE_NAME = {1: "初級", 2: "中級", 3: "上級"}
+KAKO_LABEL = "過去問形式（{grade}）"
+LEVELS = ["基礎", "標準", "応用"]
+LEVEL_NOTE = {"基礎": "用語・基準値・条文を1つ知っていれば解ける問題",
+              "標準": "複数の知識を組み合わせて判断する問題",
+              "応用": "事例を読んで判断する問題・計算問題"}
 # 分野別の過去問ページの住所（/kakomon/<slug>/）
-FIELD_SLUG = {"f1": "kiken-sentaku", "f2": "hokenho", "f3": "igaku-junkanki",
-              "f4": "igaku-shokaki-gan", "f5": "zaimu-moral", "f6": "shibouritsu"}
+FIELD_SLUG = {f["id"]: f["slug"] for f in FIELDS}
+# 以前の分野別ページの住所 → 新しい住所（転送用）
+OLD_FIELD_SLUG = {"igaku-junkanki": "junkanki", "igaku-shokaki-gan": "shokaki"}
+MEDICAL = [f["id"] for f in FIELDS if f["id"] <= "c09"]
 OFFICIAL_URL = CFG["externalLinks"][0]["url"]
 
 esc = html.escape
@@ -80,9 +88,18 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
             errs.append(f"一問一答 {r['id']} の field が不正: {r['field']}")
         if not r["statement"] or not r["explanation"]:
             errs.append(f"一問一答 {r['id']} が空です")
+        if not r.get("source"):
+            errs.append(f"一問一答 {r['id']} の根拠（source）が空です")
     for kind, rows in (("実践演習", prac), (KAKO, mock)):
+        nos = [r["no"] for r in rows]
+        for dup in sorted({n for n in nos if nos.count(n) > 1}):
+            errs.append(f"{kind} の番号が重複: {dup}")
         for r in rows:
             key = r.get("no")
+            if r.get("level") not in LEVELS:
+                errs.append(f"{kind} {key} の level が 基礎/標準/応用 ではありません")
+            if not r.get("source"):
+                errs.append(f"{kind} {key} の根拠（source）が空です")
             if r["ans"] not in ("1", "2", "3", "4"):
                 errs.append(f"{kind} {key} の ans が 1〜4 ではありません")
             if r["field"] not in FIELD_NAME:
@@ -154,7 +171,10 @@ def head(depth: int, title: str, desc: str, path: str, *, robots: str = "index, 
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}site-pages.css">
 <link rel="stylesheet" href="{p}site-theme.css">
-<style>.q-static-main .q-block>ul,.q-static-main .q-block>ol{{padding-left:1.4em}}.q-static-main .q-block li{{margin:.2em 0}}</style>
+<style>.q-static-main .q-block>ul,.q-static-main .q-block>ol{{padding-left:1.4em}}.q-static-main .q-block li{{margin:.2em 0}}
+.uw-level{{display:inline-block;padding:0 .6em;border-radius:999px;font-size:.85em;font-weight:600;border:1px solid currentColor}}
+.uw-level--0{{color:#4a7a52}}.uw-level--1{{color:{ACCENT}}}.uw-level--2{{color:#a0522d}}
+.q-source{{margin-top:1em;font-size:.92em;color:var(--text2,#555)}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <link rel="manifest" href="/manifest.webmanifest">
 </head>
@@ -236,6 +256,15 @@ def kakomon_band(depth: int, field: str) -> str:
 <li><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（過去問形式の問題・勉強法）</a></li>
 </ul>
 </aside>"""
+
+
+def level_badge(r: dict) -> str:
+    lv = r.get("level", "")
+    return f'<span class="uw-level uw-level--{LEVELS.index(lv)}" title="{esc(LEVEL_NOTE[lv])}">{esc(lv)}</span>' if lv in LEVELS else ""
+
+
+def source_html(r: dict) -> str:
+    return f'<section class="q-source" aria-label="根拠"><h2 class="q-h2">根拠</h2><p>{esc(r["source"])}</p></section>' if r.get("source") else ""
 
 
 def nl2br(s: str) -> str:
@@ -362,6 +391,7 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
 <p class="q-ichimon-answer">答えは <strong class="q-marubatsu">{r['answer']}</strong> です。</p></section>
 <section aria-labelledby="q-exp-h"><h2 id="q-exp-h" class="q-h2">解説</h2>
 <div class="q-exp"><section class="q-exp-section"><p>{nl2br(r['explanation'])}</p></section></div></section>
+{source_html(r)}
 </div>
 </details>
 {cta(depth, "一問一答", "ichimondou", "q/ichimon/index.html", r["field"])}
@@ -428,7 +458,7 @@ def choice_page(r: dict, *, path: str, depth: int, mode: str, mode_label: str, a
     body = f"""<main class="q-static-main">
 {crumb(depth, crumbs)}
 {tabs(mode)}
-<p class="q-meta-line">{mode_label} · {esc(FIELD_NAME[r['field']])}</p>
+<p class="q-meta-line">{mode_label} · {esc(FIELD_NAME[r['field']])} · {level_badge(r)}</p>
 <h1 class="q-h1">{esc(h1)}</h1>
 <section class="q-block" aria-labelledby="q-stem-h">
 <h2 id="q-stem-h" class="q-h2">問題</h2>
@@ -444,6 +474,7 @@ def choice_page(r: dict, *, path: str, depth: int, mode: str, mode_label: str, a
 <section class="q-answer" aria-labelledby="q-ans-h"><h2 id="q-ans-h" class="q-h2">正答</h2><p>正答は <strong>（{r['ans']}）</strong> です。</p></section>
 <section aria-labelledby="q-exp-h"><h2 id="q-exp-h" class="q-h2">解説</h2>
 <div class="q-exp"><section class="q-exp-section"><p>{nl2br(r['explanation'])}</p></section></div></section>
+{source_html(r)}
 </div>
 </details>
 {cta(depth, mode_label, anchor, list_href, r['field'])}
@@ -460,7 +491,7 @@ def prac_path(r: dict) -> str:
 
 
 def build_practice(prac: list[dict]) -> None:
-    rows = sorted(prac, key=lambda r: (FIELD_ORDER.index(r["field"]), int(r["no"])))
+    rows = sorted(prac, key=lambda r: (FIELD_ORDER.index(r["field"]), LEVELS.index(r["level"]), int(r["no"])))
     for i, r in enumerate(rows):
         fname = FIELD_NAME[r["field"]]
         h1 = f"{EXAM} 実践演習 第{r['no']}問（{fname}）"
@@ -480,7 +511,7 @@ def build_practice(prac: list[dict]) -> None:
         if not items:
             continue
         lis = "".join(
-            f'<li class="q-similar-item"><a class="q-similar-card" href="{rel(depth)}{prac_path(r)}"><span class="q-similar-text">第{r["no"]}問　{esc(r["stem"])}</span></a></li>'
+            f'<li class="q-similar-item"><a class="q-similar-card" href="{rel(depth)}{prac_path(r)}"><span class="q-similar-text">第{r["no"]}問　{level_badge(r)}　{esc(r["stem"])}</span></a></li>'
             for r in items)
         secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
     title = f"{EXAM}の実践演習 {len(rows)}問（四肢択一・分野別・解説つき）｜{BRAND}"
@@ -496,6 +527,10 @@ def build_practice(prac: list[dict]) -> None:
     write("q/practice/index.html", head(depth, title, desc, "q/practice/index.html", crumbs=[("実践演習一覧", None)]) + body + foot(depth))
 
 
+def kako_sorted(rows: list[dict]) -> list[dict]:
+    return sorted(rows, key=lambda r: (int(r["set"]), FIELD_ORDER.index(r["field"]), LEVELS.index(r["level"]), int(r["no"])))
+
+
 def kako_path(r: dict) -> str:
     return f"kakomon/q{int(r['no']):03d}/index.html"
 
@@ -506,48 +541,103 @@ def field_path(fid: str) -> str:
 
 # 分野ごとの要点（このサイトの問題で扱っている知識。数値・条文は解説と同じ根拠に基づく）
 FIELD_POINTS = {
-    "f1": [
+    "c01": [
+        "白血球数・CRPは炎症や感染の指標。ヘモグロビンが低ければ貧血で、MCV（赤血球の大きさ）が小さい貧血は鉄欠乏性貧血が代表。",
+        "AST・ALTは肝臓の指標で、ALTのほうが肝臓に特異的。ASTがALTより高く、γ-GTPも高ければアルコール性肝障害を疑う。",
+        "尿蛋白・尿潜血は腎臓や尿路の病気の手がかり。尿糖は血糖が高いときに出るが、血糖が正常でも出ることがある（腎性糖尿、SGLT2阻害薬の服用など）。",
+        "心電図：PQ時間0.20秒超は1度房室ブロック、QRS幅0.12秒以上は脚ブロック、ST上昇は急性心筋梗塞、異常Q波は陳旧性心筋梗塞を示唆する。",
+        "胸部X線の心胸郭比が50%を超えると心拡大。BNPは心不全、トロポニンは心筋の傷害の指標。",
+    ],
+    "c02": [
+        "BMI＝体重（kg）÷身長（m）の2乗。日本肥満学会の基準では18.5未満が低体重、25以上が肥満、35以上が高度肥満。肥満に健康障害（または内臓脂肪の蓄積）を伴うものが肥満症。",
+        "血圧の分類（日本高血圧学会）：正常血圧120/80未満、正常高値120〜129/80未満、高値血圧130〜139/80〜89、高血圧140/90以上（I度140〜159/90〜99、II度160〜179/100〜109、III度180/110以上）。",
+        "家庭血圧の高血圧の基準は135/85以上。降圧目標は2025年のガイドラインで全年齢130/80未満（家庭血圧125/75未満）とされた。",
+        "診察室では高いが家庭では正常なのが白衣高血圧、その逆が仮面高血圧。高血圧の多くは原因が特定できない本態性で、原因のある二次性高血圧では原発性アルドステロン症が代表。",
+        "高血圧は脳卒中・心疾患・腎臓病・大動脈解離の危険因子。評価では複数回の測定値、治療の有無と効果、臓器障害の有無を確認する。",
+    ],
+    "c03": [
+        "糖尿病型：空腹時血糖126mg/dL以上、随時血糖200mg/dL以上、75g経口ブドウ糖負荷試験2時間値200mg/dL以上、HbA1c 6.5%以上。同じ採血で血糖値とHbA1cがともに糖尿病型なら1回で糖尿病と診断できる。",
+        "1型糖尿病は膵臓のβ細胞の破壊によるインスリン欠乏（抗GAD抗体など）、2型は生活習慣や体質によるインスリンの作用不足。",
+        "三大合併症は網膜症・腎症・神経障害。糖尿病性腎症は透析導入の原因疾患として長年第1位。HbA1cの合併症予防の目標は7.0%未満。",
+        "脂質異常症：LDL 140mg/dL以上、HDL 40mg/dL未満、中性脂肪 空腹時150・随時175mg/dL以上、non-HDL 170mg/dL以上。LDLは計算（総コレステロール−HDL−中性脂肪÷5）でも求められる。",
+        "甲状腺機能亢進症（バセドウ病）はTSH低値・甲状腺ホルモン高値、甲状腺機能低下症（橋本病）はTSH高値。高尿酸血症は7.0mg/dL超。",
+    ],
+    "c04": [
+        "狭心症は一時的な心筋の虚血、心筋梗塞は冠動脈が詰まって心筋が壊死した状態。安静時や夜間〜早朝に起こる冠攣縮性狭心症は日本人に多い。",
+        "心不全の重症度はNYHA分類（I〜IV度）で表し、IV度は安静時にも症状がある。左室駆出率（EF）が40%未満のものをHFrEFという。",
+        "心房細動はP波が消え、RR間隔が不規則になる。脳梗塞の危険はCHADS2スコア（心不全・高血圧・75歳以上・糖尿病が各1点、脳卒中・TIAの既往が2点）で評価する。",
+        "大動脈弁狭窄症は狭心痛・失神・心不全を起こすと予後が悪い。上行大動脈に解離が及ぶ大動脈解離（Stanford A型）は緊急手術の対象。",
+        "肥大型心筋症は若年者の突然死の原因となり、遺伝することがある。末梢動脈疾患はABI（足関節上腕血圧比）0.9以下で疑う。",
+    ],
+    "c05": [
+        "COPDの最大の原因は喫煙で、気管支拡張薬吸入後の1秒率70%未満で診断する。重症度は予測1秒量に対する割合（%FEV1）で80%以上・50〜80%未満・30〜50%未満・30%未満のI〜IV期に分ける。",
+        "1秒率が低いのは閉塞性換気障害（COPD・喘息）、%肺活量が80%未満なのは拘束性換気障害（間質性肺炎など）。喘息は気道の閉塞が可逆的なのが特徴。",
+        "喫煙指数（ブリンクマン指数）＝1日の本数×喫煙年数。肺がんの組織型で最も多いのは腺がんで、小細胞がんは喫煙との関係が強く進行が速い。",
+        "睡眠時無呼吸症候群の重症度は1時間あたりの無呼吸・低呼吸の回数（AHI）で、5以上15未満が軽症、15以上30未満が中等症、30以上が重症。",
+        "肺結核の標準治療は4剤で始める6か月間の治療。自然気胸はやせ型の若い男性に多く、再発しやすい。特発性肺線維症は予後不良の間質性肺炎。",
+    ],
+    "c06": [
+        "胃・十二指腸潰瘍の主な原因はヘリコバクター・ピロリ菌の感染と非ステロイド性抗炎症薬（NSAIDs）。ピロリ菌の感染は胃がんの危険因子でもある。",
+        "B型・C型肝炎ウイルスは慢性肝炎・肝硬変・肝細胞がんの原因。C型肝炎は飲み薬（直接作用型抗ウイルス薬）で多くが治るようになった。",
+        "肝硬変の重症度はChild-Pugh分類（ビリルビン・アルブミン・プロトロンビン時間・腹水・肝性脳症）でA〜Cに分ける。肝細胞がんの腫瘍マーカーはAFP・PIVKA-II。",
+        "潰瘍性大腸炎は直腸から連続して広がる大腸の炎症、クローン病は消化管のどこにでも非連続的に起こる全層性の炎症。",
+        "慢性膵炎の主な原因は長期間の多量飲酒。膵がんは早期発見が難しく予後が悪い。胆石は無症状なら経過観察が基本。",
+    ],
+    "c07": [
+        "CKD（慢性腎臓病）はeGFR 60未満または腎障害の所見が3か月以上続く状態。重症度は原因（C）・eGFR区分（G1〜G5）・蛋白尿区分（A1〜A3）で評価する。",
+        "eGFR区分：G1 90以上、G2 60〜89、G3a 45〜59、G3b 30〜44、G4 15〜29、G5 15未満。eGFRが低いほど、蛋白尿が多いほど危険が高い。",
+        "ネフローゼ症候群は、1日3.5g以上の尿蛋白と血清アルブミン3.0g/dL以下（いずれも必須）で診断する。IgA腎症は日本で最も多い慢性糸球体腎炎。",
+        "多発性嚢胞腎は遺伝する病気で、脳動脈瘤を合併することがある。透析導入の原因疾患は糖尿病性腎症が長年第1位で、腎硬化症が増えている。",
+        "膀胱がんは喫煙が危険因子で、痛みのない血尿が手がかり。前立腺がんはPSAで見つかることが多く、前立腺肥大症とは別の病気。",
+    ],
+    "c08": [
+        "がんの評価では、部位・組織型・病期（TNM分類）・治療内容・治療後の経過年数が重視される。再発の多くは治療後5年以内だが、乳がんのように5年以降に再発するものもある。",
+        "がんの死亡数は肺がんが最も多く、次いで大腸がん（2024年）。5年相対生存率は前立腺・甲状腺・乳房で高く、膵臓で低い。",
+        "上皮内がんは基底膜を越えて浸潤しておらず、転移の危険はきわめて低い。腫瘍マーカーだけでがんの有無は確定できない。",
+        "貧血は原因で分ける：鉄欠乏性（小球性）、ビタミンB12欠乏などの巨赤芽球性（大球性。胃の全摘後に起こる）、再生不良性など。",
+        "慢性骨髄性白血病はフィラデルフィア染色体（BCR-ABL）が原因で、分子標的薬で長期の生存が見込めるようになった。多発性骨髄腫ではM蛋白が出る。血友病はX連鎖潜性遺伝で男性に多い。",
+    ],
+    "c09": [
+        "脳卒中は脳梗塞・脳出血・くも膜下出血に分かれ、脳梗塞が最も多い。脳梗塞はアテローム血栓性・心原性（心房細動）・ラクナ梗塞に分ける。",
+        "脳出血の最大の危険因子は高血圧で、被殻出血が最も多い。くも膜下出血の主な原因は脳動脈瘤の破裂。",
+        "TIA（一過性脳虚血発作）は脳梗塞の前触れ。危険度はABCD2スコア（年齢・血圧・症状・持続時間・糖尿病）で評価する。",
+        "パーキンソン病は振戦・筋固縮・無動・姿勢反射障害が特徴。認知症の原因で最も多いのはアルツハイマー型。",
+        "うつ病は抑うつ気分か興味・喜びの喪失を含む症状が2週間以上続く。精神疾患の評価では、重症度・入院歴・治療の継続・自殺企図の有無・アルコールや薬物の問題を確認する。",
+    ],
+    "c10": [
         "危険選択の目的は、契約者間の公平性を保ち、収支相等の原則を維持し、逆選択を防ぐこと。",
         "被保険者の危険は、身体的危険（病歴・身体の状態）・環境的危険（職業・居住地・趣味など）・道徳的危険（モラルリスク）に分けられる。",
-        "引受判断には、標準体での引受・条件付きの引受・延期・謝絶がある。標準体より危険度が低い人には優良体料率を適用することがある。",
+        "危険選択は、募集人の観察、診査医・生命保険面接士による診査・面接、本社の査定、契約確認など複数の段階で行われる。診査の方法には医師診査・面接士扱い・告知書扱い・健康診断書扱いがある。",
+        "引受判断には、標準体での引受・条件付きの引受（特別保険料徴収法・保険金削減支払法・特定部位不担保法・年齢加算法）・延期・謝絶がある。標準体より危険度が低い人には優良体料率を適用することがある。",
         "危険の型は、時間とともに危険が減る逓減型・一定の恒常型・増える逓増型に分ける。保険金削減支払法は逓減型、特別保険料徴収法は恒常型・逓増型に用いられることが多い。",
-        "危険選択は、募集人の観察、診査医・生命保険面接士による診査・面接、本社の査定、契約確認など複数の段階で行われる。",
     ],
-    "f2": [
+    "c11": [
         "告知義務は、保険会社が告知を求めた事項に答える質問応答義務（保険法第37条）。",
         "故意・重大な過失による不告知・不実告知で解除できる（第55条第1項）。保険会社が知っていた・過失で知らなかった、募集人の告知妨害・不告知教唆があった場合は原則として解除できない（同条第2項）。",
-        "解除権は、原因を知った時から1か月、契約締結の時から5年で消滅する（同条第4項）。多くの約款は2年と定める。",
-        "告知しなかった事実と因果関係のない保険事故には、解除しても保険金が支払われる（第59条第2項第1号ただし書）。",
-        "他人の生命の死亡保険は被保険者の同意が必要（第38条）。免責事由（第51条）、重大事由による解除（第57条）、請求権の時効3年（第95条）。告知義務などの規定は片面的強行規定（第41条・第65条）。",
-        "一般に診査医には告知受領権があり、募集人（営業職員）にはない。契約内容登録制度には病名などの健康情報は登録されない。",
+        "解除権は、原因を知った時から1か月、契約締結の時から5年で消滅する（同条第4項）。告知しなかった事実と因果関係のない保険事故には、解除しても保険金が支払われる（第59条第2項第1号）。",
+        "他人の生命の死亡保険は被保険者の同意が必要（第38条）。死亡保険の受取人の変更にも被保険者の同意が必要（第45条）で、遺言による変更もできる（第44条）。",
+        "免責事由（第51条）、重大事由による解除（第57条）、請求権の時効3年（第95条）。告知義務などの規定は片面的強行規定（第41条・第65条）。",
     ],
-    "f3": [
-        "BMI＝体重（kg）÷身長（m）の2乗。日本肥満学会の基準では25以上が肥満。",
-        "高血圧は診察室血圧140/90mmHg以上、家庭血圧135/85mmHg以上（日本高血圧学会）。",
-        "糖尿病型は空腹時血糖126mg/dL以上・随時血糖200mg/dL以上・HbA1c 6.5%以上など。空腹時110〜125mg/dLは境界型。HbA1cは過去1〜2か月の血糖を反映する。",
-        "脂質異常症はLDL 140mg/dL以上、HDL 40mg/dL未満、空腹時中性脂肪150mg/dL以上。高尿酸血症は7.0mg/dL超。メタボリックシンドロームの腹囲は男性85cm・女性90cm以上。",
-        "狭心症は一時的な虚血、心筋梗塞は心筋の壊死。心房細動は心原性脳塞栓症の原因、WPW症候群は心電図のデルタ波、くも膜下出血の主な原因は脳動脈瘤の破裂。",
-    ],
-    "f4": [
-        "ALTはASTより肝臓に特異的。γ-GTPは飲酒の影響を受けやすい。HBs抗原陽性は現在の感染、HBs抗体陽性は免疫。HCV抗体陽性だけでは現在の感染と判断できない（HCV-RNAで確認）。",
-        "がんのTNM分類は、T＝原発腫瘍、N＝所属リンパ節転移、M＝遠隔転移。上皮内がんは基底膜を越えて浸潤していない状態。腫瘍マーカーだけでがんの有無は確定できない。",
-        "慢性腎臓病（CKD）は、eGFR 60未満または腎障害の所見が3か月以上続く状態。",
-        "COPDの最大の原因は喫煙で、気管支拡張薬吸入後の1秒率70%未満が診断の基準。睡眠時無呼吸症候群は高血圧・心血管疾患の危険を高める。",
-        "潰瘍性大腸炎は主に大腸、クローン病は消化管のどこにでも炎症が起こりうる。慢性膵炎の主な原因は長期間の多量飲酒。",
-    ],
-    "f5": [
-        "財務アンダーライティングは、保険金額が収入・資産・年齢・他社加入分と合わせて妥当かを評価すること。",
-        "法人契約では、売上・利益・借入金・役員退職金の規程などから保険金額の妥当性を確認する。",
+    "c12": [
+        "財務アンダーライティングは、保険金額が収入・資産・年齢・他社加入分と合わせて妥当かを評価すること。個人の必要保障額は、遺族の今後の支出から見込まれる収入を差し引いて考える。",
+        "法人契約では、事業保障（借入金・固定費など）や役員退職金の準備といった目的と、売上・利益などの財務内容から妥当性を確認する。役員退職金は最終報酬月額×在任年数×功績倍率で見積もる方法が一般的。",
         "モラルリスクの兆候には、短期間の複数社への高額申込み、受取人との関係の薄さ、被保険者が契約を知らないこと、多額の借金などがある。",
-        "職業・危険な趣味・海外渡航は環境的危険として評価する。",
-        "所得補償では収入を大きく上回る補償を避ける。他社の加入状況は契約内容登録制度、支払時の照会は支払査定時照会制度で確認する。",
+        "15歳未満を被保険者とする死亡保険では、保険会社が保険金の限度額などの社内規則を定めることが求められている（2008年の金融庁の規制）。",
+        "他社の加入状況は契約内容登録制度、支払時の照会は支払査定時照会制度で確認する。所得補償では収入を大きく上回る補償を避ける。",
     ],
-    "f6": [
+    "c13": [
+        "環境的危険は、職業・趣味・居住地・海外渡航・運転歴など、本人の健康状態以外の事情による危険。",
+        "職業では高所作業・危険物の取扱い・潜水・林業などの危険を評価する。労働災害の死亡者数は建設業が最も多く、死傷年千人率（働く人1,000人あたりの死傷者数）は林業が高い。",
+        "危険な趣味（スカイダイビング・高所登山・スキューバダイビング・モータースポーツなど）は、頻度・内容・経験を確認し、条件付きの引受になることがある。",
+        "海外渡航は、外務省の危険情報（レベル1：十分注意、レベル2：不要不急の渡航は止める、レベル3：渡航中止勧告、レベル4：退避勧告）や、渡航先・期間・目的で評価する。",
+        "飲酒運転や重大な交通違反の履歴は事故の危険を高める。戦争その他の変乱による死亡は保険法第51条の免責事由。",
+    ],
+    "c14": [
         "死亡指数＝実際の死亡率÷標準死亡率×100。超過死亡率＝実際の死亡率−標準死亡率。超過死亡指数＝死亡指数−100。",
         "数理査定法は、標準体を100として危険を高める要因に加点・下げる要因に減点し、合計で評価する方法（1919年頃に米国で考案）。",
-        "死亡保険は予定死亡率を高く見積もるほど保険料が高く、年金保険は低く見積もるほど保険料が高い。",
-        "選択効果は加入直後に最も大きく、経過年数とともに薄れる。",
-        "超過死亡率が一定なら加齢とともに死亡指数は下がり、死亡指数が一定なら加齢とともに超過死亡率は大きくなる。",
+        "生命表では、年齢xの生存数をlx、死亡数をdx（＝lx−lx+1）、死亡率をqx（＝dx÷lx）で表す。平均余命は、その年齢の人がその後生きる年数の平均。",
+        "死亡保険は予定死亡率を高く見積もるほど保険料が高く、年金保険は低く見積もるほど保険料が高い。選択効果は加入直後に最も大きく、経過年数とともに薄れる。",
+        "超過死亡率が一定なら加齢とともに死亡指数は下がり、死亡指数が一定なら加齢とともに超過死亡率は大きくなる。実際の死亡数÷予定（期待）死亡数で、死亡率の実績を評価する。",
     ],
 }
 
@@ -555,7 +645,7 @@ FIELD_POINTS = {
 def kako_items(depth: int, rows: list[dict]) -> str:
     p = rel(depth)
     return "".join(
-        f'<li class="q-similar-item"><a class="q-similar-card" href="{p}{kako_path(r)}"><span class="q-similar-text">問{r["no"]}　{esc(r["stem"])}</span></a></li>'
+        f'<li class="q-similar-item"><a class="q-similar-card" href="{p}{kako_path(r)}"><span class="q-similar-text">問{r["no"]}　{level_badge(r)}　{esc(r["stem"])}</span></a></li>'
         for r in rows)
 
 
@@ -563,16 +653,16 @@ def kako_inline(depth: int, r: dict) -> str:
     """分野別ページに載せる問題（問題文・選択肢・正答と解説の開閉）。"""
     stmts, opts = choice_body(r)
     return f"""<section class="q-block">
-<h3 class="q-h2">問{r['no']}　<a href="{rel(depth)}{kako_path(r)}">{esc(short(r['stem'], 60))}</a></h3>
+<h3 class="q-h2">問{r['no']}　{level_badge(r)}　<a href="{rel(depth)}{kako_path(r)}">{esc(topic(r['stem']))}</a></h3>
 <div class="q-stem"><p>{esc(r['stem'])}</p>{stmts}</div>
 <ol class="q-opts">{opts}</ol>
 <details class="q-answer-acc"><summary class="q-answer-acc-summary">正答・解説を表示</summary>
-<div class="q-answer-acc-body"><p>正答は <strong>（{r['ans']}）</strong> です。</p><p>{nl2br(r['explanation'])}</p></div></details>
+<div class="q-answer-acc-body"><p>正答は <strong>（{r['ans']}）</strong> です。</p><p>{nl2br(r['explanation'])}</p>{source_html(r)}</div></details>
 </section>"""
 
 
 def build_kakomon_questions(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
-    rows = sorted(mock, key=lambda r: (int(r["set"]), int(r["no"])))
+    rows = kako_sorted(mock)
     for i, r in enumerate(rows):
         fid = r["field"]
         fname = FIELD_NAME[fid]
@@ -595,7 +685,7 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
     p = rel(depth)
     for fid in FIELD_ORDER:
         fname = FIELD_NAME[fid]
-        rows = sorted([r for r in mock if r["field"] == fid], key=lambda r: int(r["no"]))
+        rows = kako_sorted([r for r in mock if r["field"] == fid])
         n_p = sum(1 for r in prac if r["field"] == fid)
         n_i = sum(1 for r in ichi if r["field"] == fid)
         path = field_path(fid)
@@ -647,7 +737,11 @@ KAKOMON_FAQ = [
      "協会が過去問を公開していないため、公式の過去問PDFはありません。出所のわからない問題は内容が正しいか確認できないため、"
      "テキストと照らし合わせて使ってください。"),
     ("初級・中級・上級それぞれの過去問はありますか？",
-     "いずれの級も過去問は公開されていません。このサイトの過去問形式の問題は級を分けておらず、保険法・医学・財務・査定手法の基本を幅広く扱っています。"),
+     "いずれの級も過去問は公開されていません。このサイトの過去問形式の問題は、現在は初級の範囲を対象にしており、医学（検査・血圧・糖尿病・循環器・呼吸器・消化器・腎臓・がん・脳神経）と、"
+     "危険選択の基礎・保険法・財務・環境的危険・査定手法の14区分に分けています。中級・上級は今後対応する予定です。"),
+    ("問題の難しさはどのくらいですか？",
+     "各区分の問題を、基礎（用語・基準値・条文を1つ知っていれば解ける）、標準（複数の知識を組み合わせて判断する）、"
+     "応用（事例を読んで判断する・計算する）の3つの水準に分け、おおむね3：5：2の割合で掲載しています。各問題に水準と、解説の根拠（法令・学会の基準など）を表示しています。"),
     ("過去問がなくても合格できますか？",
      "出題は協会発行のテキストと参考図書から行われると公式に案内されているため、テキストの内容を理解することが合格の基本です。"
      "合格率や難易度は一般に公表されていないため、どの程度の学習で合格できるかはわかりません。"
@@ -690,6 +784,10 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
         {"@type": "ListItem", "position": i + 1, "name": f"{EXAM}の過去問（{FIELD_NAME[f]}）",
          "url": f"{ORIGIN}/{field_path(f)}".replace("/index.html", "/")} for i, f in enumerate(FIELD_ORDER)]}
     t = date.today()
+    level_list = "".join(f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（過去問形式{sum(1 for r in mock if r['level'] == lv)}問）</li>" for lv in LEVELS)
+    mix_rows = "".join(
+        f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in mock if r["field"] == f)}問</td>'
+        f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in FIELD_ORDER)
     body = f"""<main class="q-static-main">
 {crumb(depth, [("過去問対策", None)])}
 {tabs("kakomon")}
@@ -704,6 +802,14 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-list">問題の一覧を見る</a>
 </div>
+</section>
+
+<section class="q-block" aria-labelledby="k-mix">
+<h2 id="k-mix" class="q-h2">問題の構成（初級の範囲・水準別）</h2>
+<p>現在は<strong>初級の範囲</strong>を対象にしています。初級テキストは医学の章が多いと受験者の体験談で紹介されているため、医学9区分・医学以外5区分の14区分に分け、問題の約3分の2を医学にしています（区分は協会テキストの章立てそのものではありません）。各区分の問題は、次の3つの水準をおおむね3：5：2で組み合わせています。</p>
+<ul>{level_list}</ul>
+<table class="uw-mix"><thead><tr><th>区分</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead><tbody>{mix_rows}</tbody></table>
+<style>.uw-mix{{width:100%;border-collapse:collapse;font-size:.88em}}.uw-mix th,.uw-mix td{{padding:.35em .3em;border-bottom:1px solid #e5e5e5;text-align:right}}.uw-mix tbody th,.uw-mix thead th:first-child{{text-align:left;font-weight:500}}</style>
 </section>
 
 <section class="q-block" aria-labelledby="k-field">
@@ -752,7 +858,16 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 def build_old_mock_redirects(mock: list[dict]) -> None:
     """旧住所（q/mock/…、以前の予想模試）から新しい住所へ転送する。"""
     pairs = [("q/mock/index.html", "kakomon/index.html")]
-    pairs += [(f"q/mock/m{int(r['set'])}/q{int(r['no']):03d}/index.html", kako_path(r)) for r in mock]
+    # 2026年12月に問題番号を振り直した。旧番号 → 新番号は data/renumber.csv
+    renum = read_csv("renumber.csv")
+    kmap = {r["old"]: r["new"] for r in renum if r["kind"] == "kakomon"}
+    pmap = {r["old"]: r["new"] for r in renum if r["kind"] == "practice"}
+    by_no = {r["no"]: r for r in mock if int(r["set"]) == 1}
+    pairs += [(f"q/mock/m1/q{int(o):03d}/index.html", kako_path(by_no[n])) for o, n in kmap.items()]
+    pairs += [(f"q/practice/p{o}/index.html", prac_path({"no": n})) for o, n in pmap.items()]
+    # 6分野だったころの分野別ページの住所
+    for old_slug, new_slug in OLD_FIELD_SLUG.items():
+        pairs.append((f"kakomon/{old_slug}/index.html", f"kakomon/{new_slug}/index.html"))
     for old, new in pairs:
         depth = old.count("/")
         target = rel(depth) + new
@@ -777,7 +892,7 @@ def build_data_js(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
           f"window.ICHIMONDOU_ROWS = {json.dumps(rows, ensure_ascii=False, indent=2)};\n")
 
     pq = []
-    for r in sorted(prac, key=lambda r: (FIELD_ORDER.index(r["field"]), int(r["no"]))):
+    for r in sorted(prac, key=lambda r: (FIELD_ORDER.index(r["field"]), LEVELS.index(r["level"]), int(r["no"]))):
         pq.append({"id": 900000 + int(r["no"]), "year": "orig", "num": int(r["no"]), "field": r["field"],
                    "text": stem_text(r), "opts": [r[f"opt{k}"] for k in "1234"], "ans": int(r["ans"]) - 1,
                    "exp": r["explanation"], "publicPath": prac_path(r)})
@@ -788,9 +903,9 @@ def build_data_js(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
 
     mq = []
     labels = {}
-    for r in sorted(mock, key=lambda r: (int(r["set"]), int(r["no"]))):
+    for r in kako_sorted(mock):
         s = int(r["set"])
-        labels[str(s)] = KAKO_LABEL.format(n=s)
+        labels[str(s)] = KAKO_LABEL.format(grade=GRADE_NAME.get(s, f"第{s}回"))
         mq.append({"id": s * 1000 + int(r["no"]), "year": s, "num": int(r["no"]), "field": r["field"],
                    "text": stem_text(r), "opts": [r[f"opt{k}"] for k in "1234"], "ans": int(r["ans"]) - 1,
                    "exp": r["explanation"], "publicPath": kako_path(r)})
@@ -1129,6 +1244,29 @@ def add_root_robots() -> None:
 LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式"]
 
 
+def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    """問題文と正解がほぼ同じ問題を警告する（言い回しを変えただけの重複を防ぐ）。"""
+    from difflib import SequenceMatcher
+    # 正解が違うもの（○×の対になった一問一答、数値を変えた計算問題）は意図した類題なので対象外
+    items = [(f"一問一答 {r['id']}", r["statement"], r["answer"]) for r in ichi]
+    items += [(f"実践演習 {r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in prac]
+    items += [(f"{KAKO} {r['no']}", stem_text(r), r[f"opt{r['ans']}"]) for r in mock]
+    hits = []
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i][2] != items[j][2]:
+                continue
+            a, b = items[i][1], items[j][1]
+            if abs(len(a) - len(b)) > 0.2 * max(len(a), len(b)):
+                continue
+            ratio = SequenceMatcher(None, a, b).ratio()
+            if ratio >= 0.9:
+                hits.append(f"  {items[i][0]} と {items[j][0]}（一致率{ratio:.0%}）")
+    if hits:
+        print("【要確認】ほぼ同じ問題があります:")
+        print("\n".join(hits))
+
+
 def check_leftovers() -> None:
     bad = []
     for p in DIST.rglob("*"):
@@ -1138,6 +1276,10 @@ def check_leftovers() -> None:
         for w in LEFTOVER:
             # 学習画面の有料模試の案内欄（設定したときだけ表示）の既定文言は対象外
             if w == "予想模試" and p.name == "index.html" and p.parent == DIST:
+                continue
+            # 問題データ（厚生労働省の統計・外務省の情報などを根拠にした問題）から作るページは対象外
+            rel_p = p.relative_to(DIST).as_posix()
+            if w in ("厚生労働", "都道府県") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
                 continue
             n = text.count(w)
             if n:
@@ -1175,6 +1317,7 @@ def main() -> None:
     check_root_paths()
     add_root_robots()
     check_leftovers()
+    check_duplicates(ichi, prac, mock)
     n_pages = len(list(DIST.rglob("*.html")))
     print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 過去問形式 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")
 
