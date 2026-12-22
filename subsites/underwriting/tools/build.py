@@ -509,7 +509,7 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
 {tabs("ichimon", g)}
 <h1 class="q-h1">{esc(ex)} 一問一答一覧</h1>
 <p>{esc(desc)} 掲載している問題はすべて編集部が作成したオリジナル問題で、日本アンダーライティング協会の過去問ではありません。</p>
-<div class="q-solve-cta-actions">
+<div class="q-solve-cta-actions" style="margin:16px 0 24px">
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{rel(depth)}index.html#{anchor_g("ichimondou", g)}">{'' if g == 1 else gname + 'の'}一問一答を学習アプリで解く ▶</a>
 </div>
 {intro}
@@ -631,7 +631,7 @@ def build_practice(prac: list[dict]) -> None:
 {tabs("practice", g)}
 <h1 class="q-h1">{esc(ex)} 実践演習一覧</h1>
 <p>{esc(desc)} 掲載している問題はすべて編集部が作成したオリジナル問題で、日本アンダーライティング協会の過去問ではありません。</p>
-<div class="q-solve-cta-actions">
+<div class="q-solve-cta-actions" style="margin:16px 0 24px">
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{rel(depth)}index.html#{anchor_g("orig", g)}">{'' if g == 1 else gname + 'の'}実践演習を学習アプリで解く ▶</a>
 </div>
 {''.join(secs)}
