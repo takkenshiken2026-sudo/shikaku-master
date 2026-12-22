@@ -6,6 +6,8 @@
   "brandLogoTop": "アンダーライティング",
   "brandLogoBottom": "対策マスター",
   "examName": "アンダーライティング",
+  "editionYear": 2027,
+  "editionLabel": "{year}年版｜{year}年度試験対策",
   "examGrade": "",
   "staticQuestionModes": [
     "past",

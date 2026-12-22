@@ -46,6 +46,8 @@ FIELD_NAME = {f["id"]: f["name"] for f in FIELDS}
 FIELD_ORDER = [f["id"] for f in FIELDS]
 TODAY = date.today().isoformat()
 KAKO = "過去問形式"
+# トップの版表示（例「2027年版｜2027年度試験対策」）。毎年 site.json の editionYear を更新する
+EDITION_LABEL = CFG.get("editionLabel", "{year}年版").replace("{year}", str(CFG.get("editionYear", date.today().year + 1)))
 # 過去問形式の set 列は級（1=初級）。学習画面の「年度」の代わりに表示する
 GRADE_NAME = {1: "初級", 2: "中級", 3: "上級"}
 KAKO_LABEL = "過去問形式（{grade}）"
@@ -1498,7 +1500,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = re.sub(r'      \{ id: "ch1".*?legacyGlossaryCat: "ch5" \}', lambda m: fields_js, s, flags=re.S)
     # トップの版表示タグ
     s = re.sub(r'(<span class="exam-ready-tag"[^>]*>)手引き（令和8年4月一部改訂）対応(</span>)',
-               lambda m: m.group(1) + "オリジナル問題・全問解説つき" + m.group(2), s)
+               lambda m: m.group(1) + esc(EDITION_LABEL) + m.group(2), s)
     # トップ下部の注意書き
     s = re.sub(r"※ 掲載問題は、厚生労働省「試験問題の作成に関する手引き.*?</div>",
                lambda m: ("※ 掲載問題は、保険法などの法令・医学的な基準・生命保険の一般的な仕組みをもとに編集部が作成したオリジナル問題で、"
