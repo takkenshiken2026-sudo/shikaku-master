@@ -104,6 +104,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/hoikushi/）として公開。subsites/hoikushi で生成する。
     {"name": "保育士試験 過去問対策サイト", "url": "https://shikaku-master.jp/hoikushi/",
      "tagline": "筆記9科目（過去問形式・実践演習・一問一答）", "certs": ["c-2303"]},
+    # 本体のディレクトリ（site/caremane/）として公開。subsites/caremane で生成する。
+    {"name": "ケアマネ試験 過去問対策サイト", "url": "https://shikaku-master.jp/caremane/",
+     "tagline": "介護支援専門員実務研修受講試験（過去問形式・実践演習・一問一答）", "certs": ["c-2308"]},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:

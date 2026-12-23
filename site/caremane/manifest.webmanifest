@@ -1,0 +1,35 @@
+{
+  "name": "ケアマネ試験対策マスター",
+  "short_name": "ケアマネ対策",
+  "description": "ケアマネジャー試験（介護支援専門員実務研修受講試験）を、本番と同じ5つの選択肢から2つ・3つ選ぶ過去問形式の問題・実践演習と一問一答で学べる無料の学習サイト",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/caremane/?utm_source=pwa",
+  "scope": "/caremane/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f0f1",
+  "theme_color": "#B5562F",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/caremane/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/caremane/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/caremane/assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
