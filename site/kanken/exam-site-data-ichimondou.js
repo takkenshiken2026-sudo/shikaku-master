@@ -2005,7 +2005,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g25-jukugo-kosei",
     "statement": "熟語「旋風」（せんぷう）は、上の字が下の字を修飾しているものである。",
     "correctAnswer": true,
-    "exp": "正しい記述です。「旋る（めぐる）風」で、上の字が下の字を修飾しています。",
+    "exp": "正しい記述です。「めぐる風（うずを巻く風）」で、上の字が下の字を修飾しています。",
     "publicPath": "q/ichimon/s/g25-kosei-011/index.html"
   },
   {
@@ -2029,7 +2029,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g25-jukugo-kosei",
     "statement": "熟語「遷都」（せんと）は、上の字が下の字を修飾しているものである。",
     "correctAnswer": false,
-    "exp": "誤りです。「都を遷す（うつす）」で、下の字が上の字の目的語になっているものです。",
+    "exp": "誤りです。「都をうつす」で、下の字が上の字の目的語になっているものです。",
     "publicPath": "q/ichimon/s/g25-kosei-014/index.html"
   },
   {
@@ -2725,7 +2725,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g25-okurigana",
     "statement": "「国の将来をウレエル。」の「ウレエル」を漢字と送り仮名で書くと「憂える」である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。活用語尾の前の「え」から送ります（憂えない・憂えた）。",
+    "exp": "正しい記述です。活用語尾「える」を送ります（憂えない・憂えた）。",
     "publicPath": "q/ichimon/s/g25-okuri-001/index.html"
   },
   {
@@ -2781,7 +2781,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g25-okurigana",
     "statement": "「手土産をタズサエル。」の「タズサエル」を漢字と送り仮名で書くと「携さえる」である。",
     "correctAnswer": false,
-    "exp": "誤りです。正しくは「携える」です。活用語尾の前の「え」から送ります（携えない・携えた）。",
+    "exp": "誤りです。正しくは「携える」です。活用語尾「える」を送ります（携えない・携えた）。",
     "publicPath": "q/ichimon/s/g25-okuri-008/index.html"
   },
   {
