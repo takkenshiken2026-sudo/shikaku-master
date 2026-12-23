@@ -94,9 +94,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/shoken-analyst/）として公開。subsites/shoken-analyst で生成する。
     {"name": "証券アナリスト過去問対策サイト", "url": "https://shikaku-master.jp/shoken-analyst/",
      "tagline": "1次試験 科目Ⅰ・Ⅱ・Ⅲ（過去問形式・一問一答）", "certs": ["c-2504"]},
-    # 本体のディレクトリ（site/boki/）として公開。subsites/boki で生成する。いまは3級のみ（2級を作ったら c-3624 を足す）
-    {"name": "日商簿記3級 過去問対策サイト", "url": "https://shikaku-master.jp/boki/",
-     "tagline": "過去問形式・実践演習・一問一答（2027年度対応）", "certs": ["c-3625"]},
+    # 本体のディレクトリ（site/boki/）として公開。subsites/boki で生成する（3級・2級）
+    {"name": "日商簿記 過去問対策サイト（3級・2級）", "url": "https://shikaku-master.jp/boki/",
+     "tagline": "過去問形式・実践演習・一問一答（2027年度対応）", "certs": ["c-3625", "c-3624"]},
     # 本体のディレクトリ（site/kanken/）として公開。subsites/kanken で生成する。いまは3級のみ
     # （本体の資格データは1級 c-3511・2級 c-3512 だけなので certs は空。2級を作ったら c-3512 を足す）
     {"name": "漢字対策マスター（漢検3級の過去問対策）", "url": "https://shikaku-master.jp/kanken/",
@@ -4228,8 +4228,9 @@ SERIES = [
             "<p>2027年4月以降の試験には、新しい出題区分表（紙の手形・小切手の廃止、"
             "新しいリース会計基準の適用など）が適用されます。2級・3級の過去問は公式には"
             "公開されていないため、資格マスターでは"
-            '<a href="../boki/kakomon/index.html">日商簿記3級の過去問対策（過去問形式の問題・'
-            "一問一答・実践演習）</a>を無料で公開しています。</p>"),
+            '<a href="../boki/kakomon/index.html">日商簿記3級の過去問対策</a>と'
+            '<a href="../boki/kakomon/2kyu/index.html">日商簿記2級の過去問対策</a>'
+            "（過去問形式の問題・一問一答・実践演習）を無料で公開しています。</p>"),
         "desc": ("日商簿記検定1級・2級・3級の受験料・合格率・実施頻度を一覧で比較。"
                  "級ごとの違いや各級の詳細ページへのリンクをまとめています。"),
         "faqs": [

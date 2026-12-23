@@ -1279,5 +1279,1157 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。出題区分表では、3級の決算整理に「月次決算による場合の処理」が※（簡易な内容の出題）付きで含まれています。",
     "publicPath": "q/ichimon/s/k10-016/index.html"
+  },
+  {
+    "id": "k11-001",
+    "field": "k11",
+    "statement": "期末の商品の帳簿数量より実地数量が少ないときの差額（原価）は、棚卸減耗損として処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。棚卸減耗損＝（帳簿数量−実地数量）×原価です。出題区分表では棚卸減耗は2級の範囲です。",
+    "publicPath": "q/ichimon/s/k11-001/index.html"
+  },
+  {
+    "id": "k11-002",
+    "field": "k11",
+    "statement": "商品評価損は、帳簿数量に（原価−正味売却価額）を掛けて計算する。",
+    "correctAnswer": false,
+    "exp": "誤りです。商品評価損は、減耗を除いた実地数量に（原価−正味売却価額）を掛けて計算します。帳簿数量を使うと、減耗した分まで評価損に含めてしまいます。",
+    "publicPath": "q/ichimon/s/k11-002/index.html"
+  },
+  {
+    "id": "k11-003",
+    "field": "k11",
+    "statement": "商品有高帳の払出単価を総平均法で計算する方法は、2級の出題範囲である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。3級は先入先出法と移動平均法、総平均法は2級からの範囲です。",
+    "publicPath": "q/ichimon/s/k11-003/index.html"
+  },
+  {
+    "id": "k11-004",
+    "field": "k11",
+    "statement": "仕入割戻を受けたときは、仕入割引（収益）として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。仕入割戻は、一定量以上の仕入に対する代金の減額なので、仕入の減少（仕入を貸方）として処理します。仕入割引は1級の範囲です。",
+    "publicPath": "q/ichimon/s/k11-004/index.html"
+  },
+  {
+    "id": "k11-005",
+    "field": "k11",
+    "statement": "収益認識の会計基準では、履行義務を一時点で充足するか、一定の期間にわたり充足するかによって、収益を計上する時期を判断する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。商品の販売は一般に引渡しの時点、継続的なサービスの提供は期間にわたって収益を計上します。",
+    "publicPath": "q/ichimon/s/k11-005/index.html"
+  },
+  {
+    "id": "k11-006",
+    "field": "k11",
+    "statement": "検収基準とは、商品を出荷した時点で売上を計上する方法である。",
+    "correctAnswer": false,
+    "exp": "誤りです。出荷した時点で計上するのは出荷基準です。検収基準は、得意先が商品を検収（検品して受け入れ）した時点で売上を計上します。",
+    "publicPath": "q/ichimon/s/k11-006/index.html"
+  },
+  {
+    "id": "k11-007",
+    "field": "k11",
+    "statement": "商品の引渡し前に顧客から受け取った対価は、契約負債（前受金）として処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。勘定科目表では、2級の標準勘定科目として契約負債（許容：前受金）が示されています。",
+    "publicPath": "q/ichimon/s/k11-007/index.html"
+  },
+  {
+    "id": "k11-008",
+    "field": "k11",
+    "statement": "2つの商品を販売する契約で、一方の商品だけを引き渡し、代金の請求は両方の引渡し後とする場合、引き渡した商品の対価は売掛金として計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。まだ代金を請求できる状態ではない（無条件ではない）ので、契約資産として計上します。両方を引き渡して請求できるようになったら売掛金に振り替えます。",
+    "publicPath": "q/ichimon/s/k11-008/index.html"
+  },
+  {
+    "id": "k11-009",
+    "field": "k11",
+    "statement": "販売後に売上割戻（リベート）を支払う見込みがある場合は、その見込額を売上に含めず、返金負債として計上する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。変動対価として、受け取る見込みの額だけを売上とし、返金する見込みの額は返金負債（負債）とします。",
+    "publicPath": "q/ichimon/s/k11-009/index.html"
+  },
+  {
+    "id": "k11-010",
+    "field": "k11",
+    "statement": "サービスの提供に先立って発生した費用は、提供の完了前であっても、ただちに役務原価として処理しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。サービスに直接かかった費用は、収益を計上するまで仕掛品として資産に計上し、収益の計上にあわせて役務原価に振り替えます。",
+    "publicPath": "q/ichimon/s/k11-010/index.html"
+  },
+  {
+    "id": "k11-011",
+    "field": "k11",
+    "statement": "貸借対照表で、商品は期末商品棚卸高から棚卸減耗と評価損を差し引いた額で表示される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。実地数量×正味売却価額（原価より低い場合）の額で表示します。",
+    "publicPath": "q/ichimon/s/k11-011/index.html"
+  },
+  {
+    "id": "k11-012",
+    "field": "k11",
+    "statement": "商品の正味売却価額が原価を上回るときは、その差額を商品評価益として計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。棚卸資産は、正味売却価額が原価を下回るときだけ評価を下げます。上回っても評価益は計上しません。",
+    "publicPath": "q/ichimon/s/k11-012/index.html"
+  },
+  {
+    "id": "k12-001",
+    "field": "k12",
+    "statement": "電子記録債権を取引銀行で割り引いたときは、額面と入金額との差額を電子記録債権売却損として処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では電子記録債権の譲渡・割引は2級の範囲です。",
+    "publicPath": "q/ichimon/s/k12-001/index.html"
+  },
+  {
+    "id": "k12-002",
+    "field": "k12",
+    "statement": "買掛金の支払いのため、保有する電子記録債権を仕入先に譲渡したときは、電子記録債務を貸方に記入する。",
+    "correctAnswer": false,
+    "exp": "誤りです。保有する電子記録債権（資産）が減るので、電子記録債権を貸方、買掛金を借方に記入します。電子記録債務は自分が債務者として発生記録をしたときに使います。",
+    "publicPath": "q/ichimon/s/k12-002/index.html"
+  },
+  {
+    "id": "k12-003",
+    "field": "k12",
+    "statement": "2027年度の出題区分表では、売掛債権の譲渡（ファクタリング）が2級の範囲として明確化され、2級では買取型の簡易な出題に限るとされた。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。改定の説明書では、2社間（債権譲渡登記済み）・3社間の買取型ファクタリングの簡易な出題に限るとしています。",
+    "publicPath": "q/ichimon/s/k12-003/index.html"
+  },
+  {
+    "id": "k12-004",
+    "field": "k12",
+    "statement": "ファクタリングで売掛債権を譲渡したときの手数料は、支払手数料として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。改定の説明書の仕訳例では、売却額と売掛金の差額を売掛債権売却損として処理しています。",
+    "publicPath": "q/ichimon/s/k12-004/index.html"
+  },
+  {
+    "id": "k12-005",
+    "field": "k12",
+    "statement": "固定資産の売却代金として電子記録債権を受け取ったときは、営業外電子記録債権として処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。営業取引以外で生じた電子記録債権・債務は、2027年度の出題区分表で営業外電子記録債権・営業外電子記録債務として明記されました。",
+    "publicPath": "q/ichimon/s/k12-005/index.html"
+  },
+  {
+    "id": "k12-006",
+    "field": "k12",
+    "statement": "2027年度の出題区分表では、受取手形の不渡りの処理が2級の範囲に残されている。",
+    "correctAnswer": false,
+    "exp": "誤りです。紙の手形の廃止に伴い、手形に関する規定はすべて削除されました。",
+    "publicPath": "q/ichimon/s/k12-006/index.html"
+  },
+  {
+    "id": "k12-007",
+    "field": "k12",
+    "statement": "売上債権に対する貸倒引当金繰入は販売費及び一般管理費に、貸付金など営業外債権に対する貸倒引当金繰入は営業外費用に表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表の2級の貸倒引当金には、営業債権・営業外債権に対する繰入額の損益計算書での区分が含まれています。",
+    "publicPath": "q/ichimon/s/k12-007/index.html"
+  },
+  {
+    "id": "k12-008",
+    "field": "k12",
+    "statement": "2級の貸倒引当金は一括評価のみが出題範囲で、個別評価は出題されない。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級では、個別評価（※簡易な出題）と一括評価の両方が範囲です。",
+    "publicPath": "q/ichimon/s/k12-008/index.html"
+  },
+  {
+    "id": "k12-009",
+    "field": "k12",
+    "statement": "2社間ファクタリングで売掛債権を譲渡した後、得意先から当社の口座に代金が入金されたときは、ファクタリング会社に支払うまで預り金で処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。改定の説明書の2社間ファクタリングの仕訳例でも、入金時に預り金を計上し、ファクタリング会社への弁済時に取り崩しています。",
+    "publicPath": "q/ichimon/s/k12-009/index.html"
+  },
+  {
+    "id": "k12-010",
+    "field": "k12",
+    "statement": "電子記録債権の割引で生じた差額は、支払利息として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。電子記録債権の割引は債権の売却として扱い、差額は電子記録債権売却損で処理します。",
+    "publicPath": "q/ichimon/s/k12-010/index.html"
+  },
+  {
+    "id": "k12-011",
+    "field": "k12",
+    "statement": "他人の債務を保証したときは、保証債務見返と保証債務の対照勘定で備忘記録をすることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では債務の保証は2級の範囲です。保証の義務がなくなったら逆仕訳で消去します。",
+    "publicPath": "q/ichimon/s/k12-011/index.html"
+  },
+  {
+    "id": "k12-012",
+    "field": "k12",
+    "statement": "3社間ファクタリングでは、ファクタリング会社が得意先に通知し承諾を得るため、売掛債権は消滅せず、売掛金のまま残る。",
+    "correctAnswer": false,
+    "exp": "誤りです。売掛債権をファクタリング会社に譲渡したので、売掛金は減ります。改定の説明書の仕訳例でも、売掛金を貸方に記入しています。",
+    "publicPath": "q/ichimon/s/k12-012/index.html"
+  },
+  {
+    "id": "k13-001",
+    "field": "k13",
+    "statement": "売買目的有価証券を購入したときの証券会社への手数料は、取得原価に含める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。付随費用は取得原価に含めます。",
+    "publicPath": "q/ichimon/s/k13-001/index.html"
+  },
+  {
+    "id": "k13-002",
+    "field": "k13",
+    "statement": "売買目的有価証券は、決算で取得原価のまま評価し、時価には評価替えしない。",
+    "correctAnswer": false,
+    "exp": "誤りです。売買目的有価証券は決算で時価に評価替えし、差額を有価証券評価損益として当期の損益にします。",
+    "publicPath": "q/ichimon/s/k13-002/index.html"
+  },
+  {
+    "id": "k13-003",
+    "field": "k13",
+    "statement": "利払日の間に公社債を購入したときは、前の利払日の翌日から購入日までの利息（端数利息）を売り手に支払い、有価証券利息の借方に記入する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。次の利払日に半年分の利息を全額受け取るので、売り手の持ち分を先に支払っておく処理です。",
+    "publicPath": "q/ichimon/s/k13-003/index.html"
+  },
+  {
+    "id": "k13-004",
+    "field": "k13",
+    "statement": "満期保有目的債券を額面より低い価額で取得したとき、2級では額面との差額を利息法で各期に配分する。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級の償却原価法は定額法です。利息法は1級の範囲です。",
+    "publicPath": "q/ichimon/s/k13-004/index.html"
+  },
+  {
+    "id": "k13-005",
+    "field": "k13",
+    "statement": "子会社株式・関連会社株式は、決算で時価に評価替えせず、取得原価で評価する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。支配や影響力を持つための保有なので、時価の変動を損益にしません。",
+    "publicPath": "q/ichimon/s/k13-005/index.html"
+  },
+  {
+    "id": "k13-006",
+    "field": "k13",
+    "statement": "その他有価証券を全部純資産直入法で時価に評価替えしたときの差額は、有価証券評価損益として損益計算書に計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。全部純資産直入法では、差額をその他有価証券評価差額金として純資産の部に計上し、損益にはしません。",
+    "publicPath": "q/ichimon/s/k13-006/index.html"
+  },
+  {
+    "id": "k13-007",
+    "field": "k13",
+    "statement": "その他有価証券の評価差額は、翌期首に取得原価へ戻す再振替仕訳をする（洗替法）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。全部純資産直入法では洗替方式により、期首に前期末の評価替えを取り消します。",
+    "publicPath": "q/ichimon/s/k13-007/index.html"
+  },
+  {
+    "id": "k13-008",
+    "field": "k13",
+    "statement": "株式を保有していて配当金を受け取ったときは、有価証券利息として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。株式の配当は受取配当金です。有価証券利息は公社債の利息に使います。",
+    "publicPath": "q/ichimon/s/k13-008/index.html"
+  },
+  {
+    "id": "k13-009",
+    "field": "k13",
+    "statement": "売買目的有価証券の記帳を分記法で行う場合、売却したときは帳簿価額で有価証券を減らし、差額を有価証券売却益（損）とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では分記法による処理は2級の範囲です。",
+    "publicPath": "q/ichimon/s/k13-009/index.html"
+  },
+  {
+    "id": "k13-010",
+    "field": "k13",
+    "statement": "同じ銘柄の株式を異なる単価で数回に分けて購入した場合、売却時の帳簿価額は最後に購入した単価で計算する。",
+    "correctAnswer": false,
+    "exp": "誤りです。一般に平均原価法（移動平均法など）で計算した平均単価を使います。",
+    "publicPath": "q/ichimon/s/k13-010/index.html"
+  },
+  {
+    "id": "k13-011",
+    "field": "k13",
+    "statement": "その他有価証券の評価差額に税効果会計を適用するときは、評価差額のうち税率分を繰延税金資産（負債）とし、残りをその他有価証券評価差額金とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級の税効果会計の範囲には、その他有価証券に係る一時差異が含まれています。",
+    "publicPath": "q/ichimon/s/k13-011/index.html"
+  },
+  {
+    "id": "k13-012",
+    "field": "k13",
+    "statement": "満期保有目的債券の償却原価法による増額分は、受取利息ではなく有価証券評価益として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。償却原価法による帳簿価額の増額分は、利息の調整として有価証券利息で処理します。",
+    "publicPath": "q/ichimon/s/k13-012/index.html"
+  },
+  {
+    "id": "k14-001",
+    "field": "k14",
+    "statement": "2027年度の出題区分表では、2級のリースの借手側の処理は、ファイナンス・リースとオペレーティング・リースを区分しない形に改められた。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。新しいリース会計基準（企業会計基準第34号）では、借手は原則としてリースを使用権資産・リース負債として計上（オンバランス）します。",
+    "publicPath": "q/ichimon/s/k14-001/index.html"
+  },
+  {
+    "id": "k14-002",
+    "field": "k14",
+    "statement": "2027年度の出題区分表のもとで、2級の借手のリースは、利子込み法だけが出題範囲である。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級では従来どおり利子込み法と利子抜き法（利息は定額法で配分）の両方が出題されます。",
+    "publicPath": "q/ichimon/s/k14-002/index.html"
+  },
+  {
+    "id": "k14-003",
+    "field": "k14",
+    "statement": "リース期間が12か月以内で購入オプションを含まない短期リースは、使用権資産を計上せず、賃貸借として支払リース料で処理することが認められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2027年度の出題区分表で、短期リースと少額リースの取扱いが2級に新設されました。",
+    "publicPath": "q/ichimon/s/k14-003/index.html"
+  },
+  {
+    "id": "k14-004",
+    "field": "k14",
+    "statement": "2027年度の出題区分表のもとでも、2級では店舗の家賃を賃貸借として処理するときは支払家賃勘定を使う。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級以上では不動産の賃借はリースに該当するので、賃貸借として処理する場合は支払リース料勘定に統一されます。支払家賃・支払地代を使うのは3級です。",
+    "publicPath": "q/ichimon/s/k14-004/index.html"
+  },
+  {
+    "id": "k14-005",
+    "field": "k14",
+    "statement": "国庫補助金を受けて取得した固定資産について直接控除方式で圧縮記帳をしたときは、圧縮額を固定資産圧縮損として計上し、固定資産の取得原価を減らす。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級の圧縮記帳は直接控除方式に限られます（積立金方式は1級）。",
+    "publicPath": "q/ichimon/s/k14-005/index.html"
+  },
+  {
+    "id": "k14-006",
+    "field": "k14",
+    "statement": "建物の建設のために工事代金の一部を前払いしたときは、建物勘定の借方に記入する。",
+    "correctAnswer": false,
+    "exp": "誤りです。完成・引渡し前の支払額は建設仮勘定で処理し、完成して引渡しを受けたときに建物に振り替えます。",
+    "publicPath": "q/ichimon/s/k14-006/index.html"
+  },
+  {
+    "id": "k14-007",
+    "field": "k14",
+    "statement": "生産高比例法による減価償却費は、（取得原価−残存価額）×当期の利用量÷総利用可能量で計算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では生産高比例法は2級の範囲です。",
+    "publicPath": "q/ichimon/s/k14-007/index.html"
+  },
+  {
+    "id": "k14-008",
+    "field": "k14",
+    "statement": "自社で利用するソフトウェアの開発費用を、完成前に支払ったときは、ソフトウェア勘定で処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。完成前の支払額はソフトウェア仮勘定で処理し、完成して使用を始めたらソフトウェアに振り替えます。",
+    "publicPath": "q/ichimon/s/k14-008/index.html"
+  },
+  {
+    "id": "k14-009",
+    "field": "k14",
+    "statement": "建物の改良で耐用年数が延びたり価値が高まったりする支出は資本的支出として建物の取得原価に加え、現状を維持する支出は修繕費とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。資本的支出は資産に、収益的支出は費用に計上します。",
+    "publicPath": "q/ichimon/s/k14-009/index.html"
+  },
+  {
+    "id": "k14-010",
+    "field": "k14",
+    "statement": "火災で焼失した建物に保険を掛けていて保険金を請求したときは、保険金額が確定する前に、ただちに火災損失を計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。保険金額が確定するまでは、焼失した建物の帳簿価額を未決算勘定で処理し、確定したときに差額を保険差益または火災損失とします。",
+    "publicPath": "q/ichimon/s/k14-010/index.html"
+  },
+  {
+    "id": "k14-011",
+    "field": "k14",
+    "statement": "固定資産を割賦で購入し利息部分を区分する場合、2級では利息を定額法で各期に配分する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。区分表では「利息部分を区分する場合には定額法に限る」とされ、利息法は1級です。",
+    "publicPath": "q/ichimon/s/k14-011/index.html"
+  },
+  {
+    "id": "k14-012",
+    "field": "k14",
+    "statement": "2級では、リースの識別（契約がリースに当たるかどうか）の判断が出題される。",
+    "correctAnswer": false,
+    "exp": "誤りです。改定の説明書では、リースの識別やリース期間の決定は1級で出題し、2級では所与のものとして扱い判断を要しない出題とするとしています。",
+    "publicPath": "q/ichimon/s/k14-012/index.html"
+  },
+  {
+    "id": "k15-001",
+    "field": "k15",
+    "statement": "賞与引当金は、次期に支給する賞与のうち当期の負担に属する金額を見積もって計上する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。決算で賞与引当金繰入（費用）を計上し、支給時に賞与引当金を取り崩します。",
+    "publicPath": "q/ichimon/s/k15-001/index.html"
+  },
+  {
+    "id": "k15-002",
+    "field": "k15",
+    "statement": "修繕引当金を設定していた設備の修繕を行ったときは、引当金の残高にかかわらず全額を修繕費として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。まず修繕引当金を取り崩し、引当金を超える部分を修繕費とします。",
+    "publicPath": "q/ichimon/s/k15-002/index.html"
+  },
+  {
+    "id": "k15-003",
+    "field": "k15",
+    "statement": "従業員の退職給付に備えて当期の負担額を計上するときは、退職給付費用を借方、退職給付引当金を貸方に記入する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では退職給付引当金は2級（※簡易な出題）です。退職給付債務の計算は1級の範囲です。",
+    "publicPath": "q/ichimon/s/k15-003/index.html"
+  },
+  {
+    "id": "k15-004",
+    "field": "k15",
+    "statement": "税効果会計で、会計上の費用が税務上の損金に算入されない一時差異が生じたときは、税率分を繰延税金負債として計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。損金不算入により税金を先に多く払う（将来減算一時差異）ので、税率分を繰延税金資産として計上し、法人税等調整額を貸方に記入します。",
+    "publicPath": "q/ichimon/s/k15-004/index.html"
+  },
+  {
+    "id": "k15-005",
+    "field": "k15",
+    "statement": "2級の税効果会計の出題は、引当金・減価償却・その他有価証券に係る一時差異に限られる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。区分表では、繰延税金資産の回収可能性の検討も除外されています。",
+    "publicPath": "q/ichimon/s/k15-005/index.html"
+  },
+  {
+    "id": "k15-006",
+    "field": "k15",
+    "statement": "法人税等調整額は、貸借対照表の純資産の部に表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。法人税等調整額は損益計算書で法人税、住民税及び事業税の次に加減して表示します。",
+    "publicPath": "q/ichimon/s/k15-006/index.html"
+  },
+  {
+    "id": "k15-007",
+    "field": "k15",
+    "statement": "外貨建ての商品の仕入は、原則として取引が行われた日の為替相場で円に換算して記録する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。決算では、外貨建ての買掛金・売掛金などの貨幣項目を決算日の為替相場で換算し直します。",
+    "publicPath": "q/ichimon/s/k15-007/index.html"
+  },
+  {
+    "id": "k15-008",
+    "field": "k15",
+    "statement": "外貨建ての商品の仕入代金の一部を前払いした前払金も、決算日の為替相場で換算し直す。",
+    "correctAnswer": false,
+    "exp": "誤りです。前払金・前受金は、お金を受け払いする権利・義務ではない非貨幣項目なので、取引時の為替相場のまま換算し直しません。",
+    "publicPath": "q/ichimon/s/k15-008/index.html"
+  },
+  {
+    "id": "k15-009",
+    "field": "k15",
+    "statement": "取引の時点で為替予約を結び振当処理を行う場合、外貨建ての売掛金・買掛金は予約した相場で換算し、決算での換算替えは行わない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級では為替予約の振当処理が範囲ですが、為替予約差額の期間配分はしません。",
+    "publicPath": "q/ichimon/s/k15-009/index.html"
+  },
+  {
+    "id": "k15-010",
+    "field": "k15",
+    "statement": "商品保証引当金は、保証期間が経過して保証の対象でなくなっても取り崩さず、次期以降に繰り越す。",
+    "correctAnswer": false,
+    "exp": "誤りです。保証期間が経過して不要になった残高は取り崩し、商品保証引当金戻入（収益）とします。",
+    "publicPath": "q/ichimon/s/k15-010/index.html"
+  },
+  {
+    "id": "k15-011",
+    "field": "k15",
+    "statement": "決算日の為替相場で換算し直したことによる差額は、為替差損益勘定で処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。決済時に生じた差額も同じく為替差損益で処理します。",
+    "publicPath": "q/ichimon/s/k15-011/index.html"
+  },
+  {
+    "id": "k15-012",
+    "field": "k15",
+    "statement": "税効果会計で計上した繰延税金資産は、一時差異が解消しても取り崩さない。",
+    "correctAnswer": false,
+    "exp": "誤りです。一時差異が解消した（税務上も損金に算入された）期には、繰延税金資産を取り崩し、法人税等調整額を借方に記入します。",
+    "publicPath": "q/ichimon/s/k15-012/index.html"
+  },
+  {
+    "id": "k16-001",
+    "field": "k16",
+    "statement": "会社法では、株式の払込金額のうち2分の1を超えない額は、資本金に組み入れず資本準備金とすることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。原則は全額を資本金としますが、2分の1を超えない額を資本準備金にできます（会社法第445条）。3級では全額を資本金とする出題に限られます。",
+    "publicPath": "q/ichimon/s/k16-001/index.html"
+  },
+  {
+    "id": "k16-002",
+    "field": "k16",
+    "statement": "株主総会の決議で繰越利益剰余金から配当を行うときは、資本金の額にかかわらず、配当額の10分の1を必ず利益準備金に積み立てる。",
+    "correctAnswer": false,
+    "exp": "誤りです。配当額の10分の1を、資本準備金と利益準備金の合計が資本金の4分の1に達するまで積み立てます。上限に達していれば積立ては不要です。",
+    "publicPath": "q/ichimon/s/k16-002/index.html"
+  },
+  {
+    "id": "k16-003",
+    "field": "k16",
+    "statement": "その他資本剰余金を財源として配当を行うときは、配当額の10分の1を資本準備金として積み立てる（上限は利益準備金と同じ）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。財源がその他資本剰余金なら資本準備金、繰越利益剰余金なら利益準備金を積み立てます。",
+    "publicPath": "q/ichimon/s/k16-003/index.html"
+  },
+  {
+    "id": "k16-004",
+    "field": "k16",
+    "statement": "会社設立時の株式の発行にかかった費用は、資本金から差し引いて処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。設立時の株式発行費用は創立費、設立後の増資にかかった費用は株式交付費として、原則として費用処理します。",
+    "publicPath": "q/ichimon/s/k16-004/index.html"
+  },
+  {
+    "id": "k16-005",
+    "field": "k16",
+    "statement": "別途積立金は、繰越利益剰余金から株主総会の決議によって任意に積み立てる任意積立金の一つである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では任意積立金は2級の範囲です。",
+    "publicPath": "q/ichimon/s/k16-005/index.html"
+  },
+  {
+    "id": "k16-006",
+    "field": "k16",
+    "statement": "吸収合併で、交付した株式の価額が受け入れた純資産の時価を上回るときは、差額を負ののれん発生益として計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。交付した対価が受け入れた純資産（時価）を上回る差額はのれん（資産）です。下回るときの差額が負ののれん発生益です。",
+    "publicPath": "q/ichimon/s/k16-006/index.html"
+  },
+  {
+    "id": "k16-007",
+    "field": "k16",
+    "statement": "株主資本等変動計算書は、純資産の各項目について、当期首残高・当期の変動額・当期末残高を示す財務諸表である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級では株主資本とその他有価証券評価差額金に係る増減事由に限定して出題されます。",
+    "publicPath": "q/ichimon/s/k16-007/index.html"
+  },
+  {
+    "id": "k16-008",
+    "field": "k16",
+    "statement": "当期純利益は、株主資本等変動計算書では資本金の増加として表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。当期純利益は繰越利益剰余金の増加として表示します。",
+    "publicPath": "q/ichimon/s/k16-008/index.html"
+  },
+  {
+    "id": "k16-009",
+    "field": "k16",
+    "statement": "株主資本の計数の変動として、資本準備金を減少させて資本金を増加させることがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では株主資本の計数の変動は2級（※簡易な出題）の範囲です。",
+    "publicPath": "q/ichimon/s/k16-009/index.html"
+  },
+  {
+    "id": "k16-010",
+    "field": "k16",
+    "statement": "資本準備金と利益準備金は、いずれも資本剰余金に属する。",
+    "correctAnswer": false,
+    "exp": "誤りです。資本準備金は資本剰余金、利益準備金は利益剰余金に属します。",
+    "publicPath": "q/ichimon/s/k16-010/index.html"
+  },
+  {
+    "id": "k16-011",
+    "field": "k16",
+    "statement": "会社設立後に開業までにかかった広告費などの費用は、開業費として処理することができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。区分表の2級の収益と費用に創立費・開業費が挙げられています。",
+    "publicPath": "q/ichimon/s/k16-011/index.html"
+  },
+  {
+    "id": "k16-012",
+    "field": "k16",
+    "statement": "株主総会で別途積立金の積立てを決議したときは、別途積立金を借方、繰越利益剰余金を貸方に記入する。",
+    "correctAnswer": false,
+    "exp": "誤りです。繰越利益剰余金を減らして別途積立金を増やすので、繰越利益剰余金を借方、別途積立金を貸方に記入します。",
+    "publicPath": "q/ichimon/s/k16-012/index.html"
+  },
+  {
+    "id": "k17-001",
+    "field": "k17",
+    "statement": "本支店会計で本店が支店に現金を送ったときは、本店は支店勘定の借方、支店は本店勘定の貸方に記入する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。支店勘定と本店勘定は貸借逆の同じ金額になり、合併財務諸表の作成時に相殺します。",
+    "publicPath": "q/ichimon/s/k17-001/index.html"
+  },
+  {
+    "id": "k17-002",
+    "field": "k17",
+    "statement": "本店集中計算制度では、支店どうしの取引を、各支店が相手の支店勘定で直接記録する。",
+    "correctAnswer": false,
+    "exp": "誤りです。本店集中計算制度では、支店間の取引も本店を経由したものとして、各支店は本店勘定で記録し、本店が各支店勘定で記録します。",
+    "publicPath": "q/ichimon/s/k17-002/index.html"
+  },
+  {
+    "id": "k17-003",
+    "field": "k17",
+    "statement": "連結財務諸表を作成するときは、親会社の子会社株式と子会社の資本（資本金・利益剰余金など）を相殺消去する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。これを資本連結（投資と資本の相殺消去）といいます。",
+    "publicPath": "q/ichimon/s/k17-003/index.html"
+  },
+  {
+    "id": "k17-004",
+    "field": "k17",
+    "statement": "子会社の資本のうち親会社の持分を超える部分は、連結貸借対照表では負債として表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。親会社以外の株主の持分は非支配株主持分として、純資産の部に表示します。",
+    "publicPath": "q/ichimon/s/k17-004/index.html"
+  },
+  {
+    "id": "k17-005",
+    "field": "k17",
+    "statement": "連結上ののれんは、20年以内のその効果の及ぶ期間にわたって、定額法などで規則的に償却する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。償却額はのれん償却として連結損益計算書に計上します。",
+    "publicPath": "q/ichimon/s/k17-005/index.html"
+  },
+  {
+    "id": "k17-006",
+    "field": "k17",
+    "statement": "子会社が計上した当期純利益は、全額が親会社株主に帰属する当期純利益として連結損益計算書に計上される。",
+    "correctAnswer": false,
+    "exp": "誤りです。子会社の当期純利益のうち非支配株主の持分に当たる額は、非支配株主に帰属する当期純利益として区分し、非支配株主持分を増やします。",
+    "publicPath": "q/ichimon/s/k17-006/index.html"
+  },
+  {
+    "id": "k17-007",
+    "field": "k17",
+    "statement": "親会社が子会社に商品を販売した取引（連結会社間の取引）は、連結上、売上高と売上原価を相殺消去する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。連結グループ内の取引は外部との取引ではないので消去します。債権と債務（売掛金と買掛金など）も相殺します。",
+    "publicPath": "q/ichimon/s/k17-007/index.html"
+  },
+  {
+    "id": "k17-008",
+    "field": "k17",
+    "statement": "2級の未実現損益の消去は、棚卸資産・土地のほか、建物などの償却資産に係るものも出題範囲である。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級では棚卸資産と土地に係るものに限られます。",
+    "publicPath": "q/ichimon/s/k17-008/index.html"
+  },
+  {
+    "id": "k17-009",
+    "field": "k17",
+    "statement": "ダウンストリーム（親会社から子会社への販売）で生じた未実現利益は、全額を消去し、親会社の持分が負担する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。アップストリーム（子会社から親会社への販売）では、消去額を非支配株主の持分にも負担させます。",
+    "publicPath": "q/ichimon/s/k17-009/index.html"
+  },
+  {
+    "id": "k17-010",
+    "field": "k17",
+    "statement": "子会社が親会社に支払った配当金は、連結上もそのまま親会社の受取配当金として計上する。",
+    "correctAnswer": false,
+    "exp": "誤りです。グループ内の配当なので、親会社の受取配当金と子会社の配当（利益剰余金の減少）を相殺消去します。非支配株主への配当分は非支配株主持分を減らします。",
+    "publicPath": "q/ichimon/s/k17-010/index.html"
+  },
+  {
+    "id": "k17-011",
+    "field": "k17",
+    "statement": "本支店の合併財務諸表を作成するときは、本店勘定と支店勘定を相殺し、外部に対する資産・負債・収益・費用を合算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級では内部利益が付加されていない場合が範囲です。",
+    "publicPath": "q/ichimon/s/k17-011/index.html"
+  },
+  {
+    "id": "k17-012",
+    "field": "k17",
+    "statement": "連結会社間の売掛金に対して設定した貸倒引当金は、債権債務を相殺消去しても修正しない。",
+    "correctAnswer": false,
+    "exp": "誤りです。消去した債権に対応する貸倒引当金も減らし、貸倒引当金繰入を取り消すように修正します。",
+    "publicPath": "q/ichimon/s/k17-012/index.html"
+  },
+  {
+    "id": "k18-001",
+    "field": "k18",
+    "statement": "報告式の損益計算書では、売上総利益から販売費及び一般管理費を差し引いて営業利益を表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。営業利益に営業外収益を加え営業外費用を差し引いて経常利益、さらに特別利益・特別損失を加減して税引前当期純利益とします。",
+    "publicPath": "q/ichimon/s/k18-001/index.html"
+  },
+  {
+    "id": "k18-002",
+    "field": "k18",
+    "statement": "固定資産売却益は、損益計算書の営業外収益に表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。固定資産売却益は臨時的な利益なので特別利益に表示します。",
+    "publicPath": "q/ichimon/s/k18-002/index.html"
+  },
+  {
+    "id": "k18-003",
+    "field": "k18",
+    "statement": "売買目的有価証券の売却益は、損益計算書の営業外収益に表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。受取利息・受取配当金・有価証券利息なども営業外収益です。",
+    "publicPath": "q/ichimon/s/k18-003/index.html"
+  },
+  {
+    "id": "k18-004",
+    "field": "k18",
+    "statement": "支払利息は、損益計算書の販売費及び一般管理費に表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。支払利息は財務活動に伴う費用なので営業外費用に表示します。",
+    "publicPath": "q/ichimon/s/k18-004/index.html"
+  },
+  {
+    "id": "k18-005",
+    "field": "k18",
+    "statement": "決算日の翌日から1年を超えて費用となる前払費用は、長期前払費用として固定資産（投資その他の資産）に表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。1年基準により、1年以内の部分は流動資産の前払費用とします。",
+    "publicPath": "q/ichimon/s/k18-005/index.html"
+  },
+  {
+    "id": "k18-006",
+    "field": "k18",
+    "statement": "満期保有目的債券は、満期日が決算日の翌日から1年以内になっても、投資有価証券として固定資産に表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。満期が1年以内になったものは、有価証券として流動資産に表示します。",
+    "publicPath": "q/ichimon/s/k18-006/index.html"
+  },
+  {
+    "id": "k18-007",
+    "field": "k18",
+    "statement": "貸借対照表の流動資産と固定資産の区分には、正常営業循環基準と1年基準が使われる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。売掛金・商品など営業の循環にあるものは流動資産、それ以外は1年基準で分けます。",
+    "publicPath": "q/ichimon/s/k18-007/index.html"
+  },
+  {
+    "id": "k18-008",
+    "field": "k18",
+    "statement": "営業債権（売掛金など）に対する貸倒引当金繰入は、損益計算書の営業外費用に表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。営業債権に対する繰入額は販売費及び一般管理費、貸付金など営業外債権に対する繰入額は営業外費用に表示します。",
+    "publicPath": "q/ichimon/s/k18-008/index.html"
+  },
+  {
+    "id": "k18-009",
+    "field": "k18",
+    "statement": "月次決算を行う会社では、年額で見積もった減価償却費を毎月12分の1ずつ計上することがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では月次決算による処理が決算整理に含まれています。",
+    "publicPath": "q/ichimon/s/k18-009/index.html"
+  },
+  {
+    "id": "k18-010",
+    "field": "k18",
+    "statement": "報告式の損益計算書では、法人税等調整額は特別損失に表示する。",
+    "correctAnswer": false,
+    "exp": "誤りです。法人税等調整額は、法人税、住民税及び事業税の次に加減する形で表示します。",
+    "publicPath": "q/ichimon/s/k18-010/index.html"
+  },
+  {
+    "id": "k18-011",
+    "field": "k18",
+    "statement": "その他有価証券評価差額金は、貸借対照表の純資産の部の評価・換算差額等に表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。株主資本とは区分して表示します。",
+    "publicPath": "q/ichimon/s/k18-011/index.html"
+  },
+  {
+    "id": "k18-012",
+    "field": "k18",
+    "statement": "2級の財務諸表の作成問題では、キャッシュ・フロー計算書も出題範囲に含まれる。",
+    "correctAnswer": false,
+    "exp": "誤りです。区分表ではキャッシュ・フロー計算書は1級の範囲です。2級では損益計算書・貸借対照表・株主資本等変動計算書（増減事由を限定）が範囲です。",
+    "publicPath": "q/ichimon/s/k18-012/index.html"
+  },
+  {
+    "id": "k19-001",
+    "field": "k19",
+    "statement": "製品の製造に直接使われ、どの製品にいくらかかったかがわかる原価を製造直接費、わからない原価を製造間接費という。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。製造直接費は製品に直接賦課し、製造間接費は一定の基準で配賦します。",
+    "publicPath": "q/ichimon/s/k19-001/index.html"
+  },
+  {
+    "id": "k19-002",
+    "field": "k19",
+    "statement": "工場の機械の減価償却費は、労務費に分類される。",
+    "correctAnswer": false,
+    "exp": "誤りです。材料費・労務費以外の原価が経費で、機械の減価償却費は間接経費です。",
+    "publicPath": "q/ichimon/s/k19-002/index.html"
+  },
+  {
+    "id": "k19-003",
+    "field": "k19",
+    "statement": "材料の購入原価は、購入代価に引取運賃などの材料副費を加えて計算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。材料副費を予定配賦することもあります（2級の範囲）。",
+    "publicPath": "q/ichimon/s/k19-003/index.html"
+  },
+  {
+    "id": "k19-004",
+    "field": "k19",
+    "statement": "販売費及び一般管理費は製造原価に含まれる。",
+    "correctAnswer": false,
+    "exp": "誤りです。製造原価に販売費及び一般管理費を加えたものが総原価で、販売費及び一般管理費は製造原価には含めません。",
+    "publicPath": "q/ichimon/s/k19-004/index.html"
+  },
+  {
+    "id": "k19-005",
+    "field": "k19",
+    "statement": "材料の消費額を予定価格で計算したときは、実際の消費額との差額を材料消費価格差異として処理する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。予定消費額が実際消費額より少なければ不利差異（借方差異）です。",
+    "publicPath": "q/ichimon/s/k19-005/index.html"
+  },
+  {
+    "id": "k19-006",
+    "field": "k19",
+    "statement": "直接工が製品の加工を行った時間の賃金は、製造間接費として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。直接工の直接作業時間の賃金は直接労務費として仕掛品に賦課します。間接作業時間や手待時間の賃金は間接労務費です。",
+    "publicPath": "q/ichimon/s/k19-006/index.html"
+  },
+  {
+    "id": "k19-007",
+    "field": "k19",
+    "statement": "材料の帳簿棚卸高と実地棚卸高との差額は棚卸減耗費として、正常なものは製造間接費とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。",
+    "publicPath": "q/ichimon/s/k19-007/index.html"
+  },
+  {
+    "id": "k19-008",
+    "field": "k19",
+    "statement": "賃金の消費額を予定賃率で計算したとき、予定消費額が実際消費額を上回る差額は不利差異である。",
+    "correctAnswer": false,
+    "exp": "誤りです。予定額が実際額を上回る（実際の消費が少なかった）差額は有利差異（貸方差異）です。",
+    "publicPath": "q/ichimon/s/k19-008/index.html"
+  },
+  {
+    "id": "k19-009",
+    "field": "k19",
+    "statement": "工場会計を本社から独立させた場合、工場から本社に製品を送ったときは、工場は本社勘定を用いて記録する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では工場会計の独立は2級（※簡易な出題）の範囲です。",
+    "publicPath": "q/ichimon/s/k19-009/index.html"
+  },
+  {
+    "id": "k19-010",
+    "field": "k19",
+    "statement": "工業簿記では、材料・仕掛品・製品の各勘定は費用の勘定である。",
+    "correctAnswer": false,
+    "exp": "誤りです。材料・仕掛品・製品は資産（棚卸資産）の勘定です。製品を販売したときに売上原価（費用）に振り替えます。",
+    "publicPath": "q/ichimon/s/k19-010/index.html"
+  },
+  {
+    "id": "k19-011",
+    "field": "k19",
+    "statement": "当月の賃金消費額は、当月支払額から前月未払額を差し引き、当月未払額を加えて計算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。給与計算期間と原価計算期間のずれを未払賃金で調整します。",
+    "publicPath": "q/ichimon/s/k19-011/index.html"
+  },
+  {
+    "id": "k19-012",
+    "field": "k19",
+    "statement": "外注加工賃は、間接経費に分類される。",
+    "correctAnswer": false,
+    "exp": "誤りです。外注加工賃は特定の製品の加工のためのものなので、直接経費として仕掛品に賦課します。",
+    "publicPath": "q/ichimon/s/k19-012/index.html"
+  },
+  {
+    "id": "k20-001",
+    "field": "k20",
+    "statement": "製造間接費を予定配賦するときの予定配賦率は、年間の製造間接費予算額を年間の基準操業度で割って求める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。予定配賦額は予定配賦率×実際操業度です。",
+    "publicPath": "q/ichimon/s/k20-001/index.html"
+  },
+  {
+    "id": "k20-002",
+    "field": "k20",
+    "statement": "製造間接費の予定配賦額が実際発生額より少ないときの差額は、有利差異（貸方差異）である。",
+    "correctAnswer": false,
+    "exp": "誤りです。予定配賦額が実際発生額より少ない（配賦不足）ときは不利差異（借方差異）です。",
+    "publicPath": "q/ichimon/s/k20-002/index.html"
+  },
+  {
+    "id": "k20-003",
+    "field": "k20",
+    "statement": "公式法変動予算による製造間接費の差異分析では、配賦差異を予算差異と操業度差異に分けることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。予算差異は予算許容額と実際発生額の差、操業度差異は固定費率×（実際操業度−基準操業度）です。",
+    "publicPath": "q/ichimon/s/k20-003/index.html"
+  },
+  {
+    "id": "k20-004",
+    "field": "k20",
+    "statement": "2級では、製造間接費の配賦差異の会計年度末の処理として、営業外損益法が出題範囲である。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級は売上原価加減法（売上原価に加減する方法）で、営業外損益法・補充率法・繰延法は1級です。",
+    "publicPath": "q/ichimon/s/k20-004/index.html"
+  },
+  {
+    "id": "k20-005",
+    "field": "k20",
+    "statement": "補助部門費を製造部門に配賦する直接配賦法では、補助部門どうしのサービスの授受を無視して、製造部門だけに配賦する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。相互配賦法（簡便法）は補助部門間の授受も考慮します（2級の範囲）。",
+    "publicPath": "q/ichimon/s/k20-005/index.html"
+  },
+  {
+    "id": "k20-006",
+    "field": "k20",
+    "statement": "部門共通費は、発生した部門がわかるので、そのまま各部門に直接賦課する。",
+    "correctAnswer": false,
+    "exp": "誤りです。部門に直接集計できるのは部門個別費です。複数部門に共通して発生する部門共通費は、床面積などの基準で配賦します。",
+    "publicPath": "q/ichimon/s/k20-006/index.html"
+  },
+  {
+    "id": "k20-007",
+    "field": "k20",
+    "statement": "個別原価計算では、製造指図書ごとに原価計算表を作成し、製造原価を集計する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。受注生産など、製品ごとに仕様が違う場合に使います。",
+    "publicPath": "q/ichimon/s/k20-007/index.html"
+  },
+  {
+    "id": "k20-008",
+    "field": "k20",
+    "statement": "個別原価計算で、仕損品を補修するために補修指図書を発行したときは、補修にかかった原価を製造間接費として処理しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。補修指図書に集計した原価は仕損費とし、原則としてもとの製造指図書に賦課します（間接費とする方法もあります）。",
+    "publicPath": "q/ichimon/s/k20-008/index.html"
+  },
+  {
+    "id": "k20-009",
+    "field": "k20",
+    "statement": "個別原価計算で、期末に未完成の製造指図書に集計された原価は、月末仕掛品原価となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。完成した指図書の原価は製品、引き渡した指図書の原価は売上原価になります。",
+    "publicPath": "q/ichimon/s/k20-009/index.html"
+  },
+  {
+    "id": "k20-010",
+    "field": "k20",
+    "statement": "公式法変動予算の操業度差異は、変動費率に（実際操業度−基準操業度）を掛けて計算する。",
+    "correctAnswer": false,
+    "exp": "誤りです。操業度差異は固定費率×（実際操業度−基準操業度）です。変動費は操業度に比例して予算許容額が変わるので、操業度差異には含まれません。",
+    "publicPath": "q/ichimon/s/k20-010/index.html"
+  },
+  {
+    "id": "k20-011",
+    "field": "k20",
+    "statement": "部門別計算で製造部門の製造間接費を予定配賦するときは、部門ごとに予定配賦率を設定する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。部門別に配賦することで、製品ごとの原価をより正確に計算できます。",
+    "publicPath": "q/ichimon/s/k20-011/index.html"
+  },
+  {
+    "id": "k20-012",
+    "field": "k20",
+    "statement": "個別原価計算で生じた作業屑は、すべて製品の売上として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。作業屑の評価額は、原則として発生した指図書の直接材料費または製造原価から差し引きます。",
+    "publicPath": "q/ichimon/s/k20-012/index.html"
+  },
+  {
+    "id": "k21-001",
+    "field": "k21",
+    "statement": "総合原価計算は、同じ種類の製品を連続して大量に生産する場合に用いる原価計算の方法である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。受注生産で製品ごとに仕様が違う場合は個別原価計算を用います。",
+    "publicPath": "q/ichimon/s/k21-001/index.html"
+  },
+  {
+    "id": "k21-002",
+    "field": "k21",
+    "statement": "材料を工程の始点ですべて投入する場合、月末仕掛品の材料費は加工進捗度を掛けた換算量で按分する。",
+    "correctAnswer": false,
+    "exp": "誤りです。始点投入の材料費は、月末仕掛品にも完成品と同じだけ含まれているので、数量（進捗度を掛けない）で按分します。加工費は換算量で按分します。",
+    "publicPath": "q/ichimon/s/k21-002/index.html"
+  },
+  {
+    "id": "k21-003",
+    "field": "k21",
+    "statement": "先入先出法では、月初仕掛品は当月中に先に完成したものとして計算し、月末仕掛品の原価は当月投入分の原価だけから計算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平均法では、月初仕掛品原価と当月製造費用を合計して平均単価を求めます。",
+    "publicPath": "q/ichimon/s/k21-003/index.html"
+  },
+  {
+    "id": "k21-004",
+    "field": "k21",
+    "statement": "2級では、正常減損の処理として非度外視法が出題範囲である。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級は度外視法で、非度外視法は1級の範囲です。",
+    "publicPath": "q/ichimon/s/k21-004/index.html"
+  },
+  {
+    "id": "k21-005",
+    "field": "k21",
+    "statement": "度外視法で、正常減損が工程の終点で発生した場合は、正常減損費は完成品だけに負担させる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。月末仕掛品は終点に達していないので、減損費を負担させません。",
+    "publicPath": "q/ichimon/s/k21-005/index.html"
+  },
+  {
+    "id": "k21-006",
+    "field": "k21",
+    "statement": "度外視法で、正常減損が工程の始点で発生した場合は、正常減損費は完成品だけに負担させる。",
+    "correctAnswer": false,
+    "exp": "誤りです。始点で発生した減損は月末仕掛品にも関係するので、完成品と月末仕掛品の両方に負担させます（減損を除いた数量で按分）。",
+    "publicPath": "q/ichimon/s/k21-006/index.html"
+  },
+  {
+    "id": "k21-007",
+    "field": "k21",
+    "statement": "等級別総合原価計算では、完成品総合原価を等価係数を使った積数の比で各等級製品に按分する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。積数＝完成品数量×等価係数です。",
+    "publicPath": "q/ichimon/s/k21-007/index.html"
+  },
+  {
+    "id": "k21-008",
+    "field": "k21",
+    "statement": "組別総合原価計算では、組直接費も組間接費もすべて配賦基準で各組に配賦する。",
+    "correctAnswer": false,
+    "exp": "誤りです。組直接費は各組に直接賦課し、組間接費だけを配賦基準で各組に配賦します。",
+    "publicPath": "q/ichimon/s/k21-008/index.html"
+  },
+  {
+    "id": "k21-009",
+    "field": "k21",
+    "statement": "工程別総合原価計算の累加法では、前の工程の完成品原価を次の工程に前工程費として振り替える。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級は累加法（全原価要素工程別総合原価計算）が範囲です。",
+    "publicPath": "q/ichimon/s/k21-009/index.html"
+  },
+  {
+    "id": "k21-010",
+    "field": "k21",
+    "statement": "前工程費は、次の工程では加工費と同じく加工進捗度に応じて発生するものとして按分する。",
+    "correctAnswer": false,
+    "exp": "誤りです。前工程費は次の工程の始点で投入される材料と同じように扱い、数量で按分します。",
+    "publicPath": "q/ichimon/s/k21-010/index.html"
+  },
+  {
+    "id": "k21-011",
+    "field": "k21",
+    "statement": "加工費の換算量は、仕掛品の数量に加工進捗度を掛けて求める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。例えば進捗度40%の仕掛品500個は、加工費については完成品200個分として計算します。",
+    "publicPath": "q/ichimon/s/k21-011/index.html"
+  },
+  {
+    "id": "k21-012",
+    "field": "k21",
+    "statement": "総合原価計算で完成品が生じたときは、完成品原価を仕掛品勘定から売上原価勘定に直接振り替える。",
+    "correctAnswer": false,
+    "exp": "誤りです。完成品原価は製品勘定に振り替え（製品／仕掛品）、販売したときに売上原価に振り替えます。",
+    "publicPath": "q/ichimon/s/k21-012/index.html"
+  },
+  {
+    "id": "k22-001",
+    "field": "k22",
+    "statement": "標準原価計算では、直接材料費の差異を、価格差異と数量差異に分けて分析する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。価格差異＝（標準価格−実際価格）×実際消費量、数量差異＝標準価格×（標準消費量−実際消費量）です。",
+    "publicPath": "q/ichimon/s/k22-001/index.html"
+  },
+  {
+    "id": "k22-002",
+    "field": "k22",
+    "statement": "直接労務費の賃率差異は、標準賃率×（標準作業時間−実際作業時間）で計算する。",
+    "correctAnswer": false,
+    "exp": "誤りです。説明は作業時間差異の式です。賃率差異は（標準賃率−実際賃率）×実際作業時間です。",
+    "publicPath": "q/ichimon/s/k22-002/index.html"
+  },
+  {
+    "id": "k22-003",
+    "field": "k22",
+    "statement": "パーシャル・プランでは、仕掛品勘定の借方に当月製造費用を実際原価で記入し、仕掛品勘定で原価差異を把握する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。シングル・プランでは、仕掛品勘定の借方に標準原価で記入し、材料・賃金などの勘定で差異を把握します。",
+    "publicPath": "q/ichimon/s/k22-003/index.html"
+  },
+  {
+    "id": "k22-004",
+    "field": "k22",
+    "statement": "2級では、標準原価計算の記帳方法として修正パーシャル・プランが出題範囲である。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級はパーシャル・プランとシングル・プランで、修正パーシャル・プランは1級の範囲です。",
+    "publicPath": "q/ichimon/s/k22-004/index.html"
+  },
+  {
+    "id": "k22-005",
+    "field": "k22",
+    "statement": "損益分岐点の売上高は、固定費を貢献利益率（1−変動費率）で割って求める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。損益分岐点では、貢献利益と固定費が等しくなります。",
+    "publicPath": "q/ichimon/s/k22-005/index.html"
+  },
+  {
+    "id": "k22-006",
+    "field": "k22",
+    "statement": "安全余裕率は、損益分岐点売上高を実際の売上高で割って求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。説明は損益分岐点比率です。安全余裕率は（売上高−損益分岐点売上高）÷売上高で、損益分岐点比率と足すと100%になります。",
+    "publicPath": "q/ichimon/s/k22-006/index.html"
+  },
+  {
+    "id": "k22-007",
+    "field": "k22",
+    "statement": "高低点法では、最高の営業量と最低の営業量のときの原価の差を、営業量の差で割って変動費率を求める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。出題区分表では、原価予測の方法として費目別精査法と高低点法が2級の範囲です。",
+    "publicPath": "q/ichimon/s/k22-007/index.html"
+  },
+  {
+    "id": "k22-008",
+    "field": "k22",
+    "statement": "直接原価計算では、固定製造原価を製品の原価に含め、販売された分だけを費用とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。直接原価計算では、変動製造原価だけを製品原価とし、固定製造原価は発生した期間の費用（期間原価）として全額を計上します。",
+    "publicPath": "q/ichimon/s/k22-008/index.html"
+  },
+  {
+    "id": "k22-009",
+    "field": "k22",
+    "statement": "直接原価計算の損益計算書では、売上高から変動費を差し引いて貢献利益を表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。貢献利益から固定費を差し引いて営業利益を求めます。",
+    "publicPath": "q/ichimon/s/k22-009/index.html"
+  },
+  {
+    "id": "k22-010",
+    "field": "k22",
+    "statement": "期首と期末に製品在庫がない場合でも、全部原価計算と直接原価計算の営業利益は必ず異なる。",
+    "correctAnswer": false,
+    "exp": "誤りです。在庫がなければ、当期の固定製造原価はどちらの方法でも全額が当期の費用になるので、営業利益は一致します。差が出るのは在庫に含まれる固定製造原価の分だけです（固定費調整）。",
+    "publicPath": "q/ichimon/s/k22-010/index.html"
+  },
+  {
+    "id": "k22-011",
+    "field": "k22",
+    "statement": "製造間接費の標準原価差異は、予算差異・能率差異・操業度差異などに分析できる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。標準操業度と実際操業度の差から生じるのが能率差異、実際操業度と基準操業度の差から生じるのが操業度差異です。",
+    "publicPath": "q/ichimon/s/k22-011/index.html"
+  },
+  {
+    "id": "k22-012",
+    "field": "k22",
+    "statement": "2級では、標準原価差額の会計処理として営業外損益法が出題範囲である。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級は売上原価加減法で、営業外損益法・補充率法・繰延法は1級の範囲です。",
+    "publicPath": "q/ichimon/s/k22-012/index.html"
   }
 ];

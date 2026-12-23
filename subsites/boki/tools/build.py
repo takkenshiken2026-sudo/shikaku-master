@@ -49,7 +49,7 @@ KAKO = "過去問形式"
 # トップの版表示（例「2027年版｜2027年度試験対応」）。毎年 site.json の editionYear を更新する
 EDITION_LABEL = CFG.get("editionLabel", "{year}年版").replace("{year}", str(CFG.get("editionYear", date.today().year + 1)))
 # 過去問形式の set 列は級（1=3級。2級を作るときは 2=2級 を足す）。学習画面の「年度」の代わりに表示する
-GRADE_NAME = {1: "3級"}
+GRADE_NAME = {1: "3級", 2: "2級"}
 KAKO_LABEL = "過去問形式（{grade}）"
 LEVELS = ["基礎", "標準", "応用"]
 LEVEL_NOTE = {"基礎": "勘定科目や仕訳のルールを1つ知っていれば解ける問題",
@@ -557,7 +557,7 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
             desc = CFG["seoCopy"]["ichimonIndexDescription"].replace("{count}", str(len(rows)))
             intro = about_block()
         else:
-            title = f"{ex}の一問一答 {len(rows)}問（区分別・解説つき）｜{BRAND}"
+            title = f"{ex}の一問一答 {len(rows)}問（分野別・解説つき）｜{BRAND}"
             desc = (f"{ex}の一問一答{len(rows)}問を{n_f}分野に分けて掲載。"
                     "仕訳のルール・勘定科目・決算整理を1文ずつ○×で確認できます。全問解説つき・無料。")
             intro = ""
@@ -648,7 +648,7 @@ def renshu_link(depth: int, r: dict) -> str:
         what = "選択肢を見ずに金額を入力する形"
     else:
         return ""
-    rid = ("k" if "set" in r else "p") + str(int(r["no"]))
+    rid = renshu_id(r)
     return (f'<p class="q-block">この問題は、{what}でも解けます。→ '
             f'<a href="{rel(depth)}renshu/index.html#{rid}">入力練習で解く</a></p>')
 
@@ -698,7 +698,7 @@ def build_practice(prac: list[dict]) -> None:
                     f"（基礎{n_lv['基礎']}問・標準{n_lv['標準']}問・応用{n_lv['応用']}問）。2027年度の出題区分表に対応・全問解説つき・無料。")
         else:
             n_lv = {lv: sum(1 for r in rows if r["level"] == lv) for lv in LEVELS}
-            title = f"{ex}の実践演習 {len(rows)}問（四肢択一・区分別・解説つき）｜{BRAND}"
+            title = f"{ex}の実践演習 {len(rows)}問（四肢択一・分野別・解説つき）｜{BRAND}"
             desc = (f"{ex}の実践演習{len(rows)}問を分野別に掲載。四肢択一で、"
                     f"基礎{n_lv['基礎']}問・標準{n_lv['標準']}問・応用{n_lv['応用']}問。全問解説つき・無料。")
         others = "".join(
@@ -798,6 +798,80 @@ FIELD_POINTS = {
         "精算表（8桁）は残高試算表・修正記入・損益計算書・貸借対照表の各欄からなる。当期純利益は損益計算書欄では借方、貸借対照表欄では貸方に記入する。",
         "収益・費用は損益勘定に振り替え、損益勘定の差額（当期純利益）を繰越利益剰余金に振り替える。帳簿は英米式決算法で締め切る。",
         "3級の損益計算書・貸借対照表は勘定式。売上は「売上高」、繰越商品は「商品」、貸倒引当金・減価償却累計額は資産から控除する形で表示する。",
+    ],
+    "k11": [
+        "棚卸減耗損＝（帳簿数量−実地数量）×原価、商品評価損＝実地数量×（原価−正味売却価額）。貸借対照表の商品は実地数量×正味売却価額（低いほう）。",
+        "収益は、履行義務を一時点で充足する（商品の引渡し）か、一定の期間にわたり充足する（保守・研修など）かで計上時期を判断する。",
+        "引渡し前に受け取った対価は契約負債（前受金）。履行したが請求できない対価は契約資産、請求できる対価は売掛金。",
+        "売上割戻の見込額は変動対価として売上に含めず返金負債とする。サービスの原価は提供まで仕掛品とし、収益の計上にあわせて役務原価に振り替える。",
+        "仕入割戻は仕入の減少。商品有高帳の総平均法は2級から。",
+    ],
+    "k12": [
+        "電子記録債権の譲渡・割引は2級。割引の差額は電子記録債権売却損。固定資産の売却などで生じたものは営業外電子記録債権・債務（2027年度の区分表で明記）。",
+        "紙の手形・小切手の規定は2027年度の区分表で削除された（不渡手形・手形の裏書・割引などは出題されない）。",
+        "ファクタリング（売掛債権の譲渡）は2級（※簡易な出題）。差額は売掛債権売却損。2社間では、得意先から入金された代金をファクタリング会社に渡すまで預り金とする。",
+        "貸倒引当金は個別評価（※）と一括評価。営業債権の繰入額は販売費及び一般管理費、営業外債権の繰入額は営業外費用。",
+        "債務の保証は、保証債務見返と保証債務の対照勘定で備忘記録する。",
+    ],
+    "k13": [
+        "売買目的有価証券は時価法（有価証券評価損益）。購入手数料は取得原価に含める。分記法も2級の範囲。",
+        "利払日の間に公社債を売買したときは、端数利息を有価証券利息で精算する（買い手は借方、売り手は貸方）。",
+        "満期保有目的債券は償却原価法（2級は定額法）。増額分は有価証券利息。子会社株式・関連会社株式は取得原価。",
+        "その他有価証券は全部純資産直入法（その他有価証券評価差額金）で、翌期首に洗い替える。税効果を適用するときは税率分を繰延税金資産・負債とする。",
+    ],
+    "k14": [
+        "2027年度の区分表では、借手のリースは使用権資産・リース負債を計上する（ファイナンス・オペレーティングの区分なし）。利子込み法と利子抜き法（利息は定額法）の両方が2級の範囲。",
+        "短期リース・少額リースは賃貸借処理が認められ、2級以上では支払リース料を使う（不動産の賃借も同じ。支払家賃・支払地代は3級）。リースの識別の判断は1級。",
+        "圧縮記帳は直接控除方式（固定資産圧縮損）。建設中の支払いは建設仮勘定。生産高比例法、割賦購入（利息は定額法）も2級。",
+        "ソフトウェア（自社利用）・のれんは直接法で償却。改良は資本的支出、修繕は修繕費。焼失した資産は保険金の確定まで未決算。",
+    ],
+    "k15": [
+        "賞与・修繕・商品保証・退職給付（※）の各引当金は、繰入で費用を計上し、支出時に取り崩す。超える部分は費用、不要になった残高は戻入。",
+        "税効果会計（※）：損金不算入の引当金・減価償却の超過額は繰延税金資産と法人税等調整額（貸方）。その他有価証券の評価差額は評価差額金と相殺する。",
+        "外貨建取引（※）：取引日の相場で記録し、決算で売掛金・買掛金などの貨幣項目を決算日の相場に換算し直す（前払金・前受金は換算しない）。差額は為替差損益。",
+        "取引と同時に為替予約を結んだ振当処理では予約相場で記録し、2級では為替予約差額の期間配分はしない。",
+    ],
+    "k16": [
+        "株式の払込金額のうち2分の1までは資本準備金にできる（会社法第445条）。設立時の発行費用は創立費、増資時は株式交付費。",
+        "配当の際は、配当額の10分の1を、資本準備金と利益準備金の合計が資本金の4分の1に達するまで積み立てる（財源が繰越利益剰余金なら利益準備金、その他資本剰余金なら資本準備金）。",
+        "任意積立金（別途積立金など）、株主資本の計数の変動（※）、合併（※）も2級。合併で対価が受入純資産を上回ればのれん、下回れば負ののれん発生益。",
+        "株主資本等変動計算書（※）は、2級では株主資本とその他有価証券評価差額金の増減事由に限る。",
+    ],
+    "k17": [
+        "本支店会計：本店は支店勘定、支店は本店勘定で取引を記録し、合併財務諸表の作成時に相殺する（2級は内部利益なし）。本店集中計算制度では支店間取引も本店経由で記録する。",
+        "連結の資本連結：子会社株式と子会社の資本を相殺し、差額をのれん、親会社以外の持分を非支配株主持分（純資産）とする。",
+        "子会社の当期純利益のうち非支配株主の持分は、非支配株主に帰属する当期純利益として振り替える。子会社の配当は受取配当金と非支配株主持分で消去する。",
+        "連結会社間の取引高・債権債務・貸倒引当金を消去し、未実現利益（2級は棚卸資産・土地）を消去する。アップストリームでは非支配株主にも負担させる。",
+    ],
+    "k18": [
+        "報告式の損益計算書：売上総利益→営業利益→経常利益（営業外収益・費用）→税引前当期純利益（特別利益・損失）→当期純利益（法人税等・法人税等調整額）。",
+        "固定資産売却損益・除却損は特別損益、支払利息・有価証券評価損益は営業外損益。営業債権の貸倒引当金繰入は販売費及び一般管理費。",
+        "1年基準：長期前払費用・投資有価証券・長期貸付金は固定資産。満期まで1年以内の満期保有目的債券は流動資産の有価証券。",
+        "月次決算では、年額で見積もった減価償却費・引当金繰入を毎月計上する。キャッシュ・フロー計算書は1級の範囲。",
+    ],
+    "k19": [
+        "原価は材料費・労務費・経費に分かれ、製品との関係で直接費（仕掛品に賦課）と間接費（製造間接費として配賦）に分ける。",
+        "材料の購入原価は購入代価＋材料副費（予定配賦も可）。予定価格・予定賃率で消費額を計算したときの差額は材料消費価格差異・賃率差異（予定＜実際なら不利差異）。",
+        "直接工の直接作業時間は直接労務費、間接作業・手待時間は間接労務費。賃金消費額＝当月支払−前月未払＋当月未払。外注加工賃は直接経費。",
+        "工場会計の独立（※）では、本社と工場の取引を本社勘定・工場勘定で記録する。",
+    ],
+    "k20": [
+        "製造間接費の予定配賦率＝年間予算÷年間基準操業度。予定配賦額と実際発生額の差が配賦差異（配賦不足は不利差異）。年度末は売上原価加減法で処理する。",
+        "公式法変動予算：予算差異＝予算許容額（固定費＋変動費率×実際操業度）−実際発生額、操業度差異＝固定費率×（実際操業度−基準操業度）。",
+        "部門別計算：部門個別費は賦課、部門共通費は配賦。補助部門費は直接配賦法・相互配賦法（簡便法）で製造部門に配賦する。",
+        "個別原価計算：製造指図書ごとに原価を集計し、完成で製品、引渡しで売上原価に振り替える。補修指図書の原価は仕損費として指図書に賦課する。",
+    ],
+    "k21": [
+        "始点投入の材料費は数量で、加工費は換算量（数量×加工進捗度）で完成品と月末仕掛品に按分する。",
+        "平均法は月初分と当月分を合わせた平均単価、先入先出法は当月投入分の単価で月末仕掛品を計算する（当月投入換算量＝完成品−月初換算量＋月末換算量）。",
+        "正常減損・仕損は度外視法（2級）。始点発生なら完成品と月末仕掛品の両方、終点発生なら完成品だけに負担させる。",
+        "等級別は積数（数量×等価係数）で按分、組別は組間接費だけを配賦、工程別（累加法）は前工程費を次工程の始点投入として数量で按分する。",
+    ],
+    "k22": [
+        "直接材料費差異：価格差異＝（標準価格−実際価格）×実際消費量、数量差異＝標準価格×（標準消費量−実際消費量）。直接労務費も賃率差異・作業時間差異に分ける。",
+        "製造間接費差異は予算差異・能率差異・操業度差異に分析する。記帳はパーシャル・プラン（仕掛品で差異）とシングル・プラン（各費目の勘定で差異）。",
+        "CVP分析：損益分岐点売上高＝固定費÷貢献利益率。目標利益の販売量＝（固定費＋目標利益）÷1個あたり貢献利益。安全余裕率＝（売上高−損益分岐点売上高）÷売上高。",
+        "高低点法で変動費率と固定費を分ける。直接原価計算は固定製造原価を期間原価とし、全部原価計算との営業利益の差は在庫の固定製造原価（固定費調整）。",
     ],
 }
 
@@ -970,6 +1044,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
     ld_items = [(f"{ex}の過去問（{FIELD_NAME[f]}）", field_path(f)) for f in G1]
+    ld_items += [(f"{exam_g(g)}の過去問", grade_hub(g)) for g in OTHER_GRADES]
     item_ld = {"@type": "ItemList", "name": f"{ex}の過去問（分野別）", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": name,
          "url": f"{ORIGIN}/{u}".replace("/index.html", "/")} for i, (name, u) in enumerate(ld_items)]}
@@ -979,6 +1054,10 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     n_num = sum(1 for r in mock1 if re.match(r"^[\d,]+円", r[f"opt{r['ans']}"]))
     n_oth = n_m - n_je - n_num
     n_k910 = sum(1 for r in mock1 if r["field"] in ("k09", "k10"))
+    grade_links = "".join(
+        f'<li><a href="{p}{grade_hub(g)}">{esc(exam_g(g))}の過去問（過去問形式{sum(1 for r in mock if int(r["set"]) == g)}問・{len(grade_fields(g))}分野）</a>：'
+        f'<a href="{p}{ichi_index(g)}">一問一答{sum(1 for r in ichi if FIELD_GRADE[r["field"]] == g)}問</a>・'
+        f'<a href="{p}{prac_index(g)}">実践演習{sum(1 for r in prac if FIELD_GRADE[r["field"]] == g)}問</a>もあります。</li>' for g in OTHER_GRADES)
     mix_rows = "".join(
         f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in mock1 if r["field"] == f)}問</td>'
         f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in G1)
@@ -996,6 +1075,14 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-list">問題の一覧を見る</a>
 </div>
+</section>
+
+<section class="q-block" aria-labelledby="k-grade">
+<h2 id="k-grade" class="q-h2">級別の過去問（3級・2級）</h2>
+<ul>
+<li><a href="#k-list">{esc(ex)}の過去問（過去問形式{n_m}問・10分野）</a>：<a href="{p}{ichi_index(1)}">一問一答{n_i1}問</a>・<a href="{p}{prac_index(1)}">実践演習{n_p1}問</a>もあります。</li>
+{grade_links}
+</ul>
 </section>
 
 <section class="q-block" aria-labelledby="k-daimon">
@@ -1081,6 +1168,165 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
 
 
+# ---------------------------------------------------------------- 2級の過去問の入口
+KAKOMON_FAQ_2 = [
+    ("日商簿記2級の過去問はどこで手に入りますか？",
+     "日本商工会議所は、2級・3級の試験問題を公式サイトに掲載しないと案内しています（1級は第158回以降を公開）。"
+     "公式サイトで手に入るのは、2級の大問ごとのサンプル問題（問題・答案用紙）です。このサイトでは、過去問の代わりに使える2級の過去問形式のオリジナル問題を用意しています。"),
+    ("2027年度から2級の範囲はどう変わりますか？",
+     "2027年4月1日以降の試験には新しい出題区分表が適用されます。2級に関係する主な点は、紙の手形・小切手の規定の削除、売掛債権の譲渡（ファクタリング）の明確化、"
+     "営業外電子記録債権・債務の明記、新しいリース会計基準による使用権資産・リース負債の計上と短期・少額リースの取扱いの新設、不動産の賃借を賃貸借処理する場合の支払リース料への統一です。"
+     "また、販売のつど売上原価勘定に振り替える方法・固定資産の除却・定率法は3級に移りました（2級でも引き続き使います）。工業簿記・原価計算の区分表は変更ありません。"),
+    ("本番はどのような形式ですか？",
+     "2級は商業簿記と工業簿記の大問5題以内・90分で、70%以上で合格です（公式サイト）。公式のサンプル問題では、第1問が仕訳、第2問が商業簿記の個別論点、第3問が決算（財務諸表の作成など）、"
+     "第4問が工業簿記の仕訳と原価計算、第5問が原価計算（標準原価計算・直接原価計算・CVP分析など）です。配点は一般に各20点とされますが、日本商工会議所の公式サイトでは大問ごとの配点を確認できませんでした。"),
+    ("このサイトの問題は本番と同じ形式ですか？",
+     "本番と同じ形式ではありません。このサイトの問題は本番の出題範囲に沿った四肢択一で、主に第1問・第4問(1)の仕訳と、各論点の理解・計算の確認に対応しています。"
+     "第2問・第3問・第5問のような表や勘定の記入は、公式のサンプル問題などで別に練習してください。仕訳と金額は入力練習ページで、選択肢を見ずに答える練習もできます。"),
+    ("3級を受けずに2級から受験できますか？",
+     "日商簿記検定に受験資格の制限はないため、2級から受験できます。ただし2級の商業簿記は3級の内容を前提にしているので、3級の範囲（仕訳・決算の基本）を先に固めることをおすすめします。"),
+]
+
+
+def build_kakomon_hub_2(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    g = 2
+    rows = kako_sorted([r for r in mock if int(r["set"]) == g])
+    if not rows:
+        return
+    path = grade_hub(g)
+    depth = path.count("/")
+    p = rel(depth)
+    ex = exam_g(g)
+    n_m = len(rows)
+    fids = grade_fields(g)
+    n_p = sum(1 for r in prac if FIELD_GRADE[r["field"]] == g)
+    n_i = sum(1 for r in ichi if FIELD_GRADE[r["field"]] == g)
+    n_je = sum(1 for r in rows if r[f"opt{r['ans']}"].startswith("（借）"))
+    n_num = sum(1 for r in rows if re.match(r"^[\d,]+(円|個)", r[f"opt{r['ans']}"]))
+    n_oth = n_m - n_je - n_num
+    shogyo = [f for f in fids if f <= "k18"]
+    kogyo = [f for f in fids if f > "k18"]
+    n_sho = sum(1 for r in rows if r["field"] in shogyo)
+    title = f"{ex}の過去問｜公開状況と過去問形式の問題{n_m}問（商業簿記・工業簿記／2027年度の出題区分表に対応・無料・解説つき）｜{BRAND}"
+    desc = (f"{ex}の過去問は日本商工会議所が公開していません。過去問の代わりに使える過去問形式の問題{n_m}問・実践演習{n_p}問・一問一答{n_i}問を、"
+            "2027年度の出題区分表（リースの新基準・手形の廃止など）に合わせて全問解説つきで無料公開。分野別の要点と勉強法も紹介します。")
+    crumbs = [("過去問対策", "kakomon/index.html"), (f"{GRADE_NAME[g]}の過去問", None)]
+    level_list = "".join(f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（{sum(1 for r in rows if r['level'] == lv)}問）</li>" for lv in LEVELS)
+    mix_rows = "".join(
+        f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in rows if r["field"] == f)}問</td>'
+        f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in fids)
+    secs = []
+    for f in fids:
+        items = [r for r in rows if r["field"] == f]
+        secs.append(f"""<section class="q-block" id="{FIELD_SLUG[f]}">
+<h3 class="q-h2"><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}の過去問（{len(items)}問）</a></h3>
+<ul class="q-similar-list">{kako_items(depth, items)}</ul>
+</section>""")
+    link = lambda fs: "".join(f'<li><a href="{p}{field_path(f)}">{esc(ex)}の過去問（{esc(FIELD_NAME[f])}）</a></li>' for f in fs)
+    faq_html = "".join(f'<section class="q-block"><h3 class="q-h2">{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in KAKOMON_FAQ_2)
+    faq_ld = {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ_2]}
+    item_ld = {"@type": "ItemList", "name": f"{ex}の過去問（分野別）", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": f"{ex}の過去問（{FIELD_NAME[f]}）",
+         "url": f"{ORIGIN}/{field_path(f)}".replace("/index.html", "/")} for i, f in enumerate(fids)]}
+    t = date.today()
+    body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon", g)}
+<h1 class="q-h1">{esc(ex)}の過去問対策</h1>
+<p class="q-meta-line">最終更新：{t.year}年{t.month}月{t.day}日</p>
+
+<section class="q-block" aria-labelledby="g-ans">
+<h2 id="g-ans" class="q-h2">結論：2級の過去問は公開されていません</h2>
+<p>日本商工会議所は、<strong>2級・3級の試験問題を公式サイトに掲載していません</strong>（公式サイト「1級過去問題」のページに「2級・3級につきましては、掲載いたしません」と明記。{CHECKED}確認）。公開されているのは、1級の第158回以降の問題と、2級・3級の<strong>大問ごとのサンプル問題</strong>です。</p>
+<p>そのため、このサイトでは過去問の代わりに使える<strong>2級の過去問形式の問題{n_m}問</strong>（商業簿記{n_sho}問・工業簿記{n_m - n_sho}問）と、実践演習{n_p}問・一問一答{n_i}問を、全問解説つきで無料公開しています。問題はすべて編集部が作成したオリジナル問題で、<strong>2027年4月から適用される出題区分表</strong>に合わせています。</p>
+<div class="q-solve-cta-actions">
+<a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past-g2">2級の過去問形式を解く ▶</a>
+<a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#g-list">問題の一覧を見る</a>
+</div>
+<p class="site-page-note">学習アプリでは「級を選ぶ」で2級を選ぶと、2級の問題だけを続けて解けます（上のボタンからは2級を選んだ状態で開きます）。</p>
+</section>
+
+<section class="q-block" aria-labelledby="g-daimon">
+<h2 id="g-daimon" class="q-h2">本番の大問構成と、このサイトの問題の対応</h2>
+<p>2級は商業簿記・工業簿記（原価計算を含む）の大問5題以内・90分・70%以上で合格です（公式サイト）。公式のサンプル問題の構成は次のとおりです。配点は一般に各20点とされますが、日本商工会議所の公式サイトでは大問ごとの配点は確認できませんでした（{CHECKED}確認）。</p>
+<table class="uw-mix"><thead><tr><th>大問</th><th>内容</th></tr></thead><tbody>
+<tr><th>第1問</th><td>商業簿記の仕訳（5問程度）</td></tr>
+<tr><th>第2問</th><td>商業簿記の個別論点（有価証券・固定資産・株主資本等変動計算書・連結など。勘定や表の記入）</td></tr>
+<tr><th>第3問</th><td>決算（貸借対照表・損益計算書の作成、本支店会計、連結精算表など）</td></tr>
+<tr><th>第4問</th><td>(1) 工業簿記の仕訳（3問程度）　(2) 個別原価計算・総合原価計算・部門別計算など</td></tr>
+<tr><th>第5問</th><td>標準原価計算・直接原価計算・CVP分析など</td></tr>
+</tbody></table>
+<p>このサイトの過去問形式の問題は、<strong>本番の出題範囲に沿った択一式（四肢択一）の問題</strong>で、本番と同じ形式ではありません。主に第1問・第4問(1)の仕訳と、各論点の理解・計算の確認に対応しています。{n_m}問の内訳は、仕訳を選ぶ問題{n_je}問、金額・数量を計算して選ぶ問題{n_num}問、処理方法や表示・差異の判断などを問う問題{n_oth}問です。</p>
+<p>第2問・第3問・第5問のように表や勘定を埋める記入の練習は、四肢択一では再現できないため、<strong>別に練習が必要</strong>です。公式のサンプル問題（答案用紙つき）で記入の練習をしてください。仕訳と金額計算は、選択肢を見ずに入力する<a href="{p}renshu/index.html#g2">仕訳・金額の入力練習</a>でも練習できます。</p>
+</section>
+
+<section class="q-block" aria-labelledby="g-kaitei">
+<h2 id="g-kaitei" class="q-h2">2027年度からの出題範囲の改定（2級に関係する主な点）</h2>
+<ul>
+<li><strong>紙の手形・小切手の廃止</strong>：手形に関する規定（不渡手形・手形の裏書・割引・営業外受取手形など）が削除されました。電子記録債権の譲渡・割引は引き続き2級の範囲で、営業外電子記録債権・営業外電子記録債務が明記されました。</li>
+<li><strong>ファクタリング</strong>：売掛債権の譲渡が「ファクタリングなど」と明確化され、2級では買取型（2社間・3社間）の簡易な出題に限るとされました。</li>
+<li><strong>新しいリース会計基準</strong>：借手は使用権資産・リース負債を計上し、ファイナンス・リースとオペレーティング・リースの区分がなくなりました。利子込み法・利子抜き法（定額法）は従来どおりです。短期リース・少額リースの取扱いが2級に新設されました。</li>
+<li><strong>支払リース料への統一</strong>：2級以上では、不動産の賃借を賃貸借として処理する場合、支払家賃・支払地代ではなく支払リース料を使います。</li>
+<li><strong>工業簿記・原価計算</strong>：2022年度版の区分表から変更はありません。</li>
+</ul>
+<p class="site-page-note">2027年3月31日までの試験には、これまでの出題区分表（2022年度版）が適用されます。出典：<a href="{OFFICIAL_KUBUN}" target="_blank" rel="noopener">日本商工会議所「出題区分表」</a>（{CHECKED}確認）</p>
+</section>
+
+<section class="q-block" aria-labelledby="g-mix">
+<h2 id="g-mix" class="q-h2">2級の問題の構成（分野別・水準別）</h2>
+<p>2級の出題範囲を、出題区分表の項目をもとに編集部が商業簿記8分野・工業簿記4分野に分けています（区分表の項目そのものではありません）。過去問形式の問題は、次の3つの水準を組み合わせています。</p>
+<ul>{level_list}</ul>
+<table class="uw-mix"><thead><tr><th>分野</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead><tbody>{mix_rows}</tbody></table>
+<style>.uw-mix{{width:100%;border-collapse:collapse;font-size:.88em}}.uw-mix th,.uw-mix td{{padding:.35em .3em;border-bottom:1px solid #e5e5e5;text-align:right}}.uw-mix tbody th,.uw-mix thead th:first-child{{text-align:left;font-weight:500}}.uw-mix td:nth-child(2):not(:last-child){{text-align:left}}</style>
+</section>
+
+<section class="q-block" aria-labelledby="g-field">
+<h2 id="g-field" class="q-h2">分野別の過去問（要点まとめつき）</h2>
+<h3 class="q-h2">商業簿記</h3><ul>{link(shogyo)}</ul>
+<h3 class="q-h2">工業簿記</h3><ul>{link(kogyo)}</ul>
+</section>
+
+<section class="q-block" aria-labelledby="g-more">
+<h2 id="g-more" class="q-h2">2級の一問一答・実践演習・入力練習</h2>
+<ul>
+<li><a href="{p}{ichi_index(g)}">{esc(ex)}の一問一答（{n_i}問）</a> ・ <a href="{p}index.html#ichimondou-g2">学習アプリで解く</a></li>
+<li><a href="{p}{prac_index(g)}">{esc(ex)}の実践演習（{n_p}問）</a> ・ <a href="{p}index.html#orig-g2">学習アプリで解く</a></li>
+<li><a href="{p}renshu/index.html#g2">仕訳・金額の入力練習（2級）</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="g-list-h" id="g-list">
+<h2 class="q-h2" id="g-list-h">2級の過去問形式の問題 一覧（全{n_m}問）</h2>
+{''.join(secs)}
+</section>
+
+<section class="q-block" aria-labelledby="g-how">
+<h2 id="g-how" class="q-h2">過去問がない2級の勉強法</h2>
+<ol>
+<li><strong>3級の仕訳と決算を固める</strong>：2級の商業簿記は3級の内容が前提です。不安があれば<a href="{p}kakomon/index.html">3級の過去問形式</a>から始めます。</li>
+<li><strong>2027年度の改定点を押さえる</strong>：リース（使用権資産・支払リース料）、ファクタリング、手形の廃止は、古い教材と処理が違います。</li>
+<li><strong>商業簿記は分野ごとに仕訳を練習する</strong>：実践演習と<a href="{p}renshu/index.html#g2">入力練習</a>で、仕訳を選択肢なしで書けるようにします。</li>
+<li><strong>工業簿記は計算の型を覚える</strong>：総合原価計算（平均法・先入先出法・減損）、差異分析、CVP分析は計算問題で手順を身につけます。</li>
+<li><strong>公式のサンプル問題で答案用紙の形に慣れる</strong>：連結精算表や財務諸表の記入は、公式のサンプル問題を時間を計って解いて練習します。</li>
+</ol>
+</section>
+
+<section aria-labelledby="g-faq">
+<h2 id="g-faq" class="q-h2">{esc(ex)}の過去問に関するよくある質問</h2>
+{faq_html}
+</section>
+
+<section class="q-block">
+<h2 class="q-h2">ほかの級の過去問</h2>
+<ul><li><a href="{p}kakomon/index.html">{esc(exam_g(1))}の過去問・過去問対策</a></li></ul>
+<p class="site-page-note">掲載している問題は、商工会議所簿記検定試験出題区分表（2027年度適用）と改定項目の説明書、企業会計基準、原価計算基準、会社法などの公開情報をもとに編集部が作成したオリジナル問題です。本番の試験問題や公式のサンプル問題を再現したものではありません。</p>
+</section>
+</main>
+"""
+    write(path, head(depth, title, desc, path, crumbs=crumbs, extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+
+
 # ---------------------------------------------------------------- 入力練習（勘定科目を選び金額を入力する）
 RENSHU = "renshu/index.html"
 COMMON_ACCOUNTS = ["現金", "普通預金", "当座預金", "売掛金", "買掛金", "未収入金", "未払金", "前払金", "前受金",
@@ -1088,13 +1334,16 @@ COMMON_ACCOUNTS = ["現金", "普通預金", "当座預金", "売掛金", "買�
 
 
 def renshu_id(r: dict) -> str:
-    return ("k" if "set" in r else "p") + str(int(r["no"]))
+    if "set" in r:
+        return ("k" if r["set"] == "1" else f"k{r['set']}-") + str(int(r["no"]))
+    return "p" + str(int(r["no"]))
 
 
 def renshu_stem(stem: str) -> str:
     """選択式の問題文を、記入式の問い方に直す。"""
     t = stem.replace("仕訳として正しいものはどれか", "仕訳を答えなさい")
     t = t.replace("、正しい仕訳はどれか", "の仕訳を答えなさい")
+    t = t.replace("として正しい仕訳はどれか", "の仕訳を答えなさい").replace("正しい仕訳はどれか", "仕訳を答えなさい")
     if "答えなさい" not in t:
         raise SystemExit(f"入力練習の問題文を直せません: {stem}")
     return t
@@ -1104,13 +1353,11 @@ def renshu_items(prac: list[dict], mock: list[dict]) -> list[dict]:
     items = []
     rows = sorted(prac, key=lambda r: (FIELD_ORDER.index(r["field"]), int(r["no"]))) + kako_sorted(mock)
     for r in rows:
-        if FIELD_GRADE[r["field"]] != 1:
-            continue
         c = r[f"opt{r['ans']}"]
         ex = re.sub(r"^正解は\d+です。", "", r["explanation"])
         url = prac_path(r) if "set" not in r else kako_path(r)
-        base = {"id": renshu_id(r), "f": r["field"], "src": r["source"], "ex": ex,
-                "url": url.replace("index.html", ""), "lab": ("過去問形式 問" if "set" in r else "実践演習 第") + r["no"] + ("" if "set" in r else "問")}
+        base = {"id": renshu_id(r), "g": FIELD_GRADE[r["field"]], "f": r["field"], "src": r["source"], "ex": ex,
+                "url": url.replace("index.html", ""), "lab": GRADE_NAME[FIELD_GRADE[r["field"]]] + " " + ("過去問形式 問" + r["no"] if "set" in r else f"実践演習 第{prac_num(r)}問")}
         if c.startswith("（借）"):
             dr, cr = je_sides(c)
             accs = []
@@ -1138,12 +1385,14 @@ RENSHU_JS = r"""
 var D=window.RENSHU||[],FN=window.RENSHU_FIELDS||{},KEY='boki:renshu_v1';
 function ld(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
 function sv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-var rec=ld(),st={k:'j',f:'',wrong:false,i:0};
+var rec=ld(),st={k:'j',g:1,f:'',wrong:false,i:0};
 var $=function(id){return document.getElementById(id)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function fmt(n){return Number(n).toLocaleString('ja-JP')}
 function num(s){s=String(s||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，円\s]/g,'');return /^\d+$/.test(s)?Number(s):null}
-function list(){return D.filter(function(q){return q.k===st.k&&(!st.f||q.f===st.f)&&(!st.wrong||rec[q.id]===0)})}
+function list(){return D.filter(function(q){return q.k===st.k&&q.g===st.g&&(!st.f||q.f===st.f)&&(!st.wrong||rec[q.id]===0)})}
+function fsel(){var h='<option value="">すべての分野</option>';Object.keys(FN).forEach(function(f){if(D.some(function(q){return q.f===f&&q.g===st.g}))h+='<option value="'+f+'">'+esc(FN[f])+'</option>'});$('rs-field').innerHTML=h;st.f=''}
+function setg(g){st.g=g;st.i=0;document.querySelectorAll('[data-rg]').forEach(function(x){var on=Number(x.dataset.rg)===g;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on)});fsel()}
 function je(q){return '（借）'+q.dr.map(function(x){return esc(x[0])+' '+fmt(x[1])}).join('・')+'<br>（貸）'+q.cr.map(function(x){return esc(x[0])+' '+fmt(x[1])}).join('・')}
 function rows(side,q){var h='';for(var i=0;i<3;i++){h+='<div class="rs-row"><select data-s="'+side+'" aria-label="'+(side==='d'?'借方':'貸方')+'の勘定科目'+(i+1)+'"><option value="">（勘定科目）</option>'+q.acc.map(function(a,j){return '<option value="'+esc(a)+'">'+'アイウエオカキク'.charAt(j)+'．'+esc(a)+'</option>'}).join('')+'</select><input data-s="'+side+'" inputmode="numeric" autocomplete="off" placeholder="金額" aria-label="'+(side==='d'?'借方':'貸方')+'の金額'+(i+1)+'"></div>'}return h}
 function agg(pairs){var o={};pairs.forEach(function(p){o[p[0]]=(o[p[0]]||0)+p[1]});return o}
@@ -1179,8 +1428,11 @@ function bind(){
   document.querySelectorAll('[data-rk]').forEach(function(b){b.onclick=function(){st.k=b.dataset.rk;st.i=0;document.querySelectorAll('[data-rk]').forEach(function(x){x.classList.toggle('is-on',x===b);x.setAttribute('aria-pressed',x===b)});render()}});
   $('rs-field').onchange=function(){st.f=this.value;st.i=0;render()};
   $('rs-wrong').onchange=function(){st.wrong=this.checked;st.i=0;render()};
-  var m=location.hash.match(/^#([pk]\d+)$/);
-  if(m){var q=D.filter(function(x){return x.id===m[1]})[0];if(q){st.k=q.k;document.querySelectorAll('[data-rk]').forEach(function(x){x.classList.toggle('is-on',x.dataset.rk===q.k)});st.i=list().indexOf(q)}}
+  document.querySelectorAll('[data-rg]').forEach(function(b){b.onclick=function(){setg(Number(b.dataset.rg));render()}});
+  setg(1);
+  var m=location.hash.match(/^#(p\d+|k\d+|k2-\d+|g2)$/);
+  if(m&&m[1]==='g2'){setg(2)}
+  else if(m){var q=D.filter(function(x){return x.id===m[1]})[0];if(q){setg(q.g);st.k=q.k;document.querySelectorAll('[data-rk]').forEach(function(x){x.classList.toggle('is-on',x.dataset.rk===q.k)});st.i=list().indexOf(q)}}
   render();
 }
 bind();
@@ -1195,27 +1447,28 @@ def build_renshu(prac: list[dict], mock: list[dict]) -> int:
     path = RENSHU
     depth = 1
     p = rel(depth)
-    ex = exam_g(1)
+    ex = f"{EXAM}3級・2級"
     title = f"{ex} 仕訳・金額の入力練習 {len(items)}問（勘定科目を選んで金額を記入・無料）｜{BRAND}"
     desc = (f"{ex}の仕訳{nj}問と金額計算{nn}問を、選択肢を見ずに入力して答え合わせできる無料の練習ページ。"
             "勘定科目を選び金額を数字で入力し、借方・貸方の一致まで確かめられます。2027年度の出題区分表に対応。")
-    fopts = "".join(f'<option value="{f}">{esc(FIELD_NAME[f])}</option>' for f in G1)
-    cnt = "".join(f"<li>{esc(FIELD_NAME[f])}：仕訳{sum(1 for q in items if q['f'] == f and q['k'] == 'j')}問・金額{sum(1 for q in items if q['f'] == f and q['k'] == 'n')}問</li>" for f in G1)
+    cnt = "".join(f"<li>{esc(GRADE_NAME[FIELD_GRADE[f]])}　{esc(FIELD_NAME[f])}：仕訳{sum(1 for q in items if q['f'] == f and q['k'] == 'j')}問・金額{sum(1 for q in items if q['f'] == f and q['k'] == 'n')}問</li>"
+                  for f in FIELD_ORDER if any(q['f'] == f for q in items))
     data = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
     crumbs = [("過去問対策", "kakomon/index.html"), ("仕訳・金額の入力練習", None)]
     body = f"""<main class="q-static-main">
 {crumb(depth, crumbs)}
 <h1 class="q-h1" id="rs-top">{esc(ex)} 仕訳・金額の入力練習</h1>
-<p>選択肢を見ずに、<strong>勘定科目を選んで金額を入力する</strong>形で解く練習ページです。公式のサンプル問題の第1問（仕訳）も、勘定科目を記号で選び金額を記入する形式なので、選択式で覚えた知識を記述で再現できるかを確かめられます。問題は実践演習・過去問形式と同じオリジナル問題（仕訳{nj}問・金額計算{nn}問）です。</p>
+<p>選択肢を見ずに、<strong>勘定科目を選んで金額を入力する</strong>形で解く練習ページです（3級・2級）。公式のサンプル問題の仕訳の問題も、勘定科目を記号で選び金額を記入する形式なので、選択式で覚えた知識を記述で再現できるかを確かめられます。問題は実践演習・過去問形式と同じオリジナル問題（仕訳{nj}問・金額計算{nn}問）です。</p>
 <p class="site-page-note">本番の第2問・第3問のような表（勘定・精算表・財務諸表）の記入はこのページでは再現していません。表の記入は<a href="https://www.kentei.ne.jp/bookkeeping/sample" target="_blank" rel="noopener">公式のサンプル問題</a>で練習してください。答え合わせの記録はお使いのブラウザ内にのみ保存されます。</p>
 <div class="q-block">
-<div class="rs-modes" role="group" aria-label="練習の種類"><button type="button" class="rs-mode is-on" data-rk="j" aria-pressed="true">仕訳を入力（{nj}問）</button><button type="button" class="rs-mode" data-rk="n" aria-pressed="false">金額を入力（{nn}問）</button></div>
-<p><label>分野 <select id="rs-field"><option value="">すべての分野</option>{fopts}</select></label>　<label><input type="checkbox" id="rs-wrong"> 間違えた問題だけ</label></p>
+<div class="rs-modes" role="group" aria-label="級"><button type="button" class="rs-mode is-on" data-rg="1" aria-pressed="true">3級</button><button type="button" class="rs-mode" data-rg="2" aria-pressed="false">2級</button></div>
+<div class="rs-modes" role="group" aria-label="練習の種類"><button type="button" class="rs-mode is-on" data-rk="j" aria-pressed="true">仕訳を入力</button><button type="button" class="rs-mode" data-rk="n" aria-pressed="false">金額を入力</button></div>
+<p><label>分野 <select id="rs-field"><option value="">すべての分野</option></select></label>　<label><input type="checkbox" id="rs-wrong"> 間違えた問題だけ</label></p>
 <p class="q-meta-line" id="rs-count"></p>
 <div id="rs-q"><noscript><p>このページの答え合わせにはJavaScriptが必要です。</p></noscript></div>
 </div>
 <section class="q-block"><h2 class="q-h2">収録している問題</h2><ul>{cnt}</ul>
-<p>選択式で解く場合は<a href="{p}{prac_index(1)}">実践演習</a>・<a href="{p}kakomon/index.html">過去問形式</a>、用語の確認は<a href="{p}{ichi_index(1)}">一問一答</a>をどうぞ。</p></section>
+<p>選択式で解く場合は、3級の<a href="{p}{prac_index(1)}">実践演習</a>・<a href="{p}kakomon/index.html">過去問形式</a>、2級の<a href="{p}{prac_index(2)}">実践演習</a>・<a href="{p}{grade_hub(2)}">過去問形式</a>をどうぞ。</p></section>
 <style>.rs-modes{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}}.rs-mode{{padding:.5em 1em;border:1px solid #ccc;border-radius:999px;background:#fff;font:inherit;cursor:pointer}}.rs-mode.is-on{{background:{ACCENT};color:#fff;border-color:{ACCENT}}}
 .rs-grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media (max-width:640px){{.rs-grid{{grid-template-columns:1fr}}}}.rs-grid h3{{font-size:1em;margin:.3em 0}}
 .rs-row{{display:flex;gap:6px;margin:6px 0;align-items:center}}.rs-row select{{flex:1 1 60%;min-width:0;padding:.45em;font:inherit}}.rs-row input{{flex:1 1 40%;min-width:0;padding:.45em;font:inherit;text-align:right}}#rs-num{{max-width:12em}}
@@ -1303,10 +1556,10 @@ def must_sub(s: str, old: str, new: str, label: str) -> str:
 
 
 def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
-    title = f"{exam_g(1)}の過去問対策｜過去問形式・実践演習・一問一答（2027年度対応・無料・解説つき）｜{BRAND}"
-    desc = (f"{exam_g(1)}の過去問対策に。2級・3級の過去問は公開されていないため、"
+    title = f"{EXAM}3級・2級の過去問対策｜過去問形式・実践演習・一問一答（2027年度対応・無料・解説つき）｜{BRAND}"
+    desc = (f"{EXAM}3級・2級の過去問対策に。2級・3級の過去問は公開されていないため、"
             f"過去問形式の問題{n_mock}問・実践演習{n_prac}問・一問一答{n_ichi}問を全問解説つきで無料公開。"
-            "2027年度の出題区分表（手形・小切手の廃止など）に対応し、仕訳と決算をスマホですぐ学習できます。")
+            "2027年度の出題区分表（手形・小切手の廃止、新しいリース会計基準など）に対応し、仕訳・決算・工業簿記をスマホですぐ学習できます。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": BRAND, "url": f"{ORIGIN}/",
          "description": CFG["organizationDescription"],
@@ -1315,14 +1568,14 @@ def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
          "description": CFG["siteDescription"], "inLanguage": "ja", "publisher": {"@id": f"{ORIGIN}/#organization"}},
         {"@type": "EducationalApplication", "@id": f"{ORIGIN}/#app", "name": BRAND, "description": CFG["siteDescription"],
          "applicationCategory": "EducationApplication", "operatingSystem": "Web", "inLanguage": "ja",
-         "teaches": "日商簿記検定3級の商業簿記（仕訳・決算）",
+         "teaches": "日商簿記検定3級・2級の商業簿記・工業簿記",
          "offers": [{"@type": "Offer", "name": "無料", "price": "0", "priceCurrency": "JPY"}]},
     ]}
     return f"""<!--SITE_VERIFICATION_META_INJECT-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="keywords" content="日商簿記,簿記3級,過去問,過去問形式,仕訳,一問一答,出題区分表,2027年度">
+<meta name="keywords" content="日商簿記,簿記3級,簿記2級,過去問,過去問形式,仕訳,工業簿記,一問一答,出題区分表,2027年度">
 <meta name="robots" content="index, follow">
 <meta name="application-name" content="{esc(BRAND)}">
 <link rel="canonical" href="{ORIGIN}/" id="canonical-link">
@@ -1348,7 +1601,7 @@ def index_noscript() -> str:
     return f"""    <noscript>
       <div style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8">
         <h1>{esc(BRAND)}｜{esc(EXAM)} 無料学習プラットフォーム</h1>
-        <p>日商簿記検定3級の仕訳と決算を学ぶ無料の学習プラットフォームです。本サービスをご利用いただくにはJavaScriptを有効にしてください。</p>
+        <p>日商簿記検定3級・2級の仕訳・決算・工業簿記を学ぶ無料の学習プラットフォームです。本サービスをご利用いただくにはJavaScriptを有効にしてください。</p>
         <h2>主な機能</h2>
         <ul>
           <li><strong>一問一答</strong>：勘定科目と仕訳のルールを1文ずつ○×で確認する問題</li>
@@ -1433,12 +1686,12 @@ ABOUT_MAIN = """    <main class="site-page-main">
     </nav>
       <h1>このサイトについて</h1>
       <p class="site-page-lead">
-        「<strong>{brand}</strong>」は、<strong>日商簿記検定3級</strong>の学習を支援する無料のWebサイトです。過去問形式の問題・実践演習（四肢択一）・一問一答をブラウザ上で利用できます。
+        「<strong>{brand}</strong>」は、<strong>日商簿記検定3級・2級</strong>の学習を支援する無料のWebサイトです。過去問形式の問題・実践演習（四肢択一）・一問一答・仕訳と金額の入力練習をブラウザ上で利用できます。
       </p>
 
       <section class="site-page-section" aria-labelledby="sec-purpose">
         <h2 id="sec-purpose">目的</h2>
-        <p>日商簿記検定の受験者が、仕訳と決算の基本を反復して確認できるようにすることを目的としています。2027年4月から適用される出題区分表に合わせて作成しています。</p>
+        <p>日商簿記検定（3級・2級）の受験者が、仕訳・決算・工業簿記の基本を反復して確認できるようにすることを目的としています。2027年4月から適用される出題区分表に合わせて作成しています。</p>
       </section>
 
       <section class="site-page-section" aria-labelledby="sec-features">
@@ -1446,7 +1699,8 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <ul>
           <li><strong>一問一答</strong>：勘定科目と仕訳のルールを1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題です（{n_prac}問）。仕訳・金額計算・勘定記入を扱います。</li>
-          <li><strong>過去問形式</strong>：本番の出題区分に沿って全分野から出題するオリジナル問題です（3級{n_mock}問）。分野別の要点まとめつき。</li>
+          <li><strong>過去問形式</strong>：本番の出題区分に沿って全分野から出題するオリジナル問題です（3級・2級の計{n_mock}問）。分野別の要点まとめつき。</li>
+          <li><strong>入力練習</strong>：仕訳と金額計算を、選択肢を見ずに勘定科目を選び金額を入力して答え合わせできます。</li>
           <li><strong>問題ごとのページ</strong>：各問題に個別のURLがあり、解説と根拠をそのまま確認できます。</li>
           <li><strong>学習の記録</strong>：復習リストなどの記録は、お使いのブラウザ内にのみ保存されます。</li>
         </ul>
@@ -1457,7 +1711,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <h2 id="sec-editorial">編集・制作の方針</h2>
         <ul>
           <li><strong>過去問ではありません</strong>：日本商工会議所は2級・3級の試験問題を公開していません。掲載している問題はすべて編集部が作成したオリジナル問題で、本番の試験問題や公式のサンプル問題（著作権は日本商工会議所に帰属）を転載・再現したものではありません。</li>
-          <li><strong>根拠</strong>：商工会議所簿記検定試験出題区分表（2027年度適用）と改定項目の説明書、商業簿記標準・許容勘定科目表、企業会計原則、会社法などの公開情報をもとに作成し、全問に根拠を示しています。問題文と解説の作成には生成AIを使っています。</li>
+          <li><strong>根拠</strong>：商工会議所簿記検定試験出題区分表（2027年度適用）と改定項目の説明書、商業簿記標準・許容勘定科目表、企業会計基準、原価計算基準、会社法などの公開情報をもとに作成し、全問に根拠を示しています。問題文と解説の作成には生成AIを使っています。</li>
           <li><strong>形式</strong>：本番の仕訳は勘定科目を選んで金額を書く形式ですが、このサイトでは四肢択一にしています。仕訳の選択肢は、誤りの選択肢も含めて借方と貸方の金額が一致するように作っています。</li>
           <li><strong>監修</strong>：現時点では、簿記の有資格者による監修は受けていません。誤りに気づいた場合は修正します。</li>
           <li><strong>役割の明示</strong>：本サイトは学習支援を目的とする非公式サイトであり、日本商工会議所・各地商工会議所とは関係ありません。</li>
@@ -1484,7 +1738,7 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     i, j = s.find('    <main class="site-page-main">'), s.find("    </main>") + len("    </main>")
     t = date.today()
     s = s[:i] + ABOUT_MAIN.format(brand=BRAND, n_ichi=n_ichi, n_prac=n_prac, n_mock=n_mock,
-                                  fields="・".join(FIELD_NAME[f] for f in G1) + "（3級）", official=OFFICIAL_URL,
+                                  fields="・".join(FIELD_NAME[f] for f in G1) + "（3級）。" + "・".join(FIELD_NAME[f] for f in grade_fields(2)) + "（2級）", official=OFFICIAL_URL,
                                   domain=DOMAIN, today=f"{t.year}年{t.month}月{t.day}日") + s[j:]
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
@@ -1637,7 +1891,7 @@ def add_root_robots() -> None:
 
 
 LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式",
-            "アンダーライティング", "日本アンダーライティング協会", "医学", "保険会社"]
+            "アンダーライティング", "日本アンダーライティング協会", "医学", "生命保険会社"]
 
 
 def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
@@ -1705,6 +1959,7 @@ def main() -> None:
     build_kakomon_questions(mock, prac, ichi)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    build_kakomon_hub_2(ichi, prac, mock)
     n_renshu = build_renshu(prac, mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
