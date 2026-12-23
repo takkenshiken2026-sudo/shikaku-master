@@ -93,15 +93,15 @@ def ichi_index(g: int) -> str:
 
 
 def no_grade(no: str) -> int:
-    """実践演習の番号から級を求める（3級 1〜199、2級 201〜299）。"""
+    """実践演習の番号から級を求める（3級 1〜999、2級 1001〜1999）。"""
     n = int(no)
-    return n // 100 if n >= 200 else 1
+    return n // 1000 + 1
 
 
 def prac_num(r: dict) -> int:
     """画面に出す実践演習の番号（2級は級の中での番号）。"""
     g = no_grade(r["no"])
-    return int(r["no"]) - (100 * g if g > 1 else 0)
+    return int(r["no"]) - 1000 * (g - 1)
 
 
 def anchor_g(base: str, g: int) -> str:
@@ -238,6 +238,64 @@ def check_answer_balance(prac: list[dict], mock: list[dict], ichi: list[dict]) -
         if rs and abs(o - (len(rs) - o)) > 0:
             errs.append(f"一問一答 {fid} の○×の数がそろっていません（○{o}・×{len(rs) - o}）")
     return errs
+
+
+LONG_ANS_MIN = 15      # 最長の選択肢がこの字数未満の問題は対象外（短い語句の選択肢は長さの差が意味を持たない）
+LONG_ANS_RATIO = 1.3   # 正解が最長で、2番目の長さのこの倍を超えると「正解だけが明らかに長い」
+LONG_ANS_LIMIT = 0.15  # 全体・各級で、該当する問題の割合の上限
+ANS_SHARE_MIN = 0.15   # 各級で、正解の番号1〜4がそれぞれ占める割合の下限
+# 常識だけで外せる誤りの選択肢になりやすい語（正解以外の選択肢に使っていたら警告する）
+ABSOLUTE_WORDS = ("必ず", "すべて", "絶対", "一切", "常に", "どんな場合も")
+
+
+def long_answer(r: dict) -> bool:
+    """正解の選択肢だけが明らかに長い（長さだけで正解が推測できる）問題か。"""
+    lens = [len(r[f"opt{k}"]) for k in "1234"]
+    a = int(r["ans"]) - 1
+    if max(lens) < LONG_ANS_MIN:
+        return False
+    others = lens[:a] + lens[a + 1:]
+    return lens[a] > LONG_ANS_RATIO * max(others)
+
+
+def check_choices(prac: list[dict], mock: list[dict]) -> None:
+    """選択肢の作り方を検査する（アンダーライティングの check_choices と同じ基準）。次のどれかに当たるとビルドを止める。
+    - 正解だけが明らかに長い問題の割合が、全体・各級のどれかで LONG_ANS_LIMIT を超える
+    - 正解の番号が偏っている（級ごとに、1〜4のどれかの割合が ANS_SHARE_MIN 未満）
+    誤りの選択肢に「必ず」「すべて」などの語があるものは、常識で外せないか確認するため一覧を出す。
+    """
+    errs, notes, absol = [], [], []
+    for kind, rows, grade_of in (("実践演習", prac, lambda r: no_grade(r["no"])),
+                                 (KAKO, mock, lambda r: int(r["set"]))):
+        groups: dict[str, list[dict]] = {"全体": rows}
+        for r in rows:
+            groups.setdefault(GRADE_NAME[grade_of(r)], []).append(r)
+        for gname, rs in groups.items():
+            target = [r for r in rs if max(len(r[f"opt{k}"]) for k in "1234") >= LONG_ANS_MIN]
+            hits = [r for r in target if long_answer(r)]
+            rate = len(hits) / len(target) if target else 0.0
+            if rate > LONG_ANS_LIMIT:
+                ids = "、".join(r["no"] for r in hits[:20])
+                errs.append(f"{kind}（{gname}）：正解だけが明らかに長い問題が {len(hits)}/{len(target)}問（{rate:.0%}）で、"
+                            f"上限{LONG_ANS_LIMIT:.0%}を超えています（番号 {ids}）")
+            elif hits:
+                notes.append(f"{kind}（{gname}）{len(hits)}/{len(target)}問")
+            if gname == "全体":
+                continue
+            for k in "1234":
+                share = sum(r["ans"] == k for r in rs) / len(rs)
+                if share < ANS_SHARE_MIN:
+                    errs.append(f"{kind}（{gname}）：正解が{k}の問題の割合が{share:.0%}で、{ANS_SHARE_MIN:.0%}未満です")
+        for r in rows:
+            for k in "1234":
+                if k != r["ans"] and any(w in r[f"opt{k}"] for w in ABSOLUTE_WORDS):
+                    absol.append(f"{kind} {GRADE_NAME[grade_of(r)]} {r['no']} 選択肢{k}")
+    if errs:
+        raise SystemExit("選択肢の検査で問題が見つかりました:\n" + "\n".join("  " + e for e in errs))
+    if notes:
+        print("【参考】正解だけが明らかに長い問題（上限以内）: " + "、".join(notes))
+    if absol:
+        print("【要確認】誤りの選択肢に「必ず」「すべて」などの語があります（常識で外せないか確認）: " + "、".join(absol))
 
 
 def stem_text(r: dict) -> str:
@@ -1392,7 +1450,7 @@ function fmt(n){return Number(n).toLocaleString('ja-JP')}
 function num(s){s=String(s||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，円\s]/g,'');return /^\d+$/.test(s)?Number(s):null}
 function list(){return D.filter(function(q){return q.k===st.k&&q.g===st.g&&(!st.f||q.f===st.f)&&(!st.wrong||rec[q.id]===0)})}
 function fsel(){var h='<option value="">すべての分野</option>';Object.keys(FN).forEach(function(f){if(D.some(function(q){return q.f===f&&q.g===st.g}))h+='<option value="'+f+'">'+esc(FN[f])+'</option>'});$('rs-field').innerHTML=h;st.f=''}
-function setg(g){st.g=g;st.i=0;document.querySelectorAll('[data-rg]').forEach(function(x){var on=Number(x.dataset.rg)===g;x.classList.toggle('is-on',on);x.setAttribute('aria-pressed',on)});fsel()}
+function setg(g){st.g=g;st.i=0;document.querySelectorAll('[data-rg]').forEach(function(x){var on=Number(x.dataset.rg)===g;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});fsel()}
 function je(q){return '（借）'+q.dr.map(function(x){return esc(x[0])+' '+fmt(x[1])}).join('・')+'<br>（貸）'+q.cr.map(function(x){return esc(x[0])+' '+fmt(x[1])}).join('・')}
 function rows(side,q){var h='';for(var i=0;i<3;i++){h+='<div class="rs-row"><select data-s="'+side+'" aria-label="'+(side==='d'?'借方':'貸方')+'の勘定科目'+(i+1)+'"><option value="">（勘定科目）</option>'+q.acc.map(function(a,j){return '<option value="'+esc(a)+'">'+'アイウエオカキク'.charAt(j)+'．'+esc(a)+'</option>'}).join('')+'</select><input data-s="'+side+'" inputmode="numeric" autocomplete="off" placeholder="金額" aria-label="'+(side==='d'?'借方':'貸方')+'の金額'+(i+1)+'"></div>'}return h}
 function agg(pairs){var o={};pairs.forEach(function(p){o[p[0]]=(o[p[0]]||0)+p[1]});return o}
@@ -1443,6 +1501,7 @@ bind();
 def build_renshu(prac: list[dict], mock: list[dict]) -> int:
     items = renshu_items(prac, mock)
     nj = sum(1 for q in items if q["k"] == "j")
+    n_g = {g: sum(1 for q in items if q["g"] == g) for g in GRADE_NAME}
     nn = len(items) - nj
     path = RENSHU
     depth = 1
@@ -1461,7 +1520,8 @@ def build_renshu(prac: list[dict], mock: list[dict]) -> int:
 <p>選択肢を見ずに、<strong>勘定科目を選んで金額を入力する</strong>形で解く練習ページです（3級・2級）。公式のサンプル問題の仕訳の問題も、勘定科目を記号で選び金額を記入する形式なので、選択式で覚えた知識を記述で再現できるかを確かめられます。問題は実践演習・過去問形式と同じオリジナル問題（仕訳{nj}問・金額計算{nn}問）です。</p>
 <p class="site-page-note">本番の第2問・第3問のような表（勘定・精算表・財務諸表）の記入はこのページでは再現していません。表の記入は<a href="https://www.kentei.ne.jp/bookkeeping/sample" target="_blank" rel="noopener">公式のサンプル問題</a>で練習してください。答え合わせの記録はお使いのブラウザ内にのみ保存されます。</p>
 <div class="q-block">
-<div class="rs-modes" role="group" aria-label="級"><button type="button" class="rs-mode is-on" data-rg="1" aria-pressed="true">3級</button><button type="button" class="rs-mode" data-rg="2" aria-pressed="false">2級</button></div>
+<p class="grade-tabs-label">学習する級を選ぶ</p>
+<div class="grade-tabs" role="group" aria-label="級"><button type="button" class="grade-tab on" data-rg="1" aria-pressed="true">3級<span class="grade-tab-n">{n_g[1]}問</span></button><button type="button" class="grade-tab" data-rg="2" aria-pressed="false">2級<span class="grade-tab-n">{n_g[2]}問</span></button></div>
 <div class="rs-modes" role="group" aria-label="練習の種類"><button type="button" class="rs-mode is-on" data-rk="j" aria-pressed="true">仕訳を入力</button><button type="button" class="rs-mode" data-rk="n" aria-pressed="false">金額を入力</button></div>
 <p><label>分野 <select id="rs-field"><option value="">すべての分野</option></select></label>　<label><input type="checkbox" id="rs-wrong"> 間違えた問題だけ</label></p>
 <p class="q-meta-line" id="rs-count"></p>
@@ -1469,7 +1529,12 @@ def build_renshu(prac: list[dict], mock: list[dict]) -> int:
 </div>
 <section class="q-block"><h2 class="q-h2">収録している問題</h2><ul>{cnt}</ul>
 <p>選択式で解く場合は、3級の<a href="{p}{prac_index(1)}">実践演習</a>・<a href="{p}kakomon/index.html">過去問形式</a>、2級の<a href="{p}{prac_index(2)}">実践演習</a>・<a href="{p}{grade_hub(2)}">過去問形式</a>をどうぞ。</p></section>
-<style>.rs-modes{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}}.rs-mode{{padding:.5em 1em;border:1px solid #ccc;border-radius:999px;background:#fff;font:inherit;cursor:pointer}}.rs-mode.is-on{{background:{ACCENT};color:#fff;border-color:{ACCENT}}}
+<style>.grade-tabs{{display:flex;width:100%;border:1.5px solid rgba(0,0,0,.14);border-radius:10px;overflow:hidden;background:#fff;margin-bottom:12px}}
+.grade-tab{{flex:1 1 0;min-width:0;padding:11px 4px;font-size:15px;font-weight:600;line-height:1.2;background:transparent;color:#555;border:0;border-right:1.5px solid rgba(0,0,0,.14);cursor:pointer;font-family:inherit}}
+.grade-tab:last-child{{border-right:0}}.grade-tab:hover{{background:#f4f4f5}}.grade-tab.on{{background:{ACCENT};color:#fff}}
+.grade-tab-n{{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:3px}}.grade-tabs-label{{font-size:13px;color:#555;margin:0 0 6px;font-weight:600}}
+.rs-modes{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}}
+#rs-field{{display:block;width:100%;max-width:100%;margin-top:4px}}.rs-grid>div{{min-width:0}}.rs-row select{{width:0}}.rs-row input{{width:0}}#rs-num{{width:10em;flex:0 0 auto}}.rs-mode{{padding:.5em 1em;border:1px solid #ccc;border-radius:999px;background:#fff;font:inherit;cursor:pointer}}.rs-mode.is-on{{background:{ACCENT};color:#fff;border-color:{ACCENT}}}
 .rs-grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media (max-width:640px){{.rs-grid{{grid-template-columns:1fr}}}}.rs-grid h3{{font-size:1em;margin:.3em 0}}
 .rs-row{{display:flex;gap:6px;margin:6px 0;align-items:center}}.rs-row select{{flex:1 1 60%;min-width:0;padding:.45em;font:inherit}}.rs-row input{{flex:1 1 40%;min-width:0;padding:.45em;font:inherit;text-align:right}}#rs-num{{max-width:12em}}
 .rs-note{{font-size:.9em;color:#555}}.rs-ok{{color:#2e7d32;font-weight:700}}.rs-ng{{color:#b3261e;font-weight:700}}#rs-q select,#rs-field{{font-size:16px}}#rs-q input{{font-size:16px}}</style>
@@ -1947,6 +2012,7 @@ def main() -> None:
     if args.out:
         DIST = Path(args.out).resolve()
     ichi, prac, mock = load()
+    check_choices(prac, mock)
     if DIST.exists():
         # 別のディレクトリを誤って消さないよう、このサイトの生成物があるときだけ作り直す
         if any(DIST.iterdir()) and not (DIST / "exam-site-data-ichimondou.js").exists():
