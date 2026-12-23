@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'cm-pwa-ee62775632';
+const CACHE = 'cm-pwa-bae202df09';
 const CORE = ["/caremane/", "/caremane/index.html", "/caremane/site-pages.css", "/caremane/site-theme.css", "/caremane/seo-editorial.css", "/caremane/site-q-index.js", "/caremane/site-config.js", "/caremane/exam-site-data-past.js", "/caremane/exam-site-data-practice.js", "/caremane/exam-site-data-ichimondou.js", "/caremane/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k !== CACHE && k.startsWith('cm-pwa-')).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });

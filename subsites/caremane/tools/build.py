@@ -1390,6 +1390,11 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
 
     sw = (BASE / "sw.js").read_text(encoding="utf-8")
     sw = re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'cm-pwa-{TODAY}';", sw)
+    # 同じドメインのほかのサイト（/boki/ など）の控えを消さないよう、削除の対象をこのサイトの控え（cm-pwa-）に限る
+    old = "keys.filter((k) => k !== CACHE)"
+    if sw.count(old) != 1:
+        raise SystemExit("sw.js の控えの削除の処理が見つかりません")
+    sw = sw.replace(old, "keys.filter((k) => k !== CACHE && k.startsWith('cm-pwa-'))")
     write("sw.js", sw)
 
     man = json.loads((BASE / "manifest.webmanifest").read_text(encoding="utf-8"))
