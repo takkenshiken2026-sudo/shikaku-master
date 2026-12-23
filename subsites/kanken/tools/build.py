@@ -316,6 +316,9 @@ def style_note(fid: str) -> str:
     st = ANSWER_STYLE[g].get(FIELD_SLUG[fid], "")
     if st == "mark":
         return "本番でもこの分野はマークシート方式（選択式）です。ただし、本番の選択肢の数はこのサイトの4択と違うことがあります。"
+    if st == "kigou":
+        return ("本番では、この分野は選択肢の中から答えを選び、その記号を答案用紙に書いて答えます（マークシートではありません）。"
+                "本番の選択肢の数は、このサイトの4択と違います。")
     if st == "mixed":
         return ("本番では、この分野は手で書いて答える問題（問1）と、マークシート方式で意味を選ぶ問題（問2）があります。"
                 "このサイトでは書く問題も選択式に置き換えているため、本番と同じ形式ではありません。正解の字は紙に書いて覚えましょう。")
@@ -402,6 +405,7 @@ TOPIC_FMT = {
     "jukugo-kosei": "「{k}」の熟語の構成", "bushu": "「{k}」の部首", "taigigo-ruigigo": "{k}",
     "okurigana": "「{k}」の送り仮名", "yojijukugo": "四字熟語「{k}」", "gojiteisei": "誤字訂正「{k}」",
     "kakitori": "「{k}」の書き取り",
+    "hitsujun-kakusu": "「{k}」の筆順・画数", "onkun-kumiawase": "「{k}」の音と訓", "jukugo-tsukuri": "熟語作り「{k}」",
 }
 
 
@@ -755,7 +759,7 @@ def grade_mix_table(g: int, mock: list[dict], prac: list[dict], ichi: list[dict]
     rows = "".join(
         f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th>'
         f'<td>{esc(info["examMix"].get(FIELD_SLUG[f], "—"))}</td>'
-        f'<td>{ {"mark": "マーク", "mixed": "記述・マーク"}.get(info.get("answerStyle", {}).get(FIELD_SLUG[f]), "記述")}</td>'
+        f'<td>{ {"mark": "マーク", "mixed": "記述・マーク", "kigou": "記号を書く"}.get(info.get("answerStyle", {}).get(FIELD_SLUG[f]), "記述")}</td>'
         f'<td>{sum(1 for r in mock if r["field"] == f)}問</td><td>{sum(1 for r in prac if r["field"] == f)}問</td>'
         f'<td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in grade_fields(g))
     return (f'<table class="kk-mix"><thead><tr><th>分野</th><th>本番の問題数・配点</th><th>本番の答え方</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead>'
