@@ -97,10 +97,10 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/boki/）として公開。subsites/boki で生成する（3級・2級）
     {"name": "日商簿記 過去問対策サイト（3級・2級）", "url": "https://shikaku-master.jp/boki/",
      "tagline": "過去問形式・実践演習・一問一答（2027年度対応）", "certs": ["c-3625", "c-3624"]},
-    # 本体のディレクトリ（site/kanken/）として公開。subsites/kanken で生成する。いまは3級・準2級・2級
+    # 本体のディレクトリ（site/kanken/）として公開。subsites/kanken で生成する。いまは4級・3級・準2級・2級
     # （本体の資格データは1級 c-3511・2級 c-3512 だけ。2級に対応したので c-3512 を結び付ける）
-    {"name": "漢字対策マスター（漢検3級・準2級・2級の過去問対策）", "url": "https://shikaku-master.jp/kanken/",
-     "tagline": "日本漢字能力検定（漢検）3級・準2級・2級の過去問形式・実践演習・一問一答", "certs": ["c-3512"]},
+    {"name": "漢字対策マスター（漢検4級・3級・準2級・2級の過去問対策）", "url": "https://shikaku-master.jp/kanken/",
+     "tagline": "日本漢字能力検定（漢検）4級・3級・準2級・2級の過去問形式・実践演習・一問一答", "certs": ["c-3512"]},
     # 本体のディレクトリ（site/hoikushi/）として公開。subsites/hoikushi で生成する。
     {"name": "保育士試験 過去問対策サイト", "url": "https://shikaku-master.jp/hoikushi/",
      "tagline": "筆記9科目（過去問形式・実践演習・一問一答）", "certs": ["c-2303"]},
