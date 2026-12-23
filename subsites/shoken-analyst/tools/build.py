@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import hashlib
+import math
 import html
 import json
 import re
@@ -115,13 +117,13 @@ def ichi_index(g: int) -> str:
 
 
 def no_grade(no: str) -> int:
-    """実践演習の番号から科目を求める（科目Ⅰ 101〜199、科目Ⅱ 201〜299、科目Ⅲ 301〜399）。"""
-    return int(no) // 100
+    """実践演習の番号から科目を求める（科目Ⅰ 1001〜1999、科目Ⅱ 2001〜、科目Ⅲ 3001〜）。"""
+    return int(no) // 1000
 
 
 def prac_num(r: dict) -> int:
     """画面に出す実践演習の番号（科目の中での番号）。"""
-    return int(r["no"]) - 100 * no_grade(r["no"])
+    return int(r["no"]) - 1000 * no_grade(r["no"])
 
 
 def anchor_g(base: str, g: int) -> str:
@@ -181,9 +183,40 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
                 errs.append(f"{kind} {key} の選択肢に同じものがあります")
             if not r["explanation"].startswith(f"正解は{r['ans']}"):
                 errs.append(f"{kind} {key} の解説の正解番号が ans と一致しません")
+    errs += check_calc(prac, mock)
     if errs:
         raise SystemExit("\n".join(errs))
     return ichi, prac, mock
+
+
+def calc_eval(expr: str):
+    """検算の式（data/calc.csv の expr。f文字列などのPython式）を評価する。"""
+    env = {"math": math, "__builtins__": {"min": min, "max": max, "range": range, "sum": sum, "abs": abs, "round": round,
+                                          "__import__": lambda n, *a, **k: {"math": math, "functools": functools}[n]}}
+    return eval(expr, env)
+
+
+def check_calc(prac: list[dict], mock: list[dict]) -> list[str]:
+    """計算問題をすべて再計算し、正解の選択肢の文字列と一致するか確かめる（一致しなければビルドを止める）。"""
+    errs = []
+    by_key = {("kakomon", r["set"], r["no"]): r for r in mock}
+    by_key.update({("practice", "", r["no"]): r for r in prac})
+    rows = read_csv("calc.csv")
+    for c in rows:
+        r = by_key.get((c["kind"], c["set"], c["no"]))
+        if r is None:
+            errs.append(f"calc.csv の {c['kind']} {c['set']} {c['no']} に当たる問題がありません")
+            continue
+        try:
+            got = calc_eval(c["expr"])
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"検算の式を計算できません（{c['kind']} {c['set']} {c['no']}）: {e}")
+            continue
+        want = r[f"opt{r['ans']}"]
+        if got != want:
+            errs.append(f"検算が合いません（{c['kind']} {c['set']} {c['no']}）: 計算 {got} ／ 正解の選択肢 {want}")
+    print(f"計算問題の検算：{len(rows)}問（不一致{sum('検算' in e for e in errs)}問）")
+    return errs
 
 
 def stem_text(r: dict) -> str:
