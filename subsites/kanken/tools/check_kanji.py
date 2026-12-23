@@ -169,12 +169,24 @@ def main() -> None:
             for col in cols:
                 if FIELD_SLUG[r["field"]] == "bushu" and (col.startswith("opt") or col == "statement"):
                     continue  # 部首の形（亻・冖など）は漢字としては検査しない
-                for c in kanji_in(r[col]):
+                # エラーにする部分：問題文・正解の選択肢・一問一答の○の文・×の文の最後の「」（誤りとして示す部分）以外
+                strict = col == "stem" or (col.startswith("opt") and col == "opt" + r.get("ans", ""))
+                text = r[col]
+                if col == "statement":
+                    if r.get("answer") == "○":
+                        strict = True
+                    else:
+                        i = text.rfind("「")
+                        body = text[:i] if i >= 0 else text
+                        for c in kanji_in(body):
+                            if c in JOYO and c not in allow:
+                                errs.append(f"{lab}: 「{c}」は{grade_of(c)}の字です（×の文の、誤りとして示す部分以外）")
+                for c in kanji_in(text):
                     if c not in JOYO:
                         errs.append(f"{lab}: 「{c}」は常用漢字ではありません（{col}）")
                     elif c not in allow:
-                        # 問題文に上の級の字があればエラー。選択肢・一問一答の文（誤りとして示す字を含む）は警告にとどめる
-                        (errs if col == "stem" else warns).append(
+                        # 問題文・正解に上の級の字があればエラー。誤りの選択肢・誤りとして示す字は警告にとどめる
+                        (errs if strict else warns).append(
                             f"{lab}: 「{c}」は{grade_of(c)}の字です（{col}）")
     # 2・3. 読み（読み・書き取り・同音同訓異字の問題は reading 列で照合する）
     for kind, rows in (("実践演習", prac), ("過去問形式", mock)):

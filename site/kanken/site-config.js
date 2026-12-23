@@ -364,6 +364,98 @@ window.SITE_CONFIG = {
         "書き取り"
       ],
       "grade": 2
+    },
+    {
+      "id": "g4-yomi",
+      "name": "【4級】読み",
+      "slug": "yomi",
+      "aliases": [
+        "読み"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-doon-dokun",
+      "name": "【4級】同音・同訓異字",
+      "slug": "doon-dokun",
+      "aliases": [
+        "同音異字",
+        "同訓異字"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-shikibetsu",
+      "name": "【4級】漢字識別",
+      "slug": "shikibetsu",
+      "aliases": [
+        "漢字識別"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-jukugo-kosei",
+      "name": "【4級】熟語の構成",
+      "slug": "jukugo-kosei",
+      "aliases": [
+        "熟語の構成"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-bushu",
+      "name": "【4級】部首",
+      "slug": "bushu",
+      "aliases": [
+        "部首"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-taigigo-ruigigo",
+      "name": "【4級】対義語・類義語",
+      "slug": "taigigo-ruigigo",
+      "aliases": [
+        "対義語",
+        "類義語"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-okurigana",
+      "name": "【4級】送り仮名",
+      "slug": "okurigana",
+      "aliases": [
+        "送り仮名"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-yojijukugo",
+      "name": "【4級】四字熟語",
+      "slug": "yojijukugo",
+      "aliases": [
+        "四字熟語"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-gojiteisei",
+      "name": "【4級】誤字訂正",
+      "slug": "gojiteisei",
+      "aliases": [
+        "誤字訂正"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "g4-kakitori",
+      "name": "【4級】書き取り",
+      "slug": "kakitori",
+      "aliases": [
+        "書き取り"
+      ],
+      "grade": 4
     }
   ],
   "gradeTableNote": "出典は協会の「各級の概要」です。1級・準1級は公開会場（紙）でのみ実施されます。",
@@ -385,7 +477,7 @@ window.SITE_CONFIG = {
     }
   ],
   "organizationDescription": "日本漢字能力検定（漢検）の学習を支援する無料Webサイト「漢字対策マスター」の運営・編集主体。常用漢字表などの公開資料をもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています（協会とは関係ありません）。",
-  "siteDescription": "日本漢字能力検定（漢検）3級・準2級・2級の対策を、過去問形式の問題・実践演習（4択）・一問一答で練習できる無料の学習サイト",
+  "siteDescription": "日本漢字能力検定（漢検）4級・3級・準2級・2級の対策を、過去問形式の問題・実践演習（4択）・一問一答で練習できる無料の学習サイト",
   "brandTagline": "過去問形式・実践演習・一問一答",
   "ichimonIndex": "correct",
   "seoCopy": {
