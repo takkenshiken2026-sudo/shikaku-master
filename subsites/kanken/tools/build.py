@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""漢検対策マスター ビルド
+"""漢字対策マスター ビルド
 
 アンダーライティング対策マスター（subsites/underwriting）と同じ土台（base/ = 登録販売者対策マスターの公開版）を使い、
 data/*.csv と site.json から次を生成して dist/ に出力する。
@@ -1136,9 +1136,10 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
                  f"'本番と同じ分野の並びで解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
     s = s.replace("本番の出題傾向を押さえたい", "本番と同じ分野の並びで解きたい")
-    # 土台に残る、設定したときだけ表示する有料教材・模試の既定文言も、このサイトの方針に合わせる
+    # 土台に残る、設定したときだけ表示する有料教材・模試の既定文言も、中立の語にする（無料サイトに有料商品の案内を入れない）
     # （無料サイトでは「予想模試」の語を使わない。選択式なので「本番と同じ形式」とは書かない）
-    s = s.replace("予想模試", "有料の模擬問題")
+    s = s.replace("有料の予想模試", "力試し")
+    s = s.replace("予想模試", "力試し")
     s = s.replace("本番と同じ形式（4択", "本番の分野の並び（4択")
     s = s.replace("localStorage.getItem('promoABVariant')", f"localStorage.getItem('{STORAGE_PREFIX}promoABVariant')")
     s = s.replace("localStorage.setItem('promoABVariant'", f"localStorage.setItem('{STORAGE_PREFIX}promoABVariant'")
@@ -1388,6 +1389,20 @@ def check_official_links() -> None:
         raise SystemExit("協会サイトへのリンク（kanken.or.jp）が残っています（officialLink が無効）:\n" + "\n".join(bad[:20]))
 
 
+def check_brand_name() -> None:
+    """サイト名に商標を含めない（旧サイト名「漢検対策マスター」・有料商品の案内が残っていればエラー）。"""
+    bad = []
+    for p in DIST.rglob("*"):
+        if p.suffix not in (".html", ".js", ".json", ".webmanifest", ".xml"):
+            continue
+        t = p.read_text(encoding="utf-8")
+        for w in ("漢検対策マスター", "有料の模擬問題", "有料の力試し", "予想模試"):
+            if w in t:
+                bad.append(f"{p.relative_to(DIST)}: 「{w}」")
+    if bad:
+        raise SystemExit("サイト名・文言の残りがあります:\n" + "\n".join(bad[:20]))
+
+
 def check_trademark_note() -> None:
     miss = [str(p.relative_to(DIST)) for p in DIST.rglob("*.html")
             if "</footer>" in p.read_text(encoding="utf-8") and TM_NOTE not in p.read_text(encoding="utf-8")]
@@ -1499,6 +1514,7 @@ def main() -> None:
     check_root_paths()
     check_official_links()
     check_trademark_note()
+    check_brand_name()
     add_root_robots()
     check_leftovers()
     check_long_answers(prac, mock)

@@ -1,9 +1,9 @@
 {
-  "brandName": "漢検対策マスター",
-  "brandShortName": "漢検対策",
+  "brandName": "漢字対策マスター",
+  "brandShortName": "漢字対策",
   "brandMark": "漢",
   "brandFaviconMark": "漢",
-  "brandLogoTop": "漢検",
+  "brandLogoTop": "漢字",
   "brandLogoBottom": "対策マスター",
   "examName": "漢検",
   "examFullName": "日本漢字能力検定（漢検）",
@@ -540,7 +540,7 @@
       "description": "常用漢字の音訓を、小学校・中学校・高等学校のどの段階で学ぶかを示した表です。"
     }
   ],
-  "organizationDescription": "日本漢字能力検定（漢検）の学習を支援する無料Webサイト「漢検対策マスター」の運営・編集主体。常用漢字表などの公開資料をもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています（協会とは関係ありません）。",
+  "organizationDescription": "日本漢字能力検定（漢検）の学習を支援する無料Webサイト「漢字対策マスター」の運営・編集主体。常用漢字表などの公開資料をもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています（協会とは関係ありません）。",
   "siteDescription": "日本漢字能力検定（漢検）3級の対策を、過去問形式の問題・実践演習（4択）・一問一答で練習できる無料の学習サイト",
   "brandTagline": "過去問形式・実践演習・一問一答",
   "ichimonIndex": "correct",
