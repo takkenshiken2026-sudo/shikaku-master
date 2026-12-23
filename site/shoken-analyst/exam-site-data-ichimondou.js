@@ -2661,7 +2661,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "c02",
     "statement": "母平均の95％信頼区間（正規近似）は、標本平均±1.96×標準偏差÷√n である。",
     "correctAnswer": true,
-    "exp": "標準偏差ではなく標準誤差（σ÷√n）に1.96を掛ける。",
+    "exp": "標準偏差÷√n が標本平均の標準誤差で、これに1.96を掛けて区間を求める。標準偏差そのものに1.96を掛けるのは誤りである。",
     "publicPath": "q/ichimon/s/c02-022/index.html"
   },
   {
