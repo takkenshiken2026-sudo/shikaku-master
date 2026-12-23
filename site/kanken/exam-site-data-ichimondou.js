@@ -1599,5 +1599,1605 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。「レイサイ」は「零細」と書きます（「霊細」ではありません）。「零」は、わずかの意味です。",
     "publicPath": "q/ichimon/s/g3-kaki-040/index.html"
+  },
+  {
+    "id": "g25-yomi-001",
+    "field": "g25-yomi",
+    "statement": "「推薦」は「すいせん」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「推薦」は「すいせん」と読みます。よいと認めて人にすすめることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-001/index.html"
+  },
+  {
+    "id": "g25-yomi-002",
+    "field": "g25-yomi",
+    "statement": "「妥協」は「たきょう」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「妥協」は「だきょう」と読みます（「たきょう」ではありません）。互いにゆずり合ってまとめることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-002/index.html"
+  },
+  {
+    "id": "g25-yomi-003",
+    "field": "g25-yomi",
+    "statement": "「頻繁」は「ひんぱん」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「頻繁」は「ひんぱん」と読みます。たびたび行われることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-003/index.html"
+  },
+  {
+    "id": "g25-yomi-004",
+    "field": "g25-yomi",
+    "statement": "「把握」は「はおく」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「把握」は「はあく」と読みます（「はおく」ではありません）。しっかり理解することです。",
+    "publicPath": "q/ichimon/s/g25-yomi-004/index.html"
+  },
+  {
+    "id": "g25-yomi-005",
+    "field": "g25-yomi",
+    "statement": "「撤回」は「てっかい」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「撤回」は「てっかい」と読みます。取り下げることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-005/index.html"
+  },
+  {
+    "id": "g25-yomi-006",
+    "field": "g25-yomi",
+    "statement": "「繊細」は「せんざい」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「繊細」は「せんさい」と読みます（「せんざい」ではありません）。細やかで感じやすいことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-006/index.html"
+  },
+  {
+    "id": "g25-yomi-007",
+    "field": "g25-yomi",
+    "statement": "「弊害」は「へいがい」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「弊害」は「へいがい」と読みます。害になる悪い影響です。",
+    "publicPath": "q/ichimon/s/g25-yomi-007/index.html"
+  },
+  {
+    "id": "g25-yomi-008",
+    "field": "g25-yomi",
+    "statement": "「網羅」は「あみら」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「網羅」は「もうら」と読みます（「あみら」ではありません）。残らず集めることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-008/index.html"
+  },
+  {
+    "id": "g25-yomi-009",
+    "field": "g25-yomi",
+    "statement": "「偏見」は「へんけん」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「偏見」は「へんけん」と読みます。かたよった見方です。",
+    "publicPath": "q/ichimon/s/g25-yomi-009/index.html"
+  },
+  {
+    "id": "g25-yomi-010",
+    "field": "g25-yomi",
+    "statement": "「搭乗」は「とうしょう」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「搭乗」は「とうじょう」と読みます（「とうしょう」ではありません）。飛行機や船に乗りこむことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-010/index.html"
+  },
+  {
+    "id": "g25-yomi-011",
+    "field": "g25-yomi",
+    "statement": "「酪農」は「らくのう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「酪農」は「らくのう」と読みます。牛などを飼って乳製品を作る農業です。",
+    "publicPath": "q/ichimon/s/g25-yomi-011/index.html"
+  },
+  {
+    "id": "g25-yomi-012",
+    "field": "g25-yomi",
+    "statement": "「来賓」は「らいびん」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「来賓」は「らいひん」と読みます（「らいびん」ではありません）。式などに招かれた客です。",
+    "publicPath": "q/ichimon/s/g25-yomi-012/index.html"
+  },
+  {
+    "id": "g25-yomi-013",
+    "field": "g25-yomi",
+    "statement": "「培養」は「ばいよう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「培養」は「ばいよう」と読みます。細菌などを人工的に育てることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-013/index.html"
+  },
+  {
+    "id": "g25-yomi-014",
+    "field": "g25-yomi",
+    "statement": "「疎遠」は「そおん」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「疎遠」は「そえん」と読みます（「そおん」ではありません）。行き来が少なく関係が薄いことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-014/index.html"
+  },
+  {
+    "id": "g25-yomi-015",
+    "field": "g25-yomi",
+    "statement": "「履歴」は「りれき」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「履歴」は「りれき」と読みます。これまでの経歴です。",
+    "publicPath": "q/ichimon/s/g25-yomi-015/index.html"
+  },
+  {
+    "id": "g25-yomi-016",
+    "field": "g25-yomi",
+    "statement": "「賠償」は「はいしょう」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「賠償」は「ばいしょう」と読みます（「はいしょう」ではありません）。損害をつぐなうことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-016/index.html"
+  },
+  {
+    "id": "g25-yomi-017",
+    "field": "g25-yomi",
+    "statement": "「消耗」は「しょうもう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「消耗」は「しょうもう」と読みます。使って減らすことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-017/index.html"
+  },
+  {
+    "id": "g25-yomi-018",
+    "field": "g25-yomi",
+    "statement": "「褒美」は「ぼうび」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「褒美」は「ほうび」と読みます（「ぼうび」ではありません）。ほめて与える品物などです。",
+    "publicPath": "q/ichimon/s/g25-yomi-018/index.html"
+  },
+  {
+    "id": "g25-yomi-019",
+    "field": "g25-yomi",
+    "statement": "「扶養」は「ふよう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「扶養」は「ふよう」と読みます。生活の面倒をみることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-019/index.html"
+  },
+  {
+    "id": "g25-yomi-020",
+    "field": "g25-yomi",
+    "statement": "「分析」は「ぶんせつ」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「分析」は「ぶんせき」と読みます（「ぶんせつ」ではありません）。要素に分けて調べることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-020/index.html"
+  },
+  {
+    "id": "g25-yomi-021",
+    "field": "g25-yomi",
+    "statement": "「解剖」は「かいぼう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「解剖」は「かいぼう」と読みます。生物の体を切り開いて調べることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-021/index.html"
+  },
+  {
+    "id": "g25-yomi-022",
+    "field": "g25-yomi",
+    "statement": "「洞察」は「とうさつ」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「洞察」は「どうさつ」と読みます（「とうさつ」ではありません）。物事の本質を見抜くことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-022/index.html"
+  },
+  {
+    "id": "g25-yomi-023",
+    "field": "g25-yomi",
+    "statement": "「稚拙」は「ちせつ」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「稚拙」は「ちせつ」と読みます。幼くて下手なことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-023/index.html"
+  },
+  {
+    "id": "g25-yomi-024",
+    "field": "g25-yomi",
+    "statement": "「秩序」は「てつじょ」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「秩序」は「ちつじょ」と読みます（「てつじょ」ではありません）。物事の正しい順序やきまりです。",
+    "publicPath": "q/ichimon/s/g25-yomi-024/index.html"
+  },
+  {
+    "id": "g25-yomi-025",
+    "field": "g25-yomi",
+    "statement": "「窃盗」は「せっとう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「窃盗」は「せっとう」と読みます。他人の物をこっそり盗むことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-025/index.html"
+  },
+  {
+    "id": "g25-yomi-026",
+    "field": "g25-yomi",
+    "statement": "「治癒」は「ちゆう」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「治癒」は「ちゆ」と読みます（「ちゆう」ではありません）。病気やけがが治ることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-026/index.html"
+  },
+  {
+    "id": "g25-yomi-027",
+    "field": "g25-yomi",
+    "statement": "「沸騰」は「ふっとう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「沸騰」は「ふっとう」と読みます。液体が煮え立つことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-027/index.html"
+  },
+  {
+    "id": "g25-yomi-028",
+    "field": "g25-yomi",
+    "statement": "「折衷」は「せっしゅう」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「折衷」は「せっちゅう」と読みます（「せっしゅう」ではありません）。よいところを取り合わせることです。",
+    "publicPath": "q/ichimon/s/g25-yomi-028/index.html"
+  },
+  {
+    "id": "g25-yomi-029",
+    "field": "g25-yomi",
+    "statement": "「撲滅」は「ぼくめつ」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「撲滅」は「ぼくめつ」と読みます。完全に滅ぼすことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-029/index.html"
+  },
+  {
+    "id": "g25-yomi-030",
+    "field": "g25-yomi",
+    "statement": "「旋律」は「せんりち」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「旋律」は「せんりつ」と読みます（「せんりち」ではありません）。音楽のメロディーのことです。",
+    "publicPath": "q/ichimon/s/g25-yomi-030/index.html"
+  },
+  {
+    "id": "g25-onkun-001",
+    "field": "g25-onkun",
+    "statement": "漢字「謹」を用いた「謹慎」は「きんしん」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「謹慎」は「きんしん」と読みます。「謹」の音読みはキンです。",
+    "publicPath": "q/ichimon/s/g25-onkun-001/index.html"
+  },
+  {
+    "id": "g25-onkun-002",
+    "field": "g25-onkun",
+    "statement": "漢字「謹」を用いた「謹んで」は「きんんで」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「謹んで」は「つつしんで」と読みます（「きんんで」ではありません）。「謹」の訓読みは「つつしむ」です。",
+    "publicPath": "q/ichimon/s/g25-onkun-002/index.html"
+  },
+  {
+    "id": "g25-onkun-003",
+    "field": "g25-onkun",
+    "statement": "漢字「遮」を用いた「遮光」は「しゃこう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「遮光」は「しゃこう」と読みます。「遮」の音読みはシャです。遮光は光をさえぎることです。",
+    "publicPath": "q/ichimon/s/g25-onkun-003/index.html"
+  },
+  {
+    "id": "g25-onkun-004",
+    "field": "g25-onkun",
+    "statement": "漢字「遮」を用いた「遮る」は「しゃる」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「遮る」は「さえぎる」と読みます（「しゃる」ではありません）。「遮」の訓読みは「さえぎる」です。",
+    "publicPath": "q/ichimon/s/g25-onkun-004/index.html"
+  },
+  {
+    "id": "g25-onkun-005",
+    "field": "g25-onkun",
+    "statement": "漢字「渇」を用いた「渇望」は「かつぼう」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「渇望」は「かつぼう」と読みます。「渇」の音読みはカツです。渇望は心から強く望むことです。",
+    "publicPath": "q/ichimon/s/g25-onkun-005/index.html"
+  },
+  {
+    "id": "g25-onkun-006",
+    "field": "g25-onkun",
+    "statement": "漢字「渇」を用いた「渇く」は「かつく」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「渇く」は「かわく」と読みます（「かつく」ではありません）。「渇」の訓読みは「かわく」です。",
+    "publicPath": "q/ichimon/s/g25-onkun-006/index.html"
+  },
+  {
+    "id": "g25-onkun-007",
+    "field": "g25-onkun",
+    "statement": "漢字「嫌」を用いた「嫌疑」は「けんぎ」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「嫌疑」は「けんぎ」と読みます。「嫌」の音読みはケン・ゲンです。嫌疑は疑いのことです。",
+    "publicPath": "q/ichimon/s/g25-onkun-007/index.html"
+  },
+  {
+    "id": "g25-onkun-008",
+    "field": "g25-onkun",
+    "statement": "漢字「嫌」を用いた「嫌う」は「いやう」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「嫌う」は「きらう」と読みます（「いやう」ではありません）。「嫌」の訓読みは、きらう・いや です。",
+    "publicPath": "q/ichimon/s/g25-onkun-008/index.html"
+  },
+  {
+    "id": "g25-onkun-009",
+    "field": "g25-onkun",
+    "statement": "漢字「戻」を用いた「返戻」は「へんれい」と読む。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「返戻」は「へんれい」と読みます。「戻」の音読みはレイです。返戻は返しもどすことです。",
+    "publicPath": "q/ichimon/s/g25-onkun-009/index.html"
+  },
+  {
+    "id": "g25-onkun-010",
+    "field": "g25-onkun",
+    "statement": "漢字「戻」を用いた「戻る」は「かえる」と読む。",
+    "correctAnswer": false,
+    "exp": "誤りです。「戻る」は「もどる」と読みます（「かえる」ではありません）。「戻」の訓読みは、もどす・もどる です。",
+    "publicPath": "q/ichimon/s/g25-onkun-010/index.html"
+  },
+  {
+    "id": "g25-kosei-001",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「媒介」（ばいかい）は、同じような意味の字を重ねたものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「媒」も「介」も、なかだちをする意味の字です。",
+    "publicPath": "q/ichimon/s/g25-kosei-001/index.html"
+  },
+  {
+    "id": "g25-kosei-002",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「捜索」（そうさく）は、上の字が下の字を修飾しているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「捜」も「索」も、さがす意味の字で、同じような意味の字を重ねたものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-002/index.html"
+  },
+  {
+    "id": "g25-kosei-003",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「摩擦」（まさつ）は、同じような意味の字を重ねたものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「摩」も「擦」も、こする意味の字です。",
+    "publicPath": "q/ichimon/s/g25-kosei-003/index.html"
+  },
+  {
+    "id": "g25-kosei-004",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「頒布」（はんぷ）は、下の字が上の字の目的語・補語になっているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「頒」はわける、「布」は広く行き渡らせるで、同じような意味の字を重ねたものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-004/index.html"
+  },
+  {
+    "id": "g25-kosei-005",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「盛衰」（せいすい）は、反対または対応の意味の字を重ねたものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「盛」はさかん、「衰」はおとろえるで、反対の意味の字を重ねています。",
+    "publicPath": "q/ichimon/s/g25-kosei-005/index.html"
+  },
+  {
+    "id": "g25-kosei-006",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「経緯」（けいい）は、同じような意味の字を重ねたものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「経」はたて糸、「緯」はよこ糸で、対になる意味の字を重ねたものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-006/index.html"
+  },
+  {
+    "id": "g25-kosei-007",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「遅速」（ちそく）は、反対または対応の意味の字を重ねたものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「遅」はおそい、「速」ははやいで、反対の意味の字を重ねています。",
+    "publicPath": "q/ichimon/s/g25-kosei-007/index.html"
+  },
+  {
+    "id": "g25-kosei-008",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「寛厳」（かんげん）は、上の字が下の字を修飾しているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「寛」はゆるやか、「厳」はきびしいで、反対の意味の字を重ねたものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-008/index.html"
+  },
+  {
+    "id": "g25-kosei-009",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「暗礁」（あんしょう）は、上の字が下の字を修飾しているものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「暗い（見えない）礁（岩）」で、上の字が下の字を修飾しています。",
+    "publicPath": "q/ichimon/s/g25-kosei-009/index.html"
+  },
+  {
+    "id": "g25-kosei-010",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「豪雨」（ごうう）は、同じような意味の字を重ねたものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「激しい（豪）雨」で、上の字が下の字を修飾しているものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-010/index.html"
+  },
+  {
+    "id": "g25-kosei-011",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「旋風」（せんぷう）は、上の字が下の字を修飾しているものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「旋る（めぐる）風」で、上の字が下の字を修飾しています。",
+    "publicPath": "q/ichimon/s/g25-kosei-011/index.html"
+  },
+  {
+    "id": "g25-kosei-012",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「惨敗」（ざんぱい）は、下の字が上の字の目的語・補語になっているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「惨めに負ける」で、上の字が下の字を修飾しているものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-012/index.html"
+  },
+  {
+    "id": "g25-kosei-013",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「懐古」（かいこ）は、下の字が上の字の目的語・補語になっているものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「古（昔）を懐かしむ」で、下の字が上の字の目的語になっています。",
+    "publicPath": "q/ichimon/s/g25-kosei-013/index.html"
+  },
+  {
+    "id": "g25-kosei-014",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「遷都」（せんと）は、上の字が下の字を修飾しているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「都を遷す（うつす）」で、下の字が上の字の目的語になっているものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-014/index.html"
+  },
+  {
+    "id": "g25-kosei-015",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「就寝」（しゅうしん）は、下の字が上の字の目的語・補語になっているものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「寝に就く」で、下の字が上の字の補語になっています。",
+    "publicPath": "q/ichimon/s/g25-kosei-015/index.html"
+  },
+  {
+    "id": "g25-kosei-016",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「免疫」（めんえき）は、上の字が下の字の意味を打ち消しているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「疫（病気）を免れる」で、下の字が上の字の目的語になっているもので、打ち消しではありません。",
+    "publicPath": "q/ichimon/s/g25-kosei-016/index.html"
+  },
+  {
+    "id": "g25-kosei-017",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「不慮」（ふりょ）は、上の字が下の字の意味を打ち消しているものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「不」が「慮（おもんぱかる）」を打ち消し、「思いがけない」意味になります。",
+    "publicPath": "q/ichimon/s/g25-kosei-017/index.html"
+  },
+  {
+    "id": "g25-kosei-018",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「無冠」（むかん）は、上の字が下の字を修飾しているものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「無」が「冠（位・称号）」を打ち消しているものです。",
+    "publicPath": "q/ichimon/s/g25-kosei-018/index.html"
+  },
+  {
+    "id": "g25-kosei-019",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「未納」（みのう）は、上の字が下の字の意味を打ち消しているものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「未」は「まだ〜ない」で、「まだ納めていない」と打ち消しています。",
+    "publicPath": "q/ichimon/s/g25-kosei-019/index.html"
+  },
+  {
+    "id": "g25-kosei-020",
+    "field": "g25-jukugo-kosei",
+    "statement": "熟語「不遇」（ふぐう）は、反対または対応の意味の字を重ねたものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。「不」が「遇（よい機会にめぐりあう）」を打ち消しているもので、反対の意味の字を重ねたものではありません。",
+    "publicPath": "q/ichimon/s/g25-kosei-020/index.html"
+  },
+  {
+    "id": "g25-yoji-001",
+    "field": "g25-yojijukugo",
+    "statement": "「シンラバンショウ」を漢字で書くと「森羅万象」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「森羅万象」は、宇宙に存在するすべてのものです。",
+    "publicPath": "q/ichimon/s/g25-yoji-001/index.html"
+  },
+  {
+    "id": "g25-yoji-002",
+    "field": "g25-yojijukugo",
+    "statement": "「テンイムホウ」を漢字で書くと「天衣無法」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「天衣無縫」と書きます。飾り気がなく自然であることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-002/index.html"
+  },
+  {
+    "id": "g25-yoji-003",
+    "field": "g25-yojijukugo",
+    "statement": "「フンコツサイシン」を漢字で書くと「粉骨砕身」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「粉骨砕身」は、力の限り努力することです。",
+    "publicPath": "q/ichimon/s/g25-yoji-003/index.html"
+  },
+  {
+    "id": "g25-yoji-004",
+    "field": "g25-yojijukugo",
+    "statement": "「トウホンセイソウ」を漢字で書くと「東奔西奏」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「東奔西走」と書きます。あちこち忙しく駆け回ることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-004/index.html"
+  },
+  {
+    "id": "g25-yoji-005",
+    "field": "g25-yojijukugo",
+    "statement": "「コリツムエン」を漢字で書くと「孤立無援」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「孤立無援」は、ひとりぼっちで助けがないことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-005/index.html"
+  },
+  {
+    "id": "g25-yoji-006",
+    "field": "g25-yojijukugo",
+    "statement": "「ガイジュウナイゴウ」を漢字で書くと「外柔内豪」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「外柔内剛」と書きます。外見はおだやかだが、心はしっかりしていることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-006/index.html"
+  },
+  {
+    "id": "g25-yoji-007",
+    "field": "g25-yojijukugo",
+    "statement": "「シコウサクゴ」を漢字で書くと「試行錯誤」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「試行錯誤」は、失敗を重ねながら解決に近づくことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-007/index.html"
+  },
+  {
+    "id": "g25-yoji-008",
+    "field": "g25-yojijukugo",
+    "statement": "「コウキシュクセイ」を漢字で書くと「綱紀粛清」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「綱紀粛正」と書きます。規律を正し、不正をなくすことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-008/index.html"
+  },
+  {
+    "id": "g25-yoji-009",
+    "field": "g25-yojijukugo",
+    "statement": "「エイコセイスイ」を漢字で書くと「栄枯盛衰」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「栄枯盛衰」は、栄えたり衰えたりすることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-009/index.html"
+  },
+  {
+    "id": "g25-yoji-010",
+    "field": "g25-yojijukugo",
+    "statement": "「イシハクジャク」を漢字で書くと「意志博弱」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「意志薄弱」と書きます。意志が弱く、物事を決められないことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-010/index.html"
+  },
+  {
+    "id": "g25-yoji-011",
+    "field": "g25-yojijukugo",
+    "statement": "「タイゲンソウゴ」を漢字で書くと「大言壮語」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「大言壮語」は、実力以上の大きなことを言うことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-011/index.html"
+  },
+  {
+    "id": "g25-yoji-012",
+    "field": "g25-yojijukugo",
+    "statement": "「フミンフキュウ」を漢字で書くと「不眠不朽」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「不眠不休」と書きます。眠らず休まずに物事に励むことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-012/index.html"
+  },
+  {
+    "id": "g25-yoji-013",
+    "field": "g25-yojijukugo",
+    "statement": "「カンコツダッタイ」を漢字で書くと「換骨奪胎」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「換骨奪胎」は、先人の作品を生かして独自の作品を作ることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-013/index.html"
+  },
+  {
+    "id": "g25-yoji-014",
+    "field": "g25-yojijukugo",
+    "statement": "「コックベンレイ」を漢字で書くと「刻苦勉例」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「刻苦勉励」と書きます。苦労して努め励むことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-014/index.html"
+  },
+  {
+    "id": "g25-yoji-015",
+    "field": "g25-yojijukugo",
+    "statement": "「ゴエツドウシュウ」を漢字で書くと「呉越同舟」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「呉越同舟」は、仲の悪い者どうしが同じ場所に居合わせることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-015/index.html"
+  },
+  {
+    "id": "g25-yoji-016",
+    "field": "g25-yojijukugo",
+    "statement": "「ケイコウギュウゴ」を漢字で書くと「鶏孔牛後」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「鶏口牛後」と書きます。大きな集団の後ろより小さな集団の長がよいということです。",
+    "publicPath": "q/ichimon/s/g25-yoji-016/index.html"
+  },
+  {
+    "id": "g25-yoji-017",
+    "field": "g25-yojijukugo",
+    "statement": "「ジガジサン」を漢字で書くと「自画自賛」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「自画自賛」は、自分で自分のことをほめることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-017/index.html"
+  },
+  {
+    "id": "g25-yoji-018",
+    "field": "g25-yojijukugo",
+    "statement": "「フヘンフトウ」を漢字で書くと「不偏不当」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「不偏不党」と書きます。どちらにも偏らず公平であることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-018/index.html"
+  },
+  {
+    "id": "g25-yoji-019",
+    "field": "g25-yojijukugo",
+    "statement": "「タイゼンジジャク」を漢字で書くと「泰然自若」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「泰然自若」は、落ち着いていて物事に動じないことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-019/index.html"
+  },
+  {
+    "id": "g25-yoji-020",
+    "field": "g25-yojijukugo",
+    "statement": "「カンギュウジュウトウ」を漢字で書くと「汗牛充当」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「汗牛充棟」と書きます。蔵書が非常に多いことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-020/index.html"
+  },
+  {
+    "id": "g25-yoji-021",
+    "field": "g25-yojijukugo",
+    "statement": "「イッショクソクハツ」を漢字で書くと「一触即発」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「一触即発」は、ちょっとしたきっかけで大事件が起こりそうな、危険な状態のことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-021/index.html"
+  },
+  {
+    "id": "g25-yoji-022",
+    "field": "g25-yojijukugo",
+    "statement": "「ダイドウショウイ」を漢字で書くと「大同少異」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「大同小異」と書きます。細かい点は違うが、だいたいは同じであることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-022/index.html"
+  },
+  {
+    "id": "g25-yoji-023",
+    "field": "g25-yojijukugo",
+    "statement": "「ムビョウソクサイ」を漢字で書くと「無病息災」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「無病息災」は、病気をせず健康であることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-023/index.html"
+  },
+  {
+    "id": "g25-yoji-024",
+    "field": "g25-yojijukugo",
+    "statement": "「ゼントヨウヨウ」を漢字で書くと「前途揚揚」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「前途洋洋」と書きます。将来が希望に満ちていることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-024/index.html"
+  },
+  {
+    "id": "g25-yoji-025",
+    "field": "g25-yojijukugo",
+    "statement": "「ゲンコウイッチ」を漢字で書くと「言行一致」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「言行一致」は、言うことと行うことが同じであることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-025/index.html"
+  },
+  {
+    "id": "g25-yoji-026",
+    "field": "g25-yojijukugo",
+    "statement": "「セイシンセイイ」を漢字で書くと「誠信誠意」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「誠心誠意」と書きます。真心をこめて事にあたることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-026/index.html"
+  },
+  {
+    "id": "g25-yoji-027",
+    "field": "g25-yojijukugo",
+    "statement": "「キュウテンチョッカ」を漢字で書くと「急転直下」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「急転直下」は、事態が急に変わって解決に向かうことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-027/index.html"
+  },
+  {
+    "id": "g25-yoji-028",
+    "field": "g25-yojijukugo",
+    "statement": "「テキシャセイゾン」を漢字で書くと「適者生損」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「適者生存」と書きます。環境に適したものが生き残ることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-028/index.html"
+  },
+  {
+    "id": "g25-yoji-029",
+    "field": "g25-yojijukugo",
+    "statement": "「セイレンケッパク」を漢字で書くと「清廉潔白」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「清廉潔白」は、心が清く、後ろ暗いところがないことです。",
+    "publicPath": "q/ichimon/s/g25-yoji-029/index.html"
+  },
+  {
+    "id": "g25-yoji-030",
+    "field": "g25-yojijukugo",
+    "statement": "「イキショウチン」を漢字で書くと「意気焼沈」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「意気消沈」と書きます。元気をなくしてしょげることです。",
+    "publicPath": "q/ichimon/s/g25-yoji-030/index.html"
+  },
+  {
+    "id": "g25-taigi-001",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「鋭敏」の対義語は「鈍感」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。鋭敏は感覚がするどいこと、鈍感は感じ方がにぶいことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-001/index.html"
+  },
+  {
+    "id": "g25-taigi-006",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「侵害」の対義語は「侵略」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「侵害」の対義語は「擁護」です。侵害は他人の権利などをおかすこと、擁護はかばい守ることです。「侵略」は侵害と似た意味の語です。",
+    "publicPath": "q/ichimon/s/g25-taigi-006/index.html"
+  },
+  {
+    "id": "g25-taigi-002",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「冗漫」の対義語は「簡潔」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。冗漫はむだが多くしまりがないこと、簡潔は簡単で要領よくまとまっていることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-002/index.html"
+  },
+  {
+    "id": "g25-taigi-007",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「獲得」の対義語は「失望」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「獲得」の対義語は「喪失」です。獲得は手に入れること、喪失は失うことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-007/index.html"
+  },
+  {
+    "id": "g25-taigi-003",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「撤去」の対義語は「設置」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。撤去は取り去ること、設置は備えつけることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-003/index.html"
+  },
+  {
+    "id": "g25-taigi-008",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「模倣」の対義語は「模型」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「模倣」の対義語は「独創」です。模倣はまねること、独創は独自の考えで新しいものを作り出すことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-008/index.html"
+  },
+  {
+    "id": "g25-taigi-004",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「権利」の対義語は「義務」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。権利は自由に行うことが認められた資格、義務はしなければならないことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-004/index.html"
+  },
+  {
+    "id": "g25-taigi-009",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「粗雑」の対義語は「精神」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「粗雑」の対義語は「精密」です。粗雑はあらっぽくいいかげんなこと、精密は細かいところまで正確なことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-009/index.html"
+  },
+  {
+    "id": "g25-taigi-005",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「下落」の対義語は「騰貴」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。下落は値段が下がること、騰貴は値段が上がることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-005/index.html"
+  },
+  {
+    "id": "g25-taigi-010",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「理論」の対義語は「実験」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「理論」の対義語は「実践」です。理論は筋道立てて考えた知識、実践は実際に行うことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-010/index.html"
+  },
+  {
+    "id": "g25-taigi-011",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「屈指」の類義語は「有数」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。どちらも、多くの中で指折り数えるほどすぐれていることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-011/index.html"
+  },
+  {
+    "id": "g25-taigi-016",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「釈明」の類義語は「解明」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「釈明」の類義語は「弁解」です。釈明と同じく、言い開きをする意味なのは「弁解」です。「解明」は不明な点を明らかにすることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-016/index.html"
+  },
+  {
+    "id": "g25-taigi-012",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「安値」の類義語は「廉価」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。どちらも、値段が安いことです。",
+    "publicPath": "q/ichimon/s/g25-taigi-012/index.html"
+  },
+  {
+    "id": "g25-taigi-017",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「意図」の類義語は「意見」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「意図」の類義語は「思惑」です。意図と同じく、こうしようという考えの意味なのは「思惑」です。",
+    "publicPath": "q/ichimon/s/g25-taigi-017/index.html"
+  },
+  {
+    "id": "g25-taigi-013",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「処理」の類義語は「始末」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。どちらも、物事を片づけることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-013/index.html"
+  },
+  {
+    "id": "g25-taigi-018",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「改良」の類義語は「改札」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「改良」の類義語は「改善」です。改良と同じく、悪い点を改めてよくする意味なのは「改善」です。",
+    "publicPath": "q/ichimon/s/g25-taigi-018/index.html"
+  },
+  {
+    "id": "g25-taigi-014",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「有名」の類義語は「著名」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。どちらも、名前がよく知られていることです。",
+    "publicPath": "q/ichimon/s/g25-taigi-014/index.html"
+  },
+  {
+    "id": "g25-taigi-019",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「永眠」の類義語は「去年」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「永眠」の類義語は「逝去」です。永眠と同じく、人が亡くなる意味なのは「逝去」です。",
+    "publicPath": "q/ichimon/s/g25-taigi-019/index.html"
+  },
+  {
+    "id": "g25-taigi-015",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「即刻」の類義語は「早速」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。どちらも、すぐに・ただちにの意味です。",
+    "publicPath": "q/ichimon/s/g25-taigi-015/index.html"
+  },
+  {
+    "id": "g25-taigi-020",
+    "field": "g25-taigigo-ruigigo",
+    "statement": "「推量」の類義語は「推進」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「推量」の類義語は「推察」です。推量と同じく、おしはかる意味なのは「推察」です。",
+    "publicPath": "q/ichimon/s/g25-taigi-020/index.html"
+  },
+  {
+    "id": "g25-doon-001",
+    "field": "g25-doon-dokun",
+    "statement": "「のどがカワいて水を飲む。」の「カワ」には「渇」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「カワ」は「渇」で、「渇いて」と書きます。「渇く」は、のどがかわいて水がほしくなる意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-001/index.html"
+  },
+  {
+    "id": "g25-doon-002",
+    "field": "g25-doon-dokun",
+    "statement": "「洗濯物がよくカワく。」の「カワ」には「渇」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「カワ」は「乾」で、「乾く」と書きます（「渇」ではありません）。「乾く」は、水分がなくなる意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-002/index.html"
+  },
+  {
+    "id": "g25-doon-005",
+    "field": "g25-doon-dokun",
+    "statement": "「庭に穴をホる。」の「ホ」には「掘」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ホ」は「掘」で、「掘る」と書きます。「掘る」は、土などに穴をあける意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-005/index.html"
+  },
+  {
+    "id": "g25-doon-003",
+    "field": "g25-doon-dokun",
+    "statement": "「毎日練習して腕をミガく。」の「ミガ」には「研」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ミガ」は「磨」で、「磨く」と書きます（「研」ではありません）。「磨く」は、こすってつやを出す・上達するよう努める意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-003/index.html"
+  },
+  {
+    "id": "g25-doon-006",
+    "field": "g25-doon-dokun",
+    "statement": "「ツツシんでお礼申し上げます。」の「ツツシ」には「謹」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ツツシ」は「謹」で、「謹んで」と書きます。「謹んで」は、うやうやしく・かしこまっての意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-006/index.html"
+  },
+  {
+    "id": "g25-doon-004",
+    "field": "g25-doon-dokun",
+    "statement": "「仏像をホる。」の「ホ」には「掘」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ホ」は「彫」で、「彫る」と書きます（「掘」ではありません）。「彫る」は、きざんで形を作る意味です。「掘る」は、土などに穴をあける意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-004/index.html"
+  },
+  {
+    "id": "g25-doon-008",
+    "field": "g25-doon-dokun",
+    "statement": "「友人の家をタズねる。」の「タズ」には「訪」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「タズ」は「訪」で、「訪ねる」と書きます。「訪ねる」は、人に会うために出かける意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-008/index.html"
+  },
+  {
+    "id": "g25-doon-007",
+    "field": "g25-doon-dokun",
+    "statement": "「軽はずみな言動をツツシむ。」の「ツツシ」には「謹」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ツツシ」は「慎」で、「慎む」と書きます（「謹」ではありません）。「慎む」は、ひかえめにする・用心する意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-007/index.html"
+  },
+  {
+    "id": "g25-doon-010",
+    "field": "g25-doon-dokun",
+    "statement": "「他人の権利をオカす。」の「オカ」には「侵」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「オカ」は「侵」で、「侵す」と書きます。「侵す」は、他人の領域や権利に入りこむ意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-010/index.html"
+  },
+  {
+    "id": "g25-doon-009",
+    "field": "g25-doon-dokun",
+    "statement": "「駅への道をタズねる。」の「タズ」には「訪」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「タズ」は「尋」で、「尋ねる」と書きます（「訪」ではありません）。「尋ねる」は、聞く・問う意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-009/index.html"
+  },
+  {
+    "id": "g25-doon-012",
+    "field": "g25-doon-dokun",
+    "statement": "「法律に違反する罪をオカす。」の「オカ」には「犯」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「オカ」は「犯」で、「犯す」と書きます。「犯す」は、罪や過ちをする意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-012/index.html"
+  },
+  {
+    "id": "g25-doon-011",
+    "field": "g25-doon-dokun",
+    "statement": "「危険をオカして救助に向かう。」の「オカ」には「犯」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「オカ」は「冒」で、「冒して」と書きます（「犯」ではありません）。「冒す」は、危険などをおし切ってする意味です。「犯す」は、罪や過ちをする意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-011/index.html"
+  },
+  {
+    "id": "g25-doon-013",
+    "field": "g25-doon-dokun",
+    "statement": "「美しいセン律が流れる。」の「セン」には「旋」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「セン」は「旋」で、「旋律」と書きます。「旋」は、めぐる意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-013/index.html"
+  },
+  {
+    "id": "g25-doon-014",
+    "field": "g25-doon-dokun",
+    "statement": "「消火センの前に車を止めない。」の「セン」には「線」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「セン」は「栓」で、「消火栓」と書きます（「線」ではありません）。「栓」は、管などの口をふさぐものの意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-014/index.html"
+  },
+  {
+    "id": "g25-doon-015",
+    "field": "g25-doon-dokun",
+    "statement": "「ユウ長に構えている暇はない。」の「ユウ」には「悠」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ユウ」は「悠」で、「悠長」と書きます。「悠」は、ゆったりしている意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-015/index.html"
+  },
+  {
+    "id": "g25-doon-016",
+    "field": "g25-doon-dokun",
+    "statement": "「一週間のユウ予を与える。」の「ユウ」には「有」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ユウ」は「猶」で、「猶予」と書きます（「有」ではありません）。「猶予」は、日時を延ばすことです。",
+    "publicPath": "q/ichimon/s/g25-doon-016/index.html"
+  },
+  {
+    "id": "g25-doon-017",
+    "field": "g25-doon-dokun",
+    "statement": "「練習にハク車がかかる。」の「ハク」には「拍」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ハク」は「拍」で、「拍車」と書きます。「拍車をかける」は、物事の進みを一段と早める意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-017/index.html"
+  },
+  {
+    "id": "g25-doon-018",
+    "field": "g25-doon-dokun",
+    "statement": "「大型の船ハクが入港する。」の「ハク」には「泊」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ハク」は「舶」で、「船舶」と書きます（「泊」ではありません）。「舶」は、大きな船の意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-018/index.html"
+  },
+  {
+    "id": "g25-doon-019",
+    "field": "g25-doon-dokun",
+    "statement": "「ジン速に対応する。」の「ジン」には「迅」が入る。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ジン」は「迅」で、「迅速」と書きます。「迅」は、はやい意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-019/index.html"
+  },
+  {
+    "id": "g25-doon-020",
+    "field": "g25-doon-dokun",
+    "statement": "「台風の被害はジン大だった。」の「ジン」には「尽」が入る。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ジン」は「甚」で、「甚大」と書きます（「尽」ではありません）。「甚」は、はなはだしい意味です。",
+    "publicPath": "q/ichimon/s/g25-doon-020/index.html"
+  },
+  {
+    "id": "g25-goji-001",
+    "field": "g25-gojiteisei",
+    "statement": "「空港の保安検査が強化され、塔乗手続きに通常より長い時間がかかるようになった。」の文では、「塔」を「搭」に直すのが正しい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「塔」が誤りで、正しくは「搭」です（搭乗）。「搭乗」は、飛行機や船に乗りこむことです。",
+    "publicPath": "q/ichimon/s/g25-goji-001/index.html"
+  },
+  {
+    "id": "g25-goji-002",
+    "field": "g25-gojiteisei",
+    "statement": "「被災地の復興を支援するため多くのボランティアが集まり、がれきの徹去作業に当たった。」の文では、「復」を「複」に直すのが正しい。",
+    "correctAnswer": false,
+    "exp": "誤りです。この文で誤っているのは「徹」で、正しくは「撤」です（撤去）。「復」は正しく使われています。「撤去」は、取り去ることです。",
+    "publicPath": "q/ichimon/s/g25-goji-002/index.html"
+  },
+  {
+    "id": "g25-goji-003",
+    "field": "g25-gojiteisei",
+    "statement": "「新しい薬の効果を確かめるため、多くの患者を対象にした隣床試験が慎重に進められている。」の文では、「隣」を「臨」に直すのが正しい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「隣」が誤りで、正しくは「臨」です（臨床）。「臨床」は、実際に患者を診察・治療することです。",
+    "publicPath": "q/ichimon/s/g25-goji-003/index.html"
+  },
+  {
+    "id": "g25-goji-004",
+    "field": "g25-gojiteisei",
+    "statement": "「台風の接近に判い交通機関の運休が相次ぎ、多くの観光客が空港で足止めされた。」の文では、「休」を「救」に直すのが正しい。",
+    "correctAnswer": false,
+    "exp": "誤りです。この文で誤っているのは「判」で、正しくは「伴」です（伴う）。「休」は正しく使われています。「伴う」は、一緒に起こる意味です。",
+    "publicPath": "q/ichimon/s/g25-goji-004/index.html"
+  },
+  {
+    "id": "g25-goji-005",
+    "field": "g25-gojiteisei",
+    "statement": "「彼の提案は独奏的で、会議の参加者から高い評価を得て、すぐに採用が決まった。」の文では、「奏」を「創」に直すのが正しい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「奏」が誤りで、正しくは「創」です（独創）。「独創的」は、独自の考えで新しいものを作り出すさまです。「独奏」は一人で演奏することです。",
+    "publicPath": "q/ichimon/s/g25-goji-005/index.html"
+  },
+  {
+    "id": "g25-goji-006",
+    "field": "g25-gojiteisei",
+    "statement": "「長引く不況で消費が冷え込み、小売業界では店舗の閉鎖や人員の削限が相次いでいる。」の文では、「閉」を「併」に直すのが正しい。",
+    "correctAnswer": false,
+    "exp": "誤りです。この文で誤っているのは「限」で、正しくは「減」です（削減）。「閉」は正しく使われています。「削減」は、けずって減らすことです。",
+    "publicPath": "q/ichimon/s/g25-goji-006/index.html"
+  },
+  {
+    "id": "g25-goji-007",
+    "field": "g25-gojiteisei",
+    "statement": "「地域の伝統芸能を次世代に継称するため、保存会が子どもたちへの指導に力を入れている。」の文では、「称」を「承」に直すのが正しい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「称」が誤りで、正しくは「承」です（継承）。「継承」は、受けつぐことです。",
+    "publicPath": "q/ichimon/s/g25-goji-007/index.html"
+  },
+  {
+    "id": "g25-goji-008",
+    "field": "g25-gojiteisei",
+    "statement": "「工場から廃出される有害物質の規制が強化され、各企業は設備の改善を余儀なくされた。」の文では、「規」を「既」に直すのが正しい。",
+    "correctAnswer": false,
+    "exp": "誤りです。この文で誤っているのは「廃」で、正しくは「排」です（排出）。「規」は正しく使われています。「排出」は、外へおし出すことです。",
+    "publicPath": "q/ichimon/s/g25-goji-008/index.html"
+  },
+  {
+    "id": "g25-goji-009",
+    "field": "g25-gojiteisei",
+    "statement": "「国際会議では、紛争地域の人道支援の在り方について活発な義論が交わされた。」の文では、「義」を「議」に直すのが正しい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「義」が誤りで、正しくは「議」です（議論）。「議論」は、意見を述べ合うことです。",
+    "publicPath": "q/ichimon/s/g25-goji-009/index.html"
+  },
+  {
+    "id": "g25-goji-010",
+    "field": "g25-gojiteisei",
+    "statement": "「老舗の和菓子店が創業百周年を迎え、記念の新作菓子を限定で版売したところ長い列ができた。」の文では、「創」を「総」に直すのが正しい。",
+    "correctAnswer": false,
+    "exp": "誤りです。この文で誤っているのは「版」で、正しくは「販」です（販売）。「創」は正しく使われています。「販売」は、品物を売ることです。",
+    "publicPath": "q/ichimon/s/g25-goji-010/index.html"
+  },
+  {
+    "id": "g25-okuri-001",
+    "field": "g25-okurigana",
+    "statement": "「国の将来をウレエル。」の「ウレエル」を漢字と送り仮名で書くと「憂える」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。活用語尾の前の「え」から送ります（憂えない・憂えた）。",
+    "publicPath": "q/ichimon/s/g25-okuri-001/index.html"
+  },
+  {
+    "id": "g25-okuri-002",
+    "field": "g25-okurigana",
+    "statement": "「敵の進路をハバム。」の「ハバム」を漢字と送り仮名で書くと「阻ばむ」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「阻む」です。活用語尾「む」だけを送ります（阻まない・阻んだ）。",
+    "publicPath": "q/ichimon/s/g25-okuri-002/index.html"
+  },
+  {
+    "id": "g25-okuri-003",
+    "field": "g25-okurigana",
+    "statement": "「ケガラワシイ言葉を口にしない。」の「ケガラワシイ」を漢字と送り仮名で書くと「汚らわしい」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「汚れる（けがれる）」を含む語として、「ら」から送ります。",
+    "publicPath": "q/ichimon/s/g25-okuri-003/index.html"
+  },
+  {
+    "id": "g25-okuri-004",
+    "field": "g25-okurigana",
+    "statement": "「恵みの雨が大地をウルオス。」の「ウルオス」を漢字と送り仮名で書くと「潤おす」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「潤す」です。活用語尾「す」だけを送ります（潤さない・潤した）。",
+    "publicPath": "q/ichimon/s/g25-okuri-004/index.html"
+  },
+  {
+    "id": "g25-okuri-005",
+    "field": "g25-okurigana",
+    "statement": "「イサギヨイ態度をとる。」の「イサギヨイ」を漢字と送り仮名で書くと「潔い」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。活用語尾「い」だけを送ります。「送り仮名の付け方」通則1の本則の例に「潔い」があります。",
+    "publicPath": "q/ichimon/s/g25-okuri-005/index.html"
+  },
+  {
+    "id": "g25-okuri-006",
+    "field": "g25-okurigana",
+    "statement": "「会場はサカンな拍手に包まれた。」の「サカン」を漢字と送り仮名で書くと「盛」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「盛ん」です。「送り仮名の付け方」で「盛んだ」と送ると個別に示されています。",
+    "publicPath": "q/ichimon/s/g25-okuri-006/index.html"
+  },
+  {
+    "id": "g25-okuri-007",
+    "field": "g25-okurigana",
+    "statement": "「夕日が西にカタムク。」の「カタムク」を漢字と送り仮名で書くと「傾く」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。活用語尾「く」だけを送ります（傾かない・傾いた）。",
+    "publicPath": "q/ichimon/s/g25-okuri-007/index.html"
+  },
+  {
+    "id": "g25-okuri-008",
+    "field": "g25-okurigana",
+    "statement": "「手土産をタズサエル。」の「タズサエル」を漢字と送り仮名で書くと「携さえる」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「携える」です。活用語尾の前の「え」から送ります（携えない・携えた）。",
+    "publicPath": "q/ichimon/s/g25-okuri-008/index.html"
+  },
+  {
+    "id": "g25-okuri-009",
+    "field": "g25-okurigana",
+    "statement": "「負けてミジメな思いをする。」の「ミジメ」を漢字と送り仮名で書くと「惨め」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「送り仮名の付け方」で「惨めだ」と送ると個別に示されています。",
+    "publicPath": "q/ichimon/s/g25-okuri-009/index.html"
+  },
+  {
+    "id": "g25-okuri-010",
+    "field": "g25-okurigana",
+    "statement": "「祖父の長寿を祝うコトブキの宴。」の「コトブキ」を漢字と送り仮名で書くと「寿き」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。正しくは「寿」です。名詞は送り仮名を付けないのが原則です。",
+    "publicPath": "q/ichimon/s/g25-okuri-010/index.html"
+  },
+  {
+    "id": "g25-kaki-001",
+    "field": "g25-kakitori",
+    "statement": "「風にスズの音が鳴る。」の「スズ」を漢字で書くと「鈴」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「スズ」は「鈴」と書きます。「鈴」は、すずの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-001/index.html"
+  },
+  {
+    "id": "g25-kaki-002",
+    "field": "g25-kakitori",
+    "statement": "「城のホリに水を引く。」の「ホリ」を漢字で書くと「掘」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ホリ」は「堀」と書きます（「掘」ではありません）。「堀」は、地面を掘って水を通した所です。",
+    "publicPath": "q/ichimon/s/g25-kaki-002/index.html"
+  },
+  {
+    "id": "g25-kaki-003",
+    "field": "g25-kakitori",
+    "statement": "「本にしおりをハサむ。」の「ハサ」を漢字で書くと「挟」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ハサ」は「挟」と書きます。「挟む」は、間に入れる意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-003/index.html"
+  },
+  {
+    "id": "g25-kaki-004",
+    "field": "g25-kakitori",
+    "statement": "「読書がユイイツの楽しみだ。」の「ユイイツ」を漢字で書くと「遺一」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ユイイツ」は「唯一」と書きます（「遺一」ではありません）。「唯」は、ただそれだけの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-004/index.html"
+  },
+  {
+    "id": "g25-kaki-005",
+    "field": "g25-kakitori",
+    "statement": "「ジュウナンな発想が求められる。」の「ジュウナン」を漢字で書くと「柔軟」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ジュウナン」は「柔軟」と書きます。「軟」は、やわらかい意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-005/index.html"
+  },
+  {
+    "id": "g25-kaki-006",
+    "field": "g25-kakitori",
+    "statement": "「遺族のもとへチョウモンに訪れる。」の「チョウモン」を漢字で書くと「弔門」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「チョウモン」は「弔問」と書きます（「弔門」ではありません）。「弔」は、とむらう意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-006/index.html"
+  },
+  {
+    "id": "g25-kaki-007",
+    "field": "g25-kakitori",
+    "statement": "「会社のドウリョウと食事をする。」の「ドウリョウ」を漢字で書くと「同僚」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ドウリョウ」は「同僚」と書きます。「僚」は、仲間の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-007/index.html"
+  },
+  {
+    "id": "g25-kaki-008",
+    "field": "g25-kakitori",
+    "statement": "「軍隊が国境付近にチュウトンする。」の「チュウトン」を漢字で書くと「注屯」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「チュウトン」は「駐屯」と書きます（「注屯」ではありません）。「屯」は、たむろする意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-008/index.html"
+  },
+  {
+    "id": "g25-kaki-009",
+    "field": "g25-kakitori",
+    "statement": "「山奥で暮らすセンニンの伝説。」の「センニン」を漢字で書くと「仙人」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「センニン」は「仙人」と書きます。「仙」は、俗世を離れて山に住む人の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-009/index.html"
+  },
+  {
+    "id": "g25-kaki-010",
+    "field": "g25-kakitori",
+    "statement": "「裁判官や弁護士などホウソウ界で働く。」の「ホウソウ」を漢字で書くと「法層」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ホウソウ」は「法曹」と書きます（「法層」ではありません）。「曹」は、役人・裁判にかかわる者の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-010/index.html"
+  },
+  {
+    "id": "g25-kaki-011",
+    "field": "g25-kakitori",
+    "statement": "「人をブジョクする発言。」の「ブジョク」を漢字で書くと「侮辱」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ブジョク」は「侮辱」と書きます。「侮」は、あなどる意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-011/index.html"
+  },
+  {
+    "id": "g25-kaki-012",
+    "field": "g25-kakitori",
+    "statement": "「老舗のリョウテイで会食する。」の「リョウテイ」を漢字で書くと「料停」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「リョウテイ」は「料亭」と書きます（「料停」ではありません）。「亭」は、料理屋・休み所の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-012/index.html"
+  },
+  {
+    "id": "g25-kaki-013",
+    "field": "g25-kakitori",
+    "statement": "「ガクフを見ながら演奏する。」の「ガクフ」を漢字で書くと「楽譜」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ガクフ」は「楽譜」と書きます。「譜」は、音楽の記号を書き記したものの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-013/index.html"
+  },
+  {
+    "id": "g25-kaki-014",
+    "field": "g25-kakitori",
+    "statement": "「ユカイな仲間と旅行する。」の「ユカイ」を漢字で書くと「諭快」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ユカイ」は「愉快」と書きます（「諭快」ではありません）。「愉」は、たのしい意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-014/index.html"
+  },
+  {
+    "id": "g25-kaki-015",
+    "field": "g25-kakitori",
+    "statement": "「警察が事件のソウサを始める。」の「ソウサ」を漢字で書くと「捜査」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ソウサ」は「捜査」と書きます。「捜」は、さがす意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-015/index.html"
+  },
+  {
+    "id": "g25-kaki-016",
+    "field": "g25-kakitori",
+    "statement": "「豪華なテイタクに住む。」の「テイタク」を漢字で書くと「邸託」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「テイタク」は「邸宅」と書きます（「邸託」ではありません）。「邸」は、大きな家・屋敷の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-016/index.html"
+  },
+  {
+    "id": "g25-kaki-017",
+    "field": "g25-kakitori",
+    "statement": "「ヤッカイな問題を抱える。」の「ヤッカイ」を漢字で書くと「厄介」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ヤッカイ」は「厄介」と書きます。「厄」は、わざわいの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-017/index.html"
+  },
+  {
+    "id": "g25-kaki-018",
+    "field": "g25-kakitori",
+    "statement": "「有名なガハクの作品を鑑賞する。」の「ガハク」を漢字で書くと「画泊」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ガハク」は「画伯」と書きます（「画泊」ではありません）。「伯」は、その道に長じた人をうやまう語です。",
+    "publicPath": "q/ichimon/s/g25-kaki-018/index.html"
+  },
+  {
+    "id": "g25-kaki-019",
+    "field": "g25-kakitori",
+    "statement": "「センリュウを詠んで投稿する。」の「センリュウ」を漢字で書くと「川柳」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「センリュウ」は「川柳」と書きます。「柳」は、やなぎの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-019/index.html"
+  },
+  {
+    "id": "g25-kaki-020",
+    "field": "g25-kakitori",
+    "statement": "「卒業生に記念品をゾウテイする。」の「ゾウテイ」を漢字で書くと「贈提」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ゾウテイ」は「贈呈」と書きます（「贈提」ではありません）。「呈」は、さし出す意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-020/index.html"
+  },
+  {
+    "id": "g25-kaki-021",
+    "field": "g25-kakitori",
+    "statement": "「カビンに花を生ける。」の「カビン」を漢字で書くと「花瓶」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「カビン」は「花瓶」と書きます。「瓶」は、かめ・びんの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-021/index.html"
+  },
+  {
+    "id": "g25-kaki-022",
+    "field": "g25-kakitori",
+    "statement": "「相手のモウテンを突く。」の「モウテン」を漢字で書くと「妄点」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「モウテン」は「盲点」と書きます（「妄点」ではありません）。「盲点」は、うっかり見落としている点です。",
+    "publicPath": "q/ichimon/s/g25-kaki-022/index.html"
+  },
+  {
+    "id": "g25-kaki-023",
+    "field": "g25-kakitori",
+    "statement": "「広告のバイタイを選ぶ。」の「バイタイ」を漢字で書くと「媒体」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「バイタイ」は「媒体」と書きます。「媒」は、なかだちの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-023/index.html"
+  },
+  {
+    "id": "g25-kaki-024",
+    "field": "g25-kakitori",
+    "statement": "「モウソウにふける。」の「モウソウ」を漢字で書くと「盲想」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「モウソウ」は「妄想」と書きます（「盲想」ではありません）。「妄」は、みだり・でたらめの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-024/index.html"
+  },
+  {
+    "id": "g25-kaki-025",
+    "field": "g25-kakitori",
+    "statement": "「流行にウトい。」の「ウト」を漢字で書くと「疎」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ウト」は「疎」と書きます。「疎い」は、よく知らない意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-025/index.html"
+  },
+  {
+    "id": "g25-kaki-026",
+    "field": "g25-kakitori",
+    "statement": "「センタク物を干す。」の「センタク」を漢字で書くと「洗択」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「センタク」は「洗濯」と書きます（「洗択」ではありません）。「濯」は、すすぐ・洗う意味です。「選択」はえらぶことです。",
+    "publicPath": "q/ichimon/s/g25-kaki-026/index.html"
+  },
+  {
+    "id": "g25-kaki-027",
+    "field": "g25-kakitori",
+    "statement": "「入院ビョウトウを見舞う。」の「ビョウトウ」を漢字で書くと「病棟」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ビョウトウ」は「病棟」と書きます。「棟」は、むね・建物の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-027/index.html"
+  },
+  {
+    "id": "g25-kaki-028",
+    "field": "g25-kakitori",
+    "statement": "「人気のメイガラの米を買う。」の「メイガラ」を漢字で書くと「名柄」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「メイガラ」は「銘柄」と書きます（「名柄」ではありません）。「銘」は、品物の名前を記したものの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-028/index.html"
+  },
+  {
+    "id": "g25-kaki-029",
+    "field": "g25-kakitori",
+    "statement": "「ソゼイ制度を見直す。」の「ソゼイ」を漢字で書くと「租税」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ソゼイ」は「租税」と書きます。「租」は、年貢・税の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-029/index.html"
+  },
+  {
+    "id": "g25-kaki-030",
+    "field": "g25-kakitori",
+    "statement": "「縄文時代のカイヅカを発掘する。」の「カイヅカ」を漢字で書くと「貝家」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「カイヅカ」は「貝塚」と書きます（「貝家」ではありません）。「塚」は、土を盛り上げた所の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-030/index.html"
+  },
+  {
+    "id": "g25-kaki-031",
+    "field": "g25-kakitori",
+    "statement": "「最新の機能をトウサイした車。」の「トウサイ」を漢字で書くと「搭載」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「トウサイ」は「搭載」と書きます。「搭」は、乗せる意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-031/index.html"
+  },
+  {
+    "id": "g25-kaki-032",
+    "field": "g25-kakitori",
+    "statement": "「古い制度をハイシする。」の「ハイシ」を漢字で書くと「排止」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ハイシ」は「廃止」と書きます（「排止」ではありません）。「廃」は、すたれる・やめる意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-032/index.html"
+  },
+  {
+    "id": "g25-kaki-033",
+    "field": "g25-kakitori",
+    "statement": "「ネコ背を直すように言われる。」の「ネコ」を漢字で書くと「猫」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ネコ」は「猫」と書きます。「猫」は、ねこの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-033/index.html"
+  },
+  {
+    "id": "g25-kaki-034",
+    "field": "g25-kakitori",
+    "statement": "「ジョウチョ豊かな町並み。」の「ジョウチョ」を漢字で書くと「情諸」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ジョウチョ」は「情緒」と書きます（「情諸」ではありません）。「緒」は、心の動きを表します。",
+    "publicPath": "q/ichimon/s/g25-kaki-034/index.html"
+  },
+  {
+    "id": "g25-kaki-035",
+    "field": "g25-kakitori",
+    "statement": "「裁判のショウニンとして出廷する。」の「ショウニン」を漢字で書くと「証人」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ショウニン」は「証人」と書きます。「証」は、あかしの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-035/index.html"
+  },
+  {
+    "id": "g25-kaki-036",
+    "field": "g25-kakitori",
+    "statement": "「新しい店のカンバンを掲げる。」の「カンバン」を漢字で書くと「看版」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「カンバン」は「看板」と書きます（「看版」ではありません）。「看」は、見る意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-036/index.html"
+  },
+  {
+    "id": "g25-kaki-037",
+    "field": "g25-kakitori",
+    "statement": "「交通事故のホショウ問題。」の「ホショウ」を漢字で書くと「補償」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ホショウ」は「補償」と書きます。「補償」は、損害をつぐなうことです。「保障」は守ること、「保証」は確かだと請け合うことです。",
+    "publicPath": "q/ichimon/s/g25-kaki-037/index.html"
+  },
+  {
+    "id": "g25-kaki-038",
+    "field": "g25-kakitori",
+    "statement": "「台風のキョウイにさらされる。」の「キョウイ」を漢字で書くと「驚異」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「キョウイ」は「脅威」と書きます（「驚異」ではありません）。「脅威」は、おびやかすことです。「驚異」は、驚くほど不思議なことです。",
+    "publicPath": "q/ichimon/s/g25-kaki-038/index.html"
+  },
+  {
+    "id": "g25-kaki-039",
+    "field": "g25-kakitori",
+    "statement": "「ゲンシュクな雰囲気の式典。」の「ゲンシュク」を漢字で書くと「厳粛」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ゲンシュク」は「厳粛」と書きます。「粛」は、つつしむ・おごそかの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-039/index.html"
+  },
+  {
+    "id": "g25-kaki-040",
+    "field": "g25-kakitori",
+    "statement": "「役所にコンイン届を出す。」の「コンイン」を漢字で書くと「婚因」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「コンイン」は「婚姻」と書きます（「婚因」ではありません）。「姻」は、縁組の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-040/index.html"
+  },
+  {
+    "id": "g25-kaki-041",
+    "field": "g25-kakitori",
+    "statement": "「ユウカイ事件が解決する。」の「ユウカイ」を漢字で書くと「誘拐」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ユウカイ」は「誘拐」と書きます。「拐」は、かどわかす意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-041/index.html"
+  },
+  {
+    "id": "g25-kaki-042",
+    "field": "g25-kakitori",
+    "statement": "「心のキンセンに触れる言葉。」の「キンセン」を漢字で書くと「金線」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「キンセン」は「琴線」と書きます（「金線」ではありません）。「琴」は、こと（楽器）の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-042/index.html"
+  },
+  {
+    "id": "g25-kaki-043",
+    "field": "g25-kakitori",
+    "statement": "「二つの絵はよくコクジしている。」の「コクジ」を漢字で書くと「酷似」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「コクジ」は「酷似」と書きます。「酷」は、はなはだしい意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-043/index.html"
+  },
+  {
+    "id": "g25-kaki-044",
+    "field": "g25-kakitori",
+    "statement": "「貿易マサツが起きる。」の「マサツ」を漢字で書くと「磨擦」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「マサツ」は「摩擦」と書きます（「磨擦」ではありません）。「摩」は、こする意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-044/index.html"
+  },
+  {
+    "id": "g25-kaki-045",
+    "field": "g25-kakitori",
+    "statement": "「毎晩歯をミガく。」の「ミガ」を漢字で書くと「磨」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ミガ」は「磨」と書きます。「磨く」は、こすってきれいにする意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-045/index.html"
+  },
+  {
+    "id": "g25-kaki-046",
+    "field": "g25-kakitori",
+    "statement": "「祖父がキトクになる。」の「キトク」を漢字で書くと「危得」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「キトク」は「危篤」と書きます（「危得」ではありません）。「篤」は、病気が重い意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-046/index.html"
+  },
+  {
+    "id": "g25-kaki-047",
+    "field": "g25-kakitori",
+    "statement": "「夏休みにコンチュウ採集をする。」の「コンチュウ」を漢字で書くと「昆虫」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「コンチュウ」は「昆虫」と書きます。「昆」は、むしの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-047/index.html"
+  },
+  {
+    "id": "g25-kaki-048",
+    "field": "g25-kakitori",
+    "statement": "「ガンコな職人として知られる。」の「ガンコ」を漢字で書くと「頑個」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「ガンコ」は「頑固」と書きます（「頑個」ではありません）。「頑」は、かたくなの意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-048/index.html"
+  },
+  {
+    "id": "g25-kaki-049",
+    "field": "g25-kakitori",
+    "statement": "「放課後にジュクへ通う。」の「ジュク」を漢字で書くと「塾」である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。「ジュク」は「塾」と書きます。「塾」は、勉強を教える私設の学校です。「熟」と形が似ています。",
+    "publicPath": "q/ichimon/s/g25-kaki-049/index.html"
+  },
+  {
+    "id": "g25-kaki-050",
+    "field": "g25-kakitori",
+    "statement": "「日に焼けたカッショクの肌。」の「カッショク」を漢字で書くと「喝色」である。",
+    "correctAnswer": false,
+    "exp": "誤りです。「カッショク」は「褐色」と書きます（「喝色」ではありません）。「褐」は、こげ茶色の意味です。",
+    "publicPath": "q/ichimon/s/g25-kaki-050/index.html"
   }
 ];
