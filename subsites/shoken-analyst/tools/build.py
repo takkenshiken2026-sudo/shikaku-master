@@ -330,7 +330,7 @@ def kakomon_band(depth: int, field: str) -> str:
     g = FIELD_GRADE[field]
     return f"""<aside class="q-block" aria-label="過去問対策">
 <h2 class="q-h2">{esc(EXAM)}1次試験の過去問対策</h2>
-<p>{ORG}の過去問は講座の受講者向けに提供されており、一般には公開されていません。このサイトでは、本番と同じ択一式の<strong>過去問形式の問題</strong>を全問解説つきで無料公開しています。</p>
+<p>{ORG}の過去問は講座の受講者向けに提供されており、一般には公開されていません。このサイトでは、択一式の<strong>過去問形式の問題</strong>を全問解説つきで無料公開しています。</p>
 <ul>
 <li><a href="{p}{field_path(field)}">{esc(EXAM)}1次の過去問（{esc(fname)}）</a></li>
 <li><a href="{p}{grade_hub(g)}">{esc(exam_g(g))}の過去問（{esc(GRADE_INFO[g]['scope'])}）</a></li>
@@ -744,7 +744,7 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 {crumb(depth, crumbs)}
 {tabs("kakomon", g)}
 <h1 class="q-h1">{esc(EXAM)}1次試験の過去問（{esc(fname)}）</h1>
-<p>{esc(EXAM)}1次試験の過去問は、{ORG}が講座の受講者向けに提供しているもので、一般には公開されていません。このページでは{GRADE_NAME[g]}（{esc(GRADE_INFO[g]['scope'])}）のうち「{esc(fname)}」について、本番と同じ択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
+<p>{esc(EXAM)}1次試験の過去問は、{ORG}が講座の受講者向けに提供しているもので、一般には公開されていません。このページでは{GRADE_NAME[g]}（{esc(GRADE_INFO[g]['scope'])}）のうち「{esc(fname)}」について、択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
 <section class="q-block" aria-labelledby="k-pt">
 <h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2>
 <ul>{points}</ul>
@@ -795,7 +795,7 @@ KAKOMON_FAQ = [
      "科目Ⅲは職業倫理・行為基準の得点が一定水準に達しないと不合格になります。"),
     ("誰でも受験できますか？",
      "受験には協会の第1次レベル講座の受講が必要です（講座はどなたでも受講できます）。受講した年度の試験は受けられず、翌年から原則3年間受験できます。"),
-    ("このサイトの過去問形式の問題は、本番と同じ問題ですか？",
+    ("このサイトの過去問形式の問題は、本番の試験問題ですか？",
      "いいえ。掲載している問題はすべて編集部が作成したオリジナル問題で、本番の過去問や講座テキストの内容を再現したものではありません。"
      "会社法などの法令、企業会計基準、協会が公開している証券アナリスト職業行為基準、ファイナンスと経済学の標準的な理論をもとに作成し、全問に解説と根拠を付けています。"),
 ]
@@ -845,7 +845,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <section class="q-block" aria-labelledby="k-ans">
 <h2 id="k-ans" class="q-h2">結論：過去問は受講者向けで、一般には公開されていません</h2>
 <p>{ORG}は、2017年〜2025年春に実施した1次試験の問題を、<strong>第1次レベル講座の受講者向けのデジタル教材（e-Learning）</strong>で提供しています。協会の公式サイトには、<strong>一般向けに過去問を公開・販売している案内は見当たりません</strong>。また協会は、2021年以前の問題はプログラム改定前の講座テキストに基づく出題だと注意しています。</p>
-<p>1次試験の出題範囲は第1次レベル講座のすべての学習ポイントで、講座テキストの内容から出題されます。<strong>講座テキストの理解を学習の中心にし、問題演習で知識を定着させる</strong>のが基本の対策です。このサイトでは、過去問と同じ択一式の<strong>過去問形式の問題{n_m}問</strong>と、実践演習{n_p}問・一問一答{n_i}問を、全問解説つきで無料公開しています。</p>
+<p>1次試験の出題範囲は第1次レベル講座のすべての学習ポイントで、講座テキストの内容から出題されます。<strong>講座テキストの理解を学習の中心にし、問題演習で知識を定着させる</strong>のが基本の対策です。このサイトでは、択一式の<strong>過去問形式の問題{n_m}問</strong>と、実践演習{n_p}問・一問一答{n_i}問を、全問解説つきで無料公開しています。</p>
 <div class="q-solve-cta-actions">
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="#k-grade">科目を選んで過去問形式を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-field">分野別の過去問を見る</a>
@@ -1081,8 +1081,19 @@ STORAGE_SHIM = ("<script>(function(){try{var P='sa:',S=Storage.prototype,g=S.get
                 "S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};"
                 "S.removeItem=function(k){return r.call(this,P+k)};}catch(e){}})();</script>")
 
-# 学習アプリの「級」を「科目」として使う
+# 学習アプリの「級」を「科目」として使う。あわせて、土台に残る「本番と同じ」「予想模試」を置き換える
+# （選択肢の数などが本番と同じかは協会サイトで確認できていない。予想模試は有料で別に販売する予定のため無料サイトでは使わない）
 APP_REPLACE = [
+    ("で本番と同じ120問の時間配分を確かめませんか？", "で力試ししませんか？"),
+    ("本番と同じ形式（4択", "択一式（4択"),
+    ("本番と同じく分野（公式テキストの章）順に", "分野順に"),
+    ("本番想定の予想模試3回分", "追加の問題"),
+    ("予想模試3回分", "追加の問題"),
+    ("本番形式の予想模試", "有料の問題集"),
+    ("有料の予想模試（note）", "有料の問題集（note）"),
+    ("予想模試＋分野別問題集", "分野別問題集のセット"),
+    ("有料の予想模試・問題集・セット", "有料の問題集・セット"),
+    ("予想模試", "有料の問題集"),
     ("var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};", "var GRADE_LABEL={1:'科目Ⅰ',2:'科目Ⅱ',3:'科目Ⅲ'};"),
     ("級を選ぶ</h2>", "科目を選ぶ</h2>"),
     ('aria-label="級"', 'aria-label="科目"'),
@@ -1153,7 +1164,7 @@ def index_noscript() -> str:
         <ul>
           <li><strong>一問一答</strong>：用語・定義・公式を1文ずつ○×で確認する問題</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題（計算問題を含むオリジナル問題）</li>
-          <li><strong>過去問形式</strong>：本番と同じ択一式で科目ごとに出題するオリジナル問題（<a href="kakomon/index.html">過去問対策</a>）</li>
+          <li><strong>過去問形式</strong>：択一式で科目ごとに出題するオリジナル問題（<a href="kakomon/index.html">過去問対策</a>）</li>
         </ul>
         <h2>対応科目</h2>
         <ul>{fl}</ul>
@@ -1196,8 +1207,8 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     for old, new in GLOBAL_REPLACE + APP_REPLACE:
         s = s.replace(old, new)
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
-                 f"'本番と同じ択一式で科目ごとに解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
-    s = s.replace("本番の出題傾向を押さえたい", "本番と同じ択一式で科目ごとに解きたい")
+                 f"'択一式で科目ごとに解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
+    s = s.replace("本番の出題傾向を押さえたい", "択一式で科目ごとに解きたい")
     s = s.replace("の公式情報をご確認ください。\n      </div>",
                   "の公式情報をご確認ください。"
                   f'過去問の公開状況と対策方法は<a href="kakomon/index.html" style="color:var(--text2);text-decoration:underline">{EXAM}1次試験の過去問対策</a>にまとめています。\n      </div>', 1)
@@ -1226,7 +1237,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <ul>
           <li><strong>一問一答</strong>：用語・定義・公式を1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題です（計算問題を含む{n_prac}問）。</li>
-          <li><strong>過去問形式</strong>：本番と同じ択一式で科目ごとに出題するオリジナル問題です（科目Ⅰ・Ⅱ・Ⅲの計{n_mock}問）。分野別の要点まとめつき。</li>
+          <li><strong>過去問形式</strong>：択一式で科目ごとに出題するオリジナル問題です（科目Ⅰ・Ⅱ・Ⅲの計{n_mock}問）。分野別の要点まとめつき。</li>
           <li><strong>問題ごとのページ</strong>：各問題に個別のURLがあり、解説と根拠をそのまま確認できます。</li>
           <li><strong>学習の記録</strong>：復習リストなどの記録は、お使いのブラウザ内にのみ保存されます。</li>
         </ul>
@@ -1429,7 +1440,7 @@ def add_root_robots() -> None:
 
 
 # 土台・下敷きのサイトの文言が残っていないか。「予想模試」は有料で販売する予定のため無料サイトでは使わない
-LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式",
+LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "本番と同じ", "過去問形式形式",
             "アンダーライティング", "危険選択", "初級", "中級", "上級", "CMA"]
 
 
@@ -1484,9 +1495,6 @@ def check_leftovers() -> None:
             continue
         text = p.read_text(encoding="utf-8")
         for w in LEFTOVER:
-            # 学習画面の有料模試の案内欄（設定したときだけ表示）の既定文言は対象外
-            if w == "予想模試" and p.name == "index.html" and p.parent == DIST:
-                continue
             # 土台の学習アプリの「級」の仕組みの説明（画面には出ない注記）は対象外
             if w in ("初級", "中級", "上級") and p.name == "index.html" and p.parent == DIST:
                 continue
@@ -1500,6 +1508,31 @@ def check_leftovers() -> None:
     if bad:
         print("【要確認】土台・下敷きのサイトの文言が残っています:")
         print("\n".join("  " + b for b in bad))
+    # 「予想模試」（有料で別売りの予定）と「本番と同じ」（形式が同じか確認できていない）は1件でも残れば止める
+    must_not = [b for b in bad if "「予想模試」" in b or "「本番と同じ」" in b]
+    if must_not:
+        raise SystemExit("生成物に「予想模試」または「本番と同じ」が残っています:\n" + "\n".join(must_not[:20]))
+
+
+# 正解の選択肢だけが明らかに長い問題（長さで正解が推測できる）の割合の上限
+LONG_ANSWER_RATIO = 1.3     # 正解が最長で、2番目に長い選択肢のこの倍を超えると「明らかに長い」とみなす
+LONG_ANSWER_MAX_SHARE = 0.15
+
+
+def check_long_answers(prac: list[dict], mock: list[dict]) -> None:
+    """文章の選択肢（最長15字以上）の問題で、正解だけが明らかに長いものの割合を検査する。"""
+    rows = [r for r in prac + mock if max(len(r[f"opt{k}"]) for k in "1234") >= 15]
+    hits = []
+    for r in rows:
+        lens = [len(r[f"opt{k}"]) for k in "1234"]
+        a = lens[int(r["ans"]) - 1]
+        second = sorted(lens)[-2]
+        if a == max(lens) and a > LONG_ANSWER_RATIO * second:
+            hits.append(r)
+    share = len(hits) / len(rows) if rows else 0
+    print(f"正解だけが明らかに長い問題：{len(hits)}問／文章の選択肢の問題{len(rows)}問（{share:.0%}）")
+    if share > LONG_ANSWER_MAX_SHARE:
+        raise SystemExit(f"正解だけが明らかに長い問題の割合が{LONG_ANSWER_MAX_SHARE:.0%}を超えています")
 
 
 def main() -> None:
@@ -1533,6 +1566,7 @@ def main() -> None:
     check_leftovers()
     check_duplicates(ichi, prac, mock)
     check_answer_balance(prac, mock)
+    check_long_answers(prac, mock)
     n_pages = len(list(DIST.rglob("*.html")))
     print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 過去問形式 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")
 
