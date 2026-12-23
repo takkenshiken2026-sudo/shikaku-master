@@ -2145,6 +2145,38 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k19-012/index.html"
   },
   {
+    "id": "k19-013",
+    "field": "k19",
+    "statement": "製造原価報告書の当期製品製造原価は、当期総製造費用に期首仕掛品棚卸高を加え、期末仕掛品棚卸高を差し引いて求める。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。当期総製造費用は材料費・労務費・経費（または直接費と製造間接費）の合計です。",
+    "publicPath": "q/ichimon/s/k19-013/index.html"
+  },
+  {
+    "id": "k19-014",
+    "field": "k19",
+    "statement": "材料の棚卸減耗費のうち正常な発生額は、営業外費用として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。正常な材料の棚卸減耗費は製造間接費として製品原価に含めます。",
+    "publicPath": "q/ichimon/s/k19-014/index.html"
+  },
+  {
+    "id": "k19-015",
+    "field": "k19",
+    "statement": "間接工の賃金の消費額は、間接労務費として製造間接費に計上する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。間接工は特定の製品の加工に直接携わらないため、その賃金は全額が間接労務費です。",
+    "publicPath": "q/ichimon/s/k19-015/index.html"
+  },
+  {
+    "id": "k19-016",
+    "field": "k19",
+    "statement": "材料消費価格差異の会計年度末の残高は、2級では営業外損益として処理する。",
+    "correctAnswer": false,
+    "exp": "誤りです。2級では原価差異を売上原価に加減する方法（売上原価加減法）で処理します。",
+    "publicPath": "q/ichimon/s/k19-016/index.html"
+  },
+  {
     "id": "k20-001",
     "field": "k20",
     "statement": "製造間接費を予定配賦するときの予定配賦率は、年間の製造間接費予算額を年間の基準操業度で割って求める。",
@@ -2239,6 +2271,38 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。作業屑の評価額は、原則として発生した指図書の直接材料費または製造原価から差し引きます。",
     "publicPath": "q/ichimon/s/k20-012/index.html"
+  },
+  {
+    "id": "k20-013",
+    "field": "k20",
+    "statement": "補助部門費の相互配賦法（簡便法）では、第1次配賦で補助部門間のサービスの授受も考慮して配賦し、第2次配賦で残りを製造部門だけに配賦する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2級の相互配賦法は簡便法で、純粋の相互配賦法は1級の範囲です。",
+    "publicPath": "q/ichimon/s/k20-013/index.html"
+  },
+  {
+    "id": "k20-014",
+    "field": "k20",
+    "statement": "公式法変動予算の予算差異は、固定費率に実際操業度と基準操業度の差を掛けて計算する。",
+    "correctAnswer": false,
+    "exp": "誤りです。説明は操業度差異の計算です。予算差異は予算許容額（固定費予算＋変動費率×実際操業度）と実際発生額の差です。",
+    "publicPath": "q/ichimon/s/k20-014/index.html"
+  },
+  {
+    "id": "k20-015",
+    "field": "k20",
+    "statement": "固定予算による製造間接費の差異分析では、予算差異は製造間接費予算額と実際発生額の差として計算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。固定予算では、操業度にかかわらず予算額を一定とします。",
+    "publicPath": "q/ichimon/s/k20-015/index.html"
+  },
+  {
+    "id": "k20-016",
+    "field": "k20",
+    "statement": "個別原価計算は、同じ規格の製品を連続して大量生産する場合に適した方法である。",
+    "correctAnswer": false,
+    "exp": "誤りです。同じ製品の大量生産には総合原価計算が適しています。個別原価計算は、受注生産など製品ごとに仕様が違う場合に使います。",
+    "publicPath": "q/ichimon/s/k20-016/index.html"
   },
   {
     "id": "k21-001",
@@ -2337,6 +2401,38 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k21-012/index.html"
   },
   {
+    "id": "k21-013",
+    "field": "k21",
+    "statement": "正常仕損品に売却価値（評価額）があるときは、仕損品の評価額を差し引いた額を正常仕損費として負担させる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。度外視法では、評価額を完成品原価（または月末仕掛品原価）から控除します。",
+    "publicPath": "q/ichimon/s/k21-013/index.html"
+  },
+  {
+    "id": "k21-014",
+    "field": "k21",
+    "statement": "先入先出法では、月末仕掛品原価に月初仕掛品原価の一部が含まれる。",
+    "correctAnswer": false,
+    "exp": "誤りです。先入先出法では月初仕掛品は先に完成したものとするので、月末仕掛品原価は当月投入分の原価だけから計算します。",
+    "publicPath": "q/ichimon/s/k21-014/index.html"
+  },
+  {
+    "id": "k21-015",
+    "field": "k21",
+    "statement": "等級別総合原価計算の等価係数は、各等級製品の単位あたり原価の比を表す。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。重量・大きさなどの比を使って設定し、積数の比で原価を按分します。",
+    "publicPath": "q/ichimon/s/k21-015/index.html"
+  },
+  {
+    "id": "k21-016",
+    "field": "k21",
+    "statement": "工程別総合原価計算の累加法では、最終工程の完成品原価に前工程費は含まれない。",
+    "correctAnswer": false,
+    "exp": "誤りです。累加法では前工程の完成品原価を次工程に前工程費として加えていくので、最終工程の完成品原価に前工程費が含まれます。",
+    "publicPath": "q/ichimon/s/k21-016/index.html"
+  },
+  {
     "id": "k22-001",
     "field": "k22",
     "statement": "標準原価計算では、直接材料費の差異を、価格差異と数量差異に分けて分析する。",
@@ -2431,5 +2527,37 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。2級は売上原価加減法で、営業外損益法・補充率法・繰延法は1級の範囲です。",
     "publicPath": "q/ichimon/s/k22-012/index.html"
+  },
+  {
+    "id": "k22-013",
+    "field": "k22",
+    "statement": "製造間接費の能率差異は、標準配賦率に（標準操業度−実際操業度）を掛けて計算する方法がある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。変動費だけで能率差異を計算する方法もあります（問題文の指示に従います）。",
+    "publicPath": "q/ichimon/s/k22-013/index.html"
+  },
+  {
+    "id": "k22-014",
+    "field": "k22",
+    "statement": "損益分岐点売上高は、固定費を変動費率で割って求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。固定費を貢献利益率（1−変動費率）で割って求めます。",
+    "publicPath": "q/ichimon/s/k22-014/index.html"
+  },
+  {
+    "id": "k22-015",
+    "field": "k22",
+    "statement": "安全余裕率と損益分岐点比率を足すと100%になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。安全余裕率＝（売上高−損益分岐点売上高）÷売上高、損益分岐点比率＝損益分岐点売上高÷売上高です。",
+    "publicPath": "q/ichimon/s/k22-015/index.html"
+  },
+  {
+    "id": "k22-016",
+    "field": "k22",
+    "statement": "標準原価カードには、製品1個あたりの実際原価を記載する。",
+    "correctAnswer": false,
+    "exp": "誤りです。標準原価カードには、製品1個あたりの標準原価（標準消費量×標準価格など）を記載します。",
+    "publicPath": "q/ichimon/s/k22-016/index.html"
   }
 ];
