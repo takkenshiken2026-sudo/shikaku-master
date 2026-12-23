@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'boki-pwa-b42568acb1';
+const CACHE = 'boki-pwa-eef684fddf';
 const CORE = ["/boki/", "/boki/index.html", "/boki/site-pages.css", "/boki/site-theme.css", "/boki/seo-editorial.css", "/boki/site-q-index.js", "/boki/site-config.js", "/boki/exam-site-data-past.js", "/boki/exam-site-data-practice.js", "/boki/exam-site-data-ichimondou.js", "/boki/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
