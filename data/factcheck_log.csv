@@ -1392,3 +1392,7 @@ c-3402,2026-06-21,frequency,filled,人気資格の欠落を一次情報で補完
 c-4401,2026-06-21,fee,filled,人気資格の欠落を一次情報で補完,https://chouri-ggc.or.jp/chourishishiken/tokyo/
 c-7110,2026-06-21,fee,filled,人気資格の欠落を一次情報で補完,https://www.jctc.jp/exam/kankouji-1/
 c-7111,2026-06-21,fee,filled,人気資格の欠落を一次情報で補完,https://www.jctc.jp/exam/kankouji-2/
+c-3623,2026-12-23,fee;pass_rate,corrected,"日商簿記1級 受験料を公式の2026・2027年度日程表の8,800円に訂正(旧7,850円＋事務手数料)。合格率を第173回に更新",https://www.kentei.ne.jp/calendar_2027
+c-3624,2026-12-23,pass_rate,updated,日商簿記2級 合格率を第173回(統一)と2025年度(ネット試験)に更新,https://www.kentei.ne.jp/bookkeeping/candidate-data
+c-3625,2026-12-23,pass_rate,updated,日商簿記3級 合格率を第173回(統一)と2025年度(ネット試験)に更新,https://www.kentei.ne.jp/bookkeeping/candidate-data
+c-2303,2026-12-23,fee;pass_rate,corrected,"保育士 受験料を公式の受験手数料12,700円(オンライン申請。別に決済の事務手数料:クレジットカード354円・コンビニ275円)に訂正(旧12,950円)。合格率をこども家庭庁「保育士試験の実施状況(令和7年度)」の受験申請者数54,807人・合格者数10,621人から19.4%に更新",https://www.hoyokyo.or.jp/exam/Howto-payment.html
