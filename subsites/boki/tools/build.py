@@ -915,9 +915,11 @@ KAKOMON_FAQ = [
      "出題区分表と企業会計の一般的な考え方をもとに作成し、全問に解説と根拠を付けています。"),
     ("本番はどのような形式ですか？",
      "3級は商業簿記の大問3題以内・60分で、70%以上で合格です（公式サイト）。公式のサンプル問題では、第1問が仕訳（勘定科目を選択肢から記号で選び、金額を記入）、"
-     "第2問が勘定記入や固定資産台帳などの個別の問題、第3問が決算（貸借対照表・損益計算書の作成など）です。大問ごとの配点は公式には公表されていません。"),
+     "第2問が勘定記入や固定資産台帳などの個別の問題、第3問が決算（貸借対照表・損益計算書の作成など）です。配点は一般に第1問45点・第2問20点・第3問35点とされますが、"
+     "日本商工会議所の公式サイトでは大問ごとの配点を確認できませんでした。"),
     ("このサイトの問題は本番の形式とどう違いますか？",
-     "公式のサンプル問題の答案用紙は、勘定科目を記号で選び、金額を書く形式です。このサイトの問題は四肢択一です。仕訳の問題は「正しい仕訳を4つの中から選ぶ」形にし、決算の問題は資料を短くして1つの論点ずつ問う形にしています。"
+     "本番と同じ形式ではありません。公式のサンプル問題の答案用紙は、勘定科目を記号で選び、金額を書く形式で、第2問・第3問では表や勘定を埋めます。このサイトの問題は本番の出題範囲に沿った四肢択一です。"
+     "仕訳の問題は「正しい仕訳を4つの中から選ぶ」形にし、決算の問題は資料を短くして決算整理後の金額などを1つの論点ずつ問う形にしています。表の記入は公式のサンプル問題などで別に練習してください。"
      "選択肢の仕訳はすべて借方と貸方の金額が一致するように作っているため、金額だけでなく勘定科目と借方・貸方の向きまで確かめる練習になります。"),
     ("ネット試験と統一試験で難しさは違いますか？",
      "日本商工会議所は、統一試験・団体試験・ネット試験の3方式で出題範囲や問題の難易度は同じとしています。合格率は方式や回によって違うため、最新の受験者データを公式サイトで確認してください。"),
@@ -957,7 +959,10 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
          "url": f"{ORIGIN}/{u}".replace("/index.html", "/")} for i, (name, u) in enumerate(ld_items)]}
     t = date.today()
     level_list = "".join(f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（過去問形式{sum(1 for r in mock1 if r['level'] == lv)}問）</li>" for lv in LEVELS)
-    n_je = sum(1 for r in mock1 if "（借）" in r[f"opt{r['ans']}"])
+    n_je = sum(1 for r in mock1 if r[f"opt{r['ans']}"].startswith("（借）"))
+    n_num = sum(1 for r in mock1 if re.match(r"^[\d,]+円", r[f"opt{r['ans']}"]))
+    n_oth = n_m - n_je - n_num
+    n_k910 = sum(1 for r in mock1 if r["field"] in ("k09", "k10"))
     mix_rows = "".join(
         f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in mock1 if r["field"] == f)}問</td>'
         f'<td>{sum(1 for r in prac if r["field"] == f)}問</td><td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in G1)
@@ -975,6 +980,18 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-list">問題の一覧を見る</a>
 </div>
+</section>
+
+<section class="q-block" aria-labelledby="k-daimon">
+<h2 id="k-daimon" class="q-h2">本番の大問構成と、このサイトの問題の対応</h2>
+<p>3級は商業簿記の大問3題以内・60分・70%以上で合格です（公式サイト）。公式のサンプル問題の構成は次のとおりです。配点は一般に第1問45点・第2問20点・第3問35点とされますが、日本商工会議所の公式サイトでは大問ごとの配点は確認できませんでした（{CHECKED}確認）。</p>
+<table class="uw-mix"><thead><tr><th>大問</th><th>内容</th><th>配点（一般的な説明）</th></tr></thead><tbody>
+<tr><th>第1問</th><td>仕訳（15問程度。勘定科目を記号で選び、金額を記入）</td><td>45点</td></tr>
+<tr><th>第2問</th><td>勘定記入・補助簿・固定資産台帳・語句の穴埋めなど（表や勘定の記入）</td><td>20点</td></tr>
+<tr><th>第3問</th><td>決算整理と財務諸表（貸借対照表・損益計算書）または精算表の作成</td><td>35点</td></tr>
+</tbody></table>
+<p>このサイトの過去問形式の問題は、<strong>本番の出題範囲に沿った択一式（四肢択一）の問題</strong>で、本番と同じ形式ではありません。主に<strong>第1問（仕訳）</strong>と、第2問・第3問で問われる<strong>各論点の理解の確認</strong>に対応しています。{n_m}問の内訳は、仕訳を選ぶ問題{n_je}問、金額を計算して選ぶ問題{n_num}問（決算整理後の金額・売上原価・減価償却費・当期純利益など）、勘定科目や帳簿・処理方法の知識を問う問題{n_oth}問です。帳簿・伝票・試算表と決算整理・精算表・財務諸表の分野だけで{n_k910}問あります。</p>
+<p>第2問・第3問のように表や勘定を埋める記入の練習は、四肢択一では再現できないため、<strong>別に練習が必要</strong>です。公式のサンプル問題（答案用紙つき）で記入の練習をしてください。このサイトでも、勘定科目を選んで金額を入力する練習ページを今後追加する予定です。</p>
 </section>
 
 <section class="q-block" aria-labelledby="k-kaitei">
@@ -1220,6 +1237,10 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
                  f"'本番の出題区分に沿って全分野を解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
     s = s.replace("本番の出題傾向を押さえたい", "本番の出題区分に沿って全分野を解きたい")
+    # 本番の第2問・第3問（表の記入）は再現していないため、「本番と同じ形式」とは書かない
+    s = s.replace("で本番と同じ120問の時間配分を確かめませんか？", "で力試ししませんか？")
+    s = s.replace("本番と同じ形式（4択", "択一式（4択")
+    s = s.replace("本番と同じく分野（公式テキストの章）順に", "分野順に")
     # 学習アプリの級の表示（土台は 1=初級・2=中級・3=上級）
     s = must_sub(s, "var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};", "var GRADE_LABEL={1:'3級',2:'2級'};", "級の表示")
     s = s.replace("uw_study_grade", "boki_study_grade")

@@ -7819,7 +7819,7 @@ function scorePaidMockLeadHtml(m, variant, pct){
   if(variant==='ichi'){
     return `一問一答の次は、${lead}で力試ししませんか？`;
   }
-  return `実践演習の次は、${lead}で本番と同じ120問の時間配分を確かめませんか？`;
+  return `実践演習の次は、${lead}で力試ししませんか？`;
 }
 
 function renderScorePaidMockPromo(opts){
@@ -8067,7 +8067,7 @@ if(document.readyState==='loading'){
     PAGE_TITLES.mocktest=CFG.title;
     PAGE_SEO.mocktest=_pageSeo(
       CFG.title+'（'+CFG.questionCount+'問・'+CFG.minutes+'分）',
-      '{exam}の実践演習・一問一答と同じ問題から、本番と同じ形式（4択'+CFG.questionCount+'問・'+CFG.minutes+'分）で出題する無料の'+CFG.title+'。'+CFG.maxScore+'点満点の得点と合格点（'+CFG.passScore+'点）に届くか、分野別の正答率がわかります。',
+      '{exam}の実践演習・一問一答と同じ問題から、択一式（4択'+CFG.questionCount+'問・'+CFG.minutes+'分）で出題する無料の'+CFG.title+'。'+CFG.maxScore+'点満点の得点と合格点（'+CFG.passScore+'点）に届くか、分野別の正答率がわかります。',
       '/#mocktest','#mocktest'
     );
   }catch(_e){}
@@ -8170,7 +8170,7 @@ if(document.readyState==='loading'){
     const rnd=FIXED?seededRandom(SET_ID):null;
     const shuffle=arr=>FIXED?seededShuffle(arr,rnd):shuffleArray(arr);
     const plan=LEVEL_MIX.length?levelPlan(by,qs,n):null;
-    // 本番と同じく分野（公式テキストの章）順に並べ、分野内は問題番号順
+    // 分野順に並べ、分野内は問題番号順
     qs.forEach(qt=>{
       const src=by[qt.id].slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
       let picked;
@@ -8254,7 +8254,7 @@ if(document.readyState==='loading'){
     const done=answeredTotal(), rest=remainingToUnlock();
     root().innerHTML=`
       <h2 class="page-title">${escapeHTML(CFG.title)}<span class="mt-free-tag">無料</span></h2>
-      <div class="page-sub">実践演習・一問一答と同じ問題を、本番と同じ形式（4択${CFG.questionCount}問・${CFG.minutes}分）で解き、合格点（${CFG.passScore}点）に届くかを診断します。</div>
+      <div class="page-sub">実践演習・一問一答と同じ問題を、択一式（4択${CFG.questionCount}問・${CFG.minutes}分）で解き、合格点（${CFG.passScore}点）に届くかを診断します。</div>
       <div class="mt-locked">
         <p class="mt-locked-title">${lockIcon()} あと${rest}問解くと受けられます</p>
         <p class="mt-locked-text">${escapeHTML(CFG.title)}は、一問一答・過去問形式・実践演習で合計${UNLOCK}問以上解いた方が受けられます（現在 ${done}問）。基礎を一通り固めてから受けると、より正確に実力を測れます。</p>
@@ -8301,7 +8301,7 @@ if(document.readyState==='loading'){
       </div>`:'';
     root().innerHTML=`
       <h2 class="page-title">${escapeHTML(CFG.title)}<span class="mt-free-tag">無料</span></h2>
-      <div class="page-sub">本番と同じ形式（4択${CFG.questionCount}問・${CFG.minutes}分）で、合格点（${CFG.passScore}点）に届くかを診断します。</div>
+      <div class="page-sub">択一式（4択${CFG.questionCount}問・${CFG.minutes}分）で、合格点（${CFG.passScore}点）に届くかを診断します。</div>
       <dl class="mt-facts">
         <div><dt>出題元</dt><dd>実践演習・一問一答と同じ問題</dd></div>
         <div><dt>問題数</dt><dd>${FIXED?`${n}問（全員共通）`:`${n}問（毎回ちがう組み合わせ）`}</dd></div>
