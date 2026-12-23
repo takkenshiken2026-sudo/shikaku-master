@@ -41,6 +41,8 @@ jobs:
         run: python3 subsites/kanken/tools/build.py --out site/kanken
       - name: Build hoikushi subsite (/hoikushi/)
         run: python3 subsites/hoikushi/tools/build.py --out site/hoikushi
+      - name: Build caremane subsite (/caremane/)
+        run: python3 subsites/caremane/tools/build.py --out site/caremane
       - name: Build OG image (non-fatal)
         timeout-minutes: 6
         continue-on-error: true
