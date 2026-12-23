@@ -68,7 +68,8 @@ GRADE_IDS = [int(g["id"]) for g in GRADES]
 GRADE_NAME = {int(g["id"]): g["name"] for g in GRADES}
 GRADE_SLUG = {int(g["id"]): g["slug"] for g in GRADES}
 GRADE_INFO = {int(g["id"]): g for g in GRADES}
-DEFAULT_GRADE = GRADE_IDS[0]
+# 学習アプリの既定の級（site.json の defaultGrade。なければ最初の級）。タブは grades の順に並ぶ
+DEFAULT_GRADE = int(CFG.get("defaultGrade", GRADE_IDS[0]))
 KAKO_LABEL = "過去問形式（{grade}）"
 LEVELS = ["基礎", "標準", "応用"]
 LEVEL_NOTE = {"基礎": "下の級の漢字や、よく使う語の問題",
@@ -808,7 +809,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 
 <section class="q-block" aria-labelledby="k-grade">
 <h2 id="k-grade" class="q-h2">級別の過去問対策</h2>
-<p>現在は受検者の多い{'・'.join(GRADE_NAME[g] for g in gs)}に対応しています（2026年度第1回の志願者は3級73,512人・準2級48,132人で、全級の1位と2位）。ほかの級は順次追加する予定です。</p>
+<p>現在は{'・'.join(GRADE_NAME[g] for g in gs)}に対応しています。各級の志願者数・合格率は、級ごとの過去問対策のページにまとめています。ほかの級は順次追加する予定です。</p>
 <ul>{grade_links}</ul>
 </section>
 
@@ -1018,7 +1019,12 @@ def app_replacements() -> list[tuple[str, str, str]]:
     labels = json.dumps({str(g): GRADE_NAME[g] for g in GRADE_IDS}, ensure_ascii=False)
     d = DEFAULT_GRADE
     return [
-        ("var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};", f"var GRADE_LABEL={labels};", "級の名前"),
+        ("var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};", f"var GRADE_LABEL={labels};var GRADE_ORDER={json.dumps(GRADE_IDS)};", "級の名前と並び順"),
+        ("function studyGrades(){return [...new Set(FIELDS.map(f=>f.grade||1))].sort((a,b)=>a-b);}",
+         "function studyGrades(){return [...new Set(FIELDS.map(f=>f.grade||1))].sort((a,b)=>GRADE_ORDER.indexOf(a)-GRADE_ORDER.indexOf(b));}", "級のタブの並び順"),
+        ("const allYears=getPastOnlyYearsSorted().slice().sort((a,b)=>a-b);",
+         "const allYears=getPastOnlyYearsSorted().slice().sort((a,b)=>GRADE_ORDER.indexOf(a)-GRADE_ORDER.indexOf(b));", "過去問形式の級の並び順"),
+        ("allYears.slice().sort((a,b)=>a-b).map(y=>", "allYears.slice().sort((a,b)=>GRADE_ORDER.indexOf(a)-GRADE_ORDER.indexOf(b)).map(y=>", "過去問形式の級のタブの並び順"),
         ("var v=Number(_getItem('uw_study_grade'));return (v>=1&&v<=3)?v:1;",
          f"var v=Number(_getItem('{STORAGE_PREFIX}study_grade'));return GRADE_LABEL[v]?v:{d};", "選んだ級の読み出し"),
         ("_setItem('uw_study_grade'", f"_setItem('{STORAGE_PREFIX}study_grade'", "選んだ級の保存"),
