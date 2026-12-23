@@ -1136,6 +1136,12 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
                  f"'本番と同じ分野の並びで解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
     s = s.replace("本番の出題傾向を押さえたい", "本番と同じ分野の並びで解きたい")
+    # 土台に残る、設定したときだけ表示する有料教材・模試の既定文言も、このサイトの方針に合わせる
+    # （無料サイトでは「予想模試」の語を使わない。選択式なので「本番と同じ形式」とは書かない）
+    s = s.replace("予想模試", "有料の模擬問題")
+    s = s.replace("本番と同じ形式（4択", "本番の分野の並び（4択")
+    s = s.replace("localStorage.getItem('promoABVariant')", f"localStorage.getItem('{STORAGE_PREFIX}promoABVariant')")
+    s = s.replace("localStorage.setItem('promoABVariant'", f"localStorage.setItem('{STORAGE_PREFIX}promoABVariant'")
     write("index.html", s)
 
 
@@ -1231,8 +1237,12 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
             s = s.replace(old, new)
         write(name, s)
 
-    for name in ("seo-editorial.css", "site-analytics.js", "site-pages.css", "site-q-index.js"):
+    for name in ("seo-editorial.css", "site-analytics.js", "site-pages.css"):
         shutil.copy(BASE / name, DIST / name)
+    # 問題ページも学習記録を読むので、保存名をそろえる
+    q = must_sub((BASE / "site-q-index.js").read_text(encoding="utf-8"), "localStorage.getItem('exam_site_shell_v1')",
+                 f"localStorage.getItem('{STORAGE_PREFIX}exam_site_shell_v1')", "問題ページの学習記録の保存名")
+    write("site-q-index.js", q)
     theme = (BASE / "site-theme.css").read_text(encoding="utf-8")
     for old, new in GLOBAL_REPLACE:
         theme = theme.replace(old, new)
@@ -1396,7 +1406,7 @@ def add_root_robots() -> None:
         robots.write_text(t.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
 
 
-LEFTOVER = ["登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式",
+LEFTOVER = ["本番と同じ形式（", "('promoABVariant'", "('exam_site_shell", "登録販売", "手引き", "厚生労働", "都道府県", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式",
             "アンダーライティング", "uw_", "初級", "中級", "上級"]
 
 
@@ -1422,6 +1432,25 @@ def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> No
         print("\n".join(hits))
 
 
+def check_long_answers(prac: list[dict], mock: list[dict]) -> None:
+    """正解の選択肢だけが目立って長い問題（正解が最長で、2番目の1.3倍を超える）の割合を、分野ごとに15％以下にする。"""
+    bad = []
+    for kind, rows in (("実践演習", prac), (KAKO, mock)):
+        for fid in FIELD_ORDER:
+            rs = [r for r in rows if r["field"] == fid]
+            if not rs:
+                continue
+            hit = []
+            for r in rs:
+                lens = sorted((len(r[f"opt{k}"]) for k in range(1, N_OPT + 1)), reverse=True)
+                if len(r["opt" + r["ans"]]) == lens[0] and lens[0] > 1.3 * lens[1]:
+                    hit.append(r["no"])
+            if len(hit) > 0.15 * len(rs):
+                bad.append(f"  {kind} {FIELD_NAME[fid]}: {len(hit)}/{len(rs)}問（問 {', '.join(hit)}）")
+    if bad:
+        raise SystemExit("正解の選択肢だけが長い問題が多すぎます（上限15％）:\n" + "\n".join(bad))
+
+
 def check_leftovers() -> None:
     bad = []
     for p in DIST.rglob("*"):
@@ -1429,8 +1458,6 @@ def check_leftovers() -> None:
             continue
         text = re.sub(r"/\*.*?\*/", "", p.read_text(encoding="utf-8"), flags=re.S)  # 説明書き（コメント）は除く
         for w in LEFTOVER:
-            if w == "予想模試" and p.name == "index.html" and p.parent == DIST:
-                continue  # 学習画面の有料模試の案内欄（設定したときだけ表示）の既定文言
             # 問題データ由来（例：「都道府県」「上級」を含む語の問題）は対象外
             rel_p = p.relative_to(DIST).as_posix()
             if w in ("都道府県", "初級", "中級", "上級") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
@@ -1474,6 +1501,7 @@ def main() -> None:
     check_trademark_note()
     add_root_robots()
     check_leftovers()
+    check_long_answers(prac, mock)
     check_duplicates(ichi, prac, mock)
     n_pages = len(list(DIST.rglob("*.html")))
     print(f"一問一答 {n_ichi}問 / 実践演習 {n_prac}問 / 過去問形式 {n_mock}問 → {DIST}（HTML {n_pages}ページ）")

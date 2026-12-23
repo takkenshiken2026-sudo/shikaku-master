@@ -90,7 +90,7 @@
 
   const appData = (() => {
     try {
-      const raw = localStorage.getItem('exam_site_shell_v1');
+      const raw = localStorage.getItem('kanken_exam_site_shell_v1');
       if (!raw) return null;
       const db = JSON.parse(raw);
       const u = db.__guest__ || Object.values(db).find((x) => x && (x.answers || x.bookmarks));
