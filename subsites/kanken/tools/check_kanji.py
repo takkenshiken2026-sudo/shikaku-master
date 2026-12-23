@@ -129,7 +129,7 @@ def check_reading(word: str, reading: str, grade: int) -> tuple[bool, str]:
     segs = segment(word, reading)
     if not segs:
         return False, "常用漢字表の音訓の組み合わせで説明できません"
-    if grade <= 3:
+    if 3 <= grade <= 10:  # 3級以下（id 3〜10）。準1級(15)・準2級(25)・2級(2)・1級(1)は高校の読みも範囲
         ok = [s for s in segs if all(stage(c, o) != "高" for c, _, o in s)]
         if not ok:
             s = segs[0]
