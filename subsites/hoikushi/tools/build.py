@@ -604,7 +604,7 @@ def build_practice(prac: list[dict]) -> None:
             for r in items)
         secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
     title = f"{EXAM}の実践演習 {len(rows)}問（五肢択一・科目別・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}の筆記9科目の実践演習{len(rows)}問を科目別に掲載。本番と同じ5つの選択肢から選ぶ形式で、"
+    desc = (f"{EXAM}の筆記9科目の実践演習{len(rows)}問を科目別に掲載。5つの選択肢から正解を1つ選ぶ形式で、"
             "保育所保育指針・児童福祉法などを根拠にした解説つき。無料で解けます。")
     toc = " ・ ".join(f'<a href="#{f}">{esc(FIELD_NAME[f])}</a>' for f in FIELD_ORDER)
     body = f"""<main class="q-static-main">
@@ -675,7 +675,7 @@ def build_kakomon_sets(mock: list[dict]) -> None:
         p = rel(depth)
         title = f"{EXAM}の過去問形式 {set_name(s)}（筆記9科目・{len(rows)}問・解説つき）｜{BRAND}"
         desc = (f"{EXAM}の筆記試験と同じ9科目・科目別の問題数（{len(rows)}問）で作った過去問形式の問題 {set_name(s)}。"
-                "本番と同じ5つの選択肢から選ぶ形式で、全問に正答・解説・根拠つき。無料で解けます。")
+                "5つの選択肢から正解を1つ選ぶ形式で、全問に正答・解説・根拠つき。無料で解けます。")
         table = "".join(
             f'<tr><th><a href="#{FIELD_SLUG[f]}">{esc(FIELD_NAME[f])}</a></th><td>{sum(1 for r in rows if r["field"] == f)}問</td>'
             f'<td>{EXAM_TIME[f]}</td><td>{EXAM_FULL[f]}点</td></tr>' for f in FIELD_ORDER)
@@ -725,7 +725,7 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 {crumb(depth, crumbs)}
 {tabs("kakomon")}
 <h1 class="q-h1">{esc(EXAM)}の過去問（{esc(fname)}）</h1>
-<p>{esc(EXAM)}の過去問は{ORG}が直近の回の分を公開していますが、著作権は協会にあり転載できません。このページでは「{esc(fname)}」について、本番と同じ五肢択一で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。公式の過去問は<a href="{PAST_URL}" target="_blank" rel="noopener">協会の「過去の試験問題」</a>で確認できます。</p>
+<p>{esc(EXAM)}の過去問は{ORG}が直近の回の分を公開していますが、著作権は協会にあり転載できません。このページでは「{esc(fname)}」について、本番と同じ科目・問題数の配分で作った<strong>過去問形式の問題</strong>（5つの選択肢から正解を1つ選ぶ形式）と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。公式の過去問は<a href="{PAST_URL}" target="_blank" rel="noopener">協会の「過去の試験問題」</a>で確認できます。</p>
 <section class="q-block" aria-labelledby="k-ov">
 <h2 id="k-ov" class="q-h2">{esc(fname)}の出題</h2>
 <p>本番は<strong>{EXAM_COUNT[fid]}問・{EXAM_TIME[fid]}・{EXAM_FULL[fid]}点満点</strong>で、6割以上で合格です。{esc(pt['overview'])}</p>
@@ -820,7 +820,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <section class="q-block" aria-labelledby="k-ans">
 <h2 id="k-ans" class="q-h2">結論：公式の過去問は直近の回だけ。転載はできず、解説もありません</h2>
 <p>{ORG}は、公式サイトの<a href="{PAST_URL}" target="_blank" rel="noopener">「過去の試験問題」</a>で、<strong>直近の回（令和8年の前期・後期）の筆記試験の問題と正答</strong>を公開しています。ただし、それより前の回は掲載されておらず、<strong>解説もありません</strong>。また、協会のサイトの情報の著作権は協会にあり、無断の転載は断られています。</p>
-<p>このサイトでは、過去問を転載せずに、<strong>本番と同じ9科目・科目別の問題数・五肢択一で作った過去問形式の問題{n_m}問</strong>と、実践演習{n_p}問・一問一答{n_i}問を、全問解説・根拠つきで無料公開しています。公式の過去問で形式と時間配分を確かめ、このサイトの問題で知識を固める使い方をおすすめします。</p>
+<p>このサイトでは、過去問を転載せずに、<strong>本番と同じ9科目・科目別の問題数で作った過去問形式の問題{n_m}問</strong>（5つの選択肢から正解を1つ選ぶ形式）と、実践演習{n_p}問・一問一答{n_i}問を、全問解説・根拠つきで無料公開しています。公式の過去問で形式と時間配分を確かめ、このサイトの問題で知識を固める使い方をおすすめします。</p>
 <div class="q-solve-cta-actions">
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-field">科目別の過去問を見る</a>
@@ -871,7 +871,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 
 <section class="q-block">
 <h2 class="q-h2">このサイトの問題について</h2>
-<p>掲載している問題は、保育所保育指針（平成29年告示）・児童福祉法などの法令、国の指針・ガイドラインをもとに編集部が作成したオリジナル問題です。本番の「2つ選びなさい」「3つ選びなさい」の形式は、現在は○×の組み合わせを1つ選ぶ問題で練習できるようにしています。詳しくは<a href="{p}about.html">このサイトについて</a>をご覧ください。</p>
+<p>掲載している問題は、保育所保育指針（平成29年告示）・児童福祉法などの法令、国の指針・ガイドラインをもとに編集部が作成したオリジナル問題です。現在は5つの選択肢から正解を1つ選ぶ形式で作っており、本番の「2つ選びなさい」「3つ選びなさい」のように正答の数を示して複数を選ぶ形式は、今後追加する予定です（それまでは○×の組み合わせを1つ選ぶ問題で練習できます）。保育所保育指針は改定の審議が進んでおり（2026年11月30日に答申案、告示・施行の時期は未定）、改定が告示されたら問題を見直します。詳しくは<a href="{p}about.html">このサイトについて</a>をご覧ください。</p>
 <p>保育士の仕事や資格の取り方は、資格マスターの<a href="https://shikaku-master.jp/articles/hoikushi-ni-naruniwa.html">保育士になるには</a>・<a href="https://shikaku-master.jp/c/c-2303.html">保育士の資格情報</a>・<a href="https://shikaku-master.jp/vs/hoikushi-yochien.html">保育士と幼稚園教諭の比較</a>で紹介しています。</p>
 </section>
 </main>
@@ -1033,7 +1033,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
                           f'試験日程・受験資格などは<a href="{OFFICIAL_URL}" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:underline">{ORG}</a>の公式情報をご確認ください。\n      </div>'),
                s, count=1, flags=re.S)
     s = must_sub(s, "章を選び、本試験と同じ五肢択一（正誤の組み合わせ・正しいものの組み合わせ・誤っているもの）で演習できます。",
-                 "科目を選び、本試験と同じ5つの選択肢（正しいもの・誤っているもの・○×の組み合わせ・語句の組み合わせ・事例）で演習できます。", "実践演習の説明")
+                 "科目を選び、5つの選択肢から正解を1つ選ぶ形式（正しいもの・誤っているもの・○×の組み合わせ・語句の組み合わせ・事例）で演習できます。", "実践演習の説明")
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
@@ -1081,7 +1081,8 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <ul>
           <li><strong>過去問ではありません</strong>：全国保育士養成協議会は直近の回の過去問を公開していますが、著作権は協会にあり転載できません。掲載している問題はすべて編集部が作成したオリジナル問題で、過去問を転載・改変したものではありません。</li>
           <li><strong>根拠</strong>：保育所保育指針（平成29年告示）・児童福祉法などの法令（令和8年4月1日時点）、国の指針・ガイドラインなど、公開されている情報をもとに作成し、全問に根拠を示しています。問題文と解説の作成には生成AIを使っています。</li>
-          <li><strong>出題形式</strong>：本番の「2つ選びなさい」「3つ選びなさい」の形式は、現在は○×の組み合わせを1つ選ぶ問題で練習できるようにしています。楽譜を使う問題と実技試験は扱っていません。</li>
+          <li><strong>出題形式</strong>：現在は5つの選択肢から正解を1つ選ぶ形式です。本番の「2つ選びなさい」「3つ選びなさい」のように正答の数を示して複数を選ぶ形式は今後追加する予定で、それまでは○×の組み合わせを1つ選ぶ問題で練習できます。楽譜を使う問題と実技試験は扱っていません。</li>
+          <li><strong>保育所保育指針の改定</strong>：こども家庭審議会で改定の審議が進み、2026年11月30日に答申案が示されました（告示・施行の時期は未定）。問題は現行の指針（平成29年告示）に基づいて作成しており、改定が告示されたら見直します。</li>
           <li><strong>監修</strong>：現時点では、保育士などの有資格者による監修は受けていません。誤りに気づいた場合は修正します。</li>
           <li><strong>役割の明示</strong>：本サイトは学習支援を目的とする非公式サイトであり、全国保育士養成協議会・こども家庭庁とは関係ありません。</li>
         </ul>
