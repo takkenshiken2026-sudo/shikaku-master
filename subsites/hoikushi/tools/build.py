@@ -192,9 +192,9 @@ def check_answer_balance(prac: list[dict], mock: list[dict]) -> None:
 
 def check_option_length(prac: list[dict], mock: list[dict]) -> None:
     """正解の選択肢だけが長くて推測できる問題が多すぎないか検査する。
-    文章の選択肢（組み合わせ・数値の選択肢を除く）のうち、正解が最も長く、かつ2番目に長い選択肢の1.3倍を超える問題を15%以下、
-    正解が最も長い問題（同じ長さを除く）を40%以下とする。"""
-    tot = over = longest = 0
+    文章の選択肢（組み合わせ・数値の選択肢を除く）のうち、正解が最も長く、かつ2番目に長い選択肢の1.3倍を超える問題を
+    全体でも科目ごとでも15%以下、正解が最も長い問題（同じ長さを除く）を全体で40%以下とする。"""
+    stat: dict[str, list[int]] = {f: [0, 0, 0] for f in FIELD_ORDER}  # 対象・最長・最長かつ1.3倍超
     for r in prac + mock:
         o = opts_of(r)
         if all(re.match(r"^[A-E]", x) for x in o) or all(re.match(r"^[0-9０-９]", x) for x in o):
@@ -204,14 +204,21 @@ def check_option_length(prac: list[dict], mock: list[dict]) -> None:
             continue
         a = int(r["ans"]) - 1
         s = sorted(L, reverse=True)
-        tot += 1
+        st = stat[r["field"]]
+        st[0] += 1
         if L[a] == s[0] and s[0] > s[1]:
-            longest += 1
+            st[1] += 1
             if s[0] > 1.3 * s[1]:
-                over += 1
+                st[2] += 1
+    tot, longest, over = (sum(v[i] for v in stat.values()) for i in range(3))
+    bad = [f"{FIELD_NAME[f]}（対象{v[0]}問中{v[2]}問）" for f, v in stat.items() if v[0] and v[2] / v[0] > 0.15]
+    if bad:
+        raise SystemExit("正解の選択肢が長すぎる問題が多い科目があります：" + "、".join(bad))
     if tot and (over / tot > 0.15 or longest / tot > 0.40):
         raise SystemExit(f"正解の選択肢が長すぎる問題が多すぎます（対象{tot}問：正解が最長かつ1.3倍超 {over}問・正解が最長 {longest}問）")
     print(f"選択肢の長さ：対象{tot}問のうち、正解が最長 {longest}問（{longest / tot:.0%}）・最長かつ1.3倍超 {over}問（{over / tot:.0%}）")
+    print("　科目別（正解が最長／最長かつ1.3倍超／対象）：" + "、".join(
+        f"{FIELD_NAME[f]} {v[1]}/{v[2]}/{v[0]}" for f, v in stat.items()))
 
 
 def stem_text(r: dict) -> str:
