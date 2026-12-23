@@ -165,6 +165,55 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
     return ichi, prac, mock
 
 
+LONG_ANS_MIN = 15      # 最長の選択肢がこの字数未満の問題は対象外（短い語句の選択肢は長さの差が意味を持たない）
+LONG_ANS_RATIO = 1.3   # 正解が最長で、2番目の長さのこの倍を超えると「正解だけが明らかに長い」
+LONG_ANS_LIMIT = 0.15  # 全体・各級で、該当する問題の割合の上限
+ANS_SHARE_MIN = 0.15   # 各級で、正解の番号1〜4がそれぞれ占める割合の下限
+
+
+def long_answer(r: dict) -> bool:
+    """正解の選択肢だけが明らかに長い（長さだけで正解が推測できる）問題か。"""
+    lens = [len(r[f"opt{k}"]) for k in "1234"]
+    a = int(r["ans"]) - 1
+    if max(lens) < LONG_ANS_MIN:
+        return False
+    others = lens[:a] + lens[a + 1:]
+    return lens[a] > LONG_ANS_RATIO * max(others)
+
+
+def check_choices(prac: list[dict], mock: list[dict]) -> None:
+    """選択肢の作り方を検査する。次のどれかに当たるとビルドを止める。
+    - 正解だけが明らかに長い問題の割合が、全体・各級のどれかで LONG_ANS_LIMIT を超える
+    - 正解の番号が偏っている（級ごとに、1〜4のどれかの割合が ANS_SHARE_MIN 未満）
+    """
+    errs, notes = [], []
+    for kind, rows, grade_of in (("実践演習", prac, lambda r: no_grade(r["no"])),
+                                 (KAKO, mock, lambda r: int(r["set"]))):
+        groups: dict[str, list[dict]] = {"全体": rows}
+        for r in rows:
+            groups.setdefault(GRADE_NAME[grade_of(r)], []).append(r)
+        for gname, rs in groups.items():
+            target = [r for r in rs if max(len(r[f"opt{k}"]) for k in "1234") >= LONG_ANS_MIN]
+            hits = [r for r in target if long_answer(r)]
+            rate = len(hits) / len(target) if target else 0.0
+            if rate > LONG_ANS_LIMIT:
+                ids = "、".join(r["no"] for r in hits[:20])
+                errs.append(f"{kind}（{gname}）：正解だけが明らかに長い問題が {len(hits)}/{len(target)}問（{rate:.0%}）で、"
+                            f"上限{LONG_ANS_LIMIT:.0%}を超えています（番号 {ids}）")
+            elif hits:
+                notes.append(f"{kind}（{gname}）{len(hits)}問")
+            if gname == "全体":
+                continue
+            for k in "1234":
+                share = sum(r["ans"] == k for r in rs) / len(rs)
+                if share < ANS_SHARE_MIN:
+                    errs.append(f"{kind}（{gname}）：正解が{k}の問題の割合が{share:.0%}で、{ANS_SHARE_MIN:.0%}未満です")
+    if errs:
+        raise SystemExit("選択肢の検査で問題が見つかりました:\n" + "\n".join("  " + e for e in errs))
+    if notes:
+        print("【参考】正解だけが明らかに長い問題（上限以内）: " + "、".join(notes))
+
+
 def stem_text(r: dict) -> str:
     """SPA 用の問題文（a〜d の記述を含む）。"""
     parts = [r["stem"]]
@@ -1791,6 +1840,7 @@ def main() -> None:
     if args.out:
         DIST = Path(args.out).resolve()
     ichi, prac, mock = load()
+    check_choices(prac, mock)
     if DIST.exists():
         # 別のディレクトリを誤って消さないよう、このサイトの生成物があるときだけ作り直す
         if any(DIST.iterdir()) and not (DIST / "exam-site-data-ichimondou.js").exists():
