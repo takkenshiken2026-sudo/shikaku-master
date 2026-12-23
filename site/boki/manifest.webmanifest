@@ -1,0 +1,35 @@
+{
+  "name": "日商簿記対策マスター",
+  "short_name": "簿記対策マスター",
+  "description": "日商簿記3級を、過去問形式の問題・実践演習（四肢択一）・一問一答で学べる無料の学習サイト（2027年度の出題区分表に対応）",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/boki/?utm_source=pwa",
+  "scope": "/boki/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f0f1",
+  "theme_color": "#1F5F4A",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/boki/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/boki/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/boki/assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
