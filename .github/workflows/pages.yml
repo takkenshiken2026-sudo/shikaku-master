@@ -32,6 +32,8 @@ jobs:
         run: python3 tools/build_pages.py
       - name: Build underwriting subsite (/underwriting/)
         run: python3 subsites/underwriting/tools/build.py --out site/underwriting
+      - name: Build securities analyst subsite (/shoken-analyst/)
+        run: python3 subsites/shoken-analyst/tools/build.py --out site/shoken-analyst
       - name: Build boki subsite (/boki/)
         run: python3 subsites/boki/tools/build.py --out site/boki
       - name: Build OG image (non-fatal)

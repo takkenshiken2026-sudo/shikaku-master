@@ -3,3 +3,4 @@ Allow: /
 Sitemap: https://shikaku-master.jp/sitemap.xml
 Sitemap: https://shikaku-master.jp/underwriting/sitemap.xml
 Sitemap: https://shikaku-master.jp/boki/sitemap.xml
+Sitemap: https://shikaku-master.jp/shoken-analyst/sitemap.xml
