@@ -6123,7 +6123,7 @@ window.ICHIMONDOU_ROWS = [
   {
     "id": "g4-kaki-006",
     "field": "g4-kakitori",
-    "statement": "「呼び鈴をオス。」の「オス」を漢字で書くと「抽す」である。",
+    "statement": "「ボタンをオス。」の「オス」を漢字で書くと「抽す」である。",
     "correctAnswer": false,
     "exp": "誤りです。「オス」は「押す」と書きます（「抽す」ではありません）。「押」の訓読みは「おす」です。",
     "publicPath": "q/ichimon/s/g4-kaki-006/index.html"
@@ -6187,7 +6187,7 @@ window.ICHIMONDOU_ROWS = [
   {
     "id": "g4-kaki-014",
     "field": "g4-kakitori",
-    "statement": "「手紙の宛名にケイショウを付ける。」の「ケイショウ」を漢字で書くと「敬証」である。",
+    "statement": "「手紙のあて名にケイショウを付ける。」の「ケイショウ」を漢字で書くと「敬証」である。",
     "correctAnswer": false,
     "exp": "誤りです。「ケイショウ」は「敬称」と書きます（「敬証」ではありません）。「称」は、よび名の意味です。",
     "publicPath": "q/ichimon/s/g4-kaki-014/index.html"
