@@ -1176,7 +1176,9 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     seo, title = index_seo_head(n_ichi, n_prac, n_mock)
     s = replace_block(s, "<!--INDEX_SEO_HEAD-->", "<!--/INDEX_SEO_HEAD-->", seo)
     s = replace_block(s, "<!--INDEX_NOSCRIPT-->", "<!--/INDEX_NOSCRIPT-->", index_noscript())
-    s = must_sub(s, "<head>", "<head>\n" + STORAGE_SHIM, "保存名の切り替え")
+    if "<head>" not in s:
+        raise SystemExit("差し替え対象が見つかりません: 保存名の切り替え")
+    s = s.replace("<head>", "<head>\n" + STORAGE_SHIM, 1)
     s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(title) + m.group(2), s)
     fields_js = ",\n".join(
         f'      {{ id: "{f["id"]}", name: "{f["name"]}", aliases: {json.dumps(f["aliases"], ensure_ascii=False)}, legacyGlossaryCat: "{f["id"]}", grade: {FIELD_GRADE[f["id"]]} }}'
@@ -1487,6 +1489,10 @@ def check_leftovers() -> None:
                 continue
             # 土台の学習アプリの「級」の仕組みの説明（画面には出ない注記）は対象外
             if w in ("初級", "中級", "上級") and p.name == "index.html" and p.parent == DIST:
+                continue
+            # 問題データ（ディフェンシブ業種の例としての医薬品など）から作るページは対象外
+            rel_p = p.relative_to(DIST).as_posix()
+            if w in ("医薬品",) and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
                 continue
             n = text.count(w)
             if n:

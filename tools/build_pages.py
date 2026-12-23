@@ -91,6 +91,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/underwriting/）として公開。subsites/underwriting で生成する。
     {"name": "アンダーライティング過去問対策サイト", "url": "https://shikaku-master.jp/underwriting/",
      "tagline": "生命保険の危険選択（過去問形式・一問一答）", "certs": []},
+    # 本体のディレクトリ（site/shoken-analyst/）として公開。subsites/shoken-analyst で生成する。
+    {"name": "証券アナリスト過去問対策サイト", "url": "https://shikaku-master.jp/shoken-analyst/",
+     "tagline": "1次試験 科目Ⅰ・Ⅱ・Ⅲ（過去問形式・一問一答）", "certs": ["c-2504"]},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
