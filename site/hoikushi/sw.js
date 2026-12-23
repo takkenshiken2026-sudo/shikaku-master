@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'hk-pwa-d501fad77c';
+const CACHE = 'hk-pwa-b84fb2812e';
 const CORE = ["/hoikushi/", "/hoikushi/index.html", "/hoikushi/site-pages.css", "/hoikushi/site-theme.css", "/hoikushi/seo-editorial.css", "/hoikushi/site-q-index.js", "/hoikushi/site-config.js", "/hoikushi/exam-site-data-past.js", "/hoikushi/exam-site-data-practice.js", "/hoikushi/exam-site-data-ichimondou.js", "/hoikushi/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
