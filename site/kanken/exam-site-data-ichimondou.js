@@ -6693,7 +6693,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g5-hitsujun-kakusu",
     "statement": "漢字「式」の筆順で、右上の点は6画目である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。「戈」の形をふくむ字の右上の点は、最後に書きます。",
+    "exp": "正しい記述です。「式」は「弋」の形をふくむ字で、右上の点は最後に書きます（「戈」「弋」の形をふくむ字の右上の点は、最後に書きます）。",
     "publicPath": "q/ichimon/s/g5-hitsu-005/index.html"
   },
   {
@@ -6963,9 +6963,9 @@ window.ICHIMONDOU_ROWS = [
   {
     "id": "g5-yoji-001",
     "field": "g5-yojijukugo",
-    "statement": "「イシヒョウジ」を漢字で書くと「意志表示」である。",
+    "statement": "「ゼッタイゼツメイ」を漢字で書くと「絶体絶命」である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。「意志表示」は、自分の考えを、ほかの人に示すことです。",
+    "exp": "正しい記述です。「絶体絶命」は、追いつめられて、どうにもならない状態のことです。「絶対」と書かないように注意します。",
     "publicPath": "q/ichimon/s/g5-yoji-001/index.html"
   },
   {
@@ -7163,9 +7163,9 @@ window.ICHIMONDOU_ROWS = [
   {
     "id": "g5-taigi-006",
     "field": "g5-taigigo-ruigigo",
-    "statement": "「先頭」の対義語は「後方」である。",
+    "statement": "「最初」の対義語は「後方」である。",
     "correctAnswer": false,
-    "exp": "誤りです。「先頭」の対義語は「最後」です。先頭はいちばん前、最後はいちばん後ろのことです。",
+    "exp": "誤りです。「最初」の対義語は「最後」です。最初はいちばんはじめ、最後はいちばん終わりのことです。「後方」の対義語は「前方」です。",
     "publicPath": "q/ichimon/s/g5-taigi-006/index.html"
   },
   {
@@ -7461,7 +7461,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g5-jukugo-kosei",
     "statement": "熟語「好機」（こうき）は、上の字が下の字の意味を説明しているものである。",
     "correctAnswer": true,
-    "exp": "正しい記述です。「好い機会」で、上の字が下の字の意味を説明しているものです。",
+    "exp": "正しい記述です。「よい機会」で、上の字が下の字の意味を説明しているものです。",
     "publicPath": "q/ichimon/s/g5-kosei-013/index.html"
   },
   {
@@ -7477,7 +7477,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g5-jukugo-kosei",
     "statement": "熟語「未満」（みまん）は、上の字が下の字の意味を打ち消しているものである。",
     "correctAnswer": true,
-    "exp": "正しい記述です。「未だ満たない」で、上の字が下の字の意味を打ち消しているものです。",
+    "exp": "正しい記述です。「まだ満たない」で、上の字が下の字の意味を打ち消しているものです。",
     "publicPath": "q/ichimon/s/g5-kosei-015/index.html"
   },
   {
