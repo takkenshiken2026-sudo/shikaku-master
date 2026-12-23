@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'uw-pwa-8f5d7b132f';
+const CACHE = 'uw-pwa-870e634dfd';
 const CORE = ["/underwriting/", "/underwriting/index.html", "/underwriting/site-pages.css", "/underwriting/site-theme.css", "/underwriting/seo-editorial.css", "/underwriting/site-q-index.js", "/underwriting/site-config.js", "/underwriting/exam-site-data-past.js", "/underwriting/exam-site-data-practice.js", "/underwriting/exam-site-data-ichimondou.js", "/underwriting/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
