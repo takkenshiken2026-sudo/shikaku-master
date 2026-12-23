@@ -4189,7 +4189,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g2-doon-dokun",
     "statement": "「ガン固な職人。」の「ガン」には「玩」が入る。",
     "correctAnswer": false,
-    "exp": "誤りです。「ガン」は「頑」で、「頑固」と書きます（「玩」ではありません）。「頑」は、かたくな意味です。「玩」はもてあそぶ意味です。",
+    "exp": "誤りです。「ガン」は「頑」で、「頑固」と書きます（「玩」ではありません）。「頑」は、かたくなの意味です。「玩」はもてあそぶ意味です。",
     "publicPath": "q/ichimon/s/g2-doon-017/index.html"
   },
   {
@@ -4205,7 +4205,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g2-doon-dokun",
     "statement": "「グ痴をこぼす。」の「グ」には「惧」が入る。",
     "correctAnswer": false,
-    "exp": "誤りです。「グ」は「愚」で、「愚痴」と書きます（「惧」ではありません）。「愚」は、おろか意味です。「惧」はおそれる意味です。",
+    "exp": "誤りです。「グ」は「愚」で、「愚痴」と書きます（「惧」ではありません）。「愚」は、おろかの意味です。「惧」はおそれる意味です。",
     "publicPath": "q/ichimon/s/g2-doon-018/index.html"
   },
   {
@@ -4333,7 +4333,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g2-okurigana",
     "statement": "「長い会議で気持ちがナエル。」の「ナエル」を漢字と送り仮名で書くと「萎る」である。",
     "correctAnswer": false,
-    "exp": "誤りです。正しくは「萎える」です。活用語尾の前の「え」から送ります（萎えない・萎えた）。",
+    "exp": "誤りです。正しくは「萎える」です。活用語尾「える」を送ります（萎えない・萎えた）。",
     "publicPath": "q/ichimon/s/g2-okuri-002/index.html"
   },
   {
@@ -4357,7 +4357,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g2-okurigana",
     "statement": "「弱い者をシイタゲル。」の「シイタゲル」を漢字と送り仮名で書くと「虐げる」である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。活用語尾の前の「げ」から送ります（虐げない・虐げた）。",
+    "exp": "正しい記述です。活用語尾「げる」を送ります（虐げない・虐げた）。",
     "publicPath": "q/ichimon/s/g2-okuri-005/index.html"
   },
   {
@@ -4389,7 +4389,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g2-okurigana",
     "statement": "「自分の行いをカエリミル。」の「カエリミル」を漢字と送り仮名で書くと「顧みる」である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。活用語尾の前の「み」から送ります（顧みない・顧みた）。",
+    "exp": "正しい記述です。活用語尾「みる」を送ります（顧みない・顧みた）。",
     "publicPath": "q/ichimon/s/g2-okuri-009/index.html"
   },
   {
@@ -4459,9 +4459,9 @@ window.ICHIMONDOU_ROWS = [
   {
     "id": "g2-kaki-008",
     "field": "g2-kakitori",
-    "statement": "「ソウカイな朝。」の「ソウカイ」を漢字で書くと「壮快」である。",
+    "statement": "「ソウカイな朝。」の「ソウカイ」を漢字で書くと「相快」である。",
     "correctAnswer": false,
-    "exp": "誤りです。「ソウカイ」は「爽快」と書きます（「壮快」ではありません）。「爽」は、さわやかの意味です。",
+    "exp": "誤りです。「ソウカイ」は「爽快」と書きます（「相快」ではありません）。「爽」は、さわやかの意味です。",
     "publicPath": "q/ichimon/s/g2-kaki-008/index.html"
   },
   {
