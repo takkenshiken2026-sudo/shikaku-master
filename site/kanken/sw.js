@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'kk-pwa-9e61e1b026';
+const CACHE = 'kk-pwa-2183ff7e54';
 const CORE = ["/kanken/", "/kanken/index.html", "/kanken/site-pages.css", "/kanken/site-theme.css", "/kanken/seo-editorial.css", "/kanken/site-q-index.js", "/kanken/site-config.js", "/kanken/exam-site-data-past.js", "/kanken/exam-site-data-practice.js", "/kanken/exam-site-data-ichimondou.js", "/kanken/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
