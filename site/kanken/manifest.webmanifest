@@ -1,0 +1,35 @@
+{
+  "name": "漢検対策マスター",
+  "short_name": "漢検対策",
+  "description": "日本漢字能力検定（漢検）3級の対策を、過去問形式の問題・実践演習（4択）・一問一答で練習できる無料の学習サイト",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/kanken/?utm_source=pwa",
+  "scope": "/kanken/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f0f1",
+  "theme_color": "#7A2E2E",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/kanken/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/kanken/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/kanken/assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

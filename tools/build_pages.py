@@ -94,6 +94,10 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/boki/）として公開。subsites/boki で生成する。いまは3級のみ（2級を作ったら c-3624 を足す）
     {"name": "日商簿記3級 過去問対策サイト", "url": "https://shikaku-master.jp/boki/",
      "tagline": "過去問形式・実践演習・一問一答（2027年度対応）", "certs": ["c-3625"]},
+    # 本体のディレクトリ（site/kanken/）として公開。subsites/kanken で生成する。いまは3級のみ
+    # （本体の資格データは1級 c-3511・2級 c-3512 だけなので certs は空。2級を作ったら c-3512 を足す）
+    {"name": "漢検3級 過去問対策サイト", "url": "https://shikaku-master.jp/kanken/",
+     "tagline": "日本漢字能力検定（漢検）3級の過去問形式・実践演習・一問一答", "certs": []},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
