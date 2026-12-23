@@ -385,6 +385,7 @@ def kakomon_band(depth: int, field: str) -> str:
 <p>日本商工会議所は2級・3級の過去問を公開していません。このサイトでは、本番の出題区分に沿った<strong>過去問形式の問題</strong>を全問解説つきで無料公開しています。</p>
 <ul>
 <li><a href="{p}{field_path(field)}">{esc(ex)}の過去問（{esc(fname)}）</a></li>
+<li><a href="{p}renshu/index.html">仕訳・金額の入力練習（勘定科目を選んで金額を入力）</a></li>
 {hub}<li><a href="{p}kakomon/index.html">{esc(exam_g(1))}の過去問対策（過去問形式の問題・勉強法）</a></li>
 </ul>
 </aside>"""
@@ -629,12 +630,27 @@ def choice_page(r: dict, *, path: str, depth: int, mode: str, mode_label: str, a
 </div>
 </details>
 {cta(depth, mode_label, anchor, list_href, r['field'])}
+{renshu_link(depth, r)}
 {seq_nav(depth, prev, nxt)}
 {similar(depth, sims)}
 {kakomon_band(depth, r['field']) if mode != "kakomon" else ""}
 </main>
 """
     return head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth)
+
+
+def renshu_link(depth: int, r: dict) -> str:
+    """仕訳・金額の問題から、同じ問題を入力形式で解く練習ページへつなぐ。"""
+    c = r[f"opt{r['ans']}"]
+    if c.startswith("（借）"):
+        what = "勘定科目を選んで金額を入力する形"
+    elif re.fullmatch(r"[\d,]+円", c):
+        what = "選択肢を見ずに金額を入力する形"
+    else:
+        return ""
+    rid = ("k" if "set" in r else "p") + str(int(r["no"]))
+    return (f'<p class="q-block">この問題は、{what}でも解けます。→ '
+            f'<a href="{rel(depth)}renshu/index.html#{rid}">入力練習で解く</a></p>')
 
 
 def prac_path(r: dict) -> str:
@@ -991,7 +1007,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <tr><th>第3問</th><td>決算整理と財務諸表（貸借対照表・損益計算書）または精算表の作成</td><td>35点</td></tr>
 </tbody></table>
 <p>このサイトの過去問形式の問題は、<strong>本番の出題範囲に沿った択一式（四肢択一）の問題</strong>で、本番と同じ形式ではありません。主に<strong>第1問（仕訳）</strong>と、第2問・第3問で問われる<strong>各論点の理解の確認</strong>に対応しています。{n_m}問の内訳は、仕訳を選ぶ問題{n_je}問、金額を計算して選ぶ問題{n_num}問（決算整理後の金額・売上原価・減価償却費・当期純利益など）、勘定科目や帳簿・処理方法の知識を問う問題{n_oth}問です。帳簿・伝票・試算表と決算整理・精算表・財務諸表の分野だけで{n_k910}問あります。</p>
-<p>第2問・第3問のように表や勘定を埋める記入の練習は、四肢択一では再現できないため、<strong>別に練習が必要</strong>です。公式のサンプル問題（答案用紙つき）で記入の練習をしてください。このサイトでも、勘定科目を選んで金額を入力する練習ページを今後追加する予定です。</p>
+<p>第2問・第3問のように表や勘定を埋める記入の練習は、四肢択一では再現できないため、<strong>別に練習が必要</strong>です。公式のサンプル問題（答案用紙つき）で記入の練習をしてください。仕訳と金額計算は、選択肢を見ずに勘定科目を選んで金額を入力する<a href="{p}renshu/index.html">仕訳・金額の入力練習</a>でも練習できます。</p>
 </section>
 
 <section class="q-block" aria-labelledby="k-kaitei">
@@ -1063,6 +1079,153 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </main>
 """
     write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+
+
+# ---------------------------------------------------------------- 入力練習（勘定科目を選び金額を入力する）
+RENSHU = "renshu/index.html"
+COMMON_ACCOUNTS = ["現金", "普通預金", "当座預金", "売掛金", "買掛金", "未収入金", "未払金", "前払金", "前受金",
+                   "仮払金", "仮受金", "仕入", "売上", "支払手数料", "雑損", "雑益"]
+
+
+def renshu_id(r: dict) -> str:
+    return ("k" if "set" in r else "p") + str(int(r["no"]))
+
+
+def renshu_stem(stem: str) -> str:
+    """選択式の問題文を、記入式の問い方に直す。"""
+    t = stem.replace("仕訳として正しいものはどれか", "仕訳を答えなさい")
+    t = t.replace("、正しい仕訳はどれか", "の仕訳を答えなさい")
+    if "答えなさい" not in t:
+        raise SystemExit(f"入力練習の問題文を直せません: {stem}")
+    return t
+
+
+def renshu_items(prac: list[dict], mock: list[dict]) -> list[dict]:
+    items = []
+    rows = sorted(prac, key=lambda r: (FIELD_ORDER.index(r["field"]), int(r["no"]))) + kako_sorted(mock)
+    for r in rows:
+        if FIELD_GRADE[r["field"]] != 1:
+            continue
+        c = r[f"opt{r['ans']}"]
+        ex = re.sub(r"^正解は\d+です。", "", r["explanation"])
+        url = prac_path(r) if "set" not in r else kako_path(r)
+        base = {"id": renshu_id(r), "f": r["field"], "src": r["source"], "ex": ex,
+                "url": url.replace("index.html", ""), "lab": ("過去問形式 問" if "set" in r else "実践演習 第") + r["no"] + ("" if "set" in r else "問")}
+        if c.startswith("（借）"):
+            dr, cr = je_sides(c)
+            accs = []
+            for k in "1234":
+                for side in je_sides(r[f"opt{k}"]):
+                    for a, _ in side:
+                        if a not in accs:
+                            accs.append(a)
+            correct = {a for side in (dr, cr) for a, _ in side}
+            extra = [a for a in accs if a not in correct]
+            pool = [a for a in COMMON_ACCOUNTS if a not in accs]
+            h = int(hashlib.md5(base["id"].encode()).hexdigest(), 16)
+            while len(correct) + len(extra) < 6 and pool:
+                extra.append(pool.pop(h % len(pool)))
+            extra = extra[: max(0, 8 - len(correct))]
+            choices = sorted(list(correct) + extra, key=lambda a: hashlib.md5((base["id"] + a).encode()).hexdigest())
+            items.append(dict(base, k="j", st=renshu_stem(r["stem"]), dr=dr, cr=cr, acc=choices))
+        elif re.fullmatch(r"[\d,]+円", c):
+            items.append(dict(base, k="n", st=r["stem"], ans=int(c[:-1].replace(",", ""))))
+    return items
+
+
+RENSHU_JS = r"""
+(function(){
+var D=window.RENSHU||[],FN=window.RENSHU_FIELDS||{},KEY='boki:renshu_v1';
+function ld(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return {}}}
+function sv(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+var rec=ld(),st={k:'j',f:'',wrong:false,i:0};
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fmt(n){return Number(n).toLocaleString('ja-JP')}
+function num(s){s=String(s||'').replace(/[０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-65248)}).replace(/[,，円\s]/g,'');return /^\d+$/.test(s)?Number(s):null}
+function list(){return D.filter(function(q){return q.k===st.k&&(!st.f||q.f===st.f)&&(!st.wrong||rec[q.id]===0)})}
+function je(q){return '（借）'+q.dr.map(function(x){return esc(x[0])+' '+fmt(x[1])}).join('・')+'<br>（貸）'+q.cr.map(function(x){return esc(x[0])+' '+fmt(x[1])}).join('・')}
+function rows(side,q){var h='';for(var i=0;i<3;i++){h+='<div class="rs-row"><select data-s="'+side+'" aria-label="'+(side==='d'?'借方':'貸方')+'の勘定科目'+(i+1)+'"><option value="">（勘定科目）</option>'+q.acc.map(function(a,j){return '<option value="'+esc(a)+'">'+'アイウエオカキク'.charAt(j)+'．'+esc(a)+'</option>'}).join('')+'</select><input data-s="'+side+'" inputmode="numeric" autocomplete="off" placeholder="金額" aria-label="'+(side==='d'?'借方':'貸方')+'の金額'+(i+1)+'"></div>'}return h}
+function agg(pairs){var o={};pairs.forEach(function(p){o[p[0]]=(o[p[0]]||0)+p[1]});return o}
+function same(a,b){var ka=Object.keys(a),kb=Object.keys(b);if(ka.length!==kb.length)return false;return ka.every(function(k){return b[k]===a[k]})}
+function render(){
+  var L=list(),q=L[st.i];
+  var done=L.filter(function(x){return rec[x.id]===1}).length;
+  $('rs-count').textContent=L.length?('全'+L.length+'問中 '+(st.i+1)+'問目（正解済み '+done+'問）'):'';
+  if(!q){$('rs-q').innerHTML='<p>該当する問題がありません。条件を変えてください。</p>';return}
+  var h='<p class="q-meta-line">'+esc(FN[q.f]||'')+'</p><div class="q-stem"><p>'+esc(q.st)+'</p></div>';
+  if(q.k==='j'){h+='<p class="rs-note">勘定科目は選択肢から選び、金額は数字で入力してください。使わない行は空けておきます。</p><div class="rs-grid"><div><h3>借方</h3>'+rows('d',q)+'</div><div><h3>貸方</h3>'+rows('c',q)+'</div></div>'}
+  else{h+='<div class="rs-row"><input id="rs-num" inputmode="numeric" autocomplete="off" placeholder="金額" aria-label="答えの金額"> 円</div>'}
+  h+='<div class="q-solve-cta-actions" style="margin-top:14px"><button type="button" class="q-solve-cta-btn q-solve-cta-btn--primary" id="rs-check">答え合わせ</button><button type="button" class="q-solve-cta-btn q-solve-cta-btn--ghost" id="rs-next">次の問題 ▶</button></div><div id="rs-res" aria-live="polite"></div>';
+  $('rs-q').innerHTML=h;
+  $('rs-check').onclick=function(){check(q)};
+  $('rs-next').onclick=function(){st.i=(st.i+1)%list().length||0;render();window.scrollTo(0,$('rs-top').offsetTop-8)};
+}
+function check(q){
+  var ok,msg='';
+  if(q.k==='j'){
+    var p={d:[],c:[]},bad=false;
+    document.querySelectorAll('#rs-q .rs-row').forEach(function(row){var s=row.querySelector('select'),i=row.querySelector('input');if(!s.value&&!i.value)return;var n=num(i.value);if(!s.value||n===null){bad=true;return}p[s.dataset.s].push([s.value,n])});
+    if(bad){$('rs-res').innerHTML='<p class="rs-ng">勘定科目と金額は、同じ行にそろえて入力してください（金額は数字のみ）。</p>';return}
+    var sd=p.d.reduce(function(a,x){return a+x[1]},0),sc=p.c.reduce(function(a,x){return a+x[1]},0);
+    ok=same(agg(p.d),agg(q.dr))&&same(agg(p.c),agg(q.cr));
+    if(!ok&&sd!==sc)msg='<p>借方の合計（'+fmt(sd)+'）と貸方の合計（'+fmt(sc)+'）が一致していません。</p>';
+    var ans='<p><strong>正しい仕訳</strong><br>'+je(q)+'</p>';
+  }else{var n=num($('rs-num').value);ok=n===q.ans;var ans='<p><strong>答え</strong>：'+fmt(q.ans)+'円</p>'}
+  rec[q.id]=ok?1:0;sv(rec);
+  $('rs-res').innerHTML='<div class="q-block"><p class="'+(ok?'rs-ok':'rs-ng')+'">'+(ok?'正解です。':'不正解です。')+'</p>'+msg+ans+'<p>'+esc(q.ex)+'</p><p class="q-source">根拠：'+esc(q.src)+'</p><p><a href="../'+esc(q.url)+'">選択式で見る（'+esc(q.lab)+'）</a></p></div>';
+}
+function bind(){
+  document.querySelectorAll('[data-rk]').forEach(function(b){b.onclick=function(){st.k=b.dataset.rk;st.i=0;document.querySelectorAll('[data-rk]').forEach(function(x){x.classList.toggle('is-on',x===b);x.setAttribute('aria-pressed',x===b)});render()}});
+  $('rs-field').onchange=function(){st.f=this.value;st.i=0;render()};
+  $('rs-wrong').onchange=function(){st.wrong=this.checked;st.i=0;render()};
+  var m=location.hash.match(/^#([pk]\d+)$/);
+  if(m){var q=D.filter(function(x){return x.id===m[1]})[0];if(q){st.k=q.k;document.querySelectorAll('[data-rk]').forEach(function(x){x.classList.toggle('is-on',x.dataset.rk===q.k)});st.i=list().indexOf(q)}}
+  render();
+}
+bind();
+})();
+"""
+
+
+def build_renshu(prac: list[dict], mock: list[dict]) -> int:
+    items = renshu_items(prac, mock)
+    nj = sum(1 for q in items if q["k"] == "j")
+    nn = len(items) - nj
+    path = RENSHU
+    depth = 1
+    p = rel(depth)
+    ex = exam_g(1)
+    title = f"{ex} 仕訳・金額の入力練習 {len(items)}問（勘定科目を選んで金額を記入・無料）｜{BRAND}"
+    desc = (f"{ex}の仕訳{nj}問と金額計算{nn}問を、選択肢を見ずに入力して答え合わせできる無料の練習ページ。"
+            "勘定科目を選び金額を数字で入力し、借方・貸方の一致まで確かめられます。2027年度の出題区分表に対応。")
+    fopts = "".join(f'<option value="{f}">{esc(FIELD_NAME[f])}</option>' for f in G1)
+    cnt = "".join(f"<li>{esc(FIELD_NAME[f])}：仕訳{sum(1 for q in items if q['f'] == f and q['k'] == 'j')}問・金額{sum(1 for q in items if q['f'] == f and q['k'] == 'n')}問</li>" for f in G1)
+    data = json.dumps(items, ensure_ascii=False, separators=(",", ":"))
+    crumbs = [("過去問対策", "kakomon/index.html"), ("仕訳・金額の入力練習", None)]
+    body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+<h1 class="q-h1" id="rs-top">{esc(ex)} 仕訳・金額の入力練習</h1>
+<p>選択肢を見ずに、<strong>勘定科目を選んで金額を入力する</strong>形で解く練習ページです。公式のサンプル問題の第1問（仕訳）も、勘定科目を記号で選び金額を記入する形式なので、選択式で覚えた知識を記述で再現できるかを確かめられます。問題は実践演習・過去問形式と同じオリジナル問題（仕訳{nj}問・金額計算{nn}問）です。</p>
+<p class="site-page-note">本番の第2問・第3問のような表（勘定・精算表・財務諸表）の記入はこのページでは再現していません。表の記入は<a href="https://www.kentei.ne.jp/bookkeeping/sample" target="_blank" rel="noopener">公式のサンプル問題</a>で練習してください。答え合わせの記録はお使いのブラウザ内にのみ保存されます。</p>
+<div class="q-block">
+<div class="rs-modes" role="group" aria-label="練習の種類"><button type="button" class="rs-mode is-on" data-rk="j" aria-pressed="true">仕訳を入力（{nj}問）</button><button type="button" class="rs-mode" data-rk="n" aria-pressed="false">金額を入力（{nn}問）</button></div>
+<p><label>分野 <select id="rs-field"><option value="">すべての分野</option>{fopts}</select></label>　<label><input type="checkbox" id="rs-wrong"> 間違えた問題だけ</label></p>
+<p class="q-meta-line" id="rs-count"></p>
+<div id="rs-q"><noscript><p>このページの答え合わせにはJavaScriptが必要です。</p></noscript></div>
+</div>
+<section class="q-block"><h2 class="q-h2">収録している問題</h2><ul>{cnt}</ul>
+<p>選択式で解く場合は<a href="{p}{prac_index(1)}">実践演習</a>・<a href="{p}kakomon/index.html">過去問形式</a>、用語の確認は<a href="{p}{ichi_index(1)}">一問一答</a>をどうぞ。</p></section>
+<style>.rs-modes{{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}}.rs-mode{{padding:.5em 1em;border:1px solid #ccc;border-radius:999px;background:#fff;font:inherit;cursor:pointer}}.rs-mode.is-on{{background:{ACCENT};color:#fff;border-color:{ACCENT}}}
+.rs-grid{{display:grid;grid-template-columns:1fr 1fr;gap:12px}}@media (max-width:640px){{.rs-grid{{grid-template-columns:1fr}}}}.rs-grid h3{{font-size:1em;margin:.3em 0}}
+.rs-row{{display:flex;gap:6px;margin:6px 0;align-items:center}}.rs-row select{{flex:1 1 60%;min-width:0;padding:.45em;font:inherit}}.rs-row input{{flex:1 1 40%;min-width:0;padding:.45em;font:inherit;text-align:right}}#rs-num{{max-width:12em}}
+.rs-note{{font-size:.9em;color:#555}}.rs-ok{{color:#2e7d32;font-weight:700}}.rs-ng{{color:#b3261e;font-weight:700}}#rs-q select,#rs-field{{font-size:16px}}#rs-q input{{font-size:16px}}</style>
+<script>window.RENSHU={data};window.RENSHU_FIELDS={json.dumps(FIELD_NAME, ensure_ascii=False)};</script>
+<script>{RENSHU_JS}</script>
+</main>
+"""
+    write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+    return len(items)
 
 
 # ---------------------------------------------------------------- SPA データ
@@ -1251,7 +1414,8 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     # トップから過去問対策ページへの導線
     s = s.replace("の公式情報をご確認ください。\n      </div>",
                   "の公式情報をご確認ください。"
-                  f'過去問の公開状況と対策方法は<a href="kakomon/index.html" style="color:var(--text2);text-decoration:underline">{exam_g(1)}の過去問対策</a>にまとめています。\n      </div>', 1)
+                  f'過去問の公開状況と対策方法は<a href="kakomon/index.html" style="color:var(--text2);text-decoration:underline">{exam_g(1)}の過去問対策</a>にまとめています。'
+                  f'仕訳を自分で入力して答え合わせする<a href="renshu/index.html" style="color:var(--text2);text-decoration:underline">仕訳・金額の入力練習</a>もあります。\n      </div>', 1)
     write("index.html", s)
 
 
@@ -1541,6 +1705,7 @@ def main() -> None:
     build_kakomon_questions(mock, prac, ichi)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    n_renshu = build_renshu(prac, mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
