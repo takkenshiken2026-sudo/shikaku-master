@@ -190,6 +190,30 @@ def check_answer_balance(prac: list[dict], mock: list[dict]) -> None:
         raise SystemExit("正解番号が偏っています:\n" + "\n".join("  " + e for e in errs))
 
 
+def check_option_length(prac: list[dict], mock: list[dict]) -> None:
+    """正解の選択肢だけが長くて推測できる問題が多すぎないか検査する。
+    文章の選択肢（組み合わせ・数値の選択肢を除く）のうち、正解が最も長く、かつ2番目に長い選択肢の1.3倍を超える問題を15%以下、
+    正解が最も長い問題（同じ長さを除く）を40%以下とする。"""
+    tot = over = longest = 0
+    for r in prac + mock:
+        o = opts_of(r)
+        if all(re.match(r"^[A-E]", x) for x in o) or all(re.match(r"^[0-9０-９]", x) for x in o):
+            continue
+        L = [len(x) for x in o]
+        if max(L) < 15:
+            continue
+        a = int(r["ans"]) - 1
+        s = sorted(L, reverse=True)
+        tot += 1
+        if L[a] == s[0] and s[0] > s[1]:
+            longest += 1
+            if s[0] > 1.3 * s[1]:
+                over += 1
+    if tot and (over / tot > 0.15 or longest / tot > 0.40):
+        raise SystemExit(f"正解の選択肢が長すぎる問題が多すぎます（対象{tot}問：正解が最長かつ1.3倍超 {over}問・正解が最長 {longest}問）")
+    print(f"選択肢の長さ：対象{tot}問のうち、正解が最長 {longest}問（{longest / tot:.0%}）・最長かつ1.3倍超 {over}問（{over / tot:.0%}）")
+
+
 def stem_text(r: dict) -> str:
     """SPA 用の問題文（A〜E の記述を含む）。"""
     parts = [r["stem"]]
@@ -1046,6 +1070,12 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("本番と同じ形式（4択", "択一式（5択")
     s = s.replace("本番と同じく科目（公式テキストの章）順に", "科目順に")
     s = s.replace("uw_study_grade", "hk_study_grade")
+    # 土台に残る「予想模試」は置き換える（予想模試は有料で別に販売する予定のため、無料サイトでは使わない）
+    for old, new in (("本番想定の予想模試3回分", "追加の問題"), ("予想模試3回分", "追加の問題"),
+                     ("本番形式の予想模試", "有料の問題集"), ("有料の予想模試（note）", "有料の問題集（note）"),
+                     ("予想模試＋科目別問題集", "科目別問題集のセット"), ("有料の予想模試・問題集・セット", "有料の問題集・セット"),
+                     ("予想模試", "有料の問題集")):
+        s = s.replace(old, new)
     # 同じ shikaku-master.jp の /underwriting/ などと学習記録（ブラウザ保存）が混ざらないよう、保存名に hk: を付ける
     if "<head>" not in s:
         raise SystemExit("差し替え対象が見つかりません: 保存名の接頭辞")
@@ -1273,7 +1303,7 @@ def add_root_robots() -> None:
         robots.write_text(t.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
 
 
-LEFTOVER = ["登録販売", "手引き", "医薬品", "tohan", "登販", "予想模試", "過去問形式形式", "アンダーライティング", "生命保険", "分野"]
+LEFTOVER = ["登録販売", "手引き", "医薬品", "tohan", "登販", "予想模試", "本番と同じ形式", "過去問形式形式", "アンダーライティング", "生命保険", "分野"]
 
 
 def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
@@ -1306,9 +1336,6 @@ def check_leftovers() -> None:
         text = p.read_text(encoding="utf-8")
         rel_p = p.relative_to(DIST).as_posix()
         for w in LEFTOVER:
-            # 学習画面の有料模試の案内欄（設定したときだけ表示）の既定文言は対象外
-            if w == "予想模試" and rel_p == "index.html":
-                continue
             # 問題データ（与薬・医薬品などを扱う子どもの保健の問題）から作るページは対象外
             if w in ("医薬品", "分野") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith(("exam-site-data-", "site-config"))):
                 continue
@@ -1318,6 +1345,10 @@ def check_leftovers() -> None:
             n = text.count(w)
             if n:
                 bad.append(f"{rel_p}: 「{w}」{n}件")
+    # 「予想模試」「本番と同じ形式」は残っていたら公開しない
+    fatal = [b for b in bad if "「予想模試」" in b or "「本番と同じ形式」" in b]
+    if fatal:
+        raise SystemExit("使わない文言が残っています:\n" + "\n".join("  " + b for b in fatal))
     if bad:
         print("【要確認】土台サイトの文言が残っています:")
         print("\n".join("  " + b for b in bad))
@@ -1332,6 +1363,7 @@ def main() -> None:
         DIST = Path(args.out).resolve()
     ichi, prac, mock = load()
     check_answer_balance(prac, mock)
+    check_option_length(prac, mock)
     if DIST.exists():
         # 別のディレクトリを誤って消さないよう、このサイトの生成物があるときだけ作り直す
         if any(DIST.iterdir()) and not (DIST / "exam-site-data-ichimondou.js").exists():
