@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import hashlib
+import math
 import html
 import json
 import re
@@ -115,13 +117,13 @@ def ichi_index(g: int) -> str:
 
 
 def no_grade(no: str) -> int:
-    """実践演習の番号から科目を求める（科目Ⅰ 101〜199、科目Ⅱ 201〜299、科目Ⅲ 301〜399）。"""
-    return int(no) // 100
+    """実践演習の番号から科目を求める（科目Ⅰ 1001〜1999、科目Ⅱ 2001〜、科目Ⅲ 3001〜）。"""
+    return int(no) // 1000
 
 
 def prac_num(r: dict) -> int:
     """画面に出す実践演習の番号（科目の中での番号）。"""
-    return int(r["no"]) - 100 * no_grade(r["no"])
+    return int(r["no"]) - 1000 * no_grade(r["no"])
 
 
 def anchor_g(base: str, g: int) -> str:
@@ -181,9 +183,40 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
                 errs.append(f"{kind} {key} の選択肢に同じものがあります")
             if not r["explanation"].startswith(f"正解は{r['ans']}"):
                 errs.append(f"{kind} {key} の解説の正解番号が ans と一致しません")
+    errs += check_calc(prac, mock)
     if errs:
         raise SystemExit("\n".join(errs))
     return ichi, prac, mock
+
+
+def calc_eval(expr: str):
+    """検算の式（data/calc.csv の expr。f文字列などのPython式）を評価する。"""
+    env = {"math": math, "__builtins__": {"min": min, "max": max, "range": range, "sum": sum, "abs": abs, "round": round, "zip": zip, "len": len,
+                                          "__import__": lambda n, *a, **k: {"math": math, "functools": functools}[n]}}
+    return eval(expr, env)
+
+
+def check_calc(prac: list[dict], mock: list[dict]) -> list[str]:
+    """計算問題をすべて再計算し、正解の選択肢の文字列と一致するか確かめる（一致しなければビルドを止める）。"""
+    errs = []
+    by_key = {("kakomon", r["set"], r["no"]): r for r in mock}
+    by_key.update({("practice", "", r["no"]): r for r in prac})
+    rows = read_csv("calc.csv")
+    for c in rows:
+        r = by_key.get((c["kind"], c["set"], c["no"]))
+        if r is None:
+            errs.append(f"calc.csv の {c['kind']} {c['set']} {c['no']} に当たる問題がありません")
+            continue
+        try:
+            got = calc_eval(c["expr"])
+        except Exception as e:  # noqa: BLE001
+            errs.append(f"検算の式を計算できません（{c['kind']} {c['set']} {c['no']}）: {e}")
+            continue
+        want = r[f"opt{r['ans']}"]
+        if got != want:
+            errs.append(f"検算が合いません（{c['kind']} {c['set']} {c['no']}）: 計算 {got} ／ 正解の選択肢 {want}")
+    print(f"計算問題の検算：{len(rows)}問（不一致{sum('検算' in e for e in errs)}問）")
+    return errs
 
 
 def stem_text(r: dict) -> str:
@@ -860,7 +893,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 
 <section class="q-block" aria-labelledby="k-mix">
 <h2 id="k-mix" class="q-h2">問題の構成（分野別・水準別）</h2>
-<p>過去問形式の問題数は、科目の配点（170点：100点：90点）の比率に合わせ、科目の中の配分は協会のスタディ・ガイドの配点の割合（科目Ⅱは3：1、科目Ⅲは6：2：1）と、協会が公開している学習ポイントの数に合わせています。各問題は次の3つの水準に分けています。</p>
+<p>過去問形式の問題は、科目の配点（170点：100点：90点）の比率で作った1セット（科目Ⅰ85問・科目Ⅱ50問・科目Ⅲ45問）を<strong>2回分</strong>掲載しています（各科目の前半が第1回、後半が第2回）。本番の科目ごとの問題数は、協会の公式サイトでは確認できませんでした。科目の中の配分は、協会のスタディ・ガイドの配点の割合（科目Ⅱは3：1、科目Ⅲは6：2：1）と、協会が公開している学習ポイントの数に合わせています。計算問題は、選択肢を数値の小さい順に並べ、誤りの選択肢をよくある計算の誤り（符号の取り違え、年率と期間の取り違え、単純平均と加重平均の取り違えなど）から作っています。各問題は次の3つの水準に分けています。</p>
 <ul>{level_list}</ul>
 <table class="uw-mix"><thead><tr><th>科目・分野</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead><tbody>{mix_rows}</tbody></table>
 </section>
@@ -972,7 +1005,7 @@ def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict
 
 <section class="q-block" aria-labelledby="g-mix">
 <h2 id="g-mix" class="q-h2">{gname}の問題の構成</h2>
-<p>{esc(info['mix'])}各問題は次の3つの水準に分けています。</p>
+<p>{esc(info['mix'])}過去問形式は同じ配分のセットを2回分（問1〜問{n // 2}が第1回、問{n // 2 + 1}〜問{n}が第2回）掲載しています。本番の問題数は協会の公式サイトでは確認できませんでした。各問題は次の3つの水準に分けています。</p>
 <ul>{level_list}</ul>
 <table class="uw-mix"><thead><tr><th>分野</th><th>問題数</th></tr></thead><tbody>{mix_rows}</tbody></table>
 </section>

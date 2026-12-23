@@ -105,20 +105,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a01-012/index.html"
   },
   {
-    "id": "a01-015",
-    "field": "a01",
-    "statement": "参入障壁が低い業界ほど、既存企業の収益性は高くなりやすい。",
-    "correctAnswer": false,
-    "exp": "参入障壁が低いと新規参入で競争が激しくなり、収益性は低くなりやすい。",
-    "publicPath": "q/ichimon/s/a01-015/index.html"
-  },
-  {
     "id": "a01-014",
     "field": "a01",
     "statement": "産業のライフサイクルの成長期には、需要が急拡大し、新規参入が増える。",
     "correctAnswer": true,
     "exp": "導入期→成長期→成熟期→衰退期と進み、成長期は需要の急拡大と参入の増加が特徴である。",
     "publicPath": "q/ichimon/s/a01-014/index.html"
+  },
+  {
+    "id": "a01-015",
+    "field": "a01",
+    "statement": "参入障壁が低い業界ほど、既存企業の収益性は高くなりやすい。",
+    "correctAnswer": false,
+    "exp": "参入障壁が低いと新規参入で競争が激しくなり、収益性は低くなりやすい。",
+    "publicPath": "q/ichimon/s/a01-015/index.html"
   },
   {
     "id": "a01-016",
@@ -193,14 +193,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a01-023/index.html"
   },
   {
-    "id": "a01-026",
-    "field": "a01",
-    "statement": "企業全体のフリー・キャッシュ・フローは、株主資本コストで割り引いて企業価値を求める。",
-    "correctAnswer": false,
-    "exp": "企業全体（株主と債権者）に帰属するFCFは、WACCで割り引く。株主資本コストで割り引くのは株主に帰属するFCF（FCFE）である。",
-    "publicPath": "q/ichimon/s/a01-026/index.html"
-  },
-  {
     "id": "a01-025",
     "field": "a01",
     "statement": "株式の期待リターンは、定率成長モデルが成り立つ場合、予想配当利回りと配当成長率の和で表される。",
@@ -209,12 +201,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a01-025/index.html"
   },
   {
-    "id": "a01-028",
+    "id": "a01-026",
     "field": "a01",
-    "statement": "配当利回りは、1株当たり配当を1株当たり当期純利益で割って求める。",
+    "statement": "企業全体のフリー・キャッシュ・フローは、株主資本コストで割り引いて企業価値を求める。",
     "correctAnswer": false,
-    "exp": "配当利回り＝1株当たり配当÷株価。配当÷EPSは配当性向である。",
-    "publicPath": "q/ichimon/s/a01-028/index.html"
+    "exp": "企業全体（株主と債権者）に帰属するFCFは、WACCで割り引く。株主資本コストで割り引くのは株主に帰属するFCF（FCFE）である。",
+    "publicPath": "q/ichimon/s/a01-026/index.html"
   },
   {
     "id": "a01-027",
@@ -225,12 +217,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a01-027/index.html"
   },
   {
-    "id": "a01-030",
+    "id": "a01-028",
     "field": "a01",
-    "statement": "流通市場で投資家が株式を売買すると、その売買代金は発行企業の資金となる。",
+    "statement": "配当利回りは、1株当たり配当を1株当たり当期純利益で割って求める。",
     "correctAnswer": false,
-    "exp": "流通市場の売買は投資家の間の取引で、発行企業に資金は入らない。企業が資金を調達するのは発行市場である。",
-    "publicPath": "q/ichimon/s/a01-030/index.html"
+    "exp": "配当利回り＝1株当たり配当÷株価。配当÷EPSは配当性向である。",
+    "publicPath": "q/ichimon/s/a01-028/index.html"
   },
   {
     "id": "a01-029",
@@ -239,6 +231,70 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": true,
     "exp": "共益権は会社の運営に参加する権利、自益権は経済的利益を受ける権利である。",
     "publicPath": "q/ichimon/s/a01-029/index.html"
+  },
+  {
+    "id": "a01-030",
+    "field": "a01",
+    "statement": "流通市場で投資家が株式を売買すると、その売買代金は発行企業の資金となる。",
+    "correctAnswer": false,
+    "exp": "流通市場の売買は投資家の間の取引で、発行企業に資金は入らない。企業が資金を調達するのは発行市場である。",
+    "publicPath": "q/ichimon/s/a01-030/index.html"
+  },
+  {
+    "id": "a01-031",
+    "field": "a01",
+    "statement": "今期の配当D0から定率成長モデルで株価を求めるときは、来期の配当D1＝D0×（1＋g）を分子に使う。",
+    "correctAnswer": true,
+    "exp": "P＝D0×（1＋g）÷（k−g）。",
+    "publicPath": "q/ichimon/s/a01-031/index.html"
+  },
+  {
+    "id": "a01-032",
+    "field": "a01",
+    "statement": "定率成長モデルから求める株主資本コストは、予想配当利回りから成長率を差し引いたものである。",
+    "correctAnswer": false,
+    "exp": "k＝D1÷P＋g で、配当利回りに成長率を加える。",
+    "publicPath": "q/ichimon/s/a01-032/index.html"
+  },
+  {
+    "id": "a01-033",
+    "field": "a01",
+    "statement": "ROEが10％、配当性向が40％なら、持続可能成長率は6％である。",
+    "correctAnswer": true,
+    "exp": "g＝ROE×内部留保率＝10％×0.6＝6％。",
+    "publicPath": "q/ichimon/s/a01-033/index.html"
+  },
+  {
+    "id": "a01-035",
+    "field": "a01",
+    "statement": "EV（企業価値）は、株式時価総額に現預金を加え、有利子負債を差し引いて求める。",
+    "correctAnswer": false,
+    "exp": "EV＝株式時価総額＋有利子負債−現預金（純有利子負債を加える）。",
+    "publicPath": "q/ichimon/s/a01-035/index.html"
+  },
+  {
+    "id": "a01-034",
+    "field": "a01",
+    "statement": "ROEと成長率が一定の場合、理論PBRは（ROE−g）÷（k−g）で表される。",
+    "correctAnswer": true,
+    "exp": "配当＝自己資本×（ROE−g）を定率成長モデルに入れると導かれる。",
+    "publicPath": "q/ichimon/s/a01-034/index.html"
+  },
+  {
+    "id": "a01-037",
+    "field": "a01",
+    "statement": "残余利益モデルでは、ROEが株主資本コストを下回る企業の理論PBRは1倍を上回る。",
+    "correctAnswer": false,
+    "exp": "残余利益がマイナスになるため、理論PBRは1倍を下回る。",
+    "publicPath": "q/ichimon/s/a01-037/index.html"
+  },
+  {
+    "id": "a01-036",
+    "field": "a01",
+    "statement": "配当性向は、1株当たり配当を1株当たり当期純利益で割った比率である。",
+    "correctAnswer": true,
+    "exp": "配当÷株価は配当利回り、EPS÷株価は益利回りである。",
+    "publicPath": "q/ichimon/s/a01-036/index.html"
   },
   {
     "id": "a02-001",
@@ -297,20 +353,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-006/index.html"
   },
   {
-    "id": "a02-008",
-    "field": "a02",
-    "statement": "物価連動国債の元本は、消費者物価指数に連動して増減する。",
-    "correctAnswer": true,
-    "exp": "全国消費者物価指数（生鮮食品を除く総合）に連動する。",
-    "publicPath": "q/ichimon/s/a02-008/index.html"
-  },
-  {
     "id": "a02-010",
     "field": "a02",
     "statement": "利付債のマコーレー・デュレーションは、残存期間より長い。",
     "correctAnswer": false,
     "exp": "途中でクーポンを受け取るため、利付債のマコーレー・デュレーションは残存期間より短い。",
     "publicPath": "q/ichimon/s/a02-010/index.html"
+  },
+  {
+    "id": "a02-008",
+    "field": "a02",
+    "statement": "物価連動国債の元本は、消費者物価指数に連動して増減する。",
+    "correctAnswer": true,
+    "exp": "全国消費者物価指数（生鮮食品を除く総合）に連動する。",
+    "publicPath": "q/ichimon/s/a02-008/index.html"
   },
   {
     "id": "a02-009",
@@ -353,14 +409,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-013/index.html"
   },
   {
-    "id": "a02-015",
-    "field": "a02",
-    "statement": "流動性プレミアム仮説では、長期債の保有に伴うリスクの見返りとして長期金利にプレミアムが上乗せされると考える。",
-    "correctAnswer": true,
-    "exp": "そのため、将来の金利が一定と予想されていても順イールドになりやすい。",
-    "publicPath": "q/ichimon/s/a02-015/index.html"
-  },
-  {
     "id": "a02-016",
     "field": "a02",
     "statement": "市場分断仮説では、短期債と長期債は完全な代替関係にあると考える。",
@@ -369,12 +417,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-016/index.html"
   },
   {
-    "id": "a02-017",
+    "id": "a02-015",
     "field": "a02",
-    "statement": "フォワードレートは、現在のスポットレートから求めた将来の一定期間の金利である。",
+    "statement": "流動性プレミアム仮説では、長期債の保有に伴うリスクの見返りとして長期金利にプレミアムが上乗せされると考える。",
     "correctAnswer": true,
-    "exp": "例：（1＋s2）²＝（1＋s1）（1＋f）（fは1年後から1年間のフォワードレート）。",
-    "publicPath": "q/ichimon/s/a02-017/index.html"
+    "exp": "そのため、将来の金利が一定と予想されていても順イールドになりやすい。",
+    "publicPath": "q/ichimon/s/a02-015/index.html"
   },
   {
     "id": "a02-018",
@@ -383,6 +431,14 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "一般にBBB格（Baa格）以上が投資適格で、BB格以下は投機的格付（ハイ・イールド債）とされる。",
     "publicPath": "q/ichimon/s/a02-018/index.html"
+  },
+  {
+    "id": "a02-017",
+    "field": "a02",
+    "statement": "フォワードレートは、現在のスポットレートから求めた将来の一定期間の金利である。",
+    "correctAnswer": true,
+    "exp": "例：（1＋s2）²＝（1＋s1）（1＋f）（fは1年後から1年間のフォワードレート）。",
+    "publicPath": "q/ichimon/s/a02-017/index.html"
   },
   {
     "id": "a02-019",
@@ -425,14 +481,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-022/index.html"
   },
   {
-    "id": "a02-024",
-    "field": "a02",
-    "statement": "証券化では、オリジネーターが倒産しても投資家が影響を受けないよう、裏付資産を倒産隔離する。",
-    "correctAnswer": true,
-    "exp": "特別目的会社（SPC）や信託を使って資産を切り離す。",
-    "publicPath": "q/ichimon/s/a02-024/index.html"
-  },
-  {
     "id": "a02-026",
     "field": "a02",
     "statement": "ラダー型ポートフォリオは、短期債と超長期債だけに投資する手法である。",
@@ -441,12 +489,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-026/index.html"
   },
   {
-    "id": "a02-025",
+    "id": "a02-024",
     "field": "a02",
-    "statement": "イミュニゼーションは、債券ポートフォリオのデュレーションを負債の期間に合わせ、金利変動の影響を抑える運用手法である。",
+    "statement": "証券化では、オリジネーターが倒産しても投資家が影響を受けないよう、裏付資産を倒産隔離する。",
     "correctAnswer": true,
-    "exp": "価格変動リスクと再投資リスクが相殺されることを利用する。",
-    "publicPath": "q/ichimon/s/a02-025/index.html"
+    "exp": "特別目的会社（SPC）や信託を使って資産を切り離す。",
+    "publicPath": "q/ichimon/s/a02-024/index.html"
   },
   {
     "id": "a02-027",
@@ -457,12 +505,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-027/index.html"
   },
   {
-    "id": "a02-028",
+    "id": "a02-025",
     "field": "a02",
-    "statement": "所有期間利回りは、債券を途中で売却した場合のリターンを、受け取ったクーポンと売却損益から計算したものである。",
+    "statement": "イミュニゼーションは、債券ポートフォリオのデュレーションを負債の期間に合わせ、金利変動の影響を抑える運用手法である。",
     "correctAnswer": true,
-    "exp": "売却価格は売却時の市場金利で決まるため、購入時には確定しない。",
-    "publicPath": "q/ichimon/s/a02-028/index.html"
+    "exp": "価格変動リスクと再投資リスクが相殺されることを利用する。",
+    "publicPath": "q/ichimon/s/a02-025/index.html"
   },
   {
     "id": "a02-029",
@@ -473,12 +521,84 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a02-029/index.html"
   },
   {
+    "id": "a02-028",
+    "field": "a02",
+    "statement": "所有期間利回りは、債券を途中で売却した場合のリターンを、受け取ったクーポンと売却損益から計算したものである。",
+    "correctAnswer": true,
+    "exp": "売却価格は売却時の市場金利で決まるため、購入時には確定しない。",
+    "publicPath": "q/ichimon/s/a02-028/index.html"
+  },
+  {
     "id": "a02-030",
     "field": "a02",
     "statement": "劣後債は、普通社債より弁済の順位が後になるため、一般に利回りが高い。",
     "correctAnswer": true,
     "exp": "回収率が低くなる分、高い利回りが求められる。",
     "publicPath": "q/ichimon/s/a02-030/index.html"
+  },
+  {
+    "id": "a02-032",
+    "field": "a02",
+    "statement": "日本の慣行の単利の最終利回りは、クーポンと償還差損益の合計を額面で割って求める。",
+    "correctAnswer": false,
+    "exp": "分母は購入価格である。｛クーポン＋（100−価格）÷残存年数｝÷価格。",
+    "publicPath": "q/ichimon/s/a02-032/index.html"
+  },
+  {
+    "id": "a02-031",
+    "field": "a02",
+    "statement": "割引債の価格は、額面を（1＋利回り）の残存年数乗で割って求める。",
+    "correctAnswer": true,
+    "exp": "1年複利の場合、価格＝100÷（1＋r）^n。",
+    "publicPath": "q/ichimon/s/a02-031/index.html"
+  },
+  {
+    "id": "a02-034",
+    "field": "a02",
+    "statement": "コンベクシティを考慮すると、利回りが上昇したときの価格の下落率はデュレーションだけで求めた値より大きくなる。",
+    "correctAnswer": false,
+    "exp": "正のコンベクシティは、利回りが上下どちらに動いても価格を押し上げる方向に働くため、下落率は小さくなる。",
+    "publicPath": "q/ichimon/s/a02-034/index.html"
+  },
+  {
+    "id": "a02-033",
+    "field": "a02",
+    "statement": "修正デュレーションが5の債券は、利回りが0.1％上がると価格がおよそ0.5％下がる。",
+    "correctAnswer": true,
+    "exp": "価格の変化率≒−修正デュレーション×利回りの変化＝−5×0.1％。",
+    "publicPath": "q/ichimon/s/a02-033/index.html"
+  },
+  {
+    "id": "a02-036",
+    "field": "a02",
+    "statement": "期待損失は、債権額にデフォルト確率と回収率を掛けて求める。",
+    "correctAnswer": false,
+    "exp": "期待損失＝債権額×デフォルト確率×（1−回収率）。回収率ではなく損失率を掛ける。",
+    "publicPath": "q/ichimon/s/a02-036/index.html"
+  },
+  {
+    "id": "a02-035",
+    "field": "a02",
+    "statement": "2年のスポットレートが1年のスポットレートより高いとき、1年後から1年間のフォワードレートは2年のスポットレートより高い。",
+    "correctAnswer": true,
+    "exp": "（1＋s2）²＝（1＋s1）（1＋f）なので、s2＞s1 なら f＞s2 となる。",
+    "publicPath": "q/ichimon/s/a02-035/index.html"
+  },
+  {
+    "id": "a02-038",
+    "field": "a02",
+    "statement": "半年複利で年4％と表示される利回りを1年複利に換算すると、4％より低くなる。",
+    "correctAnswer": false,
+    "exp": "（1＋0.02）²−1＝4.04％で、1年複利に換算すると高くなる。",
+    "publicPath": "q/ichimon/s/a02-038/index.html"
+  },
+  {
+    "id": "a02-037",
+    "field": "a02",
+    "statement": "ポートフォリオのデュレーションは、組み入れた債券のデュレーションを時価で加重平均して求める。",
+    "correctAnswer": true,
+    "exp": "時価の比率をウエイトにした加重平均である。",
+    "publicPath": "q/ichimon/s/a02-037/index.html"
   },
   {
     "id": "a03-001",
@@ -705,6 +825,62 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a03-028/index.html"
   },
   {
+    "id": "a03-029",
+    "field": "a03",
+    "statement": "株価指数先物の理論価格は、配当利回りが金利より高いと現物価格を下回る。",
+    "correctAnswer": true,
+    "exp": "理論価格＝現物×｛1＋（金利−配当利回り）×期間｝。",
+    "publicPath": "q/ichimon/s/a03-029/index.html"
+  },
+  {
+    "id": "a03-030",
+    "field": "a03",
+    "statement": "プット・コール・パリティでは、コールの価格からプットの価格を差し引いた値は、株価と行使価格の差に等しい（割り引かない）。",
+    "correctAnswer": false,
+    "exp": "C−P＝S−K÷（1＋r）^T で、行使価格は現在価値に割り引く。",
+    "publicPath": "q/ichimon/s/a03-030/index.html"
+  },
+  {
+    "id": "a03-031",
+    "field": "a03",
+    "statement": "二項モデルでは、オプションの満期の価値をリスク中立確率で期待値にし、無リスク金利で割り引いて価格を求める。",
+    "correctAnswer": true,
+    "exp": "q＝（S×（1＋r）−d）÷（u−d）。",
+    "publicPath": "q/ichimon/s/a03-031/index.html"
+  },
+  {
+    "id": "a03-033",
+    "field": "a03",
+    "statement": "ブル・コール・スプレッドの最大の利益は、2つの行使価格の差に等しい。",
+    "correctAnswer": false,
+    "exp": "最大の利益＝行使価格の差−正味のプレミアム支払い。",
+    "publicPath": "q/ichimon/s/a03-033/index.html"
+  },
+  {
+    "id": "a03-032",
+    "field": "a03",
+    "statement": "ストラドルの買いの損益分岐点は、行使価格からプレミアムの合計を引いた価格と、足した価格の2つである。",
+    "correctAnswer": true,
+    "exp": "支払ったプレミアムの合計を上回る変動が必要である。",
+    "publicPath": "q/ichimon/s/a03-032/index.html"
+  },
+  {
+    "id": "a03-035",
+    "field": "a03",
+    "statement": "金利スワップの純支払額は、想定元本に金利差を掛けた額を、利払い期間にかかわらず1年分として計算する。",
+    "correctAnswer": false,
+    "exp": "利払い期間の長さ（日数や月数）で按分する。",
+    "publicPath": "q/ichimon/s/a03-035/index.html"
+  },
+  {
+    "id": "a03-034",
+    "field": "a03",
+    "statement": "株価指数先物のヘッジ枚数は、ポートフォリオの時価×ベータ÷（先物価格×取引単位）で求める。",
+    "correctAnswer": true,
+    "exp": "ベータが高いほど多くの枚数が必要になる。",
+    "publicPath": "q/ichimon/s/a03-034/index.html"
+  },
+  {
     "id": "a04-001",
     "field": "a04",
     "statement": "2資産のポートフォリオで相関係数が1より小さければ、ポートフォリオの標準偏差は各資産の標準偏差の加重平均より小さくなる。",
@@ -817,20 +993,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-014/index.html"
   },
   {
-    "id": "a04-015",
-    "field": "a04",
-    "statement": "裁定価格理論（APT）は、市場ポートフォリオが効率的であることを前提に導かれる。",
-    "correctAnswer": false,
-    "exp": "APTは裁定機会がないことから導かれ、市場ポートフォリオの効率性を前提としない。",
-    "publicPath": "q/ichimon/s/a04-015/index.html"
-  },
-  {
     "id": "a04-016",
     "field": "a04",
     "statement": "マーケット・モデルでは、個別資産のリスクを、市場に連動する部分と個別の要因による部分に分けて考える。",
     "correctAnswer": true,
     "exp": "σi²＝βi²σM²＋σε²。",
     "publicPath": "q/ichimon/s/a04-016/index.html"
+  },
+  {
+    "id": "a04-015",
+    "field": "a04",
+    "statement": "裁定価格理論（APT）は、市場ポートフォリオが効率的であることを前提に導かれる。",
+    "correctAnswer": false,
+    "exp": "APTは裁定機会がないことから導かれ、市場ポートフォリオの効率性を前提としない。",
+    "publicPath": "q/ichimon/s/a04-015/index.html"
   },
   {
     "id": "a04-017",
@@ -857,14 +1033,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-019/index.html"
   },
   {
-    "id": "a04-020",
-    "field": "a04",
-    "statement": "インフォメーション・レシオは、ポートフォリオのリターンを無リスク金利で割って求める。",
-    "correctAnswer": false,
-    "exp": "インフォメーション・レシオ＝アクティブ・リターン÷トラッキング・エラー。",
-    "publicPath": "q/ichimon/s/a04-020/index.html"
-  },
-  {
     "id": "a04-021",
     "field": "a04",
     "statement": "運用者の能力の評価には、資金の流出入の影響を受けない時間加重収益率が適している。",
@@ -873,12 +1041,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-021/index.html"
   },
   {
-    "id": "a04-022",
+    "id": "a04-020",
     "field": "a04",
-    "statement": "金額加重収益率は、資金の流出入のタイミングの影響を受けない。",
+    "statement": "インフォメーション・レシオは、ポートフォリオのリターンを無リスク金利で割って求める。",
     "correctAnswer": false,
-    "exp": "金額加重収益率（内部収益率）は、資金が多いときの成績の影響を強く受ける。",
-    "publicPath": "q/ichimon/s/a04-022/index.html"
+    "exp": "インフォメーション・レシオ＝アクティブ・リターン÷トラッキング・エラー。",
+    "publicPath": "q/ichimon/s/a04-020/index.html"
   },
   {
     "id": "a04-023",
@@ -887,6 +1055,14 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": true,
     "exp": "成績のよい口座だけを選んで表示することを防ぐためである。",
     "publicPath": "q/ichimon/s/a04-023/index.html"
+  },
+  {
+    "id": "a04-022",
+    "field": "a04",
+    "statement": "金額加重収益率は、資金の流出入のタイミングの影響を受けない。",
+    "correctAnswer": false,
+    "exp": "金額加重収益率（内部収益率）は、資金が多いときの成績の影響を強く受ける。",
+    "publicPath": "q/ichimon/s/a04-022/index.html"
   },
   {
     "id": "a04-024",
@@ -913,14 +1089,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-026/index.html"
   },
   {
-    "id": "a04-027",
-    "field": "a04",
-    "statement": "日本版スチュワードシップ・コードは、上場企業が守るべき原則を定めたものである。",
-    "correctAnswer": false,
-    "exp": "スチュワードシップ・コードは機関投資家の行動原則。上場企業の原則はコーポレートガバナンス・コードである。",
-    "publicPath": "q/ichimon/s/a04-027/index.html"
-  },
-  {
     "id": "a04-028",
     "field": "a04",
     "statement": "日本版スチュワードシップ・コードは、原則を実施しない場合にその理由を説明する「コンプライ・オア・エクスプレイン」の手法をとっている。",
@@ -929,12 +1097,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-028/index.html"
   },
   {
-    "id": "a04-029",
+    "id": "a04-027",
     "field": "a04",
-    "statement": "2024年からのNISAでは、成長投資枠の年間の投資枠は120万円である。",
+    "statement": "日本版スチュワードシップ・コードは、上場企業が守るべき原則を定めたものである。",
     "correctAnswer": false,
-    "exp": "年間の投資枠は、つみたて投資枠120万円・成長投資枠240万円。非課税保有限度額は総額1800万円（うち成長投資枠1200万円）である。",
-    "publicPath": "q/ichimon/s/a04-029/index.html"
+    "exp": "スチュワードシップ・コードは機関投資家の行動原則。上場企業の原則はコーポレートガバナンス・コードである。",
+    "publicPath": "q/ichimon/s/a04-027/index.html"
   },
   {
     "id": "a04-030",
@@ -945,12 +1113,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-030/index.html"
   },
   {
-    "id": "a04-031",
+    "id": "a04-029",
     "field": "a04",
-    "statement": "プロスペクト理論によると、人は同じ額の利益と損失を同じ大きさに感じる。",
+    "statement": "2024年からのNISAでは、成長投資枠の年間の投資枠は120万円である。",
     "correctAnswer": false,
-    "exp": "プロスペクト理論では、人は利益より損失を大きく感じる（損失回避）。",
-    "publicPath": "q/ichimon/s/a04-031/index.html"
+    "exp": "年間の投資枠は、つみたて投資枠120万円・成長投資枠240万円。非課税保有限度額は総額1800万円（うち成長投資枠1200万円）である。",
+    "publicPath": "q/ichimon/s/a04-029/index.html"
   },
   {
     "id": "a04-032",
@@ -961,12 +1129,76 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/a04-032/index.html"
   },
   {
-    "id": "b01-002",
-    "field": "b01",
-    "statement": "固定資産売却益は、営業外収益に計上する。",
+    "id": "a04-031",
+    "field": "a04",
+    "statement": "プロスペクト理論によると、人は同じ額の利益と損失を同じ大きさに感じる。",
     "correctAnswer": false,
-    "exp": "固定資産売却益は臨時的な利益として特別利益に計上する。",
-    "publicPath": "q/ichimon/s/b01-002/index.html"
+    "exp": "プロスペクト理論では、人は利益より損失を大きく感じる（損失回避）。",
+    "publicPath": "q/ichimon/s/a04-031/index.html"
+  },
+  {
+    "id": "a04-033",
+    "field": "a04",
+    "statement": "2資産のポートフォリオの分散は、w1²σ1²＋w2²σ2²＋2w1w2ρσ1σ2 で求める。",
+    "correctAnswer": true,
+    "exp": "共分散の項（2w1w2ρσ1σ2）を忘れないことが重要である。",
+    "publicPath": "q/ichimon/s/a04-033/index.html"
+  },
+  {
+    "id": "a04-035",
+    "field": "a04",
+    "statement": "ベータは、相関係数に個別資産の標準偏差を掛け、市場の標準偏差で割って求めることもできる。",
+    "correctAnswer": true,
+    "exp": "β＝Cov÷σM²＝ρσiσM÷σM²＝ρσi÷σM。",
+    "publicPath": "q/ichimon/s/a04-035/index.html"
+  },
+  {
+    "id": "a04-034",
+    "field": "a04",
+    "statement": "相関係数が0の2資産を組み合わせたポートフォリオの標準偏差は、各資産の標準偏差の加重平均に等しい。",
+    "correctAnswer": false,
+    "exp": "加重平均になるのは相関係数が1の場合で、相関0なら加重平均より小さくなる。",
+    "publicPath": "q/ichimon/s/a04-034/index.html"
+  },
+  {
+    "id": "a04-037",
+    "field": "a04",
+    "statement": "無リスク資産を含むポートフォリオのベータは、無リスク資産のベータを0として加重平均で求める。",
+    "correctAnswer": true,
+    "exp": "無リスク資産は市場と連動しないためベータは0である。",
+    "publicPath": "q/ichimon/s/a04-037/index.html"
+  },
+  {
+    "id": "a04-036",
+    "field": "a04",
+    "statement": "ジェンセンのαは、ポートフォリオのリターンから市場のリターンを差し引いて求める。",
+    "correctAnswer": false,
+    "exp": "α＝実際のリターン−｛無リスク金利＋β×（市場のリターン−無リスク金利）｝。",
+    "publicPath": "q/ichimon/s/a04-036/index.html"
+  },
+  {
+    "id": "a04-038",
+    "field": "a04",
+    "statement": "時間加重収益率の2年間の累積は、各年の（1＋収益率）を掛け合わせて1を引いて求める。",
+    "correctAnswer": true,
+    "exp": "各期の収益率をつなぎ合わせる（幾何的に連結する）。",
+    "publicPath": "q/ichimon/s/a04-038/index.html"
+  },
+  {
+    "id": "a04-039",
+    "field": "a04",
+    "statement": "効用関数 U＝E−0.5Aσ² の投資家の危険資産への最適比率は、（期待リターン−無リスク金利）÷（A×標準偏差）である。",
+    "correctAnswer": false,
+    "exp": "分母は標準偏差ではなく分散で、最適比率＝（E−rf）÷（Aσ²）。",
+    "publicPath": "q/ichimon/s/a04-039/index.html"
+  },
+  {
+    "id": "a04-040",
+    "field": "a04",
+    "statement": "APTでは、資産の期待リターンは無リスク金利に、各ファクターへの感応度×ファクターのリスク・プレミアムの合計を加えたものになる。",
+    "correctAnswer": true,
+    "exp": "E（R）＝rf＋Σbk×λk。",
+    "publicPath": "q/ichimon/s/a04-040/index.html"
   },
   {
     "id": "b01-001",
@@ -977,12 +1209,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-001/index.html"
   },
   {
-    "id": "b01-004",
+    "id": "b01-002",
     "field": "b01",
-    "statement": "間接法による営業活動によるキャッシュ・フローの計算では、減価償却費を税引前当期純利益から差し引く。",
+    "statement": "固定資産売却益は、営業外収益に計上する。",
     "correctAnswer": false,
-    "exp": "減価償却費は現金の支出を伴わない費用なので、税引前当期純利益に加算する。",
-    "publicPath": "q/ichimon/s/b01-004/index.html"
+    "exp": "固定資産売却益は臨時的な利益として特別利益に計上する。",
+    "publicPath": "q/ichimon/s/b01-002/index.html"
   },
   {
     "id": "b01-003",
@@ -993,12 +1225,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-003/index.html"
   },
   {
-    "id": "b01-005",
+    "id": "b01-004",
     "field": "b01",
-    "statement": "売上債権が増加すると、営業活動によるキャッシュ・フローは増加する。",
+    "statement": "間接法による営業活動によるキャッシュ・フローの計算では、減価償却費を税引前当期純利益から差し引く。",
     "correctAnswer": false,
-    "exp": "売上債権の増加は、売上は計上したが現金を回収していない部分の増加なので、営業活動によるキャッシュ・フローの減少要因である。",
-    "publicPath": "q/ichimon/s/b01-005/index.html"
+    "exp": "減価償却費は現金の支出を伴わない費用なので、税引前当期純利益に加算する。",
+    "publicPath": "q/ichimon/s/b01-004/index.html"
   },
   {
     "id": "b01-006",
@@ -1009,12 +1241,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-006/index.html"
   },
   {
-    "id": "b01-008",
+    "id": "b01-005",
     "field": "b01",
-    "statement": "企業会計原則の継続性の原則は、いったん採用した会計処理の方法は理由があっても変更してはならないというものである。",
+    "statement": "売上債権が増加すると、営業活動によるキャッシュ・フローは増加する。",
     "correctAnswer": false,
-    "exp": "継続性の原則は、正当な理由がない限り会計処理の原則・手続を毎期継続して適用することを求めるもので、正当な理由による変更は認められる。",
-    "publicPath": "q/ichimon/s/b01-008/index.html"
+    "exp": "売上債権の増加は、売上は計上したが現金を回収していない部分の増加なので、営業活動によるキャッシュ・フローの減少要因である。",
+    "publicPath": "q/ichimon/s/b01-005/index.html"
   },
   {
     "id": "b01-007",
@@ -1025,12 +1257,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-007/index.html"
   },
   {
-    "id": "b01-010",
+    "id": "b01-008",
     "field": "b01",
-    "statement": "2024年4月以降も、上場会社は四半期報告書を内閣総理大臣に提出しなければならない。",
+    "statement": "企業会計原則の継続性の原則は、いったん採用した会計処理の方法は理由があっても変更してはならないというものである。",
     "correctAnswer": false,
-    "exp": "2024年4月1日施行の改正金融商品取引法で四半期報告書は廃止され、半期報告書の提出が求められる。第1・第3四半期の開示は取引所の四半期決算短信に一本化された。",
-    "publicPath": "q/ichimon/s/b01-010/index.html"
+    "exp": "継続性の原則は、正当な理由がない限り会計処理の原則・手続を毎期継続して適用することを求めるもので、正当な理由による変更は認められる。",
+    "publicPath": "q/ichimon/s/b01-008/index.html"
   },
   {
     "id": "b01-009",
@@ -1041,12 +1273,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-009/index.html"
   },
   {
-    "id": "b01-012",
+    "id": "b01-010",
     "field": "b01",
-    "statement": "満期保有目的の債券は、時価で評価し、評価差額を純資産の部に計上する。",
+    "statement": "2024年4月以降も、上場会社は四半期報告書を内閣総理大臣に提出しなければならない。",
     "correctAnswer": false,
-    "exp": "満期保有目的の債券は取得原価（差額が金利の調整と認められる場合は償却原価法による価額）で評価し、時価評価はしない。",
-    "publicPath": "q/ichimon/s/b01-012/index.html"
+    "exp": "2024年4月1日施行の改正金融商品取引法で四半期報告書は廃止され、半期報告書の提出が求められる。第1・第3四半期の開示は取引所の四半期決算短信に一本化された。",
+    "publicPath": "q/ichimon/s/b01-010/index.html"
   },
   {
     "id": "b01-011",
@@ -1057,12 +1289,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-011/index.html"
   },
   {
-    "id": "b01-013",
+    "id": "b01-012",
     "field": "b01",
-    "statement": "子会社株式・関連会社株式は、個別財務諸表では毎期時価で評価し、評価差額を当期の損益とする。",
+    "statement": "満期保有目的の債券は、時価で評価し、評価差額を純資産の部に計上する。",
     "correctAnswer": false,
-    "exp": "子会社株式・関連会社株式は、個別財務諸表では取得原価で評価する（時価が著しく下落し回復の見込みがない場合などは減損処理する）。",
-    "publicPath": "q/ichimon/s/b01-013/index.html"
+    "exp": "満期保有目的の債券は取得原価（差額が金利の調整と認められる場合は償却原価法による価額）で評価し、時価評価はしない。",
+    "publicPath": "q/ichimon/s/b01-012/index.html"
   },
   {
     "id": "b01-014",
@@ -1073,12 +1305,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-014/index.html"
   },
   {
-    "id": "b01-015",
+    "id": "b01-013",
     "field": "b01",
-    "statement": "新株予約権は、貸借対照表の負債の部に計上する。",
+    "statement": "子会社株式・関連会社株式は、個別財務諸表では毎期時価で評価し、評価差額を当期の損益とする。",
     "correctAnswer": false,
-    "exp": "新株予約権は返済義務のある負債ではなく、純資産の部に株主資本とは別に表示する。",
-    "publicPath": "q/ichimon/s/b01-015/index.html"
+    "exp": "子会社株式・関連会社株式は、個別財務諸表では取得原価で評価する（時価が著しく下落し回復の見込みがない場合などは減損処理する）。",
+    "publicPath": "q/ichimon/s/b01-013/index.html"
   },
   {
     "id": "b01-016",
@@ -1089,12 +1321,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-016/index.html"
   },
   {
-    "id": "b01-017",
+    "id": "b01-015",
     "field": "b01",
-    "statement": "収益認識に関する会計基準では、代理人として取引を行う場合も、顧客から受け取る対価の総額を収益として計上する。",
+    "statement": "新株予約権は、貸借対照表の負債の部に計上する。",
     "correctAnswer": false,
-    "exp": "代理人の場合は、受け取る報酬・手数料の額（純額）で収益を認識する。総額で計上するのは本人の場合である。",
-    "publicPath": "q/ichimon/s/b01-017/index.html"
+    "exp": "新株予約権は返済義務のある負債ではなく、純資産の部に株主資本とは別に表示する。",
+    "publicPath": "q/ichimon/s/b01-015/index.html"
   },
   {
     "id": "b01-018",
@@ -1105,12 +1337,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-018/index.html"
   },
   {
-    "id": "b01-019",
+    "id": "b01-017",
     "field": "b01",
-    "statement": "取引価格を複数の履行義務に配分するときは、各履行義務の原価の比率で配分する。",
+    "statement": "収益認識に関する会計基準では、代理人として取引を行う場合も、顧客から受け取る対価の総額を収益として計上する。",
     "correctAnswer": false,
-    "exp": "取引価格は、それぞれの財・サービスの独立販売価格の比率で配分する。",
-    "publicPath": "q/ichimon/s/b01-019/index.html"
+    "exp": "代理人の場合は、受け取る報酬・手数料の額（純額）で収益を認識する。総額で計上するのは本人の場合である。",
+    "publicPath": "q/ichimon/s/b01-017/index.html"
   },
   {
     "id": "b01-020",
@@ -1121,12 +1353,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-020/index.html"
   },
   {
-    "id": "b01-021",
+    "id": "b01-019",
     "field": "b01",
-    "statement": "物価上昇期には、先入先出法を採用すると総平均法に比べて売上原価が大きくなる。",
+    "statement": "取引価格を複数の履行義務に配分するときは、各履行義務の原価の比率で配分する。",
     "correctAnswer": false,
-    "exp": "先入先出法では古い（安い）仕入単価から払い出すので、物価上昇期には売上原価が小さく、利益が大きくなる。",
-    "publicPath": "q/ichimon/s/b01-021/index.html"
+    "exp": "取引価格は、それぞれの財・サービスの独立販売価格の比率で配分する。",
+    "publicPath": "q/ichimon/s/b01-019/index.html"
   },
   {
     "id": "b01-022",
@@ -1137,12 +1369,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-022/index.html"
   },
   {
-    "id": "b01-023",
+    "id": "b01-021",
     "field": "b01",
-    "statement": "定率法は、定額法に比べて耐用年数の初期の減価償却費が小さくなる。",
+    "statement": "物価上昇期には、先入先出法を採用すると総平均法に比べて売上原価が大きくなる。",
     "correctAnswer": false,
-    "exp": "定率法は期首帳簿価額に一定率を掛けるため、初期の償却額が大きく、次第に小さくなる。",
-    "publicPath": "q/ichimon/s/b01-023/index.html"
+    "exp": "先入先出法では古い（安い）仕入単価から払い出すので、物価上昇期には売上原価が小さく、利益が大きくなる。",
+    "publicPath": "q/ichimon/s/b01-021/index.html"
   },
   {
     "id": "b01-025",
@@ -1153,12 +1385,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-025/index.html"
   },
   {
-    "id": "b01-024",
+    "id": "b01-023",
     "field": "b01",
-    "statement": "日本基準では、固定資産の減損損失を計上した後に回収可能価額が回復した場合、減損損失を戻し入れる。",
+    "statement": "定率法は、定額法に比べて耐用年数の初期の減価償却費が小さくなる。",
     "correctAnswer": false,
-    "exp": "日本基準では減損損失の戻入れは行わない。国際財務報告基準（IAS第36号）では、のれん以外の資産について戻入れが求められる。",
-    "publicPath": "q/ichimon/s/b01-024/index.html"
+    "exp": "定率法は期首帳簿価額に一定率を掛けるため、初期の償却額が大きく、次第に小さくなる。",
+    "publicPath": "q/ichimon/s/b01-023/index.html"
   },
   {
     "id": "b01-028",
@@ -1169,12 +1401,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-028/index.html"
   },
   {
-    "id": "b01-026",
+    "id": "b01-024",
     "field": "b01",
-    "statement": "研究開発費は、将来の収益に貢献すると見込まれる場合には資産に計上する。",
+    "statement": "日本基準では、固定資産の減損損失を計上した後に回収可能価額が回復した場合、減損損失を戻し入れる。",
     "correctAnswer": false,
-    "exp": "日本基準では、研究開発費はすべて発生時に費用として処理する。",
-    "publicPath": "q/ichimon/s/b01-026/index.html"
+    "exp": "日本基準では減損損失の戻入れは行わない。国際財務報告基準（IAS第36号）では、のれん以外の資産について戻入れが求められる。",
+    "publicPath": "q/ichimon/s/b01-024/index.html"
   },
   {
     "id": "b01-030",
@@ -1185,14 +1417,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-030/index.html"
   },
   {
-    "id": "b01-027",
-    "field": "b01",
-    "statement": "引当金は、発生の可能性が低い将来の損失であっても、金額を見積もれれば計上しなければならない。",
-    "correctAnswer": false,
-    "exp": "引当金の計上には、発生の可能性が高いことが要件の一つとなる。",
-    "publicPath": "q/ichimon/s/b01-027/index.html"
-  },
-  {
     "id": "b01-031",
     "field": "b01",
     "statement": "将来減算一時差異に係る繰延税金資産は、回収可能性があると判断される範囲で計上する。",
@@ -1201,12 +1425,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-031/index.html"
   },
   {
-    "id": "b01-029",
+    "id": "b01-026",
     "field": "b01",
-    "statement": "退職給付債務の計算に使う割引率が上昇すると、退職給付債務は増加する。",
+    "statement": "研究開発費は、将来の収益に貢献すると見込まれる場合には資産に計上する。",
     "correctAnswer": false,
-    "exp": "退職給付債務は将来の給付を割り引いた現在価値なので、割引率が上昇すると減少する。",
-    "publicPath": "q/ichimon/s/b01-029/index.html"
+    "exp": "日本基準では、研究開発費はすべて発生時に費用として処理する。",
+    "publicPath": "q/ichimon/s/b01-026/index.html"
   },
   {
     "id": "b01-033",
@@ -1217,12 +1441,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-033/index.html"
   },
   {
-    "id": "b01-032",
+    "id": "b01-027",
     "field": "b01",
-    "statement": "交際費の損金不算入額は、将来減算一時差異として繰延税金資産の対象になる。",
+    "statement": "引当金は、発生の可能性が低い将来の損失であっても、金額を見積もれれば計上しなければならない。",
     "correctAnswer": false,
-    "exp": "交際費の損金不算入は将来も解消しない永久差異で、税効果会計の対象にならない。",
-    "publicPath": "q/ichimon/s/b01-032/index.html"
+    "exp": "引当金の計上には、発生の可能性が高いことが要件の一つとなる。",
+    "publicPath": "q/ichimon/s/b01-027/index.html"
   },
   {
     "id": "b01-035",
@@ -1233,12 +1457,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-035/index.html"
   },
   {
-    "id": "b01-034",
+    "id": "b01-029",
     "field": "b01",
-    "statement": "その他有価証券の評価差額（評価益）に係る税効果は、法人税等調整額として損益計算書に計上する。",
+    "statement": "退職給付債務の計算に使う割引率が上昇すると、退職給付債務は増加する。",
     "correctAnswer": false,
-    "exp": "その他有価証券の評価差額は純資産の部に直接計上するため、それに係る繰延税金負債の相手勘定は評価差額から直接控除し、法人税等調整額は使わない。",
-    "publicPath": "q/ichimon/s/b01-034/index.html"
+    "exp": "退職給付債務は将来の給付を割り引いた現在価値なので、割引率が上昇すると減少する。",
+    "publicPath": "q/ichimon/s/b01-029/index.html"
   },
   {
     "id": "b01-037",
@@ -1249,12 +1473,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-037/index.html"
   },
   {
-    "id": "b01-036",
+    "id": "b01-032",
     "field": "b01",
-    "statement": "日本基準では、負ののれんは負債に計上し、20年以内に規則的に償却する。",
+    "statement": "交際費の損金不算入額は、将来減算一時差異として繰延税金資産の対象になる。",
     "correctAnswer": false,
-    "exp": "負ののれんは、配分の見直しを行った上で、発生した事業年度の利益として処理する。",
-    "publicPath": "q/ichimon/s/b01-036/index.html"
+    "exp": "交際費の損金不算入は将来も解消しない永久差異で、税効果会計の対象にならない。",
+    "publicPath": "q/ichimon/s/b01-032/index.html"
   },
   {
     "id": "b01-039",
@@ -1265,12 +1489,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-039/index.html"
   },
   {
-    "id": "b01-038",
+    "id": "b01-034",
     "field": "b01",
-    "statement": "議決権の過半数を所有していない会社は、連結の範囲に含めることはない。",
+    "statement": "その他有価証券の評価差額（評価益）に係る税効果は、法人税等調整額として損益計算書に計上する。",
     "correctAnswer": false,
-    "exp": "支配力基準により、議決権が40％以上50％以下でも、役員の過半数を派遣しているなど一定の要件を満たせば子会社として連結する。",
-    "publicPath": "q/ichimon/s/b01-038/index.html"
+    "exp": "その他有価証券の評価差額は純資産の部に直接計上するため、それに係る繰延税金負債の相手勘定は評価差額から直接控除し、法人税等調整額は使わない。",
+    "publicPath": "q/ichimon/s/b01-034/index.html"
   },
   {
     "id": "b01-041",
@@ -1281,12 +1505,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-041/index.html"
   },
   {
-    "id": "b01-040",
+    "id": "b01-036",
     "field": "b01",
-    "statement": "連結財務諸表で、非支配株主持分は負債の部に表示する。",
+    "statement": "日本基準では、負ののれんは負債に計上し、20年以内に規則的に償却する。",
     "correctAnswer": false,
-    "exp": "非支配株主持分は純資産の部に表示する。",
-    "publicPath": "q/ichimon/s/b01-040/index.html"
+    "exp": "負ののれんは、配分の見直しを行った上で、発生した事業年度の利益として処理する。",
+    "publicPath": "q/ichimon/s/b01-036/index.html"
   },
   {
     "id": "b01-042",
@@ -1297,12 +1521,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-042/index.html"
   },
   {
-    "id": "b01-043",
+    "id": "b01-038",
     "field": "b01",
-    "statement": "外貨で購入した有形固定資産は、決算時の為替相場で毎期換算し直す。",
+    "statement": "議決権の過半数を所有していない会社は、連結の範囲に含めることはない。",
     "correctAnswer": false,
-    "exp": "有形固定資産などの非貨幣性資産は、取得時の為替相場で換算したままとする。",
-    "publicPath": "q/ichimon/s/b01-043/index.html"
+    "exp": "支配力基準により、議決権が40％以上50％以下でも、役員の過半数を派遣しているなど一定の要件を満たせば子会社として連結する。",
+    "publicPath": "q/ichimon/s/b01-038/index.html"
   },
   {
     "id": "b01-045",
@@ -1313,12 +1537,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-045/index.html"
   },
   {
-    "id": "b01-044",
+    "id": "b01-040",
     "field": "b01",
-    "statement": "在外子会社の財務諸表の換算で生じた為替換算調整勘定は、当期の為替差損益として損益計算書に計上する。",
+    "statement": "連結財務諸表で、非支配株主持分は負債の部に表示する。",
     "correctAnswer": false,
-    "exp": "為替換算調整勘定は純資産の部（その他の包括利益累計額）に計上する。",
-    "publicPath": "q/ichimon/s/b01-044/index.html"
+    "exp": "非支配株主持分は純資産の部に表示する。",
+    "publicPath": "q/ichimon/s/b01-040/index.html"
   },
   {
     "id": "b01-047",
@@ -1329,12 +1553,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-047/index.html"
   },
   {
-    "id": "b01-046",
+    "id": "b01-043",
     "field": "b01",
-    "statement": "自己資本比率が高いほど、財務レバレッジは大きくなる。",
+    "statement": "外貨で購入した有形固定資産は、決算時の為替相場で毎期換算し直す。",
     "correctAnswer": false,
-    "exp": "財務レバレッジ（総資産÷自己資本）は自己資本比率の逆数なので、自己資本比率が高いほど小さくなる。",
-    "publicPath": "q/ichimon/s/b01-046/index.html"
+    "exp": "有形固定資産などの非貨幣性資産は、取得時の為替相場で換算したままとする。",
+    "publicPath": "q/ichimon/s/b01-043/index.html"
   },
   {
     "id": "b01-049",
@@ -1345,12 +1569,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-049/index.html"
   },
   {
-    "id": "b01-048",
+    "id": "b01-044",
     "field": "b01",
-    "statement": "借入金を増やして財務レバレッジを高めると、ROEは必ず上昇する。",
+    "statement": "在外子会社の財務諸表の換算で生じた為替換算調整勘定は、当期の為替差損益として損益計算書に計上する。",
     "correctAnswer": false,
-    "exp": "借入れで得た資産の利益率（ROA）が借入金利を上回ればROEは上昇するが、下回れば低下する。財務リスクも高まる。",
-    "publicPath": "q/ichimon/s/b01-048/index.html"
+    "exp": "為替換算調整勘定は純資産の部（その他の包括利益累計額）に計上する。",
+    "publicPath": "q/ichimon/s/b01-044/index.html"
   },
   {
     "id": "b01-051",
@@ -1361,12 +1585,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-051/index.html"
   },
   {
-    "id": "b01-050",
+    "id": "b01-046",
     "field": "b01",
-    "statement": "安全余裕率は、損益分岐点売上高を実際の売上高で割って求め、高いほど安全である。",
+    "statement": "自己資本比率が高いほど、財務レバレッジは大きくなる。",
     "correctAnswer": false,
-    "exp": "安全余裕率は（実際の売上高−損益分岐点売上高）÷実際の売上高。損益分岐点売上高÷実際の売上高は損益分岐点比率で、低いほど安全である。",
-    "publicPath": "q/ichimon/s/b01-050/index.html"
+    "exp": "財務レバレッジ（総資産÷自己資本）は自己資本比率の逆数なので、自己資本比率が高いほど小さくなる。",
+    "publicPath": "q/ichimon/s/b01-046/index.html"
   },
   {
     "id": "b01-053",
@@ -1377,12 +1601,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-053/index.html"
   },
   {
-    "id": "b01-052",
+    "id": "b01-048",
     "field": "b01",
-    "statement": "1株当たり当期純利益は、当期純利益を期末の発行済株式数で割って求める。",
+    "statement": "借入金を増やして財務レバレッジを高めると、ROEは必ず上昇する。",
     "correctAnswer": false,
-    "exp": "普通株式に係る当期純利益を、普通株式の期中平均株式数（自己株式を除く）で割って求める。",
-    "publicPath": "q/ichimon/s/b01-052/index.html"
+    "exp": "借入れで得た資産の利益率（ROA）が借入金利を上回ればROEは上昇するが、下回れば低下する。財務リスクも高まる。",
+    "publicPath": "q/ichimon/s/b01-048/index.html"
   },
   {
     "id": "b01-055",
@@ -1393,14 +1617,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-055/index.html"
   },
   {
-    "id": "b01-054",
-    "field": "b01",
-    "statement": "会計方針の変更を行った場合は、過去の財務諸表に遡って適用することはなく、変更した期から新たな方法を適用する。",
-    "correctAnswer": false,
-    "exp": "会計方針の変更は原則として遡及適用する。将来に向けて反映するのは会計上の見積りの変更である。",
-    "publicPath": "q/ichimon/s/b01-054/index.html"
-  },
-  {
     "id": "b01-057",
     "field": "b01",
     "statement": "利益が増えているのに営業活動によるキャッシュ・フローが減っている場合は、売上債権や棚卸資産の増加など利益の質を確認する必要がある。",
@@ -1409,12 +1625,212 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b01-057/index.html"
   },
   {
+    "id": "b01-050",
+    "field": "b01",
+    "statement": "安全余裕率は、損益分岐点売上高を実際の売上高で割って求め、高いほど安全である。",
+    "correctAnswer": false,
+    "exp": "安全余裕率は（実際の売上高−損益分岐点売上高）÷実際の売上高。損益分岐点売上高÷実際の売上高は損益分岐点比率で、低いほど安全である。",
+    "publicPath": "q/ichimon/s/b01-050/index.html"
+  },
+  {
+    "id": "b01-058",
+    "field": "b01",
+    "statement": "間接法による営業活動によるキャッシュ・フローでは、仕入債務の増加額を加算する。",
+    "correctAnswer": true,
+    "exp": "費用は計上したが支払っていない分の増加なので、現金の増加要因となる。",
+    "publicPath": "q/ichimon/s/b01-058/index.html"
+  },
+  {
+    "id": "b01-052",
+    "field": "b01",
+    "statement": "1株当たり当期純利益は、当期純利益を期末の発行済株式数で割って求める。",
+    "correctAnswer": false,
+    "exp": "普通株式に係る当期純利益を、普通株式の期中平均株式数（自己株式を除く）で割って求める。",
+    "publicPath": "q/ichimon/s/b01-052/index.html"
+  },
+  {
+    "id": "b01-060",
+    "field": "b01",
+    "statement": "安全余裕率は、（売上高−損益分岐点売上高）÷売上高で求める。",
+    "correctAnswer": true,
+    "exp": "損益分岐点比率＝損益分岐点売上高÷売上高との合計は100％になる。",
+    "publicPath": "q/ichimon/s/b01-060/index.html"
+  },
+  {
+    "id": "b01-054",
+    "field": "b01",
+    "statement": "会計方針の変更を行った場合は、過去の財務諸表に遡って適用することはなく、変更した期から新たな方法を適用する。",
+    "correctAnswer": false,
+    "exp": "会計方針の変更は原則として遡及適用する。将来に向けて反映するのは会計上の見積りの変更である。",
+    "publicPath": "q/ichimon/s/b01-054/index.html"
+  },
+  {
+    "id": "b01-062",
+    "field": "b01",
+    "statement": "期中に新株を発行した場合、1株当たり当期純利益の分母には、発行後の期間で按分した期中平均株式数を使う。",
+    "correctAnswer": true,
+    "exp": "期首株式数＋新株×発行後の月数÷12。",
+    "publicPath": "q/ichimon/s/b01-062/index.html"
+  },
+  {
     "id": "b01-056",
     "field": "b01",
     "statement": "セグメント情報は、会社の経営管理の区分とは関係なく、日本標準産業分類に従って区分して開示する。",
     "correctAnswer": false,
     "exp": "セグメント情報は、経営者が意思決定と業績評価に使う区分に基づくマネジメント・アプローチで開示する。",
     "publicPath": "q/ichimon/s/b01-056/index.html"
+  },
+  {
+    "id": "b01-063",
+    "field": "b01",
+    "statement": "持分法では、関連会社の当期純利益の持分相当額を投資の額に加え、受け取った配当金を投資の額から減らす。",
+    "correctAnswer": true,
+    "exp": "配当は投資の払戻しとして扱う。",
+    "publicPath": "q/ichimon/s/b01-063/index.html"
+  },
+  {
+    "id": "b01-059",
+    "field": "b01",
+    "statement": "間接法では、棚卸資産の増加額を税引前当期純利益に加算する。",
+    "correctAnswer": false,
+    "exp": "棚卸資産の増加は現金の減少要因なので減算する。",
+    "publicPath": "q/ichimon/s/b01-059/index.html"
+  },
+  {
+    "id": "b01-065",
+    "field": "b01",
+    "statement": "定率法の各年の減価償却費は、期首の帳簿価額に償却率を掛けて求める。",
+    "correctAnswer": true,
+    "exp": "毎年の償却額は次第に小さくなる。",
+    "publicPath": "q/ichimon/s/b01-065/index.html"
+  },
+  {
+    "id": "b01-061",
+    "field": "b01",
+    "statement": "損益分岐点売上高は、固定費を変動費率で割って求める。",
+    "correctAnswer": false,
+    "exp": "固定費を限界利益率（1−変動費率）で割って求める。",
+    "publicPath": "q/ichimon/s/b01-061/index.html"
+  },
+  {
+    "id": "b01-067",
+    "field": "b01",
+    "statement": "外貨建の買掛金を計上した後に円安になると、決算で為替差損が生じる。",
+    "correctAnswer": true,
+    "exp": "支払うべき円の額が増えるため差損となる。売掛金なら差益となる。",
+    "publicPath": "q/ichimon/s/b01-067/index.html"
+  },
+  {
+    "id": "b01-064",
+    "field": "b01",
+    "statement": "減損損失は、帳簿価額を使用価値と正味売却価額のうち低いほうまで減額して測定する。",
+    "correctAnswer": false,
+    "exp": "回収可能価額（両者のいずれか高いほう）まで減額する。",
+    "publicPath": "q/ichimon/s/b01-064/index.html"
+  },
+  {
+    "id": "b01-068",
+    "field": "b01",
+    "statement": "原価比例法では、進捗度を（累計発生原価÷見積総原価）で求める。",
+    "correctAnswer": true,
+    "exp": "その進捗度を取引価格に掛けて累計の収益を求める。",
+    "publicPath": "q/ichimon/s/b01-068/index.html"
+  },
+  {
+    "id": "b01-066",
+    "field": "b01",
+    "statement": "退職給付費用の計算では、年金資産の期待運用収益を勤務費用と利息費用に加える。",
+    "correctAnswer": false,
+    "exp": "期待運用収益は差し引く。退職給付費用＝勤務費用＋利息費用−期待運用収益±差異の費用処理額。",
+    "publicPath": "q/ichimon/s/b01-066/index.html"
+  },
+  {
+    "id": "b01-070",
+    "field": "b01",
+    "statement": "ROAが負債の利子率を上回っているとき、負債を増やすとROEは高まる（財務レバレッジ効果）。",
+    "correctAnswer": true,
+    "exp": "ROE＝｛ROA＋（ROA−利子率）×負債÷自己資本｝×（1−税率）。",
+    "publicPath": "q/ichimon/s/b01-070/index.html"
+  },
+  {
+    "id": "b01-069",
+    "field": "b01",
+    "statement": "インタレスト・カバレッジ・レシオは、支払利息を営業利益で割って求める。",
+    "correctAnswer": false,
+    "exp": "（営業利益＋受取利息・配当金）÷支払利息で、高いほど利払いの余裕が大きい。",
+    "publicPath": "q/ichimon/s/b01-069/index.html"
+  },
+  {
+    "id": "b01-072",
+    "field": "b01",
+    "statement": "連結上の親会社株主に帰属する当期純利益は、連結当期純利益から非支配株主に帰属する当期純利益を差し引いた額である。",
+    "correctAnswer": true,
+    "exp": "子会社の利益のうち非支配株主の持分を除く。",
+    "publicPath": "q/ichimon/s/b01-072/index.html"
+  },
+  {
+    "id": "b01-071",
+    "field": "b01",
+    "statement": "当座比率は、流動資産に棚卸資産を加えて流動負債で割った比率である。",
+    "correctAnswer": false,
+    "exp": "当座比率は（流動資産−棚卸資産）÷流動負債。換金性の低い棚卸資産を除く。",
+    "publicPath": "q/ichimon/s/b01-071/index.html"
+  },
+  {
+    "id": "b01-074",
+    "field": "b01",
+    "statement": "交際費の損金不算入額があると、税効果会計を適用しても法人税等の負担率は法定実効税率を上回る。",
+    "correctAnswer": true,
+    "exp": "永久差異には税効果を認識しないため、その分だけ負担率が上がる。",
+    "publicPath": "q/ichimon/s/b01-074/index.html"
+  },
+  {
+    "id": "b01-073",
+    "field": "b01",
+    "statement": "のれんは、子会社株式の取得原価から、子会社の識別可能な純資産の時価の全額を差し引いて求める（持分が100％未満の場合も同じ）。",
+    "correctAnswer": false,
+    "exp": "取得原価から、純資産の時価のうち親会社の持分相当額を差し引く。",
+    "publicPath": "q/ichimon/s/b01-073/index.html"
+  },
+  {
+    "id": "b01-075",
+    "field": "b01",
+    "statement": "物価上昇期に先入先出法を採用すると、期末棚卸高は直近の高い仕入単価で評価される。",
+    "correctAnswer": true,
+    "exp": "先に仕入れた古い単価から払い出すため、残りは新しい単価となる。",
+    "publicPath": "q/ichimon/s/b01-075/index.html"
+  },
+  {
+    "id": "b01-076",
+    "field": "b01",
+    "statement": "取引価格を複数の履行義務に配分するときは、各履行義務に均等に配分する。",
+    "correctAnswer": false,
+    "exp": "独立販売価格の比率で配分する。",
+    "publicPath": "q/ichimon/s/b01-076/index.html"
+  },
+  {
+    "id": "b01-077",
+    "field": "b01",
+    "statement": "営業レバレッジ（限界利益÷営業利益）が大きいほど、売上高の変化に対する営業利益の変化率は大きい。",
+    "correctAnswer": true,
+    "exp": "営業利益の変化率≒営業レバレッジ×売上高の変化率。",
+    "publicPath": "q/ichimon/s/b01-077/index.html"
+  },
+  {
+    "id": "b01-078",
+    "field": "b01",
+    "statement": "売上債権回転日数は、売上高を売上債権で割って求める。",
+    "correctAnswer": false,
+    "exp": "売上債権÷（売上高÷365）で求める。売上高÷売上債権は回転率（回数）である。",
+    "publicPath": "q/ichimon/s/b01-078/index.html"
+  },
+  {
+    "id": "b01-079",
+    "field": "b01",
+    "statement": "キャッシュ・コンバージョン・サイクルは、仕入れの支払いから販売代金の回収までの日数を表す。",
+    "correctAnswer": true,
+    "exp": "売上債権回転日数＋棚卸資産回転日数−仕入債務回転日数。",
+    "publicPath": "q/ichimon/s/b01-079/index.html"
   },
   {
     "id": "b02-001",
@@ -1521,14 +1937,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b02-013/index.html"
   },
   {
-    "id": "b02-014",
-    "field": "b02",
-    "statement": "税のないMMの命題によると、負債を増やすほど企業価値は高まる。",
-    "correctAnswer": false,
-    "exp": "税のない完全市場では、企業価値は資本構成に依存しない（第1命題）。負債で企業価値が高まるのは、法人税による節税効果がある場合である。",
-    "publicPath": "q/ichimon/s/b02-014/index.html"
-  },
-  {
     "id": "b02-015",
     "field": "b02",
     "statement": "法人税のあるMMの命題では、負債を利用する企業の価値は、負債のない企業の価値に税率×負債額を加えたものになる。",
@@ -1537,12 +1945,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b02-015/index.html"
   },
   {
-    "id": "b02-016",
+    "id": "b02-014",
     "field": "b02",
-    "statement": "ペッキング・オーダー理論では、企業は資金が必要になったとき、まず新株の発行を選ぶと考える。",
+    "statement": "税のないMMの命題によると、負債を増やすほど企業価値は高まる。",
     "correctAnswer": false,
-    "exp": "情報の非対称性があるため、内部資金→負債→株式の順に資金調達を選ぶと考える。株式の発行は最後の手段となる。",
-    "publicPath": "q/ichimon/s/b02-016/index.html"
+    "exp": "税のない完全市場では、企業価値は資本構成に依存しない（第1命題）。負債で企業価値が高まるのは、法人税による節税効果がある場合である。",
+    "publicPath": "q/ichimon/s/b02-014/index.html"
   },
   {
     "id": "b02-017",
@@ -1553,12 +1961,84 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/b02-017/index.html"
   },
   {
+    "id": "b02-016",
+    "field": "b02",
+    "statement": "ペッキング・オーダー理論では、企業は資金が必要になったとき、まず新株の発行を選ぶと考える。",
+    "correctAnswer": false,
+    "exp": "情報の非対称性があるため、内部資金→負債→株式の順に資金調達を選ぶと考える。株式の発行は最後の手段となる。",
+    "publicPath": "q/ichimon/s/b02-016/index.html"
+  },
+  {
+    "id": "b02-019",
+    "field": "b02",
+    "statement": "NPVは、将来キャッシュ・フローの現在価値の合計から初期投資を差し引いて求める。",
+    "correctAnswer": true,
+    "exp": "NPV＞0 なら投資を採用する。",
+    "publicPath": "q/ichimon/s/b02-019/index.html"
+  },
+  {
     "id": "b02-018",
     "field": "b02",
     "statement": "変動金利で借り入れている企業が金利の上昇に備えるには、変動金利を支払い固定金利を受け取る金利スワップを結べばよい。",
     "correctAnswer": false,
     "exp": "金利上昇に備えるには、固定金利を支払い変動金利を受け取るスワップを結ぶ。受け取る変動金利で借入れの変動金利を相殺し、実質的に固定金利の借入れにできる。",
     "publicPath": "q/ichimon/s/b02-018/index.html"
+  },
+  {
+    "id": "b02-021",
+    "field": "b02",
+    "statement": "WACC＝E÷（D＋E）×株主資本コスト＋D÷（D＋E）×負債コスト×（1−税率）である。",
+    "correctAnswer": true,
+    "exp": "負債コストには節税効果を反映させる。",
+    "publicPath": "q/ichimon/s/b02-021/index.html"
+  },
+  {
+    "id": "b02-020",
+    "field": "b02",
+    "statement": "IRRは、投資案の割り引かない利益の合計を初期投資で割って求める。",
+    "correctAnswer": false,
+    "exp": "IRRはNPVを0にする割引率で、時間価値を考慮する。",
+    "publicPath": "q/ichimon/s/b02-020/index.html"
+  },
+  {
+    "id": "b02-022",
+    "field": "b02",
+    "statement": "法人税のあるMMの命題では、負債を利用する企業の価値＝負債のない企業の価値＋税率×負債 となる。",
+    "correctAnswer": true,
+    "exp": "負債の節税効果の現在価値の分だけ企業価値が高まる。",
+    "publicPath": "q/ichimon/s/b02-022/index.html"
+  },
+  {
+    "id": "b02-023",
+    "field": "b02",
+    "statement": "税のないMMの第2命題では、株主資本コスト＝事業資産のリターン−（事業資産のリターン−負債コスト）×負債÷株主資本 である。",
+    "correctAnswer": false,
+    "exp": "株主資本コスト＝事業資産のリターン＋（事業資産のリターン−負債コスト）×負債÷株主資本 で、レバレッジとともに上昇する。",
+    "publicPath": "q/ichimon/s/b02-023/index.html"
+  },
+  {
+    "id": "b02-024",
+    "field": "b02",
+    "statement": "フリー・キャッシュ・フロー＝EBIT×（1−税率）＋減価償却費−設備投資−運転資本の増加 である。",
+    "correctAnswer": true,
+    "exp": "企業全体（株主と債権者）に帰属するキャッシュ・フローである。",
+    "publicPath": "q/ichimon/s/b02-024/index.html"
+  },
+  {
+    "id": "b02-025",
+    "field": "b02",
+    "statement": "EVA（経済付加価値）は、当期純利益から配当金を差し引いて求める。",
+    "correctAnswer": false,
+    "exp": "EVA＝NOPAT−投下資本×WACC で、資本コストを上回って稼いだ価値を表す。",
+    "publicPath": "q/ichimon/s/b02-025/index.html"
+  },
+  {
+    "id": "b02-026",
+    "field": "b02",
+    "statement": "ハマダの式では、負債を増やすと株式のベータ（レバード・ベータ）は大きくなる。",
+    "correctAnswer": true,
+    "exp": "β_L＝β_U×｛1＋（1−税率）×D÷E｝。",
+    "publicPath": "q/ichimon/s/b02-026/index.html"
   },
   {
     "id": "c01-001",
@@ -1713,14 +2193,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-018/index.html"
   },
   {
-    "id": "c01-020",
-    "field": "c01",
-    "statement": "流動性の罠に陥った経済では、金融緩和による景気刺激が最も効果的である。",
-    "correctAnswer": false,
-    "exp": "流動性の罠ではLM曲線が水平で金融緩和は金利を下げられず効果がない。財政政策は有効になる。",
-    "publicPath": "q/ichimon/s/c01-020/index.html"
-  },
-  {
     "id": "c01-021",
     "field": "c01",
     "statement": "投資が金利に全く反応しない（IS曲線が垂直な）場合、金融政策は国民所得に影響を与えない。",
@@ -1729,12 +2201,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-021/index.html"
   },
   {
-    "id": "c01-023",
+    "id": "c01-020",
     "field": "c01",
-    "statement": "景気動向指数の新規求人数（除学卒）は遅行系列である。",
+    "statement": "流動性の罠に陥った経済では、金融緩和による景気刺激が最も効果的である。",
     "correctAnswer": false,
-    "exp": "新規求人数は先行系列。有効求人倍率は一致系列、完全失業率は遅行系列である。",
-    "publicPath": "q/ichimon/s/c01-023/index.html"
+    "exp": "流動性の罠ではLM曲線が水平で金融緩和は金利を下げられず効果がない。財政政策は有効になる。",
+    "publicPath": "q/ichimon/s/c01-020/index.html"
   },
   {
     "id": "c01-022",
@@ -1745,12 +2217,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-022/index.html"
   },
   {
-    "id": "c01-025",
+    "id": "c01-023",
     "field": "c01",
-    "statement": "ソロー・モデルでは、貯蓄率を引き上げると1人当たり所得の長期の成長率が永続的に高まる。",
+    "statement": "景気動向指数の新規求人数（除学卒）は遅行系列である。",
     "correctAnswer": false,
-    "exp": "貯蓄率の上昇は定常状態の1人当たり所得の水準を高めるが、資本の限界生産力の逓減により成長率は長期には技術進歩率に戻る。",
-    "publicPath": "q/ichimon/s/c01-025/index.html"
+    "exp": "新規求人数は先行系列。有効求人倍率は一致系列、完全失業率は遅行系列である。",
+    "publicPath": "q/ichimon/s/c01-023/index.html"
   },
   {
     "id": "c01-024",
@@ -1761,12 +2233,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-024/index.html"
   },
   {
-    "id": "c01-028",
+    "id": "c01-025",
     "field": "c01",
-    "statement": "現金預金比率が上がると、信用乗数は大きくなる。",
+    "statement": "ソロー・モデルでは、貯蓄率を引き上げると1人当たり所得の長期の成長率が永続的に高まる。",
     "correctAnswer": false,
-    "exp": "信用乗数＝（c＋1）÷（c＋r）は、現金預金比率cが上がると小さくなる。現金として手元に置かれる分だけ信用創造が進まないためである。",
-    "publicPath": "q/ichimon/s/c01-028/index.html"
+    "exp": "貯蓄率の上昇は定常状態の1人当たり所得の水準を高めるが、資本の限界生産力の逓減により成長率は長期には技術進歩率に戻る。",
+    "publicPath": "q/ichimon/s/c01-025/index.html"
   },
   {
     "id": "c01-026",
@@ -1777,12 +2249,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-026/index.html"
   },
   {
-    "id": "c01-029",
+    "id": "c01-028",
     "field": "c01",
-    "statement": "マネタリーベースは、現金通貨と銀行の預金通貨の合計である。",
+    "statement": "現金預金比率が上がると、信用乗数は大きくなる。",
     "correctAnswer": false,
-    "exp": "マネタリーベースは流通現金（日本銀行券と貨幣）と日銀当座預金の合計で、日本銀行が直接供給する通貨の量である。現金通貨と預金通貨の合計はマネーストック（M1）に当たる。",
-    "publicPath": "q/ichimon/s/c01-029/index.html"
+    "exp": "信用乗数＝（c＋1）÷（c＋r）は、現金預金比率cが上がると小さくなる。現金として手元に置かれる分だけ信用創造が進まないためである。",
+    "publicPath": "q/ichimon/s/c01-028/index.html"
   },
   {
     "id": "c01-027",
@@ -1793,12 +2265,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-027/index.html"
   },
   {
-    "id": "c01-030",
+    "id": "c01-029",
     "field": "c01",
-    "statement": "日本銀行の金融政策は、国会の議決によって決められる。",
+    "statement": "マネタリーベースは、現金通貨と銀行の預金通貨の合計である。",
     "correctAnswer": false,
-    "exp": "金融政策は日本銀行の政策委員会が金融政策決定会合で決める（日本銀行法第15条）。",
-    "publicPath": "q/ichimon/s/c01-030/index.html"
+    "exp": "マネタリーベースは流通現金（日本銀行券と貨幣）と日銀当座預金の合計で、日本銀行が直接供給する通貨の量である。現金通貨と預金通貨の合計はマネーストック（M1）に当たる。",
+    "publicPath": "q/ichimon/s/c01-029/index.html"
   },
   {
     "id": "c01-031",
@@ -1809,12 +2281,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-031/index.html"
   },
   {
-    "id": "c01-032",
+    "id": "c01-030",
     "field": "c01",
-    "statement": "リカードの中立命題が成り立つ場合、国債発行による減税は消費を大きく増やす。",
+    "statement": "日本銀行の金融政策は、国会の議決によって決められる。",
     "correctAnswer": false,
-    "exp": "中立命題が成り立つと、家計は将来の増税に備えて減税分を貯蓄するため、消費は増えない。",
-    "publicPath": "q/ichimon/s/c01-032/index.html"
+    "exp": "金融政策は日本銀行の政策委員会が金融政策決定会合で決める（日本銀行法第15条）。",
+    "publicPath": "q/ichimon/s/c01-030/index.html"
   },
   {
     "id": "c01-035",
@@ -1825,12 +2297,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-035/index.html"
   },
   {
-    "id": "c01-033",
+    "id": "c01-032",
     "field": "c01",
-    "statement": "比較優位は、その財の生産に必要な労働の絶対量が他国より少ない国がもつ。",
+    "statement": "リカードの中立命題が成り立つ場合、国債発行による減税は消費を大きく増やす。",
     "correctAnswer": false,
-    "exp": "労働の絶対量の比較で決まるのは絶対優位である。比較優位は、ある財を作るためにあきらめる他の財の量（機会費用）の相対的な大きさで決まる。",
-    "publicPath": "q/ichimon/s/c01-033/index.html"
+    "exp": "中立命題が成り立つと、家計は将来の増税に備えて減税分を貯蓄するため、消費は増えない。",
+    "publicPath": "q/ichimon/s/c01-032/index.html"
   },
   {
     "id": "c01-036",
@@ -1841,12 +2313,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-036/index.html"
   },
   {
-    "id": "c01-034",
+    "id": "c01-033",
     "field": "c01",
-    "statement": "小国が輸入品に関税を課すと、国内価格は下がり、消費者の余剰が増える。",
+    "statement": "比較優位は、その財の生産に必要な労働の絶対量が他国より少ない国がもつ。",
     "correctAnswer": false,
-    "exp": "関税で国内価格が上がり、消費者余剰は減る。生産者余剰と関税収入は増えるが、全体では死荷重が生じる。",
-    "publicPath": "q/ichimon/s/c01-034/index.html"
+    "exp": "労働の絶対量の比較で決まるのは絶対優位である。比較優位は、ある財を作るためにあきらめる他の財の量（機会費用）の相対的な大きさで決まる。",
+    "publicPath": "q/ichimon/s/c01-033/index.html"
   },
   {
     "id": "c01-038",
@@ -1857,14 +2329,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-038/index.html"
   },
   {
-    "id": "c01-037",
-    "field": "c01",
-    "statement": "対価を伴わない無償資金協力や国際機関への拠出金は、第一次所得収支に計上される。",
-    "correctAnswer": false,
-    "exp": "対価を伴わない資金の移転は第二次所得収支に計上される。第一次所得収支は雇用者報酬・投資収益など。",
-    "publicPath": "q/ichimon/s/c01-037/index.html"
-  },
-  {
     "id": "c01-040",
     "field": "c01",
     "statement": "資本移動が完全な変動相場制の小国では、マンデル＝フレミング・モデルによると、財政政策は国民所得を増やす効果をもたない。",
@@ -1873,12 +2337,148 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c01-040/index.html"
   },
   {
+    "id": "c01-034",
+    "field": "c01",
+    "statement": "小国が輸入品に関税を課すと、国内価格は下がり、消費者の余剰が増える。",
+    "correctAnswer": false,
+    "exp": "関税で国内価格が上がり、消費者余剰は減る。生産者余剰と関税収入は増えるが、全体では死荷重が生じる。",
+    "publicPath": "q/ichimon/s/c01-034/index.html"
+  },
+  {
+    "id": "c01-041",
+    "field": "c01",
+    "statement": "需要の価格弾力性は、需要量の変化率を価格の変化率で割って求める（絶対値）。",
+    "correctAnswer": true,
+    "exp": "変化量ではなく変化率どうしを比べる。",
+    "publicPath": "q/ichimon/s/c01-041/index.html"
+  },
+  {
+    "id": "c01-037",
+    "field": "c01",
+    "statement": "対価を伴わない無償資金協力や国際機関への拠出金は、第一次所得収支に計上される。",
+    "correctAnswer": false,
+    "exp": "対価を伴わない資金の移転は第二次所得収支に計上される。第一次所得収支は雇用者報酬・投資収益など。",
+    "publicPath": "q/ichimon/s/c01-037/index.html"
+  },
+  {
+    "id": "c01-043",
+    "field": "c01",
+    "statement": "生産者に従量税を課したとき、需要の価格弾力性が小さいほど、買い手が負担する割合は大きい。",
+    "correctAnswer": true,
+    "exp": "価格に鈍感な側ほど税を多く負担する（租税の帰着）。",
+    "publicPath": "q/ichimon/s/c01-043/index.html"
+  },
+  {
     "id": "c01-039",
     "field": "c01",
     "statement": "カバー付き金利平価が成り立つとき、金利の高い国の通貨は先渡為替レートでプレミアム（現物より高い値）となる。",
     "correctAnswer": false,
     "exp": "金利の高い通貨は、金利差の分だけ先渡でディスカウントとなる。そうでなければ裁定取引で利益が得られてしまう。",
     "publicPath": "q/ichimon/s/c01-039/index.html"
+  },
+  {
+    "id": "c01-044",
+    "field": "c01",
+    "statement": "開放経済の単純なケインズ型モデルの乗数は、1÷（1−限界消費性向＋限界輸入性向）である。",
+    "correctAnswer": true,
+    "exp": "輸入への漏れがある分、閉鎖経済より乗数は小さい。",
+    "publicPath": "q/ichimon/s/c01-044/index.html"
+  },
+  {
+    "id": "c01-042",
+    "field": "c01",
+    "statement": "独占企業の利潤を最大にする生産量は、需要曲線と限界費用曲線の交点で決まる。",
+    "correctAnswer": false,
+    "exp": "限界収入曲線と限界費用曲線の交点で決まる。需要曲線とMCの交点は完全競争の場合である。",
+    "publicPath": "q/ichimon/s/c01-042/index.html"
+  },
+  {
+    "id": "c01-046",
+    "field": "c01",
+    "statement": "IS-LMモデルの均衡は、IS曲線とLM曲線の式を連立して解くことで求められる。",
+    "correctAnswer": true,
+    "exp": "財市場と貨幣市場を同時に均衡させる所得と金利の組合せである。",
+    "publicPath": "q/ichimon/s/c01-046/index.html"
+  },
+  {
+    "id": "c01-045",
+    "field": "c01",
+    "statement": "単純なケインズ型モデルの租税乗数の大きさ（絶対値）は、政府支出乗数より大きい。",
+    "correctAnswer": false,
+    "exp": "租税乗数＝−c÷（1−c）で、政府支出乗数1÷（1−c）より絶対値が小さい。",
+    "publicPath": "q/ichimon/s/c01-045/index.html"
+  },
+  {
+    "id": "c01-048",
+    "field": "c01",
+    "statement": "支出側のGDPは、民間最終消費支出・総資本形成・政府最終消費支出・輸出の合計から輸入を差し引いて求める。",
+    "correctAnswer": true,
+    "exp": "GDP＝C＋I＋G＋X−M。",
+    "publicPath": "q/ichimon/s/c01-048/index.html"
+  },
+  {
+    "id": "c01-047",
+    "field": "c01",
+    "statement": "実質GDP成長率は、名目GDP成長率にGDPデフレーターの上昇率を加えて求める。",
+    "correctAnswer": false,
+    "exp": "実質成長率≒名目成長率−デフレーターの上昇率。",
+    "publicPath": "q/ichimon/s/c01-047/index.html"
+  },
+  {
+    "id": "c01-050",
+    "field": "c01",
+    "statement": "カバー付き金利平価では、先渡相場＝直物相場×（1＋自国金利×期間）÷（1＋外国金利×期間）である（自国通貨建て）。",
+    "correctAnswer": true,
+    "exp": "金利の高い外国通貨は先渡でディスカウントになる。",
+    "publicPath": "q/ichimon/s/c01-050/index.html"
+  },
+  {
+    "id": "c01-049",
+    "field": "c01",
+    "statement": "預金準備率が上がると、信用乗数は大きくなる。",
+    "correctAnswer": false,
+    "exp": "信用乗数＝（c＋1）÷（c＋r）は、準備率rが上がると小さくなる。",
+    "publicPath": "q/ichimon/s/c01-049/index.html"
+  },
+  {
+    "id": "c01-051",
+    "field": "c01",
+    "statement": "相対的購買力平価では、自国の物価上昇率が外国より高いと自国通貨は減価する。",
+    "correctAnswer": true,
+    "exp": "為替相場の変化率は物価上昇率の差に等しいと考える。",
+    "publicPath": "q/ichimon/s/c01-051/index.html"
+  },
+  {
+    "id": "c01-052",
+    "field": "c01",
+    "statement": "成長会計の全要素生産性の伸び率は、GDP成長率から資本の伸び率と労働の伸び率をそのまま差し引いて求める。",
+    "correctAnswer": false,
+    "exp": "資本と労働の伸び率に、それぞれの分配率を掛けてから差し引く。",
+    "publicPath": "q/ichimon/s/c01-052/index.html"
+  },
+  {
+    "id": "c01-053",
+    "field": "c01",
+    "statement": "民間の貯蓄超過が財政赤字を上回ると、経常収支は黒字になる。",
+    "correctAnswer": true,
+    "exp": "（S−I）＋（T−G）＝経常収支。",
+    "publicPath": "q/ichimon/s/c01-053/index.html"
+  },
+  {
+    "id": "c01-054",
+    "field": "c01",
+    "statement": "厳密なフィッシャー方程式では、実質金利＝名目金利−予想インフレ率 がそのまま成り立つ。",
+    "correctAnswer": false,
+    "exp": "厳密には（1＋名目）＝（1＋実質）×（1＋インフレ率）で、名目−インフレ率は近似である。",
+    "publicPath": "q/ichimon/s/c01-054/index.html"
+  },
+  {
+    "id": "c01-055",
+    "field": "c01",
+    "statement": "需要曲線と供給曲線が直線のとき、消費者余剰は需要曲線の下で均衡価格より上の三角形の面積で求められる。",
+    "correctAnswer": true,
+    "exp": "生産者余剰は均衡価格より下で供給曲線より上の部分である。",
+    "publicPath": "q/ichimon/s/c01-055/index.html"
   },
   {
     "id": "c02-001",
@@ -1953,14 +2553,6 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c02-009/index.html"
   },
   {
-    "id": "c02-010",
-    "field": "c02",
-    "statement": "有意水準を5％から1％に下げると、第1種の誤りを犯す確率は大きくなる。",
-    "correctAnswer": false,
-    "exp": "第1種の誤りの確率は有意水準そのものなので、1％に下げると小さくなる。その代わり、第2種の誤りの確率は一般に大きくなる。",
-    "publicPath": "q/ichimon/s/c02-010/index.html"
-  },
-  {
     "id": "c02-011",
     "field": "c02",
     "statement": "単回帰分析の決定係数は、XとYの相関係数の2乗に等しい。",
@@ -1969,12 +2561,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c02-011/index.html"
   },
   {
-    "id": "c02-012",
+    "id": "c02-010",
     "field": "c02",
-    "statement": "最小二乗法は、残差の絶対値の合計を最小にするように回帰係数を推定する方法である。",
+    "statement": "有意水準を5％から1％に下げると、第1種の誤りを犯す確率は大きくなる。",
     "correctAnswer": false,
-    "exp": "最小二乗法は残差の2乗の合計を最小にする方法である。",
-    "publicPath": "q/ichimon/s/c02-012/index.html"
+    "exp": "第1種の誤りの確率は有意水準そのものなので、1％に下げると小さくなる。その代わり、第2種の誤りの確率は一般に大きくなる。",
+    "publicPath": "q/ichimon/s/c02-010/index.html"
   },
   {
     "id": "c02-013",
@@ -1985,12 +2577,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/c02-013/index.html"
   },
   {
-    "id": "c02-014",
+    "id": "c02-012",
     "field": "c02",
-    "statement": "1階の導関数が0になる点は、必ず関数の最大値を与える。",
+    "statement": "最小二乗法は、残差の絶対値の合計を最小にするように回帰係数を推定する方法である。",
     "correctAnswer": false,
-    "exp": "f′＝0の点は最大・最小・変曲点のいずれもありうる。最大かどうかは2階の導関数（f″＜0）などで確かめる。",
-    "publicPath": "q/ichimon/s/c02-014/index.html"
+    "exp": "最小二乗法は残差の2乗の合計を最小にする方法である。",
+    "publicPath": "q/ichimon/s/c02-012/index.html"
   },
   {
     "id": "c02-015",
@@ -1999,6 +2591,94 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": true,
     "exp": "期首払いは各支払いが1年早いので、期末払いの現在価値×（1＋r）となり、期末払いより大きい。",
     "publicPath": "q/ichimon/s/c02-015/index.html"
+  },
+  {
+    "id": "c02-014",
+    "field": "c02",
+    "statement": "1階の導関数が0になる点は、必ず関数の最大値を与える。",
+    "correctAnswer": false,
+    "exp": "f′＝0の点は最大・最小・変曲点のいずれもありうる。最大かどうかは2階の導関数（f″＜0）などで確かめる。",
+    "publicPath": "q/ichimon/s/c02-014/index.html"
+  },
+  {
+    "id": "c02-016",
+    "field": "c02",
+    "statement": "毎年末に一定額を受け取る年金の現在価値は、C×｛1−（1＋r）^−n｝÷r で求める。",
+    "correctAnswer": true,
+    "exp": "年金現価係数を使う。期首払いなら（1＋r）倍になる。",
+    "publicPath": "q/ichimon/s/c02-016/index.html"
+  },
+  {
+    "id": "c02-017",
+    "field": "c02",
+    "statement": "毎年g％で成長する永久のキャッシュ・フローの現在価値は、1年後の受取額÷（r−g）である（r＞g）。",
+    "correctAnswer": true,
+    "exp": "成長永久年金の公式。定率成長の配当割引モデルと同じ形である。",
+    "publicPath": "q/ichimon/s/c02-017/index.html"
+  },
+  {
+    "id": "c02-018",
+    "field": "c02",
+    "statement": "年m回複利の実効年利は、名目年利をmで割って求める。",
+    "correctAnswer": false,
+    "exp": "実効年利＝（1＋名目年利÷m）^m−1。",
+    "publicPath": "q/ichimon/s/c02-018/index.html"
+  },
+  {
+    "id": "c02-019",
+    "field": "c02",
+    "statement": "離散的な確率分布の分散は、各値から期待値を引いた差の2乗に確率を掛けて合計して求める。",
+    "correctAnswer": true,
+    "exp": "標準偏差はその平方根である。",
+    "publicPath": "q/ichimon/s/c02-019/index.html"
+  },
+  {
+    "id": "c02-020",
+    "field": "c02",
+    "statement": "相関係数は、共分散を2つの変数の分散の積で割って求める。",
+    "correctAnswer": false,
+    "exp": "共分散を標準偏差の積で割る。",
+    "publicPath": "q/ichimon/s/c02-020/index.html"
+  },
+  {
+    "id": "c02-021",
+    "field": "c02",
+    "statement": "正規分布に従う変数を標準化するには、平均を引いて標準偏差で割る。",
+    "correctAnswer": true,
+    "exp": "z＝（x−μ）÷σ。",
+    "publicPath": "q/ichimon/s/c02-021/index.html"
+  },
+  {
+    "id": "c02-023",
+    "field": "c02",
+    "statement": "t検定のt値は、（標本平均−仮説の値）を標本標準偏差で割って求める。",
+    "correctAnswer": false,
+    "exp": "標本標準偏差ではなく標準誤差（s÷√n）で割る。",
+    "publicPath": "q/ichimon/s/c02-023/index.html"
+  },
+  {
+    "id": "c02-022",
+    "field": "c02",
+    "statement": "母平均の95％信頼区間（正規近似）は、標本平均±1.96×標準偏差÷√n である。",
+    "correctAnswer": true,
+    "exp": "標準偏差ではなく標準誤差（σ÷√n）に1.96を掛ける。",
+    "publicPath": "q/ichimon/s/c02-022/index.html"
+  },
+  {
+    "id": "c02-025",
+    "field": "c02",
+    "statement": "幾何平均リターンは、各期のリターンを足して期数で割って求める。",
+    "correctAnswer": false,
+    "exp": "それは算術平均。幾何平均は（Π（1＋r））^（1/n）−1。",
+    "publicPath": "q/ichimon/s/c02-025/index.html"
+  },
+  {
+    "id": "c02-024",
+    "field": "c02",
+    "statement": "単回帰の傾きの推定値は、XとYの偏差の積和をXの偏差の2乗和で割って求める。",
+    "correctAnswer": true,
+    "exp": "β＝Σ（x−X̄）（y−Ȳ）÷Σ（x−X̄）²＝Cov÷Var（X）。",
+    "publicPath": "q/ichimon/s/c02-024/index.html"
   },
   {
     "id": "c03-001",
@@ -2159,5 +2839,45 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "基準2（4）は、関係法令ならびに協会の定款・規則・職業行為基準を遵守することに加え、これらに違反する行為に関与してはならないとしている。",
     "publicPath": "q/ichimon/s/c03-020/index.html"
+  },
+  {
+    "id": "c03-021",
+    "field": "c03",
+    "statement": "職業行為基準では、会員は顧客の状況やポートフォリオ全体の基本的特徴を考慮して、投資推奨などの適合性と妥当性を検討しなければならない。",
+    "correctAnswer": true,
+    "exp": "基準4（2）の内容どおり。",
+    "publicPath": "q/ichimon/s/c03-021/index.html"
+  },
+  {
+    "id": "c03-022",
+    "field": "c03",
+    "statement": "職業行為基準では、会員が顧客を第三者に紹介して受け取る報酬は、金額が小さければ顧客に開示しなくてよい。",
+    "correctAnswer": false,
+    "exp": "基準7（6）bは、第三者の紹介などに関して受け取る、または受け取ることを約束したすべての報酬の開示を求めている。",
+    "publicPath": "q/ichimon/s/c03-022/index.html"
+  },
+  {
+    "id": "c03-023",
+    "field": "c03",
+    "statement": "職業行為基準では、会員は自己の証券保有や個人的取引によって、公正かつ客観的な業務の遂行を阻害しないよう注意しなければならない。",
+    "correctAnswer": true,
+    "exp": "基準9（2）の内容どおり。",
+    "publicPath": "q/ichimon/s/c03-023/index.html"
+  },
+  {
+    "id": "c03-024",
+    "field": "c03",
+    "statement": "職業行為基準は、会員が有する資格について事実と異なる表示をしても、業務の内容が正確であれば問題にしていない。",
+    "correctAnswer": false,
+    "exp": "基準5（1）bは、会員が有する資格についての不実表示を禁止している。",
+    "publicPath": "q/ichimon/s/c03-024/index.html"
+  },
+  {
+    "id": "c03-025",
+    "field": "c03",
+    "statement": "職業行為基準では、未公開の重要な情報を発行者から直接入手し、公表が適当と判断されるときは、発行者に公表を働きかけるよう努めるものとされている。",
+    "correctAnswer": true,
+    "exp": "基準8（3）の内容どおり。",
+    "publicPath": "q/ichimon/s/c03-025/index.html"
   }
 ];
