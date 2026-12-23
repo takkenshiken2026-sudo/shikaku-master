@@ -1138,9 +1138,16 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
         s = s.replace(old, new)
     for old, new, label in app_replacements():
         s = must_sub(s, old, new, label)
+    # 過去問形式の画面でも、級のタブを出題数より上（画面の先頭）に置く（一問一答・実践演習は土台の時点で先頭にある）
+    m = re.search(r'\n      <div id="grade-chips-wrap".*?</div>\n      </div>\n', s, flags=re.S)
+    anchor = '<div class="page-sub">分野を選んで学習スタート</div>\n'
+    if not m or s.count(anchor) != 1:
+        raise SystemExit("過去問形式の級のタブを移す位置が見つかりません")
+    s = s.replace(m.group(0), "\n", 1).replace(anchor, anchor + m.group(0).lstrip("\n"), 1)
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
                  f"'本番と同じ分野の並びで解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
     s = s.replace("本番の出題傾向を押さえたい", "本番と同じ分野の並びで解きたい")
+    s = s.replace("択一式で全分野を解きたい", "本番と同じ分野の並びで解きたい")  # 級のタブを選んだときの表示
     # 土台に残る、有料商品を設定したときだけ表示する案内欄（window.__paidPromo）の既定文言。無料サイトでは「予想模試」の語を使わない
     # （無料サイトでは「予想模試」の語を使わない。選択式なので「本番と同じ形式」とは書かない）
     s = s.replace("有料の予想模試", "有料の模擬問題")

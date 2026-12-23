@@ -415,6 +415,15 @@ h2.section-label .tip-icon{width:13px;height:13px;font-size:9px}
 .chip{max-width:100%;white-space:normal;text-align:left;/* exam-prep: 一問一答の分野名を折り返す */padding:6px 13px;border-radius:20px;font-size:14px;border:1.5px solid var(--border2);cursor:pointer;background:var(--bg);color:var(--text2);transition:all .15s;line-height:1}
 .chip:hover{border-color:var(--text2);background:var(--bg3)}
 .chip.on{background:var(--sel-s);border-color:var(--ink);color:var(--text);font-weight:600}
+/* exam-prep: 級の切り替えタブ（トップ・一問一答・実践演習・過去問形式で共通） */
+.grade-tabs{display:flex;width:100%;border:1.5px solid var(--border2);border-radius:10px;overflow:hidden;background:var(--bg)}
+.grade-tab{flex:1 1 0;min-width:0;padding:11px 4px;font-size:15px;font-weight:600;line-height:1.2;background:transparent;color:var(--text2);border:0;border-right:1.5px solid var(--border2);cursor:pointer;font-family:inherit;transition:background .15s,color .15s}
+.grade-tab:last-child{border-right:0}
+.grade-tab:hover{background:var(--bg3)}
+.grade-tab.on{background:var(--accent);color:#fff}
+.grade-tab-n{display:block;font-size:11px;font-weight:500;opacity:.85;margin-top:3px}
+#home-grade-wrap{margin:4px 0 16px}
+#home-grade-wrap .grade-tabs-label{font-size:13px;color:var(--text2);margin:0 0 6px;font-weight:600}
 .count-row{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
 .count-label{font-size:14px;color:var(--text2)}
 .count-btns{display:flex;gap:4px}
@@ -1590,6 +1599,10 @@ body.is-solving .site-footer{display:none!important}
       <p style="margin:0 0 9px"><span class="exam-ready-tag" style="display:inline-block;padding:4px 12px;border-radius:6px;background:var(--accent);color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.03em;line-height:1.5;white-space:nowrap">2027年版｜2027年度検定対応</span></p>
       <h2 class="page-title">「漢検」の問題を解く</h2>
       <div class="page-sub">学習目的に合わせてモードを選んでください</div>
+      <div id="home-grade-wrap" hidden>
+        <p class="grade-tabs-label" id="home-grade-label">学習する級を選ぶ</p>
+        <div class="grade-tabs" id="home-grade-tabs" role="tablist" aria-labelledby="home-grade-label"></div>
+      </div>
       
       
       
@@ -1676,7 +1689,7 @@ body.is-solving .site-footer{display:none!important}
         <div class="mode-card-v2" onclick="startIchimondou()">
           <div class="mode-num-v2">01</div>
           <div class="mode-body-v2">
-            <div class="mode-purpose-v2">隙間時間に知識を定着させたい</div>
+            <div class="mode-purpose-v2" id="mode-ichi-purpose" aria-live="polite">隙間時間に知識を定着させたい</div>
             <div class="mode-title-v2">一問一答</div>
           </div>
           <div class="mode-arrow-v2">›</div>
@@ -1734,16 +1747,16 @@ body.is-solving .site-footer{display:none!important}
       </nav>
       <div id="ichi-config" class="ichi-config">
         <p class="ichi-config-lead">分野を選んで「開始」してください。記述が正しいときは○、誤りのときは×で答えます。</p>
+        <div id="ichi-grade-chips-wrap" style="display:none;margin-bottom:16px">
+          <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>級を選ぶ</h2>
+          <div class="grade-tabs" id="ichi-grade-chips" role="tablist" aria-label="級"></div>
+        </div>
         <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 9h15M4.5 15h15M10 4l-2 16M16 4l-2 16"/></svg>出題数</h2>
         <div class="count-btns" style="margin-bottom:16px">
           <button type="button" class="count-btn" onclick="selIchiCount(5)" id="icb5">5問ずつ</button>
           <button type="button" class="count-btn on" onclick="selIchiCount(10)" id="icb10">10問ずつ</button>
           <button type="button" class="count-btn" onclick="selIchiCount(30)" id="icb30">30問ずつ</button>
           <button type="button" class="count-btn" onclick="selIchiCount(0)" id="icb0">エンドレス</button>
-        </div>
-        <div id="ichi-grade-chips-wrap" style="display:none;margin-bottom:16px">
-          <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>級を選ぶ</h2>
-          <div class="field-chips" id="ichi-grade-chips" role="radiogroup" aria-label="級"></div>
         </div>
         <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>分野を選ぶ</h2>
         <div class="field-chips" id="ichi-field-chips"></div>
@@ -1891,6 +1904,10 @@ body.is-solving .site-footer{display:none!important}
       </nav>
       <h2 class="page-title">過去問形式</h2>
       <div class="page-sub">分野を選んで学習スタート</div>
+      <div id="grade-chips-wrap" style="display:none;margin-bottom:22px">
+        <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>級を選ぶ</h2>
+        <div class="grade-tabs" id="grade-chips" role="tablist" aria-label="級"></div>
+      </div>
 
       <div class="orig-bottom-bar" style="margin-top:0;margin-bottom:16px;padding-top:0;border-top:none;border-bottom:1px solid var(--border);padding-bottom:16px">
         <h2 class="section-label" style="margin-bottom:12px"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 9h15M4.5 15h15M10 4l-2 16M16 4l-2 16"/></svg>出題数</h2>
@@ -1902,10 +1919,6 @@ body.is-solving .site-footer{display:none!important}
         </div>
       </div>
 
-      <div id="grade-chips-wrap" style="display:none;margin-bottom:22px">
-        <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>級を選ぶ</h2>
-        <div class="field-chips" id="grade-chips" role="radiogroup" aria-label="級"></div>
-      </div>
       <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>分野を選ぶ</h2>
       <div class="field-chips" id="field-chips"></div>
 
@@ -1934,6 +1947,11 @@ body.is-solving .site-footer{display:none!important}
       <h2 class="page-title">実践演習</h2>
       <div class="page-sub">分野を選び、4択で演習できます（本番で手書きの分野も選択式にしています）。出題順は毎回ランダムです。</div>
 
+      <div id="orig-grade-chips-wrap" style="display:none;margin-bottom:16px">
+        <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>級を選ぶ</h2>
+        <div class="grade-tabs" id="orig-grade-chips" role="tablist" aria-label="級"></div>
+      </div>
+
       <div class="orig-bottom-bar" style="margin-top:0;margin-bottom:16px;padding-top:0;border-top:none;border-bottom:1px solid var(--border);padding-bottom:16px">
         <h2 class="section-label" style="margin-bottom:12px"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 9h15M4.5 15h15M10 4l-2 16M16 4l-2 16"/></svg>出題数</h2>
         <div class="count-btns">
@@ -1945,10 +1963,6 @@ body.is-solving .site-footer{display:none!important}
         <div class="orig-sel-summary" id="orig-sel-summary" style="margin-top:12px">条件を選んでください</div>
       </div>
 
-      <div id="orig-grade-chips-wrap" style="display:none;margin-bottom:16px">
-        <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>級を選ぶ</h2>
-        <div class="field-chips" id="orig-grade-chips" role="radiogroup" aria-label="級"></div>
-      </div>
       <h2 class="section-label"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>分野を選ぶ</h2>
       <div class="field-chips" id="orig-field-chips"></div>
       <button type="button" class="btn-primary ichi-start-btn" onclick="beginOrigQuiz()"><svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z"/></svg>スタート</button>
@@ -3444,6 +3458,7 @@ function updateQuizStartModeStats() {
       ? '本格的に実力をつけたい（' + formatQuizCountJa(practiceN) + '問以上掲載）'
       : '本格的に実力をつけたい';
   }
+  try { applyStudyGradeHash(); renderGradeChips(); } catch (e) {} /* exam-prep: 級のタブと級ごとの問題数 */
 }
 window.updateQuizStartModeStats = updateQuizStartModeStats;
 
@@ -4365,19 +4380,41 @@ function applyStudyGradeHash(){
   const m=(location.hash||'').match(/^#(?:past|orig|ichimondou)-g(\d+)$/);
   if(m&&studyGrades().includes(Number(m[1]))){studyGrade=Number(m[1]);_setItem('kanken_study_grade',String(studyGrade));}
 }
+function gradeCounts(g){
+  const past=(typeof QUESTIONS!=='undefined'?QUESTIONS:[]).filter(q=>q&&q.year===g).length;
+  const prac=(typeof collectPracticeQuestionsFlat==='function'?collectPracticeQuestionsFlat():[]).filter(q=>q&&fieldGrade(q.field)===g).length;
+  const ichi=(typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)?ICHIMONDOU_ROWS:[]).filter(r=>fieldGrade(r.field)===g).length;
+  return {past,prac,ichi};
+}
+function gradeTabsHTML(withCount){
+  return studyGrades().map(g=>{
+    const n=withCount?gradeCounts(g):null;
+    const sub=n?`<span class="grade-tab-n">${n.past+n.prac+n.ichi}問</span>`:'';
+    return `<button type="button" class="grade-tab ${g===studyGrade?'on':''}" role="tab" aria-selected="${g===studyGrade}" data-grade="${g}" onclick="setStudyGrade(${g})">${GRADE_LABEL[g]||g}${sub}</button>`;
+  }).join('');
+}
 function renderGradeChips(){
   const gs=studyGrades();
-  const html=gs.map(g=>`<button type="button" class="chip ${g===studyGrade?'on':''}" role="radio" aria-checked="${g===studyGrade}" data-grade="${g}" onclick="setStudyGrade(${g})">${GRADE_LABEL[g]||g}</button>`).join('');
-  [['ichi-grade-chips-wrap','ichi-grade-chips'],['orig-grade-chips-wrap','orig-grade-chips']].forEach(function(a){
+  [['ichi-grade-chips-wrap','ichi-grade-chips',false],['orig-grade-chips-wrap','orig-grade-chips',false],['grade-chips-wrap','grade-chips',false],['home-grade-wrap','home-grade-tabs',true]].forEach(function(a){
     const w=document.getElementById(a[0]),c=document.getElementById(a[1]);
-    if(c)c.innerHTML=html; if(w)w.style.display=gs.length>1?'':'none';
+    if(c)c.innerHTML=gradeTabsHTML(a[2]);
+    if(w){ if(a[0]==='home-grade-wrap') w.hidden=gs.length<=1; else w.style.display=gs.length>1?'':'none'; }
   });
+  updateGradeModeStats();
+}
+function updateGradeModeStats(){
+  if(studyGrades().length<=1)return;
+  const n=gradeCounts(studyGrade), L=GRADE_LABEL[studyGrade]||'';
+  const set=(id,t)=>{const el=document.getElementById(id); if(el) el.textContent=t;};
+  set('mode-ichi-purpose',`${L}：隙間時間に知識を定着させたい（${n.ichi}問）`);
+  set('mode-past-purpose',`${L}：本番と同じ分野の並びで解きたい（${n.past}問）`);
+  set('mode-orig-purpose',`${L}：分野別に実力をつけたい（${n.prac}問）`);
 }
 function setStudyGrade(g){
   studyGrade=g; _setItem('kanken_study_grade',String(g));
   pastGrade=g; quizState.fields=FIELDS.map(f=>f.id);
   origState.fields=FIELDS.filter(f=>(f.grade||3)===g).map(f=>f.id);
-  buildIchiFieldChips(); buildYearGrid(); renderOrigPage();
+  buildIchiFieldChips(); buildYearGrid(); renderOrigPage(); renderGradeChips();
 }
 let pastGrade=null;
 function buildYearGrid(){
@@ -4387,7 +4424,7 @@ function buildYearGrid(){
   if(pastGrade==null||!allYears.includes(pastGrade)) pastGrade=allYears[0];
   quizState.years=pastGrade==null?[]:[pastGrade];
   const wrap=document.getElementById('grade-chips-wrap'), el=document.getElementById('grade-chips');
-  if(el) el.innerHTML=allYears.map(y=>`<button type="button" class="chip ${y===pastGrade?'on':''}" id="yb${y}" role="radio" aria-checked="${y===pastGrade}" onclick="selectPastGrade(${y})">${formatPastYearLabel(y).replace(/^過去問形式（(.*)）$/,'$1')}</button>`).join('');
+  if(el) el.innerHTML=allYears.slice().sort((a,b)=>a-b).map(y=>`<button type="button" class="grade-tab ${y===pastGrade?'on':''}" id="yb${y}" role="tab" aria-selected="${y===pastGrade}" onclick="selectPastGrade(${y})">${formatPastYearLabel(y).replace(/^過去問形式（(.*)）$/,'$1')}</button>`).join('');
   if(wrap) wrap.style.display=allYears.length>1?'':'none';
   const grid=document.getElementById('year-grid');
   if(grid) grid.innerHTML='';
@@ -5479,7 +5516,7 @@ function buildDailyVisitLetter(){
       body:'最初はモヤモヤでも型を覚えるだけで十分ですので、あとからの反復で晴れていきます、今日は焦らず「出会い」として受け止めましょう。'
     },
     {
-      title:'模試を整地図にしましょう',
+      title:'誤答を宝の地図にしましょう',
       body:'点数は一時的でも、誤答位置は宝の地図になりますので、論点メモに落として次の味方に変え、前向きに次へ進みましょう。'
     },
     {
