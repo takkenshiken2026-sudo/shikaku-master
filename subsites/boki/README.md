@@ -14,6 +14,7 @@ site.json            サイト名・分野・説明文・試験情報
 data/ichimon.csv     一問一答   id,field,answer(○/×),statement,explanation,source(根拠)
 data/practice.csv    実践演習   no,field,level(基礎/標準/応用),stem,a,b,c,d,opt1..opt4,ans(1-4),explanation,source
 data/kakomon.csv     過去問形式 set(級。1=3級・2=2級),no,field,level,stem,a,b,c,d,opt1..opt4,ans(1-4),explanation,source
+data/review_log.csv  ファクトチェックの記録（全問1行ずつ。種別,番号またはid,判定(OK/修正/未確認),指摘の内容,直した内容,確認に使った資料）
 base/                登録販売者サイトの公開版（画面・学習機能の土台。手で編集しない）
 brand/               ロゴ・ファビコン・OGP画像（tools/make_brand.py で作る。Noto Sans CJK JP が必要）
 tools/build.py       生成スクリプト
