@@ -2501,7 +2501,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "h06",
     "statement": "介護老人保健施設は、在宅復帰を目指す施設である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。介護保険法第8条第28項の定義に示されています。",
+    "exp": "正しい記述です。介護保険法第8条第27項の定義に示されています。",
     "publicPath": "q/ichimon/s/h06-013/index.html"
   },
   {
