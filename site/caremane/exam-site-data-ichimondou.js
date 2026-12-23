@@ -77,7 +77,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k01",
     "statement": "都道府県は、介護保険事業の運営が健全かつ円滑に行われるように、必要な助言及び適切な援助をしなければならない。",
     "correctAnswer": true,
-    "exp": "正しい記述です。第5条第2項に規定されています。",
+    "exp": "正しい記述です。第5条第3項に規定されています（2027年4月の改正で第2項から第3項に移りました）。",
     "publicPath": "q/ichimon/s/k01-009/index.html"
   },
   {
@@ -91,9 +91,9 @@ window.ICHIMONDOU_ROWS = [
   {
     "id": "k01-010",
     "field": "k01",
-    "statement": "都道府県は、助言及び援助をするに当たり、事業所や施設の業務の効率化など生産性の向上に資する取組が促進されるよう努めなければならない。",
+    "statement": "都道府県は、市町村への助言及び援助をするに当たっては、質の高い介護サービスの提供の確保と、その提供のための安定した経営基盤の確立の双方の実現を図る取組が促進されるようにしなければならない。",
     "correctAnswer": true,
-    "exp": "正しい記述です。2023年の改正で第5条第3項に加えられた規定です。",
+    "exp": "正しい記述です。第5条第4項に規定されています。2023年の改正で設けられた生産性向上の努力義務が、2027年4月の改正でこの内容の義務に改められました。",
     "publicPath": "q/ichimon/s/k01-010/index.html"
   },
   {
@@ -221,7 +221,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k02",
     "statement": "養護老人ホームは、住所地特例対象施設である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。第13条第1項第3号に規定されています。",
+    "exp": "正しい記述です。第13条第1項第4号に規定されています。",
     "publicPath": "q/ichimon/s/k02-008/index.html"
   },
   {
@@ -277,7 +277,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k02",
     "statement": "市町村介護保険事業計画は、市町村老人福祉計画と一体のものとして作成されなければならない。",
     "correctAnswer": true,
-    "exp": "正しい記述です。第117条第7項に規定されています。",
+    "exp": "正しい記述です。第117条第8項に規定されています。",
     "publicPath": "q/ichimon/s/k02-014/index.html"
   },
   {
@@ -285,7 +285,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k02",
     "statement": "市町村は、市町村介護保険事業計画を定め、又は変更しようとするときは、あらかじめ被保険者の意見を反映させるために必要な措置を講ずる。",
     "correctAnswer": true,
-    "exp": "正しい記述です。第117条第12項に規定されています。",
+    "exp": "正しい記述です。第117条第13項に規定されています。",
     "publicPath": "q/ichimon/s/k02-016/index.html"
   },
   {
@@ -1029,7 +1029,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k07",
     "statement": "地域ケア会議の事務に従事した者には、秘密保持義務は課されない。",
     "correctAnswer": false,
-    "exp": "誤りです。第115条の48第5項に秘密保持義務が規定されています。",
+    "exp": "誤りです。第115条の48第8項に秘密保持義務が規定されています。",
     "publicPath": "q/ichimon/s/k07-008/index.html"
   },
   {
@@ -1101,7 +1101,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k07",
     "statement": "介護給付等費用適正化事業は、包括的支援事業である。",
     "correctAnswer": false,
-    "exp": "誤りです。任意事業です（第115条の45第3項第1号）。",
+    "exp": "誤りです。任意事業です（第115条の45第4項第1号）。",
     "publicPath": "q/ichimon/s/k07-017/index.html"
   },
   {
@@ -1109,7 +1109,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "k07",
     "statement": "市町村は、地域支援事業の利用者に対して利用料を請求することができる。",
     "correctAnswer": true,
-    "exp": "正しい記述です。第115条の45第10項に規定されています。",
+    "exp": "正しい記述です。第115条の45第11項に規定されています。",
     "publicPath": "q/ichimon/s/k07-018/index.html"
   },
   {
