@@ -221,6 +221,29 @@ def check_option_length(prac: list[dict], mock: list[dict]) -> None:
         f"{FIELD_NAME[f]} {v[1]}/{v[2]}/{v[0]}" for f, v in stat.items()))
 
 
+OBVIOUS = re.compile(r"一切|二度と|何もしない|好きなだけ|まったく|叱|強く注意|押さえつけ|すべて禁止")
+
+
+def check_obvious_distractors(prac: list[dict], mock: list[dict]) -> None:
+    """常識だけで外せる誤りの選択肢（「一切」「二度と」「叱る」など極端な語を含むもの）が多すぎないか検査する。
+    1問の中に極端な誤りの選択肢が2つ以上ある問題は不可とし、1つ以上ある問題は全体の10%以下とする。"""
+    two, one, tot = [], 0, 0
+    for kind, rows in (("実践演習", prac), (KAKO, mock)):
+        for r in rows:
+            o = opts_of(r)
+            a = int(r["ans"]) - 1
+            n = sum(1 for i, x in enumerate(o) if i != a and OBVIOUS.search(x))
+            tot += 1
+            one += n >= 1
+            if n >= 2:
+                two.append(f"{kind}{set_name(int(r['set'])) if r.get('set') else ''} {FIELD_NAME[r['field']]} 問{r['no']}")
+    if two:
+        raise SystemExit("極端な語を含む誤りの選択肢が2つ以上ある問題があります：" + "、".join(two))
+    if tot and one / tot > 0.10:
+        raise SystemExit(f"極端な語を含む誤りの選択肢がある問題が多すぎます（{one}/{tot}問）")
+    print(f"誤りの選択肢：極端な語を含む問題 {one}/{tot}問（{one / tot:.0%}）・2つ以上含む問題 0問")
+
+
 def stem_text(r: dict) -> str:
     """SPA 用の問題文（A〜E の記述を含む）。"""
     parts = [r["stem"]]
@@ -690,7 +713,7 @@ def build_kakomon_questions(mock: list[dict], prac: list[dict]) -> None:
             sims += [(prac_path(m), f"実践演習　{m['stem']}") for m in prac if m["field"] == fid][:2]
             crumbs = [("過去問対策", KAKO_HUB), (f"{KAKO}{set_name(s)}", set_hub(s)), (f"{fname} 問{sub}", None)]
             write(path, choice_page(
-                r, path=path, depth=depth, mode="kakomon", mode_label=KAKO, anchor="past",
+                r, path=path, depth=depth, mode="kakomon", mode_label=KAKO, anchor=f"past-g{s}",
                 list_href=set_hub(s), h1=h1, meta=f"{KAKO}{set_name(s)} · {fname}（全{EXAM_COUNT[fid]}問中 問{sub}）",
                 title=f"{EXAM}の過去問形式 {fname} 問{sub}：{topic(r)}（{set_name(s)}）｜{BRAND}",
                 desc=f"{EXAM}の過去問形式（{set_name(s)}・{fname} 問{sub}）。{short(r['stem'], 60)} 正答と解説つき。",
@@ -721,8 +744,9 @@ def build_kakomon_sets(mock: list[dict]) -> None:
 <h1 class="q-h1">{esc(EXAM)}の過去問形式 {set_name(s)}</h1>
 <p>{esc(desc)} 問題は編集部が作成したオリジナル問題で、{ORG}の過去問ではありません。</p>
 <div class="q-solve-cta-actions" style="margin:16px 0 24px">
-<a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">学習アプリで続けて解く ▶</a>
+<a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past-g{s}">学習アプリで{set_name(s)}を解く ▶</a>
 </div>
+<p class="site-page-note">ほかの回：{"・".join(f'<a href="{p}{set_hub(o)}">{KAKO}{set_name(o)}</a>' for o in sorted({int(m["set"]) for m in mock}) if o != s)}（学習アプリでは「回を選ぶ」で切り替えられます）</p>
 <section class="q-block"><h2 class="q-h2">科目と問題数（本番と同じ）</h2>
 <table class="hk-table"><thead><tr><th>科目</th><th>問題数</th><th>本番の時間</th><th>満点</th></tr></thead><tbody>{table}</tbody></table>
 <p class="site-page-note">合格基準は各科目とも満点の6割以上です。教育原理と社会的養護は、同じ回で両方とも6割以上が必要です。</p>
@@ -826,7 +850,8 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
             f"本番と同じ科目・問題数で作った過去問形式の問題{n_m}問と実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。科目別の要点と勉強法も紹介します。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
     set_links = "".join(
-        f'<li><a href="{p}{set_hub(s)}">{KAKO}{set_name(s)}（9科目・{sum(1 for r in mock if int(r["set"]) == s)}問）</a></li>' for s in sets)
+        f'<li><a href="{p}{set_hub(s)}">{KAKO}{set_name(s)}（9科目・{sum(1 for r in mock if int(r["set"]) == s)}問）</a>'
+        f'　<a href="{p}index.html#past-g{s}">学習アプリで解く</a></li>' for s in sets)
     field_links = "".join(f'<li><a href="{p}{field_path(f)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[f])}）</a></li>' for f in FIELD_ORDER)
     mix_rows = "".join(
         f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th><td>{EXAM_COUNT[f]}問</td><td>{EXAM_TIME[f]}</td>'
@@ -1371,6 +1396,7 @@ def main() -> None:
     ichi, prac, mock = load()
     check_answer_balance(prac, mock)
     check_option_length(prac, mock)
+    check_obvious_distractors(prac, mock)
     if DIST.exists():
         # 別のディレクトリを誤って消さないよう、このサイトの生成物があるときだけ作り直す
         if any(DIST.iterdir()) and not (DIST / "exam-site-data-ichimondou.js").exists():
