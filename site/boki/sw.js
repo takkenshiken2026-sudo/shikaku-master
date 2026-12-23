@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'boki-pwa-8b181c7acb';
+const CACHE = 'boki-pwa-33a1cc2b7b';
 const CORE = ["/boki/", "/boki/index.html", "/boki/site-pages.css", "/boki/site-theme.css", "/boki/seo-editorial.css", "/boki/site-q-index.js", "/boki/site-config.js", "/boki/exam-site-data-past.js", "/boki/exam-site-data-practice.js", "/boki/exam-site-data-ichimondou.js", "/boki/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
@@ -17,7 +17,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await Promise.all(keys.filter((k) => k !== CACHE && k.startsWith('boki-pwa-')).map((k) => caches.delete(k)));
     await self.clients.claim();
   })());
 });
