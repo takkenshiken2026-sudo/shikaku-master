@@ -94,6 +94,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/shoken-analyst/）として公開。subsites/shoken-analyst で生成する。
     {"name": "証券アナリスト過去問対策サイト", "url": "https://shikaku-master.jp/shoken-analyst/",
      "tagline": "1次試験 科目Ⅰ・Ⅱ・Ⅲ（過去問形式・一問一答）", "certs": ["c-2504"]},
+    # 本体のディレクトリ（site/boki/）として公開。subsites/boki で生成する。いまは3級のみ（2級を作ったら c-3624 を足す）
+    {"name": "日商簿記3級 過去問対策サイト", "url": "https://shikaku-master.jp/boki/",
+     "tagline": "過去問形式・実践演習・一問一答（2027年度対応）", "certs": ["c-3625"]},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
@@ -4214,7 +4217,12 @@ SERIES = [
             "<strong>1級</strong>（会計のプロレベル）の3段階が中心です。</p>"
             "<p>下表で各級の受験料・合格率・実施頻度を比較できます。級ごとの試験科目・"
             "勉強時間の目安・受験資格などは各級の詳細ページをご覧ください。金額・日程は"
-            "改定されることがあるため、出願前に必ず公式サイトでご確認ください。</p>"),
+            "改定されることがあるため、出願前に必ず公式サイトでご確認ください。</p>"
+            "<p>2027年4月以降の試験には、新しい出題区分表（紙の手形・小切手の廃止、"
+            "新しいリース会計基準の適用など）が適用されます。2級・3級の過去問は公式には"
+            "公開されていないため、資格マスターでは"
+            '<a href="../boki/kakomon/index.html">日商簿記3級の過去問対策（過去問形式の問題・'
+            "一問一答・実践演習）</a>を無料で公開しています。</p>"),
         "desc": ("日商簿記検定1級・2級・3級の受験料・合格率・実施頻度を一覧で比較。"
                  "級ごとの違いや各級の詳細ページへのリンクをまとめています。"),
         "faqs": [
@@ -4463,6 +4471,9 @@ def build_comparison_pages(indexable):
             + (f'<li><a href="../bunya/{esc(MAJOR_SLUGS.get(rb["major_category"], "other"))}.html">'
                f'{esc(rb["major_category"])}の資格一覧</a></li>'
                if rb["major_category"] != ra["major_category"] else "")
+            + "".join(f'<li><a href="{esc(p["url"])}">{esc(p["name"])}</a></li>'
+                      for p in {id(p): p for p in PARTNER_BY_CERT.get(sa, []) + PARTNER_BY_CERT.get(sb, [])}.values()
+                      if p["url"].startswith(BASE_URL + "/"))
             + '<li><a href="../index.html#compare">よく比較される資格の一覧</a></li>'
             '<li><a href="../feature/index.html">特集・ランキングから探す</a></li>'
             "</ul></nav>")
