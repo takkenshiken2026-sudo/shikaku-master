@@ -818,7 +818,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <p class="q-meta-line">最終更新：{t.year}年{t.month}月{t.day}日</p>
 
 <section class="q-block" aria-labelledby="k-ans">
-<h2 id="k-ans" class="q-h2">結論：公式の過去問は直近の回だけ。転載はできず、解説もありません</h2>
+<h2 id="k-ans" class="q-h2">結論：協議会のサイトで直近の回の問題と正答が公開されています（転載不可・解説なし）</h2>
 <p>{ORG}は、公式サイトの<a href="{PAST_URL}" target="_blank" rel="noopener">「過去の試験問題」</a>で、<strong>直近の回（令和8年の前期・後期）の筆記試験の問題と正答</strong>を公開しています。ただし、それより前の回は掲載されておらず、<strong>解説もありません</strong>。また、協会のサイトの情報の著作権は協会にあり、無断の転載は断られています。</p>
 <p>このサイトでは、過去問を転載せずに、<strong>本番と同じ9科目・科目別の問題数で作った過去問形式の問題{n_m}問</strong>（5つの選択肢から正解を1つ選ぶ形式）と、実践演習{n_p}問・一問一答{n_i}問を、全問解説・根拠つきで無料公開しています。公式の過去問で形式と時間配分を確かめ、このサイトの問題で知識を固める使い方をおすすめします。</p>
 <div class="q-solve-cta-actions">
@@ -1041,10 +1041,24 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("本番の出題傾向を押さえたい", "本番と同じ9科目・問題数で解きたい")
     # 画面の「分野」は保育士試験では「科目」と呼ぶ
     s = s.replace("分野", "科目")
+    # 複数の正解を選ぶ本番の形式はまだ再現していないため、「本番と同じ形式」とは書かない
+    s = s.replace("で本番と同じ120問の時間配分を確かめませんか？", "で力試ししませんか？")
+    s = s.replace("本番と同じ形式（4択", "択一式（5択")
+    s = s.replace("本番と同じく科目（公式テキストの章）順に", "科目順に")
+    s = s.replace("uw_study_grade", "hk_study_grade")
+    # 同じ shikaku-master.jp の /underwriting/ などと学習記録（ブラウザ保存）が混ざらないよう、保存名に hk: を付ける
+    if "<head>" not in s:
+        raise SystemExit("差し替え対象が見つかりません: 保存名の接頭辞")
+    s = s.replace("<head>", "<head>\n" + STORAGE_PREFIX_JS, 1)
     s = s.replace("の公式情報をご確認ください。\n      </div>",
                   "の公式情報をご確認ください。"
                   f'過去問の公開状況と対策方法は<a href="kakomon/index.html" style="color:var(--text2);text-decoration:underline">{EXAM}の過去問対策</a>にまとめています。\n      </div>', 1)
     write("index.html", s)
+
+
+STORAGE_PREFIX_JS = ("<script>(function(){try{var P='hk:',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;"
+                     "S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};"
+                     "S.removeItem=function(k){return r.call(this,P+k)};}catch(e){}})();</script>")
 
 
 ABOUT_MAIN = """    <main class="site-page-main">
@@ -1144,6 +1158,8 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
 
     sw = (BASE / "sw.js").read_text(encoding="utf-8")
     sw = re.sub(r"const CACHE = '[^']*';", f"const CACHE = 'hk-pwa-{TODAY}';", sw)
+    # 古い控えの削除は、このサイトの控え（hk-pwa-）だけに限る（同じドメインの /underwriting/ などの控えを消さない）
+    sw = must_sub(sw, "k.startsWith('uw-pwa-')", "k.startsWith('hk-pwa-')", "Service Worker の控えの名前")
     write("sw.js", sw)
 
     man = json.loads((BASE / "manifest.webmanifest").read_text(encoding="utf-8"))
