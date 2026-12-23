@@ -946,12 +946,14 @@ def build_2kyu_daisanmon():
             rows += [["　営業利益", "", p.blank(op)], ["Ⅳ 営業外収益", "", ""], ["　有価証券利息", p.blank(L.signed("有価証券利息")), ""]]
             if "有価証券評価益" in L.accounts():
                 rows.append(["　有価証券評価益", p.blank(L.signed("有価証券評価益")), ""])
-            rows[-1][2] = yen(nonop_rev)
+            # 項目が1つだけの区分は、合計欄を見せると内訳の空欄の答えになるので、合計欄も空欄にする
+            rows[-1][2] = yen(nonop_rev) if "有価証券評価益" in L.accounts() else p.blank(nonop_rev)
             rows += [["Ⅴ 営業外費用", "", ""], ["　支払利息", p.blank(L.signed("支払利息")), ""]]
             if "有価証券評価損" in L.accounts():
                 rows.append(["　有価証券評価損", p.blank(L.signed("有価証券評価損")), ""])
-            rows[-1][2] = yen(nonop_exp)
-            rows += [["　経常利益", "", p.blank(ordinary)], ["　税引前当期純利益", "", yen(ordinary)],
+            rows[-1][2] = yen(nonop_exp) if "有価証券評価損" in L.accounts() else p.blank(nonop_exp)
+            # 特別損益がないので税引前当期純利益は経常利益と同じ額。見せると経常利益の空欄の答えになるので空欄にする
+            rows += [["　経常利益", "", p.blank(ordinary)], ["　税引前当期純利益", "", p.blank(ordinary)],
                      ["　法人税、住民税及び事業税", "", p.blank(tax)], ["　当期純利益", "", p.blank(ni)]]
             p.table("損益計算書（報告式）", ["区分・科目", "内訳", "金額"], rows)
         else:
