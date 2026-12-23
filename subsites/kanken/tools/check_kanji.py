@@ -135,6 +135,13 @@ def check_reading(word: str, reading: str, grade: int) -> tuple[bool, str]:
             s = segs[0]
             return False, "高等学校の段階の読みを含みます: " + "・".join(f"{c}={o}({stage(c, o)})" for c, _, o in s)
         segs = ok
+    if 5 <= grade <= 10:  # 5級以下は、小学校で習う字の小学校の段階の読みに限る（このサイトの方針）
+        # 「?」は参照データ（音訓表のPDFから作った onkun.json）に段階が載っていない読み。確かめられないので通す
+        ok = [s for s in segs if all(stage(c, o) in ("小", "?") for c, _, o in s)]
+        if not ok:
+            s = segs[0]
+            return False, "中学校の段階の読みを含みます（5級以下は小学校の段階の読みだけ）: " + "・".join(f"{c}={o}({stage(c, o)})" for c, _, o in s)
+        segs = ok
     s = segs[0]
     return True, "・".join(f"{c}={o}({stage(c, o)})" for c, _, o in s)
 
@@ -167,20 +174,26 @@ def main() -> None:
             allow = allowed_chars(g)
             lab = f"{kind} {r.get('id') or r.get('no')}"
             for col in cols:
-                if FIELD_SLUG[r["field"]] == "bushu" and (col.startswith("opt") or col == "statement"):
-                    continue  # 部首の形（亻・冖など）は漢字としては検査しない
-                # エラーにする部分：問題文・正解の選択肢・一問一答の○の文・×の文の最後の「」（誤りとして示す部分）以外
-                strict = col == "stem" or (col.startswith("opt") and col == "opt" + r.get("ans", ""))
                 text = r[col]
-                if col == "statement":
-                    if r.get("answer") == "○":
-                        strict = True
-                    else:
-                        i = text.rfind("「")
-                        body = text[:i] if i >= 0 else text
-                        for c in kanji_in(body):
-                            if c in JOYO and c not in allow:
-                                errs.append(f"{lab}: 「{c}」は{grade_of(c)}の字です（×の文の、誤りとして示す部分以外）")
+                if FIELD_SLUG[r["field"]] in ("bushu", "hitsujun-kakusu"):
+                    # 部首や筆画の形（亻・广・乚など）は漢字としては検査しない。問題文は、問う字（key、一問一答は「漢字「X」」）だけを検査する
+                    if col.startswith("opt"):
+                        continue
+                    m = re.search(r"漢字「(.)」", text)
+                    text = r.get("key") or (m.group(1) if m else "")
+                    strict = True
+                else:
+                    # エラーにする部分：問題文・正解の選択肢・一問一答の○の文・×の文の最後の「」（誤りとして示す部分）以外
+                    strict = col == "stem" or (col.startswith("opt") and col == "opt" + r.get("ans", ""))
+                    if col == "statement":
+                        if r.get("answer") == "○":
+                            strict = True
+                        else:
+                            i = text.rfind("「")
+                            body = text[:i] if i >= 0 else text
+                            for c in kanji_in(body):
+                                if c in JOYO and c not in allow:
+                                    errs.append(f"{lab}: 「{c}」は{grade_of(c)}の字です（×の文の、誤りとして示す部分以外）")
                 for c in kanji_in(text):
                     if c not in JOYO:
                         errs.append(f"{lab}: 「{c}」は常用漢字ではありません（{col}）")
