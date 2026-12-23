@@ -7544,8 +7544,8 @@ function injectQuizStartEnhancements(){
 function getPaidMockExamConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidMockExam)||{};
   return {
-    scoreLead: String(cfg.scoreLead||'本番形式の力試し').trim(),
-    topLead: String(cfg.topLead||'本番形式で力試し。力試し（note）').trim(),
+    scoreLead: String(cfg.scoreLead||'本番形式の有料の模擬問題').trim(),
+    topLead: String(cfg.topLead||'本番形式で力試し。有料の模擬問題（note）').trim(),
     footnote: String(cfg.footnote||'').trim(),
     purchaseNote: String(cfg.purchaseNote||'').trim(),
     bannerImage: String(cfg.bannerImage||'').trim(),
@@ -7567,7 +7567,7 @@ function getPaidMockExamItems(){
   return raw.map(function(it){
     it=it||{};
     return {
-      title: String(it.title||'力試し').trim(),
+      title: String(it.title||'有料の模擬問題').trim(),
       meta: String(it.meta||'PDF・3回分').trim(),
       priceLabel: String(it.priceLabel||'¥590').trim(),
       badge: String(it.badge||'').trim(),
@@ -7602,7 +7602,7 @@ function getPaidFieldQuizItems(){
   }).filter(function(it){ return it.url; });
 }
 
-// セット商品（力試し＋分野別問題集）。url が空なら null（表示しない）。
+// セット商品（有料の模擬問題＋分野別問題集）。url が空なら null（表示しない）。
 function getPaidBundleConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidBundle)||null;
   if(!cfg) return null;
@@ -7611,7 +7611,7 @@ function getPaidBundleConfig(){
   if(!url||!title) return null;
   return {
     url, title,
-    scoreLead: String(cfg.scoreLead||'力試し＋分野別問題集のセット').trim(),
+    scoreLead: String(cfg.scoreLead||'有料の模擬問題＋分野別問題集のセット').trim(),
     meta: String(cfg.meta||'').trim(),
     priceLabel: String(cfg.priceLabel||'').trim(),
     regularPriceLabel: String(cfg.regularPriceLabel||'').trim(),
@@ -7836,7 +7836,7 @@ function renderScorePaidMockPromo(opts){
   const pct=(typeof opts.scorePct==='number')?opts.scorePct
     :(typeof window.__lastQuizPct==='number'?window.__lastQuizPct:null);
   let html='';
-  // 力試し（得点連動の誘導文つき）
+  // 有料の模擬問題（得点連動の誘導文つき）
   if(m.items.length){
     const leadHtml=opts.leadHtml!=null?opts.leadHtml:scorePaidMockLeadHtml(m,opts.variant,pct);
     const note=m.purchaseNote?`<p class="paid-mock-note">${escapeHTML(m.purchaseNote)}</p>`:'';
@@ -7846,7 +7846,7 @@ function renderScorePaidMockPromo(opts){
     ${note}`;
     shown.push('score_mock');
   }
-  // セット商品（力試しの直後）
+  // セット商品（有料の模擬問題の直後）
   if(bundle){
     const save=paidBundleSavingYen(bundle);
     const blead=`まとめて揃えるなら、<strong>${escapeHTML(bundle.scoreLead)}</strong>${save?`が単品合計より¥${save.toLocaleString('ja-JP')}お得です。`:'もあります。'}`;
@@ -7994,7 +7994,7 @@ if(document.readyState==='loading'){
    - SITE_CONFIG.mockTest がある種だけ表示（II種のみ設定。III種・I種は非表示）
    - 過去問形式から分野の比率どおりに questionCount 問を出題し、minutes 分の制限時間で解く
    - 解答中は正解・解説を出さず、採点後に100点満点の得点・合否の目安・分野別の正答率を表示
-   - 結果画面で得点の帯（fail / border / pass）に応じて力試し・問題集・セットへ誘導
+   - 結果画面で得点の帯（fail / border / pass）に応じて有料の模擬問題・問題集・セットへ誘導
    - GA4: mocktest_start / mocktest_resume / mocktest_submit、promo_impression / promo_click
      （promo_slot=mocktest_bundle|mocktest_mock|mocktest_field、promo_variant=得点の帯）
    ===================================================================== */
@@ -8498,16 +8498,16 @@ if(document.readyState==='loading'){
       const gap=CFG.passScore-r.score;
       lead=`合格点（${CFG.passScore}点）まで<strong>あと${gap}点（${Math.ceil(gap/pp)}問）</strong>です。`
         +(weakName?`正答率が最も低かった「${escapeHTML(weakName)}」を分野別問題集で補強し、`:'弱点の分野を分野別問題集で補強し、')
-        +`本番前に<strong>力試し3回分</strong>で${CFG.passScore}点を超えるか確かめましょう。`;
+        +`本番前に<strong>有料の模擬問題3回分</strong>で${CFG.passScore}点を超えるか確かめましょう。`;
     }else if(FIXED&&r.attempt>=2){
       lead=`${b==='border'?'合格点付近です。':'合格圏です。'}ただし、同じ問題を解き直した点数です。`
-        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の力試し3回分で確かめましょう。`;
+        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の有料の模擬問題3回分で確かめましょう。`;
     }else if(b==='border'){
       lead=`合格点付近です。ただし、解いたことのある問題も含まれます。`
-        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の力試し3回分で確かめましょう。`;
+        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の有料の模擬問題3回分で確かめましょう。`;
     }else{
       lead=`合格圏です。ただし、解いたことのある問題も含まれます。`
-        +`<strong>初めて見る問題でも同じ点を取れるか</strong>、本番想定の力試し3回分で仕上げましょう。`;
+        +`<strong>初めて見る問題でも同じ点を取れるか</strong>、本番想定の有料の模擬問題3回分で仕上げましょう。`;
     }
     const blocks=[];
     function strip(kind,html){ blocks.push({kind,html}); }

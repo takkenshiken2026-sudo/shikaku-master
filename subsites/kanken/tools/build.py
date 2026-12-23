@@ -1136,10 +1136,10 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
                  f"'本番と同じ分野の並びで解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
     s = s.replace("本番の出題傾向を押さえたい", "本番と同じ分野の並びで解きたい")
-    # 土台に残る、設定したときだけ表示する有料教材・模試の既定文言も、中立の語にする（無料サイトに有料商品の案内を入れない）
+    # 土台に残る、有料商品を設定したときだけ表示する案内欄（window.__paidPromo）の既定文言。無料サイトでは「予想模試」の語を使わない
     # （無料サイトでは「予想模試」の語を使わない。選択式なので「本番と同じ形式」とは書かない）
-    s = s.replace("有料の予想模試", "力試し")
-    s = s.replace("予想模試", "力試し")
+    s = s.replace("有料の予想模試", "有料の模擬問題")
+    s = s.replace("予想模試", "有料の模擬問題")
     s = s.replace("本番と同じ形式（4択", "本番の分野の並び（4択")
     s = s.replace("localStorage.getItem('promoABVariant')", f"localStorage.getItem('{STORAGE_PREFIX}promoABVariant')")
     s = s.replace("localStorage.setItem('promoABVariant'", f"localStorage.setItem('{STORAGE_PREFIX}promoABVariant'")
@@ -1390,13 +1390,13 @@ def check_official_links() -> None:
 
 
 def check_brand_name() -> None:
-    """サイト名に商標を含めない（旧サイト名「漢検対策マスター」・有料商品の案内が残っていればエラー）。"""
+    """サイト名に商標を含めない（旧サイト名「漢検対策マスター」・「予想模試」の語が残っていればエラー）。"""
     bad = []
     for p in DIST.rglob("*"):
         if p.suffix not in (".html", ".js", ".json", ".webmanifest", ".xml"):
             continue
         t = p.read_text(encoding="utf-8")
-        for w in ("漢検対策マスター", "有料の模擬問題", "有料の力試し", "予想模試"):
+        for w in ("漢検対策マスター", "予想模試"):
             if w in t:
                 bad.append(f"{p.relative_to(DIST)}: 「{w}」")
     if bad:
