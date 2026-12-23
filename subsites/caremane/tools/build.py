@@ -208,6 +208,28 @@ def bias_report(prac: list[dict], mock: list[dict], ichi: list[dict], *, strict:
             if n >= 20 and m / n > 0.15:
                 errs.append(f"{label} で正解 {combo} が {m}問（{m / n:.0%}）あります（目安 15%以下）")
 
+    def length_bias(label: str, rows: list[dict]) -> None:
+        """正解の選択肢の群が誤りの群より明らかに長い（平均で1.2倍超）問題が15%を超えないか。
+        誤りの選択肢の言い切り（「一切」「必ず」など、常識だけで外せる手がかり）も数える。"""
+        if not rows:
+            return
+        long_q = []
+        absolute = 0
+        for r in rows:
+            c = [len(r[f"opt{k}"]) for k in OPTS if k in r["ans"]]
+            w = [len(r[f"opt{k}"]) for k in OPTS if k not in r["ans"]]
+            if sum(c) / len(c) > 1.2 * sum(w) / len(w):
+                long_q.append(r.get("no"))
+            absolute += sum(1 for k in OPTS if k not in r["ans"] and re.search(r"一切|全く", r[f"opt{k}"]))
+        share = len(long_q) / len(rows)
+        lines.append(f"{label}: 正解群が誤り群の1.2倍超の問題 {len(long_q)}問（{share:.0%}）・誤りの選択肢の「一切」「全く」{absolute}件")
+        if share > 0.15:
+            errs.append(f"{label} で正解群が誤り群より明らかに長い問題が {share:.0%} あります（目安 15%以下）: {long_q[:30]}")
+        if absolute > len(rows) * 0.05:
+            errs.append(f"{label} で誤りの選択肢の「一切」「全く」が {absolute}件あります（目安 問題数の5%以下）")
+
+    length_bias("実践演習", prac_sorted(prac))
+    length_bias(KAKO, kako_sorted(mock))
     for s in sorted({int(r["set"]) for r in mock}):
         one(f"{KAKO} {SET_NAME.get(s, s)}", sorted([r for r in mock if int(r["set"]) == s], key=lambda r: int(r["no"])))
     one("実践演習（全体）", prac_sorted(prac))
@@ -1053,6 +1075,29 @@ GLOBAL_REPLACE = [
 ]
 
 
+# 同じ shikaku-master.jp の中にある別のサイト（/underwriting/・/boki/ など）と学習記録が混ざらないよう、
+# ブラウザ保存の名前に「cm:」を付ける（localStorage は同じドメインの全ページで共通のため）
+STORAGE_SHIM = ("<script>(function(){try{var P='cm:',S=Storage.prototype,g=S.getItem,s=S.setItem,r=S.removeItem;"
+                "S.getItem=function(k){return g.call(this,P+k)};S.setItem=function(k,v){return s.call(this,P+k,v)};"
+                "S.removeItem=function(k){return r.call(this,P+k)};}catch(e){}})();</script>")
+
+# 土台に残る元の仕組みの文言を置き換える（表示されない部分も含む）。
+# 予想模試は有料で別に販売する予定のため、無料サイトでは使わない
+APP_REPLACE = [
+    ("で本番と同じ120問の時間配分を確かめませんか？", "で力試ししませんか？"),
+    ("本番と同じ形式（4択", "本番と同じ形式（5つから2つ・3つ選ぶ"),
+    ("本番と同じく分野（公式テキストの章）順に", "分野順に"),
+    ("本番想定の予想模試3回分", "追加の問題"),
+    ("予想模試3回分", "追加の問題"),
+    ("本番形式の予想模試", "有料の問題集"),
+    ("有料の予想模試（note）", "有料の問題集（note）"),
+    ("予想模試＋分野別問題集", "分野別問題集のセット"),
+    ("有料の予想模試・問題集・セット", "有料の問題集・セット"),
+    ("予想模試", "有料の問題集"),
+    ("4択 1–4", "番号キー"),
+]
+
+
 def replace_block(s: str, start: str, end: str, new: str) -> str:
     i, j = s.find(start), s.find(end)
     if i < 0 or j < 0:
@@ -1248,6 +1293,11 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("本番の出題傾向を押さえたい", "本番と同じ60問・同じ分野の配分で解きたい")
     s = patch_app_multi(s)
     s = patch_app_sets(s)
+    for old, new in APP_REPLACE:
+        s = s.replace(old, new)
+    s = s.replace("<head>", "<head>\n" + STORAGE_SHIM, 1)
+    # 土台のプログラム内の注記に残る「4択」（動作には関係しない）も書き換える
+    s = s.replace("4択", "選択式")
     write("index.html", s)
 
 
@@ -1328,8 +1378,10 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
         s = s.replace(old, new)
     write("privacy.html", s)
 
-    for name in ("seo-editorial.css", "site-analytics.js", "site-pages.css", "site-q-index.js"):
+    for name in ("seo-editorial.css", "site-analytics.js", "site-pages.css"):
         shutil.copy(BASE / name, DIST / name)
+    # 問題ページから読み込む学習記録の処理も、同じ保存名の接頭辞を使う
+    write("site-q-index.js", STORAGE_SHIM[len("<script>"):-len("</script>")] + "\n" + (BASE / "site-q-index.js").read_text(encoding="utf-8"))
     theme = (BASE / "site-theme.css").read_text(encoding="utf-8")
     theme = theme.replace("#2B4C7E", ACCENT).replace("#2b4c7e", ACCENT).replace("アンダーライティング対策マスター", BRAND)
     for old, new in GLOBAL_REPLACE:
@@ -1454,8 +1506,8 @@ def add_root_robots() -> None:
 
 
 # 土台（登録販売者サイト）・アンダーライティングの文言が残っていないか。「予想模試」は無料サイトでは使わない
-LEFTOVER = ["登録販売", "手引き", "医薬品", "tohan", "登販", "五肢", "予想模試", "過去問形式形式", "アンダーライティング",
-            "日本アンダーライティング協会", "初級", "中級", "上級"]
+LEFTOVER = ["登録販売", "手引き", "医薬品", "tohan", "登販", "五肢", "四肢", "4択", "四択", "予想模試", "過去問形式形式",
+            "アンダーライティング", "日本アンダーライティング協会", "初級", "中級", "上級"]
 
 
 def check_duplicates(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
@@ -1488,14 +1540,11 @@ def check_leftovers() -> None:
         text = p.read_text(encoding="utf-8")
         rel_p = p.relative_to(DIST).as_posix()
         for w in LEFTOVER:
-            # 学習画面の有料の模試の案内欄（設定したときだけ表示・このサイトでは未設定）の既定文言は対象外
-            if w == "予想模試" and rel_p == "index.html":
-                continue
             # 学習アプリの「級」の仕組み（中級・上級の区分があるときだけ表示）は対象外
             if w in ("初級", "中級", "上級") and rel_p == "index.html":
                 continue
-            # 問題データ（薬の管理などを扱う問題）から作るページは対象外
-            if w == "医薬品" and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
+            # 問題データ（薬の管理や厚生労働省の「〜の手引き」を根拠にする問題）から作るページは対象外
+            if w in ("医薬品", "手引き") and (rel_p.startswith(("kakomon/", "q/")) or p.name.startswith("exam-site-data-")):
                 continue
             n = text.count(w)
             if n:
