@@ -71,7 +71,7 @@ GRADE_INFO = {int(g["id"]): g for g in GRADES}
 DEFAULT_GRADE = GRADE_IDS[0]
 KAKO_LABEL = "過去問形式（{grade}）"
 LEVELS = ["基礎", "標準", "応用"]
-LEVEL_NOTE = {"基礎": "下の級（4級以下）の漢字や、よく使う語の問題",
+LEVEL_NOTE = {"基礎": "下の級の漢字や、よく使う語の問題",
               "標準": "その級の配当漢字の基本的な読み書きの問題",
               "応用": "まぎらわしい字・読み、意味の理解まで問う問題"}
 # 選択肢の数（学習アプリは4択まで）
@@ -315,6 +315,9 @@ def style_note(fid: str) -> str:
     st = ANSWER_STYLE[g].get(FIELD_SLUG[fid], "")
     if st == "mark":
         return "本番でもこの分野はマークシート方式（選択式）です。ただし、本番の選択肢の数はこのサイトの4択と違うことがあります。"
+    if st == "mixed":
+        return ("本番では、この分野は手で書いて答える問題（問1）と、マークシート方式で意味を選ぶ問題（問2）があります。"
+                "このサイトでは書く問題も選択式に置き換えているため、本番と同じ形式ではありません。正解の字は紙に書いて覚えましょう。")
     return "本番では、この分野は答案用紙に手で書いて答えます。このサイトでは選択式に置き換えているため、本番と同じ形式ではありません。正解の字は紙に書いて覚えましょう。"
 
 
@@ -394,7 +397,7 @@ def write(path: str, text: str) -> None:
 
 # 題名に使う論点（CSV の key 列と分野から作る。例「「鋳造」の読み」）
 TOPIC_FMT = {
-    "yomi": "「{k}」の読み", "doon-dokun": "「{k}」の漢字（同音・同訓異字）", "shikibetsu": "「{k}」に共通する漢字",
+    "yomi": "「{k}」の読み", "onkun": "「{k}」の読み（音読みと訓読み）", "doon-dokun": "「{k}」の漢字（同音・同訓異字）", "shikibetsu": "「{k}」に共通する漢字",
     "jukugo-kosei": "「{k}」の熟語の構成", "bushu": "「{k}」の部首", "taigigo-ruigigo": "{k}",
     "okurigana": "「{k}」の送り仮名", "yojijukugo": "四字熟語「{k}」", "gojiteisei": "誤字訂正「{k}」",
     "kakitori": "「{k}」の書き取り",
@@ -677,7 +680,9 @@ def build_kakomon_questions(mock: list[dict], prac: list[dict]) -> None:
 
 
 def field_points(fid: str) -> list[str]:
-    return CFG["fieldPoints"][FIELD_SLUG[fid]]
+    """分野の要点。級ごとの要点（"<級のslug>/<分野のslug>"）があればそれを使う。"""
+    fp = CFG["fieldPoints"]
+    return fp.get(f"{GRADE_SLUG[FIELD_GRADE[fid]]}/{FIELD_SLUG[fid]}") or fp[FIELD_SLUG[fid]]
 
 
 def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
@@ -749,7 +754,7 @@ def grade_mix_table(g: int, mock: list[dict], prac: list[dict], ichi: list[dict]
     rows = "".join(
         f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th>'
         f'<td>{esc(info["examMix"].get(FIELD_SLUG[f], "—"))}</td>'
-        f'<td>{"マーク" if info.get("answerStyle", {}).get(FIELD_SLUG[f]) == "mark" else "記述"}</td>'
+        f'<td>{ {"mark": "マーク", "mixed": "記述・マーク"}.get(info.get("answerStyle", {}).get(FIELD_SLUG[f]), "記述")}</td>'
         f'<td>{sum(1 for r in mock if r["field"] == f)}問</td><td>{sum(1 for r in prac if r["field"] == f)}問</td>'
         f'<td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in grade_fields(g))
     return (f'<table class="kk-mix"><thead><tr><th>分野</th><th>本番の問題数・配点</th><th>本番の答え方</th><th>過去問<br>形式</th><th>実践<br>演習</th><th>一問<br>一答</th></tr></thead>'
@@ -803,7 +808,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 
 <section class="q-block" aria-labelledby="k-grade">
 <h2 id="k-grade" class="q-h2">級別の過去問対策</h2>
-<p>現在は受検者がもっとも多い{'・'.join(GRADE_NAME[g] for g in gs)}に対応しています。ほかの級は順次追加する予定です。</p>
+<p>現在は受検者の多い{'・'.join(GRADE_NAME[g] for g in gs)}に対応しています（2026年度第1回の志願者は3級73,512人・準2級48,132人で、全級の1位と2位）。ほかの級は順次追加する予定です。</p>
 <ul>{grade_links}</ul>
 </section>
 
@@ -1170,7 +1175,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
 
       <section class="site-page-section" aria-labelledby="sec-format">
         <h2 id="sec-format">本番の形式との違い</h2>
-        <p>本番の{exam}では、読み・書き取り・送り仮名・四字熟語・対義語類義語・誤字訂正などを答案用紙に手で書いて答えます（3級・4級では同音同訓異字・漢字識別・熟語の構成・部首がマークシート方式。2026年度第1回の検定問題で確認）。このサイトでは、すべての問題を4択（一問一答は○×）で出題しているため、本番と同じ形式ではありません。とめ・はね・はらいまで正しく書けるよう、正解の字は紙に書いて練習してください。</p>
+        <p>本番の{exam}では、読み・書き取り・送り仮名・四字熟語・対義語類義語・誤字訂正などを答案用紙に手で書いて答えます（2026年度第1回の検定問題では、3級・4級の同音同訓異字・漢字識別・熟語の構成・部首と、準2級・2級の熟語の構成・四字熟語の意味の問題がマークシート方式）。このサイトでは、すべての問題を4択（一問一答は○×）で出題しているため、本番と同じ形式ではありません。とめ・はね・はらいまで正しく書けるよう、正解の字は紙に書いて練習してください。</p>
       </section>
 
       <section class="site-page-section" aria-labelledby="sec-editorial">

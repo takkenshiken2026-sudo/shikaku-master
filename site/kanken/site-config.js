@@ -107,7 +107,7 @@ window.SITE_CONFIG = {
   "fields": [
     {
       "id": "g3-yomi",
-      "name": "読み",
+      "name": "【3級】読み",
       "slug": "yomi",
       "aliases": [
         "読み"
@@ -116,7 +116,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-doon-dokun",
-      "name": "同音・同訓異字",
+      "name": "【3級】同音・同訓異字",
       "slug": "doon-dokun",
       "aliases": [
         "同音異字",
@@ -126,7 +126,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-shikibetsu",
-      "name": "漢字識別",
+      "name": "【3級】漢字識別",
       "slug": "shikibetsu",
       "aliases": [
         "漢字識別"
@@ -135,7 +135,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-jukugo-kosei",
-      "name": "熟語の構成",
+      "name": "【3級】熟語の構成",
       "slug": "jukugo-kosei",
       "aliases": [
         "熟語の構成"
@@ -144,7 +144,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-bushu",
-      "name": "部首",
+      "name": "【3級】部首",
       "slug": "bushu",
       "aliases": [
         "部首"
@@ -153,7 +153,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-taigigo-ruigigo",
-      "name": "対義語・類義語",
+      "name": "【3級】対義語・類義語",
       "slug": "taigigo-ruigigo",
       "aliases": [
         "対義語",
@@ -163,7 +163,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-okurigana",
-      "name": "送り仮名",
+      "name": "【3級】送り仮名",
       "slug": "okurigana",
       "aliases": [
         "送り仮名"
@@ -172,7 +172,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-yojijukugo",
-      "name": "四字熟語",
+      "name": "【3級】四字熟語",
       "slug": "yojijukugo",
       "aliases": [
         "四字熟語"
@@ -181,7 +181,7 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-gojiteisei",
-      "name": "誤字訂正",
+      "name": "【3級】誤字訂正",
       "slug": "gojiteisei",
       "aliases": [
         "誤字訂正"
@@ -190,12 +190,96 @@ window.SITE_CONFIG = {
     },
     {
       "id": "g3-kakitori",
-      "name": "書き取り",
+      "name": "【3級】書き取り",
       "slug": "kakitori",
       "aliases": [
         "書き取り"
       ],
       "grade": 3
+    },
+    {
+      "id": "g25-yomi",
+      "name": "【準2級】読み",
+      "slug": "yomi",
+      "aliases": [
+        "読み"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-onkun",
+      "name": "【準2級】音読みと訓読み",
+      "slug": "onkun",
+      "aliases": [
+        "音読み",
+        "訓読み"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-jukugo-kosei",
+      "name": "【準2級】熟語の構成",
+      "slug": "jukugo-kosei",
+      "aliases": [
+        "熟語の構成"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-yojijukugo",
+      "name": "【準2級】四字熟語",
+      "slug": "yojijukugo",
+      "aliases": [
+        "四字熟語"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-taigigo-ruigigo",
+      "name": "【準2級】対義語・類義語",
+      "slug": "taigigo-ruigigo",
+      "aliases": [
+        "対義語",
+        "類義語"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-doon-dokun",
+      "name": "【準2級】同音・同訓異字",
+      "slug": "doon-dokun",
+      "aliases": [
+        "同音異字",
+        "同訓異字"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-gojiteisei",
+      "name": "【準2級】誤字訂正",
+      "slug": "gojiteisei",
+      "aliases": [
+        "誤字訂正"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-okurigana",
+      "name": "【準2級】送り仮名",
+      "slug": "okurigana",
+      "aliases": [
+        "送り仮名"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "g25-kakitori",
+      "name": "【準2級】書き取り",
+      "slug": "kakitori",
+      "aliases": [
+        "書き取り"
+      ],
+      "grade": 25
     }
   ],
   "gradeTableNote": "出典は協会の「各級の概要」です。1級・準1級は公開会場（紙）でのみ実施されます。",
@@ -217,7 +301,7 @@ window.SITE_CONFIG = {
     }
   ],
   "organizationDescription": "日本漢字能力検定（漢検）の学習を支援する無料Webサイト「漢字対策マスター」の運営・編集主体。常用漢字表などの公開資料をもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています（協会とは関係ありません）。",
-  "siteDescription": "日本漢字能力検定（漢検）3級の対策を、過去問形式の問題・実践演習（4択）・一問一答で練習できる無料の学習サイト",
+  "siteDescription": "日本漢字能力検定（漢検）3級・準2級の対策を、過去問形式の問題・実践演習（4択）・一問一答で練習できる無料の学習サイト",
   "brandTagline": "過去問形式・実践演習・一問一答",
   "ichimonIndex": "correct",
   "seoCopy": {
