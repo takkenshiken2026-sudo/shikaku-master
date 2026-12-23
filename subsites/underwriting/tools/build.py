@@ -307,7 +307,7 @@ def kakomon_band(depth: int, field: str) -> str:
     hub = f'<li><a href="{p}{grade_hub(g)}">{esc(ex)}の過去問対策（{GRADE_NAME[g]}の過去問形式の問題・勉強法）</a></li>' if g > 1 else ""
     return f"""<aside class="q-block" aria-label="過去問対策">
 <h2 class="q-h2">{esc(ex)}の過去問対策</h2>
-<p>日本アンダーライティング協会は過去問を公開していません。このサイトでは、本番と同じ択一式の<strong>過去問形式の問題</strong>を全問解説つきで無料公開しています。</p>
+<p>日本アンダーライティング協会は過去問を公開していません。このサイトでは、択一式の<strong>過去問形式の問題</strong>を全問解説つきで無料公開しています。</p>
 <ul>
 <li><a href="{p}{field_path(field)}">{esc(ex)}の過去問（{esc(fname)}）</a></li>
 {hub}<li><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（過去問形式の問題・勉強法）</a></li>
@@ -994,7 +994,7 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 {crumb(depth, crumbs)}
 {tabs("kakomon", g)}
 <h1 class="q-h1">{esc(ex)}の過去問（{esc(fname)}）</h1>
-<p>{esc(EXAM)}資格試験の過去問は、日本アンダーライティング協会が公開していません。このページでは{'' if g == 1 else GRADE_NAME[g] + 'の'}「{esc(fname)}」の分野について、本番と同じ択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
+<p>{esc(EXAM)}資格試験の過去問は、日本アンダーライティング協会が公開していません。このページでは{'' if g == 1 else GRADE_NAME[g] + 'の'}「{esc(fname)}」の分野について、択一式で作った<strong>過去問形式の問題</strong>と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題です。</p>
 <section class="q-block" aria-labelledby="k-pt">
 <h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2>
 <ul>{points}</ul>
@@ -1389,6 +1389,8 @@ def build_data_js(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
 
 # ---------------------------------------------------------------- 土台ページの差し替え
 GLOBAL_REPLACE = [
+    ("本番と同じ形式（4択", "択一式（4択"),  # 非表示の本番形式テスト画面の文言（本番の形式は未確認のため）
+    ("で本番と同じ120問の時間配分を", "で時間配分を"),
     ("登録販売者試験の学習を支援する無料Webサイト「登録販売者対策マスター」の運営・編集主体。厚生労働省「試験問題の作成に関する手引き」に沿った実践演習と一問一答を制作・公開しています。", CFG["organizationDescription"]),
     ("tohan.shikaku-master.jp", DOMAIN),
     ('<span class="logo-mark-line">登録販売者</span>', f'<span class="logo-mark-line">{CFG["brandLogoTop"]}</span>'),
@@ -1467,7 +1469,7 @@ def index_noscript() -> str:
         <ul>
           <li><strong>一問一答</strong>：用語・基準値・法令を1文ずつ○×で確認する問題</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題（オリジナル問題）</li>
-          <li><strong>過去問形式</strong>：本番と同じ択一式で全分野から出題するオリジナル問題（<a href="kakomon/index.html">過去問対策</a>）</li>
+          <li><strong>過去問形式</strong>：択一式で全分野から出題するオリジナル問題（<a href="kakomon/index.html">過去問対策</a>）</li>
         </ul>
         <h2>対応分野</h2>
         <ul>{fl}</ul>
@@ -1512,8 +1514,8 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
-                 f"'本番と同じ択一式で全分野を解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
-    s = s.replace("本番の出題傾向を押さえたい", "本番と同じ択一式で全分野を解きたい")
+                 f"'択一式で全分野を解きたい（{n_mock}問掲載）'", "過去問形式の掲載数")
+    s = s.replace("本番の出題傾向を押さえたい", "択一式で全分野を解きたい")
     # トップから過去問対策ページへの導線
     s = s.replace("の公式情報をご確認ください。\n      </div>",
                   "の公式情報をご確認ください。"
@@ -1543,7 +1545,7 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <ul>
           <li><strong>一問一答</strong>：用語・基準値・法令の内容を1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題です（{n_prac}問）。</li>
-          <li><strong>過去問形式</strong>：本番と同じ択一式で全分野から出題するオリジナル問題です（初級・中級・上級の計{n_mock}問）。分野別の要点まとめつき。</li>
+          <li><strong>過去問形式</strong>：択一式で全分野から出題するオリジナル問題です（初級・中級・上級の計{n_mock}問）。分野別の要点まとめつき。</li>
           <li><strong>問題ごとのページ</strong>：各問題に個別のURLがあり、解説をそのまま確認できます。</li>
           <li><strong>学習の記録</strong>：復習リストなどの記録は、お使いのブラウザ内にのみ保存されます。</li>
         </ul>
