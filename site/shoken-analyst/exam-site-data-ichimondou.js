@@ -1773,7 +1773,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "b01",
     "statement": "当座比率は、流動資産に棚卸資産を加えて流動負債で割った比率である。",
     "correctAnswer": false,
-    "exp": "当座比率は（流動資産−棚卸資産）÷流動負債。換金性の低い棚卸資産を除く。",
+    "exp": "当座比率は当座資産（現金預金・売上債権・有価証券など）÷流動負債。換金性の低い棚卸資産などは含めない。",
     "publicPath": "q/ichimon/s/b01-071/index.html"
   },
   {
