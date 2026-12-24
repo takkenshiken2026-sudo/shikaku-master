@@ -6701,7 +6701,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g5-hitsujun-kakusu",
     "statement": "漢字「我」の筆順で、右上の点は6画目である。",
     "correctAnswer": false,
-    "exp": "誤りです。「我」の右上の点は7画目です。「戈」の形をふくむ字の右上の点は、最後に書きます。",
+    "exp": "誤りです。「我」の右上の点は7画目です。「我」は、左はらい、横画、はねる縦画、右上がりの画、右下への長い画、左はらいの順に書き、右上の点を最後に書きます。",
     "publicPath": "q/ichimon/s/g5-hitsu-009/index.html"
   },
   {
@@ -7013,7 +7013,7 @@ window.ICHIMONDOU_ROWS = [
     "field": "g5-yojijukugo",
     "statement": "「キンロウカンシャ」を漢字で書くと「勤労感謝」である。",
     "correctAnswer": true,
-    "exp": "正しい記述です。「勤労感謝」は、働くことを大切にし、たがいに感謝することです。",
+    "exp": "正しい記述です。「勤労」は心身をつかって仕事にはげむこと、「感謝」はありがたく思うことです。「勤労感謝の日」の形で使います。",
     "publicPath": "q/ichimon/s/g5-yoji-007/index.html"
   },
   {
