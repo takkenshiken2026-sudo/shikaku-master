@@ -1,0 +1,512 @@
+{
+ "brandName": "税理士試験対策マスター",
+ "brandShortName": "対策マスター",
+ "brandMark": "税",
+ "brandFaviconMark": "税",
+ "brandLogoTop": "税理士試験",
+ "brandLogoBottom": "対策マスター",
+ "examName": "税理士試験",
+ "editionYear": 2027,
+ "editionLabel": "{year}年版｜{year}年度（第77回）試験対応",
+ "examGrade": "",
+ "staticQuestionModes": [
+  "past",
+  "practice",
+  "ichimon"
+ ],
+ "seoAbout": {
+  "overview": "税理士試験は、国税審議会が年1回（8月）行う国家試験です。会計学に属する科目（簿記論・財務諸表論）2科目と、税法に属する科目のうち3科目の計5科目に合格すると試験合格となります。科目合格制で、1科目ずつ受験できます。会計学の2科目は、令和5年度（第73回）試験から受験資格の制限がなくなり、誰でも受験できます。このサイトでは、企業会計基準・会社計算規則などをもとに編集部が作成したオリジナル問題を、解説と根拠つきで解けます。",
+  "facts": [
+   [
+    "実施",
+    "国税審議会（事務は国税庁人事課試験係）"
+   ],
+   [
+    "試験科目",
+    "会計学に属する科目（簿記論・財務諸表論）と、税法に属する科目（所得税法・法人税法・相続税法・消費税法又は酒税法・国税徴収法・住民税又は事業税・固定資産税）のうち受験者が選ぶ3科目（所得税法か法人税法のどちらか1科目は必須）"
+   ],
+   [
+    "合格基準",
+    "各科目とも満点の60%。会計学2科目と税法3科目の計5科目に達すると合格者（国税庁「税理士試験の概要」）"
+   ],
+   [
+    "受験資格",
+    "簿記論・財務諸表論は制限なし（令和5年度から）。税法科目は学識・資格・職歴のいずれかの要件が必要（国税庁「税理士試験受験資格の概要」）"
+   ],
+   [
+    "試験時間",
+    "各科目2時間。令和8年度は簿記論が8月4日の午前9時から11時、財務諸表論が同日の午後0時30分から2時30分（令和8年度の公告）"
+   ],
+   [
+    "2027年度（第77回）の予定",
+    "官報公告2027年4月1日、受験申込2027年4月2日〜4月20日、試験2027年8月3日〜5日、合格発表2027年11月26日（国税庁「令和9年度（第77回）税理士試験実施スケジュール（予定）」。時間割は未発表）"
+   ],
+   [
+    "受験手数料",
+    "1科目4,000円、2科目5,500円、3科目7,000円、4科目8,500円、5科目10,000円（令和8年度の公告）"
+   ],
+   [
+    "出題形式",
+    "簿記論は第一問25点・第二問25点・第三問50点のすべてが計算問題。財務諸表論は第一問・第二問（各25点）が理論、第三問（50点）が貸借対照表・損益計算書を作る計算問題（令和8年度の試験問題）"
+   ],
+   [
+    "受験者数・合格率",
+    "令和7年度は簿記論18,466人・11.1%、財務諸表論15,629人・31.9%（国税庁「令和7年度（第75回）税理士試験結果」）"
+   ],
+   [
+    "過去問",
+    "国税庁が令和元年度以降の試験問題・答案用紙・出題のポイントを公開。模範解答・配点の内訳は公表されていない"
+   ]
+  ],
+  "scopeHeading": "このサイトで扱う科目（簿記論・財務諸表論）",
+  "scope": [
+   "簿記論：帳簿組織・推定・誤謬訂正・現金預金・債権・貸倒引当金・商品売買・棚卸資産・有価証券・デリバティブ・有形固定資産・減損・資産除去債務・引当金・退職給付・社債・純資産・税効果会計・法人税等・外貨建取引・本支店会計・収益認識・ソフトウェア",
+   "財務諸表論：概念フレームワーク・会計方針・収益認識・棚卸資産・金融商品・固定資産・減損・研究開発費・資産除去債務・引当金・退職給付・純資産・ストック・オプション・税効果会計・法人税等・外貨建取引・企業結合・連結・財務諸表の表示（会社計算規則）"
+  ],
+  "studyHeading": "簿記論・財務諸表論 学習の進め方",
+  "study": [
+   "一問一答で、会計基準の定め（処理・要件・用語）を1文ずつ確認する。",
+   "実践演習で、仕訳・金額計算・理論の四肢択一に慣れる。",
+   "過去問形式の問題で、本番で出る論点を分野ごとに通して解く。",
+   "国税庁が公開している過去の試験問題を、時間を計って解き、答案用紙の形に慣れる。"
+  ],
+  "faqHeading": "税理士試験 簿記論・財務諸表論 よくある質問",
+  "faq": [
+   [
+    "このサイトの問題は過去問ですか？",
+    "いいえ。掲載している問題はすべて編集部が作成したオリジナル問題です。国税庁が公開している過去の試験問題は、このサイトには転載せず、公式のページへのリンクで案内しています。"
+   ],
+   [
+    "簿記論・財務諸表論に受験資格はありますか？",
+    "ありません。令和5年度（第73回）試験から、会計学に属する科目（簿記論・財務諸表論）は受験資格の制限がなくなりました。税法に属する科目には受験資格が必要です（国税庁「税理士試験受験資格の概要」）。"
+   ],
+   [
+    "このサイトの問題は誰が作っていますか？",
+    "企業会計基準・会社計算規則などの公開資料をもとに編集部が作成し、資料の本文と照合しています。現時点では税理士・公認会計士による監修は受けていないため、学習の補助として使ってください。"
+   ],
+   [
+    "本番と同じ形式ですか？",
+    "本番と同じ形式ではありません。本番は金額や語句を書き込む計算問題と記述の理論問題で、択一式の問題はありません。このサイトの問題は、本番で問われる論点を四肢択一と○×で確認するためのものです。"
+   ]
+  ],
+  "relatedHeading": "税理士試験の学習に役立つページ",
+  "relatedLinks": [
+   [
+    "../index.html",
+    "税理士試験 学習アプリ"
+   ]
+  ]
+ },
+ "topNoticeLines": [
+  "掲載している問題はすべて編集部が作成したオリジナル問題です。国税庁が公開している税理士試験の過去問を転載したものではありません。2027年度（第77回）試験に向けて、企業会計基準などの公開資料と照合して作成しています。"
+ ],
+ "siteOrigin": "https://shikaku-master.jp/zeirishi",
+ "contactUrl": "",
+ "ga4MeasurementId": "",
+ "adsenseClientId": "",
+ "copyright": "",
+ "footerDisclaimer": "学習用のコンテンツです。問題と解説は企業会計基準・会社計算規則などの公開情報をもとに編集部が作成したもので、試験の日程・出題範囲・適用法令は国税庁の公式情報で必ず確認してください。",
+ "officialOrganization": "国税審議会（事務は国税庁）",
+ "theme": {
+  "accent": "#2B4C7E",
+  "accentText": "#ffffff",
+  "background": "#f0f0f1",
+  "surface": "#ffffff",
+  "surfaceAlt": "#f4f4f5",
+  "text": "#121212",
+  "textMuted": "#555555",
+  "border": "rgba(0, 0, 0, 0.09)",
+  "radius": "10px",
+  "navWidth": "1080px",
+  "contentWidth": "1080px"
+ },
+ "navigation": {
+  "header": [
+   {
+    "label": "トップ",
+    "href": "index.html",
+    "key": "top"
+   },
+   {
+    "label": "このサイトについて",
+    "href": "about.html",
+    "key": "about"
+   },
+   {
+    "label": "問題一覧",
+    "href": "q/index.html",
+    "key": "q"
+   },
+   {
+    "label": "関連リンク",
+    "href": "related-sites.html",
+    "key": "related"
+   },
+   {
+    "label": "プライバシー",
+    "href": "privacy.html",
+    "key": "privacy"
+   }
+  ],
+  "footer": [
+   {
+    "label": "トップ",
+    "href": "index.html",
+    "key": "top"
+   },
+   {
+    "label": "このサイトについて",
+    "href": "about.html",
+    "key": "about"
+   },
+   {
+    "label": "問題一覧",
+    "href": "q/index.html",
+    "key": "q"
+   },
+   {
+    "label": "関連リンク",
+    "href": "related-sites.html",
+    "key": "related"
+   },
+   {
+    "label": "プライバシー",
+    "href": "privacy.html",
+    "key": "privacy"
+   },
+   {
+    "label": "お問い合わせ",
+    "href": "__CONTACT__",
+    "key": "contact"
+   }
+  ]
+ },
+ "guideArticleGenres": [
+  {
+   "id": "overview",
+   "label": "試験概要",
+   "phase": "制度を知る",
+   "style": "overview",
+   "hint": "試験の全体像・公式情報の見方・サイトの使い方"
+  },
+  {
+   "id": "application",
+   "label": "受験・申込",
+   "phase": "制度を知る",
+   "style": "institution",
+   "hint": "受験資格・日程・手数料・申込手続き・免除"
+  },
+  {
+   "id": "pass-stats",
+   "label": "合格・難易度",
+   "phase": "制度を知る",
+   "style": "institution",
+   "hint": "合格率・合格点・難易度・統計の読み方"
+  },
+  {
+   "id": "exam-scope",
+   "label": "出題・形式",
+   "phase": "制度を知る",
+   "style": "institution",
+   "hint": "出題範囲・科目構成・試験形式"
+  },
+  {
+   "id": "study-plan",
+   "label": "学習計画",
+   "phase": "学習を設計する",
+   "style": "study",
+   "hint": "学習期間・週間表・働きながら・初学者向け"
+  },
+  {
+   "id": "self-study",
+   "label": "独学対策",
+   "phase": "学習を設計する",
+   "style": "study",
+   "hint": "独学の進め方・教材選び・継続"
+  },
+  {
+   "id": "past-questions",
+   "label": "過去問活用",
+   "phase": "演習と定着",
+   "style": "practice",
+   "hint": "過去問・模試・一問一答・解き直し"
+  },
+  {
+   "id": "field-study",
+   "label": "分野別対策",
+   "phase": "演習と定着",
+   "style": "practice",
+   "hint": "分野ごとの基礎・頻出・セルフケア等"
+  },
+  {
+   "id": "glossary-study",
+   "label": "用語ハブ活用法",
+   "phase": "演習と定着",
+   "style": "practice",
+   "hint": "知識ハブの使い方・回遊（用語の定義記事は書かない）"
+  },
+  {
+   "id": "review-weak",
+   "label": "復習・苦手克服",
+   "phase": "演習と定着",
+   "style": "practice",
+   "hint": "復習サイクル・間違いノート・苦手分野"
+  },
+  {
+   "id": "final-prep",
+   "label": "直前・当日",
+   "phase": "直前と当日",
+   "style": "final",
+   "hint": "直前1〜2週間・当日の持ち物・会場"
+  },
+  {
+   "id": "cautions",
+   "label": "注意点・更新",
+   "phase": "横断",
+   "style": "meta",
+   "hint": "誤解・制度変更・合格後手続き・再受験"
+  }
+ ],
+ "fields": [
+  {
+   "id": "b01",
+   "name": "帳簿組織・推定・誤謬訂正",
+   "slug": "choubo",
+   "aliases": [
+    "帳簿"
+   ],
+   "points": []
+  },
+  {
+   "id": "b02",
+   "name": "現金預金・債権・貸倒引当金",
+   "slug": "saiken",
+   "aliases": [
+    "債権"
+   ],
+   "points": []
+  },
+  {
+   "id": "b03",
+   "name": "商品売買・棚卸資産",
+   "slug": "shohin",
+   "aliases": [
+    "商品"
+   ],
+   "points": []
+  },
+  {
+   "id": "b04",
+   "name": "有価証券・デリバティブ",
+   "slug": "yuka-shoken",
+   "aliases": [
+    "有価証券"
+   ],
+   "points": []
+  },
+  {
+   "id": "b05",
+   "name": "有形固定資産・減損・資産除去債務",
+   "slug": "kotei-shisan",
+   "aliases": [
+    "固定資産"
+   ],
+   "points": []
+  },
+  {
+   "id": "b06",
+   "name": "引当金・退職給付",
+   "slug": "hikiatekin",
+   "aliases": [
+    "退職給付"
+   ],
+   "points": []
+  },
+  {
+   "id": "b07",
+   "name": "社債・純資産",
+   "slug": "junshisan",
+   "aliases": [
+    "純資産"
+   ],
+   "points": []
+  },
+  {
+   "id": "b08",
+   "name": "税効果会計・法人税等",
+   "slug": "zeikouka",
+   "aliases": [
+    "税効果"
+   ],
+   "points": []
+  },
+  {
+   "id": "b09",
+   "name": "外貨建取引",
+   "slug": "gaika",
+   "aliases": [
+    "外貨"
+   ],
+   "points": []
+  },
+  {
+   "id": "b10",
+   "name": "本支店会計",
+   "slug": "honshiten",
+   "aliases": [
+    "本支店"
+   ],
+   "points": []
+  },
+  {
+   "id": "b11",
+   "name": "収益認識・ソフトウェア",
+   "slug": "shueki",
+   "aliases": [
+    "収益認識"
+   ],
+   "points": []
+  },
+  {
+   "id": "z01",
+   "name": "概念フレームワーク・会計方針",
+   "slug": "gainen",
+   "aliases": [
+    "概念"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z02",
+   "name": "収益認識",
+   "slug": "shueki",
+   "aliases": [
+    "収益"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z03",
+   "name": "棚卸資産・金融商品",
+   "slug": "kinyu",
+   "aliases": [
+    "金融商品"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z04",
+   "name": "固定資産・減損・研究開発費",
+   "slug": "kotei",
+   "aliases": [
+    "固定資産"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z05",
+   "name": "資産除去債務・引当金・退職給付",
+   "slug": "fusai",
+   "aliases": [
+    "負債"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z06",
+   "name": "純資産・ストック・オプション",
+   "slug": "junshisan",
+   "aliases": [
+    "純資産"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z07",
+   "name": "税効果会計・法人税等",
+   "slug": "zeikouka",
+   "aliases": [
+    "税効果"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z08",
+   "name": "外貨建取引・企業結合・連結",
+   "slug": "renketsu",
+   "aliases": [
+    "連結"
+   ],
+   "points": [],
+   "grade": 2
+  },
+  {
+   "id": "z09",
+   "name": "財務諸表の表示（会社計算規則）",
+   "slug": "hyouji",
+   "aliases": [
+    "表示"
+   ],
+   "points": [],
+   "grade": 2
+  }
+ ],
+ "externalLinks": [
+  {
+   "label": "税理士試験（国税庁・公式）",
+   "url": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/zeirishi.htm",
+   "description": "受験案内・試験問題・出題のポイント・試験結果"
+  },
+  {
+   "label": "税理士試験の概要（国税庁）",
+   "url": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/gaiyo/gaiyou.htm",
+   "description": "試験科目・科目合格制・合格基準"
+  },
+  {
+   "label": "税理士試験受験資格の概要（国税庁）",
+   "url": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikaku/shikaku.htm",
+   "description": "会計学科目は受験資格なし。税法科目の受験資格"
+  },
+  {
+   "label": "企業会計基準（企業会計基準委員会）",
+   "url": "https://www.asb-j.jp/jp/accounting_standards.html",
+   "description": "簿記論・財務諸表論の根拠となる会計基準の本文"
+  },
+  {
+   "label": "会社計算規則（e-Gov法令検索）",
+   "url": "https://laws.e-gov.go.jp/law/418M60000010013",
+   "description": "計算書類の区分・表示"
+  },
+  {
+   "label": "日本税理士会連合会",
+   "url": "https://www.nichizeiren.or.jp/",
+   "description": "税理士制度・登録"
+  }
+ ],
+ "organizationDescription": "税理士試験の会計学科目（簿記論・財務諸表論）の学習を支援する無料Webサイト「税理士試験対策マスター」の運営・編集主体。企業会計基準・会社計算規則などをもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています。",
+ "siteDescription": "税理士試験の簿記論・財務諸表論を、過去問形式・実践演習・一問一答で学べる無料の学習サイト。全問に解説と根拠（企業会計基準の項番号など）つき。",
+ "brandTagline": "簿記論・財務諸表論の過去問対策",
+ "ichimonIndex": "correct",
+ "seoCopy": {
+  "mockExam": "過去問形式",
+  "studyModes": "過去問形式・実践演習・一問一答",
+  "ichimonTail": "全問に解説つき。",
+  "ichimonIndexDescription": "税理士試験 簿記論の一問一答{count}問を分野別に掲載。会計処理のルール・会計基準の定めを1文ずつ○×で確認できます。全問解説・根拠つき・無料。",
+  "hideAnswer": true
+ },
+ "statementLabels": [
+  "a",
+  "b",
+  "c",
+  "d"
+ ],
+ "practiceIndex": true,
+ "basePath": "/zeirishi"
+}
