@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sa-pwa-99be13ead9';
+const CACHE = 'sa-pwa-bc71b28137';
 const CORE = ["/shoken-analyst/", "/shoken-analyst/index.html", "/shoken-analyst/site-pages.css", "/shoken-analyst/site-theme.css", "/shoken-analyst/seo-editorial.css", "/shoken-analyst/site-q-index.js", "/shoken-analyst/site-config.js", "/shoken-analyst/exam-site-data-past.js", "/shoken-analyst/exam-site-data-practice.js", "/shoken-analyst/exam-site-data-ichimondou.js", "/shoken-analyst/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
