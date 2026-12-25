@@ -68,6 +68,9 @@ def main() -> None:
         rows.append(("実践演習", f"乙種第6類 第{r['no']}問", r["source"]))
     for r in csv.DictReader(open(DATA / "ichimon.csv", encoding="utf-8")):
         rows.append(("一問一答", r["id"], r["source"]))
+    if (DATA / "kanbetsu.csv").exists():
+        for r in csv.DictReader(open(DATA / "kanbetsu.csv", encoding="utf-8")):
+            rows.append(("鑑別", r["id"], r["source"]))
     log = DATA / "review_log.csv"
     have = {}
     if log.exists():

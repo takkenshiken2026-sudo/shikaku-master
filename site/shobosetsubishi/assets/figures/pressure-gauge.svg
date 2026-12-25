@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 230" width="300" height="230" role="img" aria-label="指示圧力計の線画。使用圧力の範囲を示す部分が太線で示され、指針はその範囲の右側の外を指している">
+<title>指示圧力計（一般的な形の線画）</title>
+<circle cx="150" cy="120" r="90" fill="#fff" stroke="#222" stroke-width="2.5"/>
+<!-- 目盛り（左下から右下まで） -->
+<g stroke="#888" stroke-width="2">
+  <line x1="86" y1="184" x2="93" y2="177"/><line x1="65" y1="120" x2="75" y2="120"/><line x1="86" y1="56" x2="93" y2="63"/>
+  <line x1="150" y1="35" x2="150" y2="45"/><line x1="214" y1="56" x2="207" y2="63"/><line x1="235" y1="120" x2="225" y2="120"/><line x1="214" y1="184" x2="207" y2="177"/>
+</g>
+<!-- 使用圧力の範囲（実物では緑色） -->
+<path d="M120 54 A72 72 0 0 1 180 54" fill="none" stroke="#2e8b57" stroke-width="10"/>
+<text x="150" y="82" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#2e8b57">使用圧力の範囲</text>
+<!-- 指針（範囲の右側の外を指す） -->
+<line x1="150" y1="120" x2="215" y2="85" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+<circle cx="150" cy="120" r="5" fill="#222"/>
+<text x="150" y="168" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#222">MPa</text>
+</svg>

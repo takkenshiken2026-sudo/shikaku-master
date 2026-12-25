@@ -4,7 +4,7 @@
 登録販売者対策マスターの公開版（`base/`）の画面・学習機能に、問題データを差し替えて生成する。
 
 - 公開URL: https://shikaku-master.jp/shobosetsubishi/（`site.json` の `siteOrigin`・`basePath`）
-- 対応している区分: 乙種第6類（消火器。過去問形式3回分90問・実践演習36問・一問一答60問）。今後、第4類（甲種・乙種）→ 甲種第1類の順に追加する
+- 対応している区分: 乙種第6類（消火器。過去問形式3回分90問・実践演習36問・一問一答60問・鑑別10問）。今後、第4類（甲種・乙種）→ 甲種第1類の順に追加する
 - 学習モード: 過去問形式（本番の筆記と同じ科目・問題数で1回分ずつ）／実践演習（四肢択一・科目別）／一問一答（○×）
 
 ## 構成
@@ -17,6 +17,9 @@ data/src/<区分>_ichimon.py  一問一答の原稿
 data/kakomon.csv       過去問形式   set(区分のid),kai(回),no,field,level,key,stem,opt1..opt4,ans,explanation,source
 data/practice.csv      実践演習     no,field,level,key,stem,opt1..opt4,ans,explanation,source
 data/ichimon.csv       一問一答     id,field,answer(○/×),statement,explanation,source
+data/src/<区分>_kanbetsu.py 実技（鑑別等）の記述問題の原稿
+data/kanbetsu.csv      鑑別         set(区分のid),no,id,key,figure,question,answers(解答例。「／」区切り),points(採点の要点。「／」区切り),source
+figures/               鑑別の線画（SVG。自作。メーカーの製品の形を写さず一般的な形で描く）
 data/review_log.csv    一次資料との照合の記録（1問1行）
 base/                  登録販売者サイトの公開版（画面・学習機能の土台。手で編集しない）
 brand/                 ロゴ・ファビコン・OGP画像（tools/make_brand.py で作る）
@@ -50,6 +53,8 @@ dist/                  確認用の生成物（Git 管理外）
 | `kakomon/otsu6/1/` | 第1回の問題を本番の並びで1ページに（問題・正答・解説の開閉） |
 | `kakomon/otsu6/1/q01/` 〜 | 過去問形式の問題ページ |
 | `kakomon/otsu6/<科目>/` | 科目別の過去問。要点まとめと、その科目の過去問形式の問題 |
+| `kakomon/otsu6/kanbetsu/` | 実技（鑑別等）の入口。本番は写真で出題されること、このサイトは文章と一般的な形の線画で出題していることを明記 |
+| `kakomon/otsu6/kanbetsu/k01/` 〜 | 鑑別の記述問題（問題・線画、解答例と採点の要点の開閉、根拠） |
 | `q/practice/otsu6/`・`q/ichimon/otsu6/` | 実践演習・一問一答の一覧。問題ページは `q/practice/otsu6/p1/`・`q/ichimon/s/<id>/` |
 
 ## 品質の決まり

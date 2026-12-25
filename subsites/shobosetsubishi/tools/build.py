@@ -910,6 +910,16 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld(faq), item_ld]) + body + foot(depth))
 
 
+def kanb_link(g: int, depth: int) -> str:
+    """区分の入口から鑑別対策へ案内する（鑑別の問題があるときだけ）。"""
+    if not (DATA / "kanbetsu.csv").exists() or not any(int(r["set"]) == g for r in read_csv("kanbetsu.csv")):
+        return ""
+    n = sum(1 for r in read_csv("kanbetsu.csv") if int(r["set"]) == g)
+    return (f'<section class="q-block" aria-labelledby="g-kb"><h2 id="g-kb" class="q-h2">{esc(GRADE_NAME[g])}の実技（鑑別等）対策</h2>'
+            f'<p>本番の鑑別は写真で出題される記述式です。このサイトでは文章と一般的な形の線画で練習できます。</p>'
+            f'<p><a href="{rel(depth)}{kanb_hub(g)}">{esc(exam_g(g))}の鑑別対策（記述式{n}問・解答例と採点の要点つき）</a></p></section>')
+
+
 def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
     for g in GRADE_IDS:
         rows = kako_sorted([r for r in mock if int(r["set"]) == g])
@@ -984,6 +994,7 @@ def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict
 <p class="site-page-note">科目と問題数は、消防試験研究センターの受験案内（試験科目及び問題数）で確認したものです。</p>
 </section>
 
+{kanb_link(g, depth)}
 <section class="q-block" aria-labelledby="g-field">
 <h2 id="g-field" class="q-h2">{esc(gname)}の科目別の過去問（要点まとめつき）</h2>
 <ul>{field_links}</ul>
@@ -1018,6 +1029,122 @@ def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict
 </main>
 """
         write(path, head(depth, title, desc, path, crumbs=crumbs, extra_ld=[faq_ld(faq), item_ld]) + body + foot(depth))
+
+
+# ---------------------------------------------------------------- 実技（鑑別等）
+KANBETSU_NOTE = ("本番の実技（鑑別等）は、写真・イラスト・図面などを見て、答えを書いて答える記述式です。"
+                 "このサイトでは、写真の代わりに文章と自作の線画で出題しています。線画はメーカーの製品の形を写したものではなく、一般的な形で描いています。"
+                 "本番の写真では、実物の色や形で見分ける力も問われるため、実物やセンターが公開している過去の問題の図もあわせて確認してください。")
+
+
+def kanb_hub(g: int) -> str:
+    return f"kakomon/{GRADE_SLUG[g]}/kanbetsu/index.html"
+
+
+def kanb_path(r: dict) -> str:
+    return f"kakomon/{GRADE_SLUG[int(r['set'])]}/kanbetsu/{r['id'].split('-')[-1]}/index.html"
+
+
+def split_items(s: str) -> str:
+    return "".join(f"<li>{esc(t.strip())}</li>" for t in s.split("／") if t.strip())
+
+
+def kanb_figure(depth: int, r: dict) -> str:
+    if not r["figure"]:
+        return ""
+    return (f'<figure class="sb-fig"><img src="{rel(depth)}assets/figures/{esc(r["figure"])}" alt="{esc(r["key"])}の線画（一般的な形）" '
+            f'width="320" loading="lazy"><figcaption>図（一般的な形の線画。実際の製品の形とは異なります）</figcaption></figure>')
+
+
+def build_kanbetsu(kanb: list[dict]) -> None:
+    if not kanb:
+        return
+    src = ROOT / "figures"
+    if src.exists():
+        shutil.copytree(src, DIST / "assets" / "figures", dirs_exist_ok=True)
+    style = ('<style>.sb-fig{margin:12px 0;padding:12px;border:1px solid #e5e5e5;border-radius:10px;background:#fff;text-align:center}'
+             '.sb-fig img{max-width:100%;height:auto}.sb-fig figcaption{font-size:.85em;color:var(--text2,#555);margin-top:6px}.sb-kb ul{padding-left:1.4em}.sb-kb li{margin:.25em 0}</style>')
+    for g in GRADE_IDS:
+        rows = [r for r in kanb if int(r["set"]) == g]
+        if not rows:
+            continue
+        ex = exam_g(g)
+        gname = GRADE_NAME[g]
+        for i, r in enumerate(rows):
+            path = kanb_path(r)
+            depth = path.count("/")
+            p = rel(depth)
+            no = int(r["no"])
+            crumbs = [("過去問対策", "kakomon/index.html"), (f"{gname}の過去問", grade_hub(g)),
+                      ("実技（鑑別等）", kanb_hub(g)), (f"第{no}問", None)]
+            prev = (kanb_path(rows[i - 1]), f"第{rows[i - 1]['no']}問") if i > 0 else None
+            nxt = (kanb_path(rows[i + 1]), f"第{rows[i + 1]['no']}問") if i + 1 < len(rows) else None
+            title = f"{exam_gs(g)}の鑑別対策 第{no}問：{r['key']}（記述式・解答例つき）｜{BRAND}"
+            desc = f"{EXAM_FULL}{gname}の実技（鑑別等）の練習問題 第{no}問。{short(r['question'], 60)} 解答例と採点の要点・根拠つき。"
+            body = f"""<main class="q-static-main">
+{style}
+{crumb(depth, crumbs)}
+{tabs("kakomon", g)}
+<p class="q-meta-line">実技（鑑別等） · {esc(gname)} · 記述式</p>
+<h1 class="q-h1">{esc(ex)} 鑑別対策 第{no}問（{esc(r['key'])}）</h1>
+<section class="q-block" aria-labelledby="q-stem-h">
+<h2 id="q-stem-h" class="q-h2">問題</h2>
+{kanb_figure(depth, r)}
+<div class="q-stem"><p>{esc(r['question'])}</p></div>
+<p class="site-page-note">答えを紙に書いてから、解答例を開いて確かめましょう。</p>
+</section>
+<details class="q-block q-answer-acc">
+<summary class="q-answer-acc-summary">解答例と採点の要点を表示</summary>
+<div class="q-answer-acc-body sb-kb">
+<section aria-labelledby="q-ans-h"><h2 id="q-ans-h" class="q-h2">解答例</h2><ul>{split_items(r['answers'])}</ul></section>
+<section aria-labelledby="q-pt-h"><h2 id="q-pt-h" class="q-h2">採点の要点</h2><ul>{split_items(r['points'])}</ul></section>
+{source_html(r)}
+</div>
+</details>
+<p class="site-page-note">{esc(KANBETSU_NOTE)}</p>
+{seq_nav(depth, prev, nxt)}
+<section class="q-block"><p><a href="{p}{kanb_hub(g)}">{esc(ex)}の鑑別対策（全{len(rows)}問）</a> ・ <a href="{p}{grade_hub(g)}">{esc(ex)}の過去問対策</a></p></section>
+</main>
+"""
+            write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+
+        path = kanb_hub(g)
+        depth = path.count("/")
+        p = rel(depth)
+        crumbs = [("過去問対策", "kakomon/index.html"), (f"{gname}の過去問", grade_hub(g)), ("実技（鑑別等）", None)]
+        title = f"{exam_gs(g)}の実技（鑑別）対策｜記述式の練習問題{len(rows)}問（解答例・採点の要点つき）｜{BRAND}"
+        desc = (f"{EXAM_FULL}{gname}の実技（鑑別等）の対策。本番は写真などを見て書いて答える記述式です。"
+                f"文章と一般的な形の線画で作った練習問題{len(rows)}問を、解答例・採点の要点・根拠つきで無料公開。")
+        groups = []
+        for k in range(0, len(rows), 5):
+            part = rows[k:k + 5]
+            lis = "".join(f'<li class="q-similar-item"><a class="q-similar-card" href="{p}{kanb_path(r)}"><span class="q-similar-text">'
+                          f'第{r["no"]}問　{"［図あり］" if r["figure"] else ""}{esc(r["key"])}</span></a></li>' for r in part)
+            groups.append(f'<section class="q-block"><h3 class="q-h2">第{k // 5 + 1}組（本番1回分の5問）</h3><ul class="q-similar-list">{lis}</ul></section>')
+        item_ld = {"@type": "ItemList", "name": f"{ex}の鑑別対策", "itemListElement": [
+            {"@type": "ListItem", "position": i + 1, "name": f"第{r['no']}問 {r['key']}",
+             "url": f"{ORIGIN}/{kanb_path(r)}".replace("/index.html", "/")} for i, r in enumerate(rows)]}
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon", g)}
+<h1 class="q-h1">{esc(exam_gs(g))}（{esc(gname)}）の実技（鑑別等）対策</h1>
+<section class="q-block" aria-labelledby="kb-about">
+<h2 id="kb-about" class="q-h2">本番の鑑別とこのページの問題</h2>
+<p><strong>本番の鑑別は写真で出題されます。</strong>写真・イラスト・図面などを見て、答えを書いて答える記述式で、{esc(gname)}では5問出題されます（消防試験研究センターの受験案内）。実技は60％以上の成績が必要です。</p>
+<p><strong>このサイトでは、写真の代わりに文章と自作の線画で出題しています。</strong>線画はメーカーの製品の形を写したものではなく、一般的な形で描いています。本番の写真では実物の色や形で見分ける力も問われるため、実物やセンターが公開している過去の問題の図もあわせて確認してください。</p>
+<p>問題はすべて編集部が作成したオリジナル問題で、センターが公開している過去の試験問題ではありません。各問に解答例・採点の要点・根拠（条文・告示）を付けています。採点の要点は編集部が根拠から作ったもので、本番の採点基準ではありません。</p>
+</section>
+{''.join(groups)}
+<section class="q-block">
+<h2 class="q-h2">筆記の対策</h2>
+<ul>
+<li><a href="{p}{grade_hub(g)}">{esc(ex)}の過去問対策（過去問形式・科目別の要点）</a></li>
+<li><a href="{p}{prac_index(g)}">{esc(ex)}の実践演習</a> ・ <a href="{p}{ichi_index(g)}">一問一答</a></li>
+</ul>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs, extra_ld=[item_ld]) + body + foot(depth))
 
 
 # ---------------------------------------------------------------- 学習アプリのデータ
@@ -1718,6 +1845,8 @@ def main() -> None:
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
     build_kakomon_grade_hubs(mock, prac, ichi)
+    kanb = read_csv("kanbetsu.csv") if (DATA / "kanbetsu.csv").exists() else []
+    build_kanbetsu(kanb)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
