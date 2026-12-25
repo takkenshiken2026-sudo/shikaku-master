@@ -474,6 +474,55 @@ window.SITE_CONFIG = {
         "租税公課"
       ],
       "grade": 3
+    },
+    {
+      "id": "h05",
+      "name": "【法人税法】減価償却・資本的支出・繰延資産",
+      "slug": "genka-shokyaku",
+      "aliases": [
+        "減価償却",
+        "繰延資産"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h06",
+      "name": "【法人税法】貸倒引当金・貸倒損失",
+      "slug": "kashidaore",
+      "aliases": [
+        "貸倒引当金",
+        "貸倒損失"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h07",
+      "name": "【法人税法】寄附金",
+      "slug": "kifukin",
+      "aliases": [
+        "寄附金"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h08",
+      "name": "【法人税法】グループ法人税制",
+      "slug": "group-houjin",
+      "aliases": [
+        "グループ法人税制",
+        "譲渡損益調整資産"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h09",
+      "name": "【法人税法】欠損金・税率・税額控除・確定申告",
+      "slug": "kesson-zeigaku",
+      "aliases": [
+        "欠損金",
+        "税率"
+      ],
+      "grade": 3
     }
   ],
   "externalLinks": [
