@@ -49,6 +49,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o6-i006/index.html"
   },
   {
+    "id": "o6-i025",
+    "field": "o6-hourei-kyotsu",
+    "statement": "消防設備士でなければ行ってはならない工事の着工届は、甲種消防設備士が消防長又は消防署長に行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。甲種消防設備士は、工事に着手しようとする日の10日前までに、工事整備対象設備等の種類・工事の場所などを消防長又は消防署長に届け出ます（消防法第17条の14）。",
+    "publicPath": "q/ichimon/s/o6-i025/index.html"
+  },
+  {
+    "id": "o6-i026",
+    "field": "o6-hourei-kyotsu",
+    "statement": "消防設備士免状は、消防設備士試験に合格した者に対し、総務大臣が交付する。",
+    "correctAnswer": false,
+    "exp": "誤りです。消防設備士免状は、消防設備士試験に合格した者に対し、都道府県知事が交付します（消防法第17条の7第1項）。",
+    "publicPath": "q/ichimon/s/o6-i026/index.html"
+  },
+  {
+    "id": "o6-i027",
+    "field": "o6-hourei-kyotsu",
+    "statement": "消防設備士免状の記載事項には、本籍地の属する都道府県が含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。免状には、交付年月日及び交付番号・氏名及び生年月日・本籍地の属する都道府県・免状の種類などを記載します（施行令第36条の4）。",
+    "publicPath": "q/ichimon/s/o6-i027/index.html"
+  },
+  {
+    "id": "o6-i028",
+    "field": "o6-hourei-kyotsu",
+    "statement": "免状を亡失して再交付を受けた者は、亡失した免状を発見したときは、これを30日以内に再交付をした都道府県知事に提出しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。亡失した免状を発見したときは、10日以内に、免状の再交付をした都道府県知事に提出します（施行令第36条の6第2項）。",
+    "publicPath": "q/ichimon/s/o6-i028/index.html"
+  },
+  {
+    "id": "o6-i029",
+    "field": "o6-hourei-kyotsu",
+    "statement": "百貨店の消防用設備等の点検の結果は、1年に1回、消防長又は消防署長に報告する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。百貨店（別表第一（四）項）など施行規則第31条の6第3項第1号の防火対象物は、1年に1回の報告です。",
+    "publicPath": "q/ichimon/s/o6-i029/index.html"
+  },
+  {
+    "id": "o6-i030",
+    "field": "o6-hourei-kyotsu",
+    "statement": "消防用設備等が技術上の基準に従って維持されていないときに、必要な措置を命ずることができるのは都道府県知事である。",
+    "correctAnswer": false,
+    "exp": "誤りです。設置・維持のため必要な措置を命ずることができるのは、消防長又は消防署長です。命令の相手は、防火対象物の関係者で権原を有するものです（消防法第17条の4第1項）。",
+    "publicPath": "q/ichimon/s/o6-i030/index.html"
+  },
+  {
+    "id": "o6-i031",
+    "field": "o6-hourei-kyotsu",
+    "statement": "消火器用消火薬剤（二酸化炭素を除く。）は、検定対象機械器具等に含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第37条第2号に定められています。消火器も検定対象機械器具等です（同条第1号）。",
+    "publicPath": "q/ichimon/s/o6-i031/index.html"
+  },
+  {
+    "id": "o6-i032",
+    "field": "o6-hourei-kyotsu",
+    "statement": "延べ面積900平方メートルの百貨店（避難階以外の階の階段の条件などに当たらないもの）は、消防用設備等の点検を消防設備士等にさせなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。特定防火対象物は、延べ面積1000平方メートル以上で消防設備士又は消防設備点検資格者の点検が必要です（施行令第36条第2項第1号）。900平方メートルなら、関係者が自ら点検できます。",
+    "publicPath": "q/ichimon/s/o6-i032/index.html"
+  },
+  {
     "id": "o6-i007",
     "field": "o6-hourei-rui",
     "statement": "延べ面積300平方メートルの小学校には、消火器具を設置しなければならない。",
@@ -89,12 +153,60 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o6-i011/index.html"
   },
   {
-    "id": "o6-i013",
-    "field": "o6-kiso-kikai",
-    "statement": "1ワットは、1ニュートンの力がその力の方向に物体を1メートル動かすときの仕事である。",
+    "id": "o6-i033",
+    "field": "o6-hourei-rui",
+    "statement": "別表第一（六）項イ（1）〜（3）の病院には、延べ面積にかかわらず消火器具を設置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第10条第1項第1号イに定められています。同じ（六）項イでも（4）は、延べ面積150平方メートル以上で必要です（同項第2号イ）。",
+    "publicPath": "q/ichimon/s/o6-i033/index.html"
+  },
+  {
+    "id": "o6-i034",
+    "field": "o6-hourei-rui",
+    "statement": "図書館は、延べ面積150平方メートル以上で消火器具を設置しなければならない。",
     "correctAnswer": false,
-    "exp": "誤りです。1ニュートンの力がその方向に物体を1メートル動かすときの仕事は1ジュールです。1ワットは、1秒間に1ジュールの仕事をする工率です（計量単位令 別表第一）。",
-    "publicPath": "q/ichimon/s/o6-i013/index.html"
+    "exp": "誤りです。図書館（別表第一（八）項）は、延べ面積300平方メートル以上で消火器具が必要です（施行令第10条第1項第3号）。",
+    "publicPath": "q/ichimon/s/o6-i034/index.html"
+  },
+  {
+    "id": "o6-i035",
+    "field": "o6-hourei-rui",
+    "statement": "変圧器・配電盤などの電気設備がある場所には、電気設備に適応する消火器を、その場所の床面積100平方メートル以下ごとに1個設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第6条第4項に定められています。",
+    "publicPath": "q/ichimon/s/o6-i035/index.html"
+  },
+  {
+    "id": "o6-i036",
+    "field": "o6-hourei-rui",
+    "statement": "ボイラー室など多量の火気を使用する場所には、能力単位の数値の合計数が、床面積を50平方メートルで除して得た数以上となるように消火器具を設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。多量の火気を使用する場所は、床面積を25平方メートルで除して得た数以上です（施行規則第6条第5項）。",
+    "publicPath": "q/ichimon/s/o6-i036/index.html"
+  },
+  {
+    "id": "o6-i037",
+    "field": "o6-hourei-rui",
+    "statement": "特定主要構造部を耐火構造とし、かつ内装を難燃材料とした防火対象物では、能力単位の算定に用いる面積が2倍になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。壁及び天井の室内に面する部分の仕上げを難燃材料とした場合、施行規則第6条第1項の表の面積を2倍の数値とします（同条第2項）。",
+    "publicPath": "q/ichimon/s/o6-i037/index.html"
+  },
+  {
+    "id": "o6-i038",
+    "field": "o6-hourei-rui",
+    "statement": "大型消火器は、指定可燃物を貯蔵する場所の各部分から歩行距離20メートル以下となるように設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。大型消火器は歩行距離30メートル以下です（施行規則第7条第1項）。20メートル以下は、大型消火器以外の消火器具の基準です（第6条第6項）。",
+    "publicPath": "q/ichimon/s/o6-i038/index.html"
+  },
+  {
+    "id": "o6-i039",
+    "field": "o6-hourei-rui",
+    "statement": "延べ面積による設置義務がない防火対象物でも、地階・無窓階・3階以上の階で床面積が50平方メートル以上のものには、消火器具を設置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第10条第1項第5号に定められています。",
+    "publicPath": "q/ichimon/s/o6-i039/index.html"
   },
   {
     "id": "o6-i012",
@@ -105,12 +217,60 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o6-i012/index.html"
   },
   {
+    "id": "o6-i013",
+    "field": "o6-kiso-kikai",
+    "statement": "1ワットは、1ニュートンの力がその力の方向に物体を1メートル動かすときの仕事である。",
+    "correctAnswer": false,
+    "exp": "誤りです。1ニュートンの力がその方向に物体を1メートル動かすときの仕事は1ジュールです。1ワットは、1秒間に1ジュールの仕事をする工率です（計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/o6-i013/index.html"
+  },
+  {
+    "id": "o6-i040",
+    "field": "o6-kiso-kikai",
+    "statement": "1バールは、10万パスカルである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。バールはパスカルの10万倍です（計量単位令 別表第一）。0.1メガパスカルが1バールです。",
+    "publicPath": "q/ichimon/s/o6-i040/index.html"
+  },
+  {
     "id": "o6-i014",
     "field": "o6-kiso-kikai",
     "statement": "温度を一定に保ったまま気体の体積を半分にすると、絶対圧力も半分になる。",
     "correctAnswer": false,
     "exp": "誤りです。温度が一定のとき、気体の圧力と体積の積は一定です（ボイルの法則）。体積を半分にすると、絶対圧力は2倍になります。",
     "publicPath": "q/ichimon/s/o6-i014/index.html"
+  },
+  {
+    "id": "o6-i042",
+    "field": "o6-kiso-kikai",
+    "statement": "動滑車1個を使って荷重を持ち上げると、ロープを引く力は荷重の2分の1になる（滑車の重さ・摩擦は考えない）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。動滑車は2本のロープで荷重を支えるため、1本にかかる力は荷重の2分の1です。その分、ロープを引く長さは2倍になります。",
+    "publicPath": "q/ichimon/s/o6-i042/index.html"
+  },
+  {
+    "id": "o6-i041",
+    "field": "o6-kiso-kikai",
+    "statement": "力のモーメントの単位は、ニュートン毎メートルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。力のモーメントは力×距離なので、単位はニュートンメートルです（計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/o6-i041/index.html"
+  },
+  {
+    "id": "o6-i044",
+    "field": "o6-kiso-kikai",
+    "statement": "一定量の気体では、圧力×体積÷絶対温度の値は一定である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。これをボイル・シャルルの法則といいます。計算では、圧力は絶対圧力、温度は絶対温度（ケルビン）を使います。",
+    "publicPath": "q/ichimon/s/o6-i044/index.html"
+  },
+  {
+    "id": "o6-i043",
+    "field": "o6-kiso-kikai",
+    "statement": "応力は、部材に加わる荷重に断面積を掛けて求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。応力は、荷重を断面積で割って求めます（単位はパスカル＝ニュートン毎平方メートル。計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/o6-i043/index.html"
   },
   {
     "id": "o6-i015",
@@ -153,6 +313,78 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o6-i019/index.html"
   },
   {
+    "id": "o6-i046",
+    "field": "o6-kozo-kikai",
+    "statement": "化学泡消火器は、内部及び機能の点検を抜取り方式で行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。抜取り方式によれるのは、加圧式の粉末消火器（製造年から3年）と蓄圧式の消火器（製造年から5年）です。化学泡消火器は、設置後1年を経過したものについて内部及び機能の点検を行います（点検の基準 別表第1（4））。",
+    "publicPath": "q/ichimon/s/o6-i046/index.html"
+  },
+  {
+    "id": "o6-i045",
+    "field": "o6-kozo-kikai",
+    "statement": "製造年から3年を経過した加圧式の粉末消火器は、外形の点検で異常がなければ、内部及び機能の点検を抜取り方式で行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。点検の基準 別表第1（4）に定められています。蓄圧式の消火器は、製造年から5年を経過したものが同じ扱いです。",
+    "publicPath": "q/ichimon/s/o6-i045/index.html"
+  },
+  {
+    "id": "o6-i047",
+    "field": "o6-kozo-kikai",
+    "statement": "内部及び機能の点検での放射試験は、車載式の消火器以外の消火器について、抜取り方式で行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。点検の基準 別表第1（4）ソに定められています。",
+    "publicPath": "q/ichimon/s/o6-i047/index.html"
+  },
+  {
+    "id": "o6-i048",
+    "field": "o6-kozo-kikai",
+    "statement": "耐圧性能に関する点検は本体容器について行い、キャップは対象ではない。",
+    "correctAnswer": false,
+    "exp": "誤りです。耐圧性能に関する点検では、本体容器とキャップに所定の水圧をかけ、変形・損傷・漏水等がないことを確認します（点検の基準 別表第1（5））。",
+    "publicPath": "q/ichimon/s/o6-i048/index.html"
+  },
+  {
+    "id": "o6-i049",
+    "field": "o6-kozo-kikai",
+    "statement": "二酸化炭素消火器の外形の点検では、ホーン握りの脱落がないことを確認する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。ノズル・ホーン及びノズル栓は、変形・損傷・老化・つまり等がなくホースと緊結されていること、二酸化炭素消火器ではホーン握りの脱落がないことを確認します（点検の基準 別表第1（3）ク）。",
+    "publicPath": "q/ichimon/s/o6-i049/index.html"
+  },
+  {
+    "id": "o6-i050",
+    "field": "o6-kozo-kikai",
+    "statement": "外形の点検では、使用済みの表示装置が作動していることを確認する。",
+    "correctAnswer": false,
+    "exp": "誤りです。使用済みの表示装置は、変形・損傷・脱落等がなく、作動していないことを確認します（点検の基準 別表第1（3）エ）。",
+    "publicPath": "q/ichimon/s/o6-i050/index.html"
+  },
+  {
+    "id": "o6-i051",
+    "field": "o6-kozo-kikai",
+    "statement": "消火剤の質量が1キログラム以下の粉末消火器には、ホースを取り付けなくてもよい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第15条第1項ただし書に定められています。ハロゲン化物消火器では、消火剤の質量が4キログラム未満のものが同じ扱いです。",
+    "publicPath": "q/ichimon/s/o6-i051/index.html"
+  },
+  {
+    "id": "o6-i052",
+    "field": "o6-kozo-kikai",
+    "statement": "化学泡消火器は、自動車用消火器として認められている。",
+    "correctAnswer": false,
+    "exp": "誤りです。自動車用消火器は、強化液消火器（霧状のもの）・機械泡消火器・ハロゲン化物消火器・二酸化炭素消火器・粉末消火器に限られます（規格省令第8条）。",
+    "publicPath": "q/ichimon/s/o6-i052/index.html"
+  },
+  {
+    "id": "o6-i053",
+    "field": "o6-kozo-kikai",
+    "statement": "霧状の強化液を放射する消火器は、電気設備の火災に適応する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令別表第二に定められています。棒状の強化液を放射する消火器は電気設備に適応しません。",
+    "publicPath": "q/ichimon/s/o6-i053/index.html"
+  },
+  {
     "id": "o6-i021",
     "field": "o6-kikaku",
     "statement": "化学泡消火器の使用温度範囲（範囲を拡大していないもの）は、0度以上40度以下である。",
@@ -191,5 +423,61 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。りん酸塩類等には淡紅色系の着色を施します（消火薬剤規格省令第7条第2項）。",
     "publicPath": "q/ichimon/s/o6-i024/index.html"
+  },
+  {
+    "id": "o6-i054",
+    "field": "o6-kikaku",
+    "statement": "安全栓は、一動作で容易に引き抜くことができ、かつ、その引き抜きに支障のない封が施されていなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第21条第2項に定められています。",
+    "publicPath": "q/ichimon/s/o6-i054/index.html"
+  },
+  {
+    "id": "o6-i055",
+    "field": "o6-kikaku",
+    "statement": "手さげ式の消火器の安全栓のリング部は、赤色仕上げとしなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。安全栓のリング部の塗色は黄色仕上げです（規格省令第21条第3項第3号）。",
+    "publicPath": "q/ichimon/s/o6-i055/index.html"
+  },
+  {
+    "id": "o6-i057",
+    "field": "o6-kikaku",
+    "statement": "大型消火器のうちB火災に適応するものは、B火災に対する能力単位の数値が10以上でなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。大型消火器は、A火災に適応するものが10以上、B火災に適応するものが20以上です（規格省令第2条）。",
+    "publicPath": "q/ichimon/s/o6-i057/index.html"
+  },
+  {
+    "id": "o6-i056",
+    "field": "o6-kikaku",
+    "statement": "消火器の放射時間は、温度20度において10秒以上でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第10条第2号に定められています。",
+    "publicPath": "q/ichimon/s/o6-i056/index.html"
+  },
+  {
+    "id": "o6-i059",
+    "field": "o6-kikaku",
+    "statement": "機械泡消火薬剤を充てんした消火器から放射される泡の容量は、消火薬剤の容量の7倍以上でなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。機械泡消火薬剤は5倍以上です（消火薬剤規格省令第4条第3項第2号）。7倍以上は、化学泡消火薬剤を充てんした手さげ式・背負式の消火器の基準です（同条第2項第3号）。",
+    "publicPath": "q/ichimon/s/o6-i059/index.html"
+  },
+  {
+    "id": "o6-i058",
+    "field": "o6-kikaku",
+    "statement": "粉末消火薬剤は、水面に均一に散布した場合に、1時間以内に沈降しないものでなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消火薬剤規格省令第7条第1項第3号に定められています。",
+    "publicPath": "q/ichimon/s/o6-i058/index.html"
+  },
+  {
+    "id": "o6-i060",
+    "field": "o6-kikaku",
+    "statement": "消火器の外面は、その50パーセント以上を赤色仕上げとしなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。外面の25パーセント以上を赤色仕上げとします（規格省令第37条）。",
+    "publicPath": "q/ichimon/s/o6-i060/index.html"
   }
 ];
