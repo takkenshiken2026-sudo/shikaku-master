@@ -121,6 +121,126 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/r01-015/index.html"
   },
   {
+    "id": "r01-016",
+    "field": "r01",
+    "statement": "1箇月単位の変形労働時間制は、労使協定のほか、就業規則その他これに準ずるものにより定めることもできる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第32条の2第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r01-016/index.html"
+  },
+  {
+    "id": "r01-017",
+    "field": "r01",
+    "statement": "1年単位の変形労働時間制の対象期間は、1箇月以上6箇月以内の期間に限られる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第32条の4第1項第2号により、「1箇月を超え1年以内」の期間です。",
+    "publicPath": "q/ichimon/s/r01-017/index.html"
+  },
+  {
+    "id": "r01-018",
+    "field": "r01",
+    "statement": "坑内労働については、労働者が坑口に入った時刻から坑口を出た時刻までの時間を、休憩時間を含め労働時間とみなす。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第38条第2項本文のとおりです。",
+    "publicPath": "q/ichimon/s/r01-018/index.html"
+  },
+  {
+    "id": "r01-019",
+    "field": "r01",
+    "statement": "事業場外で業務に従事し労働時間を算定し難い場合は、業務の遂行に通常所定労働時間を超えて労働することが必要となるときでも、所定労働時間労働したものとみなされる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第38条の2第1項ただし書により、その場合は当該業務の遂行に通常必要とされる時間労働したものとみなされます。",
+    "publicPath": "q/ichimon/s/r01-019/index.html"
+  },
+  {
+    "id": "r01-020",
+    "field": "r01",
+    "statement": "企画業務型裁量労働制の決議を行う労使委員会の委員の半数は、過半数労働組合（ない場合は過半数代表者）に任期を定めて指名されていなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第38条の4第2項第1号のとおりです。",
+    "publicPath": "q/ichimon/s/r01-020/index.html"
+  },
+  {
+    "id": "r01-021",
+    "field": "r01",
+    "statement": "高度プロフェッショナル制度の対象労働者に与えるべき休日は、1年間を通じ52日以上である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第41条の2第1項第4号により、1年間を通じ「104日以上」、かつ、4週間を通じ4日以上です。",
+    "publicPath": "q/ichimon/s/r01-021/index.html"
+  },
+  {
+    "id": "r01-022",
+    "field": "r01",
+    "statement": "満18才に満たない者には、フレックスタイム制などの変形労働時間制の規定（第32条の2から第32条の5まで）は、原則として適用されない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第60条第1項のとおりです（同条第3項の例外があります）。",
+    "publicPath": "q/ichimon/s/r01-022/index.html"
+  },
+  {
+    "id": "r01-023",
+    "field": "r01",
+    "statement": "交替制によって使用する満16才以上の女性は、午後10時から午前5時までの間においても使用することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第61条第1項ただし書の例外は、交替制によって使用する満16才以上の「男性」です。",
+    "publicPath": "q/ichimon/s/r01-023/index.html"
+  },
+  {
+    "id": "r01-024",
+    "field": "r01",
+    "statement": "使用者は、満18才に満たない者に、運転中の機械の危険な部分の掃除、注油、検査若しくは修繕をさせてはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第62条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r01-024/index.html"
+  },
+  {
+    "id": "r01-025",
+    "field": "r01",
+    "statement": "労働者が業務上死亡した場合、使用者は、遺族に対して平均賃金の1200日分の遺族補償を行わなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第79条により、遺族補償は平均賃金の「1000日分」です。1200日分は打切補償（第81条）です。",
+    "publicPath": "q/ichimon/s/r01-025/index.html"
+  },
+  {
+    "id": "r01-026",
+    "field": "r01",
+    "statement": "労働者が業務上死亡した場合には、使用者は、葬祭を行う者に対して、平均賃金の60日分の葬祭料を支払わなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第80条のとおりです。",
+    "publicPath": "q/ichimon/s/r01-026/index.html"
+  },
+  {
+    "id": "r01-027",
+    "field": "r01",
+    "statement": "就業規則が法令に牴触していても、行政官庁がその変更を命ずることはできない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第92条第2項により、行政官庁は法令又は労働協約に牴触する就業規則の変更を命ずることができます。",
+    "publicPath": "q/ichimon/s/r01-027/index.html"
+  },
+  {
+    "id": "r01-028",
+    "field": "r01",
+    "statement": "労働契約と就業規則との関係については、労働契約法第12条の定めるところによる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第93条のとおりです。",
+    "publicPath": "q/ichimon/s/r01-028/index.html"
+  },
+  {
+    "id": "r01-029",
+    "field": "r01",
+    "statement": "労働者名簿は、日日雇い入れられる者についても調製しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第107条第1項により、日日雇い入れられる者は除かれます。",
+    "publicPath": "q/ichimon/s/r01-029/index.html"
+  },
+  {
+    "id": "r01-030",
+    "field": "r01",
+    "statement": "使用者は、賃金台帳に、賃金計算の基礎となる事項及び賃金の額などを、賃金支払の都度遅滞なく記入しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第108条のとおりです。",
+    "publicPath": "q/ichimon/s/r01-030/index.html"
+  },
+  {
     "id": "r02-001",
     "field": "r02",
     "statement": "林業・鉱業・建設業・運送業・清掃業では、常時100人以上の労働者を使用する事業場ごとに総括安全衛生管理者を選任しなければならない。",
@@ -199,6 +319,126 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。法第66条の10第3項後段により、申出をしたことを理由とする不利益な取扱いは禁止されています。",
     "publicPath": "q/ichimon/s/r02-010/index.html"
+  },
+  {
+    "id": "r02-011",
+    "field": "r02",
+    "statement": "労働安全衛生法は、労働基準法と相まって、労働災害の防止のための危害防止基準の確立、責任体制の明確化及び自主的活動の促進の措置を講ずることなどを目的とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第1条のとおりです。",
+    "publicPath": "q/ichimon/s/r02-011/index.html"
+  },
+  {
+    "id": "r02-012",
+    "field": "r02",
+    "statement": "事業者は、労働災害の防止のための最低基準を守れば足り、快適な職場環境の実現に努める必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第3条第1項により、最低基準を守るだけでなく、快適な職場環境の実現と労働条件の改善を通じて労働者の安全と健康を確保するようにしなければなりません。",
+    "publicPath": "q/ichimon/s/r02-012/index.html"
+  },
+  {
+    "id": "r02-013",
+    "field": "r02",
+    "statement": "事業者は、労働災害発生の急迫した危険があるときは、直ちに作業を中止し、労働者を作業場から退避させる等必要な措置を講じなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第25条のとおりです。",
+    "publicPath": "q/ichimon/s/r02-013/index.html"
+  },
+  {
+    "id": "r02-014",
+    "field": "r02",
+    "statement": "作業主任者は、作業に従事する労働者の中から事業者が任意に選任すればよく、免許や技能講習の修了は要件とされていない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第14条により、都道府県労働局長の免許を受けた者又は登録を受けた者が行う技能講習を修了した者のうちから選任します。",
+    "publicPath": "q/ichimon/s/r02-014/index.html"
+  },
+  {
+    "id": "r02-015",
+    "field": "r02",
+    "statement": "統括安全衛生責任者は、当該場所においてその事業の実施を統括管理する者をもって充てなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第15条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r02-015/index.html"
+  },
+  {
+    "id": "r02-016",
+    "field": "r02",
+    "statement": "危険性又は有害性等の調査及びその結果に基づく措置は、すべての事業者に罰則つきで義務づけられている。",
+    "correctAnswer": false,
+    "exp": "誤りです。第28条の2第1項は努力義務です（化学物質等以外に係る調査は製造業その他厚生労働省令で定める業種の事業者に限られます）。",
+    "publicPath": "q/ichimon/s/r02-016/index.html"
+  },
+  {
+    "id": "r02-017",
+    "field": "r02",
+    "statement": "クレーンの運転など就業制限のある業務については、免許等の資格を有する者以外の者は、当該業務を行ってはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第61条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r02-017/index.html"
+  },
+  {
+    "id": "r02-018",
+    "field": "r02",
+    "statement": "作業環境測定の結果は、記録しておく必要がない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第65条第1項により、結果を記録しておかなければなりません。",
+    "publicPath": "q/ichimon/s/r02-018/index.html"
+  },
+  {
+    "id": "r02-019",
+    "field": "r02",
+    "statement": "作業環境測定は、厚生労働大臣の定める作業環境測定基準に従って行わなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第65条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r02-019/index.html"
+  },
+  {
+    "id": "r02-020",
+    "field": "r02",
+    "statement": "事業者は、健康診断を受けた労働者から請求があった場合に限り、健康診断の結果を通知すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。第66条の6により、健康診断を受けた労働者に対し、結果を通知しなければなりません（請求は要件とされていません）。",
+    "publicPath": "q/ichimon/s/r02-020/index.html"
+  },
+  {
+    "id": "r02-021",
+    "field": "r02",
+    "statement": "事業者は、健康診断の結果を記録しておかなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第66条の3のとおりです。",
+    "publicPath": "q/ichimon/s/r02-021/index.html"
+  },
+  {
+    "id": "r02-022",
+    "field": "r02",
+    "statement": "健康診断の結果に基づく医師からの意見聴取は、すべての労働者について行わなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第66条の4により、異常の所見があると診断された労働者に係るものに限られます。",
+    "publicPath": "q/ichimon/s/r02-022/index.html"
+  },
+  {
+    "id": "r02-023",
+    "field": "r02",
+    "statement": "事業者は、伝染性の疾病その他の疾病で厚生労働省令で定めるものにかかった労働者については、その就業を禁止しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第68条のとおりです。",
+    "publicPath": "q/ichimon/s/r02-023/index.html"
+  },
+  {
+    "id": "r02-024",
+    "field": "r02",
+    "statement": "事業者が労働者に対して健康教育及び健康相談を行うことは、罰則つきの義務とされている。",
+    "correctAnswer": false,
+    "exp": "誤りです。第69条第1項により、健康教育及び健康相談その他の措置は、継続的かつ計画的に講ずるように努めなければならない努力義務です。",
+    "publicPath": "q/ichimon/s/r02-024/index.html"
+  },
+  {
+    "id": "r02-025",
+    "field": "r02",
+    "statement": "心理的な負担の程度を把握するための検査を行った医師等は、あらかじめ検査を受けた労働者の同意を得ないで、検査の結果を事業者に提供してはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第66条の10第2項後段のとおりです。",
+    "publicPath": "q/ichimon/s/r02-025/index.html"
   },
   {
     "id": "r03-001",
@@ -321,6 +561,126 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/r03-015/index.html"
   },
   {
+    "id": "r03-016",
+    "field": "r03",
+    "statement": "労災保険法では、労働者を使用する事業を適用事業とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第3条第1項のとおりです（国の直営事業などの例外があります）。",
+    "publicPath": "q/ichimon/s/r03-016/index.html"
+  },
+  {
+    "id": "r03-017",
+    "field": "r03",
+    "statement": "保険給付を受ける権利は、労働者が退職したときは消滅する。",
+    "correctAnswer": false,
+    "exp": "誤りです。第12条の5第1項により、保険給付を受ける権利は労働者の退職によって変更されることはありません。",
+    "publicPath": "q/ichimon/s/r03-017/index.html"
+  },
+  {
+    "id": "r03-018",
+    "field": "r03",
+    "statement": "保険給付を受ける権利は、譲り渡し、担保に供し、又は差し押さえることができない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第12条の5第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r03-018/index.html"
+  },
+  {
+    "id": "r03-019",
+    "field": "r03",
+    "statement": "傷病補償年金を受ける者にも、休業補償給付が併せて支給される。",
+    "correctAnswer": false,
+    "exp": "誤りです。第18条第2項により、傷病補償年金を受ける者には休業補償給付は行いません。",
+    "publicPath": "q/ichimon/s/r03-019/index.html"
+  },
+  {
+    "id": "r03-020",
+    "field": "r03",
+    "statement": "療養の開始後3年を経過した日において傷病補償年金を受けている場合には、使用者はその日に打切補償を支払ったものとみなされ、労働基準法の解雇制限が解除される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第19条により、労働基準法第19条第1項（解雇制限）の適用について、打切補償を支払ったものとみなされます。",
+    "publicPath": "q/ichimon/s/r03-020/index.html"
+  },
+  {
+    "id": "r03-021",
+    "field": "r03",
+    "statement": "二次健康診断は、1年度につき2回まで受けることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第26条第2項第1号により、1年度につき1回に限られます。",
+    "publicPath": "q/ichimon/s/r03-021/index.html"
+  },
+  {
+    "id": "r03-022",
+    "field": "r03",
+    "statement": "二次健康診断等給付は、労働者の請求に基づいて行われる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第26条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r03-022/index.html"
+  },
+  {
+    "id": "r03-023",
+    "field": "r03",
+    "statement": "通勤災害の療養給付の一部負担金は、500円を超えない範囲内で厚生労働省令で定める額である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第31条第2項により、「200円」を超えない範囲内です。",
+    "publicPath": "q/ichimon/s/r03-023/index.html"
+  },
+  {
+    "id": "r03-024",
+    "field": "r03",
+    "statement": "事業主が故意又は重大な過失により生じさせた業務災害の原因である事故について保険給付を行ったときは、政府は、事業主から費用を徴収することができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第31条第1項第3号のとおりです。",
+    "publicPath": "q/ichimon/s/r03-024/index.html"
+  },
+  {
+    "id": "r03-025",
+    "field": "r03",
+    "statement": "社会復帰促進等事業は、政府が必ず行わなければならない事業である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第29条第1項により、政府は社会復帰促進等事業を「行うことができる」とされています。",
+    "publicPath": "q/ichimon/s/r03-025/index.html"
+  },
+  {
+    "id": "r03-026",
+    "field": "r03",
+    "statement": "休業補償給付の額の算定に用いる給付基礎日額については、療養を開始した日から起算して1年6箇月を経過した日以後、年齢階層ごとの最低限度額・最高限度額が適用される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第8条の2第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r03-026/index.html"
+  },
+  {
+    "id": "r03-027",
+    "field": "r03",
+    "statement": "租税その他の公課は、保険給付として支給を受けた金品を標準として課することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第12条の6により、課することはできません。",
+    "publicPath": "q/ichimon/s/r03-027/index.html"
+  },
+  {
+    "id": "r03-028",
+    "field": "r03",
+    "statement": "遺族補償年金を受ける権利を有する遺族が失権した場合に、同順位者がなくて後順位者があるときは、次順位者に遺族補償年金が支給される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第16条の4第1項後段のとおりです。",
+    "publicPath": "q/ichimon/s/r03-028/index.html"
+  },
+  {
+    "id": "r03-029",
+    "field": "r03",
+    "statement": "労働者を故意に死亡させた者であっても、遺族補償一時金は受けることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第16条の9第1項により、労働者を故意に死亡させた者は遺族補償給付を受けることができる遺族としません。",
+    "publicPath": "q/ichimon/s/r03-029/index.html"
+  },
+  {
+    "id": "r03-030",
+    "field": "r03",
+    "statement": "複数業務要因災害に関する保険給付には、複数事業労働者療養給付や複数事業労働者休業給付などがある。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第20条の2のとおりです。",
+    "publicPath": "q/ichimon/s/r03-030/index.html"
+  },
+  {
     "id": "r04-001",
     "field": "r04",
     "statement": "基本手当の受給資格は、原則として、離職の日以前2年間に被保険者期間が通算して12箇月以上あることが必要である。",
@@ -441,6 +801,126 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/r04-015/index.html"
   },
   {
+    "id": "r04-016",
+    "field": "r04",
+    "statement": "雇用保険法で「失業」とは、被保険者が離職し、労働の意思及び能力を有するにもかかわらず、職業に就くことができない状態にあることをいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第4条第3項のとおりです。",
+    "publicPath": "q/ichimon/s/r04-016/index.html"
+  },
+  {
+    "id": "r04-017",
+    "field": "r04",
+    "statement": "雇用保険法の適用事業は、常時5人以上の労働者を雇用する事業に限られる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第5条第1項により、労働者が雇用される事業を適用事業とします。",
+    "publicPath": "q/ichimon/s/r04-017/index.html"
+  },
+  {
+    "id": "r04-018",
+    "field": "r04",
+    "statement": "厚生労働大臣は、事業主の届出若しくは被保険者等の請求により、又は職権で、労働者が被保険者となったこと又は被保険者でなくなったことの確認を行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第9条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r04-018/index.html"
+  },
+  {
+    "id": "r04-019",
+    "field": "r04",
+    "statement": "失業の認定は、原則として、2週間に1回ずつ直前の14日の各日について行われる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第15条第3項により、原則として「4週間に1回ずつ直前の28日」の各日について行われます。",
+    "publicPath": "q/ichimon/s/r04-019/index.html"
+  },
+  {
+    "id": "r04-020",
+    "field": "r04",
+    "statement": "天災その他やむを得ない理由のために公共職業安定所に出頭することができなかったときは、証明書により失業の認定を受けることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第15条第4項第4号のとおりです。",
+    "publicPath": "q/ichimon/s/r04-020/index.html"
+  },
+  {
+    "id": "r04-021",
+    "field": "r04",
+    "statement": "受給資格者が公共職業安定所の紹介する職業に就くことを正当な理由なく拒んだときは、その拒んだ日から起算して2箇月間は基本手当が支給されない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第32条第1項により、「1箇月間」です。",
+    "publicPath": "q/ichimon/s/r04-021/index.html"
+  },
+  {
+    "id": "r04-022",
+    "field": "r04",
+    "statement": "紹介された職業に就くため現在の住所を変更することを要し、その変更が困難であると認められるときは、紹介を拒んでも給付制限は行われない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第32条第1項第2号のとおりです。",
+    "publicPath": "q/ichimon/s/r04-022/index.html"
+  },
+  {
+    "id": "r04-023",
+    "field": "r04",
+    "statement": "偽りその他不正の行為により基本手当の支給を受けた者には、やむを得ない理由があっても、その日以後の基本手当は一切支給されない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第34条第1項ただし書により、やむを得ない理由がある場合には、基本手当の全部又は一部を支給することができます。",
+    "publicPath": "q/ichimon/s/r04-023/index.html"
+  },
+  {
+    "id": "r04-024",
+    "field": "r04",
+    "statement": "失業等給付の支給を受けることができる者が死亡した場合、その者と生計を同じくしていた兄弟姉妹も、未支給の失業等給付を請求することができる者に含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第10条の3第1項のとおりです（順位は最後）。",
+    "publicPath": "q/ichimon/s/r04-024/index.html"
+  },
+  {
+    "id": "r04-025",
+    "field": "r04",
+    "statement": "失業等給付等の支給を受ける権利の時効は、5年である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第74条第1項により、「2年」です。",
+    "publicPath": "q/ichimon/s/r04-025/index.html"
+  },
+  {
+    "id": "r04-026",
+    "field": "r04",
+    "statement": "高年齢雇用継続基本給付金の支給対象月は、被保険者が60歳に達した日の属する月から65歳に達する日の属する月までの期間内にある月である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第61条第2項のとおりです（そのほかの要件あり）。",
+    "publicPath": "q/ichimon/s/r04-026/index.html"
+  },
+  {
+    "id": "r04-027",
+    "field": "r04",
+    "statement": "高年齢再就職給付金は、受給資格者が55歳以上で安定した職業に就いた場合に支給の対象となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第61条の2第1項により、「60歳」に達した日以後に安定した職業に就いた場合です。",
+    "publicPath": "q/ichimon/s/r04-027/index.html"
+  },
+  {
+    "id": "r04-028",
+    "field": "r04",
+    "statement": "就業促進手当は、公共職業安定所長が厚生労働省令で定める基準に従って必要があると認めたときに支給される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第56条の3第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r04-028/index.html"
+  },
+  {
+    "id": "r04-029",
+    "field": "r04",
+    "statement": "教育訓練休暇給付金は、高年齢被保険者も対象となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第60条の3第1項により、対象は「一般被保険者」です。",
+    "publicPath": "q/ichimon/s/r04-029/index.html"
+  },
+  {
+    "id": "r04-030",
+    "field": "r04",
+    "statement": "教育訓練休暇を取得していることについての認定は、休暇開始日から起算して30日に1回ずつ行われる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第60条の3第4項のとおりです。",
+    "publicPath": "q/ichimon/s/r04-030/index.html"
+  },
+  {
     "id": "r05-001",
     "field": "r05",
     "statement": "保険関係が成立した事業の事業主は、その成立した日から10日以内に、所定の事項を政府に届け出なければならない。",
@@ -519,6 +999,126 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。第33条第2項により、厚生労働大臣の認可を受けなければなりません。",
     "publicPath": "q/ichimon/s/r05-010/index.html"
+  },
+  {
+    "id": "r05-011",
+    "field": "r05",
+    "statement": "保険年度とは、4月1日から翌年3月31日までをいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第2条第4項のとおりです。",
+    "publicPath": "q/ichimon/s/r05-011/index.html"
+  },
+  {
+    "id": "r05-012",
+    "field": "r05",
+    "statement": "継続事業の一括は、事業主が同一人であれば、申請や認可がなくても当然に行われる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第9条により、事業主の申請に基づき厚生労働大臣の認可があったときに行われます。",
+    "publicPath": "q/ichimon/s/r05-012/index.html"
+  },
+  {
+    "id": "r05-013",
+    "field": "r05",
+    "statement": "継続事業の一括の認可があったときは、厚生労働大臣が指定する一の事業以外の事業に係る保険関係は消滅する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第9条後段のとおりです。",
+    "publicPath": "q/ichimon/s/r05-013/index.html"
+  },
+  {
+    "id": "r05-014",
+    "field": "r05",
+    "statement": "請負事業の一括が行われる場合、下請負人がそれぞれの請負部分の事業主となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第8条第1項により、元請負人のみが当該事業の事業主となります（下請負事業の分離の認可がある場合を除く）。",
+    "publicPath": "q/ichimon/s/r05-014/index.html"
+  },
+  {
+    "id": "r05-015",
+    "field": "r05",
+    "statement": "労災保険に係る保険関係のみが成立している事業の一般保険料率は、労災保険率である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第12条第1項第2号のとおりです。",
+    "publicPath": "q/ichimon/s/r05-015/index.html"
+  },
+  {
+    "id": "r05-016",
+    "field": "r05",
+    "statement": "継続事業のメリット制により労災保険率を増減できる範囲は、原則として100分の50の範囲内である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第12条第3項により、原則として「100分の40」の範囲内です。",
+    "publicPath": "q/ichimon/s/r05-016/index.html"
+  },
+  {
+    "id": "r05-017",
+    "field": "r05",
+    "statement": "政府は、一般保険料率の引上げを行ったときは、労働保険料を追加徴収する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第17条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r05-017/index.html"
+  },
+  {
+    "id": "r05-018",
+    "field": "r05",
+    "statement": "賃金の日額が8200円以上1万1300円未満の日雇労働被保険者に係る印紙保険料の額は、1日当たり176円である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第22条第1項第2号により、146円です。176円は賃金の日額が1万1300円以上の者です。",
+    "publicPath": "q/ichimon/s/r05-018/index.html"
+  },
+  {
+    "id": "r05-019",
+    "field": "r05",
+    "statement": "事業主は、日雇労働被保険者を使用する場合には、その者の日雇労働被保険者手帳を提出させなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第23条第6項のとおりです。",
+    "publicPath": "q/ichimon/s/r05-019/index.html"
+  },
+  {
+    "id": "r05-020",
+    "field": "r05",
+    "statement": "労働保険料その他徴収金の先取特権の順位は、国税及び地方税に優先する。",
+    "correctAnswer": false,
+    "exp": "誤りです。第29条により、国税及び地方税に次ぐものとされています。",
+    "publicPath": "q/ichimon/s/r05-020/index.html"
+  },
+  {
+    "id": "r05-021",
+    "field": "r05",
+    "statement": "有期事業の一括の要件には、それぞれの事業の規模が厚生労働省令で定める規模以下であることが含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第7条第3号のとおりです。",
+    "publicPath": "q/ichimon/s/r05-021/index.html"
+  },
+  {
+    "id": "r05-022",
+    "field": "r05",
+    "statement": "有期事業のメリット制は、労災保険に係る保険関係が成立しているすべての有期事業に適用される。",
+    "correctAnswer": false,
+    "exp": "誤りです。第20条第1項により、厚生労働省令で定める有期事業に限られます。",
+    "publicPath": "q/ichimon/s/r05-022/index.html"
+  },
+  {
+    "id": "r05-023",
+    "field": "r05",
+    "statement": "政府が労働保険料を追加徴収する場合には、事業主に対して、期限を指定して、その納付すべき労働保険料の額を通知しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第17条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r05-023/index.html"
+  },
+  {
+    "id": "r05-024",
+    "field": "r05",
+    "statement": "下請負事業の分離の認可は、下請負人だけの申請で受けることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第8条第2項により、元請負人及び下請負人が申請をし、厚生労働大臣の認可を受けます。",
+    "publicPath": "q/ichimon/s/r05-024/index.html"
+  },
+  {
+    "id": "r05-025",
+    "field": "r05",
+    "statement": "賃金の日額が8200円未満の日雇労働被保険者に係る印紙保険料の額は、1日当たり96円である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第22条第1項第3号のとおりです。",
+    "publicPath": "q/ichimon/s/r05-025/index.html"
   },
   {
     "id": "r06-001",
@@ -641,6 +1241,126 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/r06-015/index.html"
   },
   {
+    "id": "r06-016",
+    "field": "r06",
+    "statement": "有期雇用労働者とは、事業主と期間の定めのある労働契約を締結している労働者をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。パートタイム・有期雇用労働法第2条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r06-016/index.html"
+  },
+  {
+    "id": "r06-017",
+    "field": "r06",
+    "statement": "事業主は、短時間・有期雇用労働者から待遇の相違の内容及び理由の説明を求められても、これに応じる義務はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。同法第14条第2項により、説明しなければなりません。",
+    "publicPath": "q/ichimon/s/r06-017/index.html"
+  },
+  {
+    "id": "r06-018",
+    "field": "r06",
+    "statement": "事業主は、短時間・有期雇用労働者を雇い入れたときは、速やかに、講ずべきこととされている措置の内容について説明しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同法第14条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r06-018/index.html"
+  },
+  {
+    "id": "r06-019",
+    "field": "r06",
+    "statement": "労働者派遣法の派遣可能期間は、原則として5年である。",
+    "correctAnswer": false,
+    "exp": "誤りです。同法第40条の2第2項により、派遣可能期間は「3年」です。",
+    "publicPath": "q/ichimon/s/r06-019/index.html"
+  },
+  {
+    "id": "r06-020",
+    "field": "r06",
+    "statement": "派遣先が派遣可能期間を延長しようとするときは、過半数労働組合等の意見を聴かなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同法第40条の2第4項のとおりです。",
+    "publicPath": "q/ichimon/s/r06-020/index.html"
+  },
+  {
+    "id": "r06-021",
+    "field": "r06",
+    "statement": "無期雇用派遣労働者に係る労働者派遣も、派遣先の事業所単位の期間制限の対象となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。同法第40条の2第1項第1号により、対象となりません。",
+    "publicPath": "q/ichimon/s/r06-021/index.html"
+  },
+  {
+    "id": "r06-022",
+    "field": "r06",
+    "statement": "派遣先が期間制限に違反して労働者派遣の役務の提供を受けたときは、原則として、その時点で派遣労働者に対し労働契約の申込みをしたものとみなされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同法第40条の6第1項のとおりです（違反について善意無過失の場合を除く）。",
+    "publicPath": "q/ichimon/s/r06-022/index.html"
+  },
+  {
+    "id": "r06-023",
+    "field": "r06",
+    "statement": "事業主が障害者に対して募集及び採用の機会を均等に与えることは、努力義務である。",
+    "correctAnswer": false,
+    "exp": "誤りです。障害者雇用促進法第34条により、義務です。",
+    "publicPath": "q/ichimon/s/r06-023/index.html"
+  },
+  {
+    "id": "r06-024",
+    "field": "r06",
+    "statement": "事業主は、障害者である労働者について、障害の特性に配慮した職務の円滑な遂行に必要な施設の整備などの措置を講じなければならないが、事業主に過重な負担を及ぼすこととなるときは、この限りでない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。障害者雇用促進法第36条の3のとおりです。",
+    "publicPath": "q/ichimon/s/r06-024/index.html"
+  },
+  {
+    "id": "r06-025",
+    "field": "r06",
+    "statement": "個別労働関係紛争の解決の促進に関する法律による紛争調整委員会のあっせんは、労働者の募集及び採用に関する事項についての紛争も対象とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。同法第5条第1項のかっこ書により、募集及び採用に関する事項についての紛争は除かれます。",
+    "publicPath": "q/ichimon/s/r06-025/index.html"
+  },
+  {
+    "id": "r06-026",
+    "field": "r06",
+    "statement": "都道府県労働局長は、個別労働関係紛争の当事者からその解決につき援助を求められた場合には、必要な助言又は指導をすることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同法第4条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r06-026/index.html"
+  },
+  {
+    "id": "r06-027",
+    "field": "r06",
+    "statement": "女性活躍推進法の一般事業主行動計画の策定・届出は、常時雇用する労働者の数が300人を超える一般事業主に限り義務づけられている。",
+    "correctAnswer": false,
+    "exp": "誤りです。同法第8条第1項により、「100人を超える」一般事業主に義務づけられています。",
+    "publicPath": "q/ichimon/s/r06-027/index.html"
+  },
+  {
+    "id": "r06-028",
+    "field": "r06",
+    "statement": "次世代育成支援対策推進法では、常時雇用する労働者の数が100人を超える一般事業主は、一般事業主行動計画を策定・変更したときは、これを公表しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同法第12条第1項・第4項のとおりです。",
+    "publicPath": "q/ichimon/s/r06-028/index.html"
+  },
+  {
+    "id": "r06-029",
+    "field": "r06",
+    "statement": "労働協約の一般的拘束力は、一の工場事業場に常時使用される同種の労働者の過半数が一の労働協約の適用を受けるに至ったときに生じる。",
+    "correctAnswer": false,
+    "exp": "誤りです。労働組合法第17条により、「4分の3以上」です。",
+    "publicPath": "q/ichimon/s/r06-029/index.html"
+  },
+  {
+    "id": "r06-030",
+    "field": "r06",
+    "statement": "労働組合法では、使用者が雇用する労働者の代表者と団体交渉をすることを正当な理由がなくて拒むことは、不当労働行為に当たる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同法第7条第2号のとおりです。",
+    "publicPath": "q/ichimon/s/r06-030/index.html"
+  },
+  {
     "id": "r07-001",
     "field": "r07",
     "statement": "国民健康保険組合は、国民健康保険法の定めるところにより、国民健康保険を行うことができる。",
@@ -759,6 +1479,126 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": true,
     "exp": "正しい記述です。高齢者の医療の確保に関する法律第50条第2号のとおりです。",
     "publicPath": "q/ichimon/s/r07-015/index.html"
+  },
+  {
+    "id": "r07-016",
+    "field": "r07",
+    "statement": "国民健康保険の傷病手当金は、市町村及び組合が条例又は規約の定めるところにより行うことができる任意給付である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。国民健康保険法第58条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r07-016/index.html"
+  },
+  {
+    "id": "r07-017",
+    "field": "r07",
+    "statement": "国民健康保険の出産育児一時金の支給は、特別の理由があっても行わないことはできない。",
+    "correctAnswer": false,
+    "exp": "誤りです。国民健康保険法第58条第1項ただし書により、特別の理由があるときはその全部又は一部を行わないことができます。",
+    "publicPath": "q/ichimon/s/r07-017/index.html"
+  },
+  {
+    "id": "r07-018",
+    "field": "r07",
+    "statement": "選定療養は、国民健康保険の療養の給付に含まれない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。国民健康保険法第36条第2項のとおりです（選定療養は同項に掲げる療養の一つです）。",
+    "publicPath": "q/ichimon/s/r07-018/index.html"
+  },
+  {
+    "id": "r07-019",
+    "field": "r07",
+    "statement": "要介護認定の申請に対する処分は、原則として、申請のあった日から60日以内にしなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。介護保険法第27条第11項により、原則として「30日以内」です。",
+    "publicPath": "q/ichimon/s/r07-019/index.html"
+  },
+  {
+    "id": "r07-020",
+    "field": "r07",
+    "statement": "要介護認定を受けようとする被保険者は、申請書に被保険者証を添付して市町村に申請をしなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。介護保険法第27条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r07-020/index.html"
+  },
+  {
+    "id": "r07-021",
+    "field": "r07",
+    "statement": "40歳以上65歳未満の者は、要介護状態の原因を問わず、要介護状態にあれば要介護者となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。介護保険法第7条第3項第2号により、その要介護状態の原因である障害が特定疾病によって生じたものに限られます。",
+    "publicPath": "q/ichimon/s/r07-021/index.html"
+  },
+  {
+    "id": "r07-022",
+    "field": "r07",
+    "statement": "保険者は、40歳以上の加入者に対し、特定健康診査を行うものとされている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。高齢者の医療の確保に関する法律第20条のとおりです。",
+    "publicPath": "q/ichimon/s/r07-022/index.html"
+  },
+  {
+    "id": "r07-023",
+    "field": "r07",
+    "statement": "社会保険労務士は、社会保険労務士の信用又は品位を害するような行為をしても、法律上の禁止規定はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。社会保険労務士法第16条により、信用失墜行為は禁止されています。",
+    "publicPath": "q/ichimon/s/r07-023/index.html"
+  },
+  {
+    "id": "r07-024",
+    "field": "r07",
+    "statement": "開業社会保険労務士は、業務に関する帳簿を、その関係書類とともに、帳簿閉鎖の時から2年間保存しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。社会保険労務士法第19条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r07-024/index.html"
+  },
+  {
+    "id": "r07-025",
+    "field": "r07",
+    "statement": "社会保険労務士は、地方公共団体の公務員として職務上取り扱った事件であっても、退職後はその業務を行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。社会保険労務士法第22条第1項により、国又は地方公共団体の公務員として職務上取り扱った事件については、業務を行ってはなりません。",
+    "publicPath": "q/ichimon/s/r07-025/index.html"
+  },
+  {
+    "id": "r07-026",
+    "field": "r07",
+    "statement": "児童手当は、毎年2月、4月、6月、8月、10月及び12月の6期に、それぞれの前月までの分が支払われる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。児童手当法第8条第4項のとおりです。",
+    "publicPath": "q/ichimon/s/r07-026/index.html"
+  },
+  {
+    "id": "r07-027",
+    "field": "r07",
+    "statement": "児童手当の支給は、認定の請求をした日の属する月から始まる。",
+    "correctAnswer": false,
+    "exp": "誤りです。児童手当法第8条第2項により、請求をした日の属する月の「翌月」から始まります。",
+    "publicPath": "q/ichimon/s/r07-027/index.html"
+  },
+  {
+    "id": "r07-028",
+    "field": "r07",
+    "statement": "一般受給資格者は、児童手当の受給資格及び額について、住所地の市町村長（特別区の区長を含む。）の認定を受けなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。児童手当法第7条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r07-028/index.html"
+  },
+  {
+    "id": "r07-029",
+    "field": "r07",
+    "statement": "国民健康保険の介護納付金に充てるための保険料は、第1号被保険者についても賦課される。",
+    "correctAnswer": false,
+    "exp": "誤りです。国民健康保険法第76条第3項により、介護保険法第9条第2号に規定する被保険者（第2号被保険者）である被保険者について賦課されます。",
+    "publicPath": "q/ichimon/s/r07-029/index.html"
+  },
+  {
+    "id": "r07-030",
+    "field": "r07",
+    "statement": "特定社会保険労務士は、相手方の協議を受けて賛助した事件については、紛争解決手続代理業務を行ってはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。社会保険労務士法第22条第2項第1号のとおりです。",
+    "publicPath": "q/ichimon/s/r07-030/index.html"
   },
   {
     "id": "r08-001",
@@ -881,6 +1721,126 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/r08-015/index.html"
   },
   {
+    "id": "r08-016",
+    "field": "r08",
+    "statement": "健康保険法の「報酬」には、臨時に受けるもの及び3月を超える期間ごとに受けるものは含まれない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第3条第5項ただし書のとおりです。",
+    "publicPath": "q/ichimon/s/r08-016/index.html"
+  },
+  {
+    "id": "r08-017",
+    "field": "r08",
+    "statement": "健康保険法の「賞与」とは、1月を超える期間ごとに受けるものをいう。",
+    "correctAnswer": false,
+    "exp": "誤りです。第3条第6項により、「3月」を超える期間ごとに受けるものをいいます。",
+    "publicPath": "q/ichimon/s/r08-017/index.html"
+  },
+  {
+    "id": "r08-018",
+    "field": "r08",
+    "statement": "被保険者の兄弟姉妹は、主としてその被保険者により生計を維持していれば、同一の世帯に属していなくても被扶養者となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第3条第7項第1号のとおりです。",
+    "publicPath": "q/ichimon/s/r08-018/index.html"
+  },
+  {
+    "id": "r08-019",
+    "field": "r08",
+    "statement": "被保険者の三親等内の親族であれば、同一の世帯に属しているかどうかにかかわらず、すべて被扶養者となりうる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第3条第7項第2号により、第1号に掲げる者以外の三親等内の親族は、同一の世帯に属し、主としてその被保険者により生計を維持することが要件です。",
+    "publicPath": "q/ichimon/s/r08-019/index.html"
+  },
+  {
+    "id": "r08-020",
+    "field": "r08",
+    "statement": "租税その他の公課は、健康保険の保険給付として支給を受けた金品を標準として、課することができない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第62条のとおりです。",
+    "publicPath": "q/ichimon/s/r08-020/index.html"
+  },
+  {
+    "id": "r08-021",
+    "field": "r08",
+    "statement": "被保険者であった者が資格を喪失した日後6月以内に死亡したときは、資格喪失後の埋葬料が支給される。",
+    "correctAnswer": false,
+    "exp": "誤りです。第105条第1項により、資格を喪失した日後「3月以内」に死亡したときです。",
+    "publicPath": "q/ichimon/s/r08-021/index.html"
+  },
+  {
+    "id": "r08-022",
+    "field": "r08",
+    "statement": "1年以上被保険者であった者が資格を喪失した日後6月以内に出産したときは、最後の保険者から出産育児一時金の支給を受けることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第106条のとおりです。",
+    "publicPath": "q/ichimon/s/r08-022/index.html"
+  },
+  {
+    "id": "r08-023",
+    "field": "r08",
+    "statement": "家族療養費の給付割合は、被扶養者の年齢にかかわらず、一律に100分の70である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第110条第2項第1号により、6歳到達年度末までは100分の80、70歳到達月の翌月以後は原則100分の80などと年齢により異なります。",
+    "publicPath": "q/ichimon/s/r08-023/index.html"
+  },
+  {
+    "id": "r08-024",
+    "field": "r08",
+    "statement": "被扶養者が出産したときは、家族出産育児一時金として、被保険者に対し、政令で定める金額が支給される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第114条のとおりです。",
+    "publicPath": "q/ichimon/s/r08-024/index.html"
+  },
+  {
+    "id": "r08-025",
+    "field": "r08",
+    "statement": "被保険者が故意に給付事由を生じさせたときでも、保険給付の一部は行われる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第116条により、当該給付事由に係る保険給付は行いません。",
+    "publicPath": "q/ichimon/s/r08-025/index.html"
+  },
+  {
+    "id": "r08-026",
+    "field": "r08",
+    "statement": "被保険者が泥酔によって給付事由を生じさせたときは、当該給付事由に係る保険給付の全部又は一部を行わないことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第117条のとおりです。",
+    "publicPath": "q/ichimon/s/r08-026/index.html"
+  },
+  {
+    "id": "r08-027",
+    "field": "r08",
+    "statement": "被保険者が刑事施設に拘禁されたときは、その被扶養者に係る保険給付も行われない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第118条第2項により、被扶養者に係る保険給付を行うことは妨げられません。",
+    "publicPath": "q/ichimon/s/r08-027/index.html"
+  },
+  {
+    "id": "r08-028",
+    "field": "r08",
+    "statement": "任意継続被保険者に関する毎月の保険料は、原則として、その月の10日までに納付しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第164条第1項ただし書のとおりです（初めて納付すべき保険料は保険者が指定する日まで）。",
+    "publicPath": "q/ichimon/s/r08-028/index.html"
+  },
+  {
+    "id": "r08-029",
+    "field": "r08",
+    "statement": "被保険者（任意継続被保険者を除く。）に関する毎月の保険料の納付期限は、当月末日である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第164条第1項本文により、「翌月末日」です。",
+    "publicPath": "q/ichimon/s/r08-029/index.html"
+  },
+  {
+    "id": "r08-030",
+    "field": "r08",
+    "statement": "被扶養者が6歳に達する日以後の最初の3月31日以前である場合、家族療養費の給付割合は100分の80である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第110条第2項第1号ロのとおりです。",
+    "publicPath": "q/ichimon/s/r08-030/index.html"
+  },
+  {
     "id": "r09-001",
     "field": "r09",
     "statement": "適用事業所に使用される70歳未満の者は、厚生年金保険の被保険者とする。",
@@ -1001,6 +1961,126 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/r09-015/index.html"
   },
   {
+    "id": "r09-016",
+    "field": "r09",
+    "statement": "任意適用事業所の事業主が適用事業所でなくするための認可を受けるには、使用される者の4分の3以上の同意が必要である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第8条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r09-016/index.html"
+  },
+  {
+    "id": "r09-017",
+    "field": "r09",
+    "statement": "任意単独被保険者となるための認可は、事業主の同意がなくても受けることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第10条第2項により、その事業所の事業主の同意を得なければなりません。",
+    "publicPath": "q/ichimon/s/r09-017/index.html"
+  },
+  {
+    "id": "r09-018",
+    "field": "r09",
+    "statement": "被保険者期間は、月によって計算し、資格を取得した月からその資格を喪失した月の前月までを算入する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第19条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r09-018/index.html"
+  },
+  {
+    "id": "r09-019",
+    "field": "r09",
+    "statement": "標準賞与額の上限は、1月につき573万円である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第24条の4第1項により、厚生年金保険の標準賞与額の上限は1月につき「150万円」です（573万円は健康保険の年度累計の上限）。",
+    "publicPath": "q/ichimon/s/r09-019/index.html"
+  },
+  {
+    "id": "r09-020",
+    "field": "r09",
+    "statement": "年金の支給は、年金を支給すべき事由が生じた月の翌月から始まる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第36条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r09-020/index.html"
+  },
+  {
+    "id": "r09-021",
+    "field": "r09",
+    "statement": "未支給の保険給付を請求することができる者には、兄弟姉妹は含まれない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第37条第1項により、死亡の当時生計を同じくしていた兄弟姉妹も含まれます。",
+    "publicPath": "q/ichimon/s/r09-021/index.html"
+  },
+  {
+    "id": "r09-022",
+    "field": "r09",
+    "statement": "老齢厚生年金については、受給権の保護の規定にかかわらず、国税滞納処分（その例による処分を含む。）により差し押さえることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第41条第1項ただし書のとおりです。",
+    "publicPath": "q/ichimon/s/r09-022/index.html"
+  },
+  {
+    "id": "r09-023",
+    "field": "r09",
+    "statement": "障害厚生年金の額の計算の基礎となる被保険者期間の月数が240に満たないときは、これを240とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。第50条第1項後段により、「300」に満たないときは300とします。",
+    "publicPath": "q/ichimon/s/r09-023/index.html"
+  },
+  {
+    "id": "r09-024",
+    "field": "r09",
+    "statement": "障害等級1級の障害厚生年金の額は、原則の額の100分の125に相当する額である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第50条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r09-024/index.html"
+  },
+  {
+    "id": "r09-025",
+    "field": "r09",
+    "statement": "障害の程度が増進したことによる障害厚生年金の額の改定の請求は、いつでも行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第52条第3項により、増進が明らかな場合として厚生労働省令で定める場合を除き、受給権を取得した日又は診査を受けた日から起算して1年を経過した日後でなければ行うことができません。",
+    "publicPath": "q/ichimon/s/r09-025/index.html"
+  },
+  {
+    "id": "r09-026",
+    "field": "r09",
+    "statement": "夫、父母又は祖父母に対する遺族厚生年金は、原則として、受給権者が60歳に達するまでの期間、その支給が停止される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第65条の2本文のとおりです。",
+    "publicPath": "q/ichimon/s/r09-026/index.html"
+  },
+  {
+    "id": "r09-027",
+    "field": "r09",
+    "statement": "遺族厚生年金の受給権は、受給権者が離縁によって死亡した被保険者との親族関係が終了しても消滅しない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第63条第1項第4号により、消滅します。",
+    "publicPath": "q/ichimon/s/r09-027/index.html"
+  },
+  {
+    "id": "r09-028",
+    "field": "r09",
+    "statement": "遺族厚生年金の受給権を取得した当時30歳未満である妻が同一の支給事由に基づく遺族基礎年金の受給権を取得しないときは、受給権を取得した日から起算して5年を経過したときに遺族厚生年金の受給権は消滅する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第63条第1項第5号イのとおりです。",
+    "publicPath": "q/ichimon/s/r09-028/index.html"
+  },
+  {
+    "id": "r09-029",
+    "field": "r09",
+    "statement": "祖父母の有する遺族厚生年金の受給権は、被保険者の死亡の当時胎児であった子が出生しても消滅しない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第63条第3項により、父母、孫又は祖父母の有する受給権は、胎児であった子が出生したときに消滅します。",
+    "publicPath": "q/ichimon/s/r09-029/index.html"
+  },
+  {
+    "id": "r09-030",
+    "field": "r09",
+    "statement": "被保険者の資格を喪失した後、更にその資格を取得した者については、前後の被保険者期間を合算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第19条第3項のとおりです。",
+    "publicPath": "q/ichimon/s/r09-030/index.html"
+  },
+  {
     "id": "r10-001",
     "field": "r10",
     "statement": "厚生年金保険の被保険者は、国民年金の第2号被保険者である。",
@@ -1119,5 +2199,125 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": true,
     "exp": "正しい記述です。第102条第2項のとおりです。",
     "publicPath": "q/ichimon/s/r10-015/index.html"
+  },
+  {
+    "id": "r10-016",
+    "field": "r10",
+    "statement": "年金給付は、支給停止の事由が生じた日の属する月の翌月からその事由が消滅した日の属する月までの分の支給を停止する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第18条第2項本文のとおりです。",
+    "publicPath": "q/ichimon/s/r10-016/index.html"
+  },
+  {
+    "id": "r10-017",
+    "field": "r10",
+    "statement": "年金給付は、毎年奇数月の6期に支払われる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第18条第3項により、2月、4月、6月、8月、10月及び12月の偶数月の6期です。",
+    "publicPath": "q/ichimon/s/r10-017/index.html"
+  },
+  {
+    "id": "r10-018",
+    "field": "r10",
+    "statement": "遺族基礎年金の受給権者が死亡した場合、その遺族基礎年金の支給の要件となっていた子は、未支給年金の請求について、死亡した者の子とみなされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第19条第2項のとおりです。",
+    "publicPath": "q/ichimon/s/r10-018/index.html"
+  },
+  {
+    "id": "r10-019",
+    "field": "r10",
+    "statement": "未支給の年金を請求できる者に、受給権者の祖父母は含まれない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第19条第1項により、死亡の当時生計を同じくしていた祖父母も含まれます。",
+    "publicPath": "q/ichimon/s/r10-019/index.html"
+  },
+  {
+    "id": "r10-020",
+    "field": "r10",
+    "statement": "付加年金を受ける権利は、国税滞納処分により差し押さえることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第24条ただし書のとおりです。",
+    "publicPath": "q/ichimon/s/r10-020/index.html"
+  },
+  {
+    "id": "r10-021",
+    "field": "r10",
+    "statement": "事後重症による障害基礎年金は、70歳に達する日の前日までに請求すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。第30条の2第1項により、65歳に達する日の前日までの間に該当し、その期間内に請求する必要があります。",
+    "publicPath": "q/ichimon/s/r10-021/index.html"
+  },
+  {
+    "id": "r10-022",
+    "field": "r10",
+    "statement": "障害基礎年金は、労働基準法の障害補償を受けることができるときは、6年間、支給が停止される。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第36条第1項のとおりです。",
+    "publicPath": "q/ichimon/s/r10-022/index.html"
+  },
+  {
+    "id": "r10-023",
+    "field": "r10",
+    "statement": "子の有する遺族基礎年金の受給権は、子が離縁によって死亡した被保険者の子でなくなっても消滅しない。",
+    "correctAnswer": false,
+    "exp": "誤りです。第40条第3項第1号により、消滅します。",
+    "publicPath": "q/ichimon/s/r10-023/index.html"
+  },
+  {
+    "id": "r10-024",
+    "field": "r10",
+    "statement": "遺族基礎年金の受給権者が直系姻族の養子となったときは、受給権は消滅しない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第40条第1項第3号かっこ書のとおりです。",
+    "publicPath": "q/ichimon/s/r10-024/index.html"
+  },
+  {
+    "id": "r10-025",
+    "field": "r10",
+    "statement": "付加年金の額は、400円に付加保険料に係る保険料納付済期間の月数を乗じて得た額である。",
+    "correctAnswer": false,
+    "exp": "誤りです。第44条により、「200円」に月数を乗じて得た額です（400円は付加保険料の額）。",
+    "publicPath": "q/ichimon/s/r10-025/index.html"
+  },
+  {
+    "id": "r10-026",
+    "field": "r10",
+    "statement": "保険料の全額免除を受けている第1号被保険者は、付加保険料を納付する者となることができない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第87条の2第1項かっこ書のとおりです。",
+    "publicPath": "q/ichimon/s/r10-026/index.html"
+  },
+  {
+    "id": "r10-027",
+    "field": "r10",
+    "statement": "付加保険料を納付する者が国民年金基金の加入員となっても、引き続き付加保険料を納付することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。第87条の2第4項により、加入員となった日に、納付する者でなくなる申出をしたものとみなされます。",
+    "publicPath": "q/ichimon/s/r10-027/index.html"
+  },
+  {
+    "id": "r10-028",
+    "field": "r10",
+    "statement": "前納された保険料は、前納に係る期間の各月が経過した際に、その月の保険料が納付されたものとみなされる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第93条第3項のとおりです。",
+    "publicPath": "q/ichimon/s/r10-028/index.html"
+  },
+  {
+    "id": "r10-029",
+    "field": "r10",
+    "statement": "滞納につきやむを得ない事情があると認められるときでも、延滞金は徴収される。",
+    "correctAnswer": false,
+    "exp": "誤りです。第97条第1項ただし書により、やむを得ない事情があると認められるときは徴収しません。",
+    "publicPath": "q/ichimon/s/r10-029/index.html"
+  },
+  {
+    "id": "r10-030",
+    "field": "r10",
+    "statement": "一部の額につき保険料を納付することを要しないとされている第1号被保険者は、付加保険料を納付する者となることができない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。第87条の2第1項かっこ書のとおりです。",
+    "publicPath": "q/ichimon/s/r10-030/index.html"
   }
 ];
