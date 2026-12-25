@@ -6,6 +6,7 @@
 照合していない問題を OK で足さないよう、問題を書いて照合を終えてから実行する。
 """
 import csv
+import json
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
@@ -42,6 +43,10 @@ FIXES = {
     ("一問一答", "o6-i054"): ("解説の書き出しが「正しい記述です。」になっていなかった（ビルドの検査で検出）", "書き出しを「正しい記述です。」に直し、根拠の条文を文の中に入れた"),
     ("一問一答", "o6-i056"): ("解説の書き出しが「正しい記述です。」になっていなかった（ビルドの検査で検出）", "書き出しを「正しい記述です。」に直し、根拠の条文を文の中に入れた"),
     ("一問一答", "o6-i058"): ("解説の書き出しが「正しい記述です。」になっていなかった（ビルドの検査で検出）", "書き出しを「正しい記述です。」に直し、根拠の条文を文の中に入れた"),
+    ("過去問形式", "乙種第4類 第1回 問2"): ("正解の選択肢だけが長かった（ビルドの検査で検出）", "誤りの選択肢を「漏電火災警報器の受信機」などの書き方にして長さをそろえた"),
+    ("過去問形式", "乙種第4類 第1回 問3"): ("誤りの選択肢「受信機の主電源の配線を分岐させる工事」が電源の部分に当たるか条文から言い切れなかった", "施行令第36条の2に掲げられていない誘導灯・非常ベルの設置工事に差し替えた"),
+    ("過去問形式", "乙種第4類 第1回 問6"): ("正解の選択肢だけが長かった（ビルドの検査で検出）", "誤りの選択肢を「レストラン（飲食店）」などの書き方にして長さをそろえた"),
+    ("過去問形式", "乙種第4類 第1回 問16"): ("解説の書き出しが「正解は1です。」になっていなかった", "書き出しを直した"),
     ("過去問形式", "乙種第6類 第2回 問27"): ("第2回の正解番号が4に偏っていた（30問中9問）", "選択肢の並びを入れ替え、正解を1にした"),
 }
 
@@ -60,12 +65,14 @@ def material(src: str) -> str:
 
 
 def main() -> None:
-    names = {16: "乙種第6類"}
+    cfg = json.loads((DATA.parent / "site.json").read_text(encoding="utf-8"))
+    names = {int(g["id"]): g["name"] for g in cfg["grades"]}
+    field_grade = {f["id"]: int(f["grade"]) for f in cfg["fields"]}
     rows = []
     for r in csv.DictReader(open(DATA / "kakomon.csv", encoding="utf-8")):
         rows.append(("過去問形式", f"{names[int(r['set'])]} 第{r['kai']}回 問{r['no']}", r["source"]))
     for r in csv.DictReader(open(DATA / "practice.csv", encoding="utf-8")):
-        rows.append(("実践演習", f"乙種第6類 第{r['no']}問", r["source"]))
+        rows.append(("実践演習", f"{names[field_grade[r['field']]]} 第{r['no']}問", r["source"]))
     for r in csv.DictReader(open(DATA / "ichimon.csv", encoding="utf-8")):
         rows.append(("一問一答", r["id"], r["source"]))
     if (DATA / "kanbetsu.csv").exists():
