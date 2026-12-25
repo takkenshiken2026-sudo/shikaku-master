@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sb-pwa-6a73a6072b';
+const CACHE = 'sb-pwa-9d4037e020';
 const CORE = ["/shobosetsubishi/", "/shobosetsubishi/index.html", "/shobosetsubishi/site-pages.css", "/shobosetsubishi/site-theme.css", "/shobosetsubishi/seo-editorial.css", "/shobosetsubishi/site-q-index.js", "/shobosetsubishi/site-config.js", "/shobosetsubishi/exam-site-data-past.js", "/shobosetsubishi/exam-site-data-practice.js", "/shobosetsubishi/exam-site-data-ichimondou.js", "/shobosetsubishi/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
