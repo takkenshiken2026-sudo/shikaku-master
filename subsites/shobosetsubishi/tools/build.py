@@ -201,7 +201,10 @@ def load() -> tuple[list[dict], list[dict], list[dict]]:
         for kai in sorted({r["kai"] for r in mock if r["set"].isdigit() and int(r["set"]) == g}):
             rs = [r for r in mock if int(r["set"]) == g and r["kai"] == kai]
             for f in grade_fields(g):
-                want = int(mix[FIELD_SLUG[f]].rstrip("問"))
+                m = re.fullmatch(r"(\d+)問", mix.get(FIELD_SLUG[f], ""))
+                if not m:
+                    continue  # 実技（製図）など、過去問形式（筆記）に含めない科目
+                want = int(m.group(1))
                 got = sum(1 for r in rs if r["field"] == f)
                 if got != want:
                     errs.append(f"{KAKO} {GRADE_NAME[g]} 第{kai}回の「{FIELD_NAME[f]}」が{got}問です（本番は{want}問）")
@@ -351,6 +354,10 @@ def style_note(fid: str) -> str:
             "実技（鑑別等）は、本番では写真・イラストなどを見て書いて答えます。")
 
 
+# 過去問形式の問題がある科目（main で設定する。製図対策など、過去問形式のない科目は科目別の過去問ページを作らない）
+KAKO_FIELDS: set[str] = set()
+
+
 def kakomon_band(depth: int, field: str) -> str:
     """一問一答・実践演習のページから、科目別の過去問ページと過去問対策の入口へつなぐ。"""
     p = rel(depth)
@@ -361,7 +368,7 @@ def kakomon_band(depth: int, field: str) -> str:
 <h2 class="q-h2">{esc(ex)}の過去問対策</h2>
 <p>消防試験研究センターは過去の試験問題の一部だけを公開しています。このサイトでは、本番の筆記と同じ科目・問題数の並びで作った<strong>過去問形式のオリジナル問題</strong>を全問解説・根拠つきで無料公開しています。</p>
 <ul>
-<li><a href="{p}{field_path(field)}">{esc(ex)}の過去問（{esc(fname)}）</a></li>
+{f'<li><a href="{p}{field_path(field)}">{esc(ex)}の過去問（{esc(fname)}）</a></li>' if field in KAKO_FIELDS else ""}
 <li><a href="{p}{grade_hub(g)}">{esc(ex)}の過去問対策（過去問形式の問題・公式の過去問の入手方法・勉強法）</a></li>
 </ul>
 </aside>"""
@@ -776,7 +783,7 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
                 f"本番と同じ四肢択一式のオリジナル問題{len(rows)}問を正答・解説・根拠つきで掲載し、要点もまとめています。")
         points = "".join(f"<li>{esc(t)}</li>" for t in field_points(fid))
         others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(ex)}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
-                         for o in grade_fields(g) if o != fid)
+                         for o in grade_fields(g) if o != fid and any(r["field"] == o for r in mock))
         crumbs = [("過去問対策", "kakomon/index.html"), (f"{gname}の過去問", grade_hub(g)), (f"{fname}の過去問", None)]
         body = f"""<main class="q-static-main">
 {crumb(depth, crumbs)}
@@ -824,7 +831,7 @@ def grade_mix_table(g: int, mock: list[dict], prac: list[dict], ichi: list[dict]
     p = rel(depth)
     info = GRADE_INFO[g]
     rows = "".join(
-        f'<tr><th><a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}</a></th>'
+        f'<tr><th><a href="{p}{field_path(f) if any(r["field"] == f for r in mock) else prac_index(g) + "#" + FIELD_SLUG[f]}">{esc(FIELD_NAME[f])}</a></th>'
         f'<td>{esc(info["examMix"].get(FIELD_SLUG[f], "—"))}</td>'
         f'<td>{sum(1 for r in mock if r["field"] == f)}問</td><td>{sum(1 for r in prac if r["field"] == f)}問</td>'
         f'<td>{sum(1 for r in ichi if r["field"] == f)}問</td></tr>' for f in grade_fields(g))
@@ -933,7 +940,7 @@ def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict
         p = rel(depth)
         n = len(rows)
         kais = kai_list(mock, g)
-        fids = grade_fields(g)
+        fids = [f for f in grade_fields(g) if any(r["field"] == f for r in rows)]   # 過去問形式の問題がある科目（製図対策などは除く）
         n_p = sum(1 for r in prac if prac_grade(r) == g)
         n_i = sum(1 for r in ichi if FIELD_GRADE[r["field"]] == g)
         title = f"{exam_gs(g)}（{gname}）の過去問｜過去問形式{len(kais)}回分{n}問・公開状況（無料・解説つき）｜{BRAND}"
@@ -1541,6 +1548,9 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("公的・準公的な公式サイトへのリンク集", "公式情報と公的な資料へのリンク集")
     s = s.replace("試験制度・登録・法令の", "試験の日程・出題内容・法令の")
     s = s.replace("試験主催者・国の機関とは関係ありません", f"{ORG}・国の機関とは関係ありません")
+    # 土台の「一問一答の問題一覧」（q/ichimon/index.html）はこのサイトにはない（区分ごとの一覧）ため、過去問対策の入口へ案内する
+    s = must_sub(s, '<li><a href="q/ichimon/index.html">一問一答の問題一覧（問題ごとのページ）</a></li>',
+                 '<li><a href="kakomon/index.html">過去問対策（区分別の過去問形式・実践演習・一問一答の一覧）</a></li>', "関連リンクの問題一覧")
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
     write("related-sites.html", s)
@@ -1832,6 +1842,7 @@ def main() -> None:
     if args.out:
         DIST = Path(args.out).resolve()
     ichi, prac, mock = load()
+    KAKO_FIELDS.update(r["field"] for r in mock)
     if DIST.exists():
         if any(DIST.iterdir()) and not (DIST / "exam-site-data-ichimondou.js").exists():
             raise SystemExit(f"{DIST} はこのサイトの出力先ではないようです（中身があるため中止）")

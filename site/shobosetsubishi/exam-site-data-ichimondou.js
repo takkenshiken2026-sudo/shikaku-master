@@ -639,5 +639,165 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。ガス漏れ表示までの所要時間は60秒以内です（受信機規格省令第11条第5号）。5秒以内は、P型受信機などの火災表示までの所要時間です（第8条第1項第3号）。",
     "publicPath": "q/ichimon/s/o4-i016/index.html"
+  },
+  {
+    "id": "k4-i001",
+    "field": "k4-hourei-kyotsu",
+    "statement": "甲種消防設備士は、消防設備士でなければ行ってはならない工事に着手しようとする日の10日前までに、着工届を行わなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の14に定められています。届出先は消防長又は消防署長です。",
+    "publicPath": "q/ichimon/s/k4-i001/index.html"
+  },
+  {
+    "id": "k4-i002",
+    "field": "k4-hourei-kyotsu",
+    "statement": "消防用設備等の設置の届出は、工事を行った甲種消防設備士が行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。設置の届出は、防火対象物の関係者が、工事が完了した日から4日以内に行います（消防法第17条の3の2、施行規則第31条の3第1項）。",
+    "publicPath": "q/ichimon/s/k4-i002/index.html"
+  },
+  {
+    "id": "k4-i003",
+    "field": "k4-hourei-kyotsu",
+    "statement": "消防長又は消防署長は、設置の届出に係る検査で技術上の基準に適合していると認めたときは、防火対象物の関係者に検査済証を交付する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の3第4項に定められています。",
+    "publicPath": "q/ichimon/s/k4-i003/index.html"
+  },
+  {
+    "id": "k4-i004",
+    "field": "k4-hourei-kyotsu",
+    "statement": "自動火災報知設備の総合点検は、6か月ごとに行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。自動火災報知設備は、機器点検が6か月、総合点検が1年です（平成16年消防庁告示第9号 第3）。",
+    "publicPath": "q/ichimon/s/k4-i004/index.html"
+  },
+  {
+    "id": "k4-i005",
+    "field": "k4-hourei-rui",
+    "statement": "燃料用ガスが使用される延べ面積1000平方メートル以上の地下街には、ガス漏れ火災警報設備を設置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第21条の2第1項第1号と施行規則第24条の2の2第1項第1号に定められています。",
+    "publicPath": "q/ichimon/s/k4-i005/index.html"
+  },
+  {
+    "id": "k4-i006",
+    "field": "k4-hourei-rui",
+    "statement": "検知対象ガスが空気より重い場合のガス漏れ検知器は、燃焼器又は貫通部から水平距離で8メートル以内の位置に設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。空気より重いガスは水平距離4メートル以内です。8メートル以内は、空気より軽いガスの基準です（施行規則第24条の2の3第1号）。",
+    "publicPath": "q/ichimon/s/k4-i006/index.html"
+  },
+  {
+    "id": "k4-i007",
+    "field": "k4-hourei-rui",
+    "statement": "検知対象ガスが空気より重い場合のガス漏れ検知器は、その上端が床面の上方0.3メートル以内の位置となるように設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第24条の2の3第1号ロ（ハ）に定められています。",
+    "publicPath": "q/ichimon/s/k4-i007/index.html"
+  },
+  {
+    "id": "k4-i008",
+    "field": "k4-hourei-rui",
+    "statement": "地区音響装置の音圧は、取り付けられた音響装置の中心から1メートル離れた位置で70デシベル以上であればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。90デシベル以上です（施行規則第24条第5号イ（イ））。",
+    "publicPath": "q/ichimon/s/k4-i008/index.html"
+  },
+  {
+    "id": "k4-i009",
+    "field": "k4-hourei-rui",
+    "statement": "地階を除く階数が5以上で延べ面積が3000平方メートルを超える防火対象物では、地区音響装置は出火階とその直上階などに限って警報を発することができるものでなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第24条第5号ハに定められています（区分鳴動）。一定の時間が経過した場合などには、全区域に自動的に警報を発するように措置します。",
+    "publicPath": "q/ichimon/s/k4-i009/index.html"
+  },
+  {
+    "id": "k4-i018",
+    "field": "k4-kiso-denki",
+    "statement": "コンデンサを並列に接続したときの合成静電容量は、各静電容量の逆数の和の逆数になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。並列接続の合成静電容量は各静電容量の和です。逆数の和の逆数になるのは直列接続のときです（抵抗とは逆の関係）。",
+    "publicPath": "q/ichimon/s/k4-i018/index.html"
+  },
+  {
+    "id": "k4-i019",
+    "field": "k4-kiso-denki",
+    "statement": "正弦波交流の実効値は、最大値を√2で割った値である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。例えば最大値141ボルトの正弦波交流電圧の実効値は、約100ボルトです。",
+    "publicPath": "q/ichimon/s/k4-i019/index.html"
+  },
+  {
+    "id": "k4-i020",
+    "field": "k4-kiso-denki",
+    "statement": "1クーロンは、1アンペアの直流の電流が1分間に運ぶ電気量である。",
+    "correctAnswer": false,
+    "exp": "誤りです。1クーロンは、1秒間に1アンペアの直流の電流によって運ばれる電気量です（計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/k4-i020/index.html"
+  },
+  {
+    "id": "k4-i011",
+    "field": "k4-kozo-denki",
+    "statement": "炎感知器の監視空間とは、壁によって区画された区域ごとの、床面から高さ1.2メートルまでの空間をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第23条第4項第7号の4ロに定められています。",
+    "publicPath": "q/ichimon/s/k4-i011/index.html"
+  },
+  {
+    "id": "k4-i010",
+    "field": "k4-kozo-denki",
+    "statement": "光電式分離型感知器は、光軸の高さが天井等の高さの50パーセント以上となるように設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。80パーセント以上です（施行規則第23条第4項第7号の3ホ）。",
+    "publicPath": "q/ichimon/s/k4-i010/index.html"
+  },
+  {
+    "id": "k4-i013",
+    "field": "k4-kozo-denki",
+    "statement": "60ボルト以下の弱電流回路に使用する電線は、自動火災報知設備の配線に使用する電線と同一の管に設けてもよい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第24条第1号ニのただし書に定められています。",
+    "publicPath": "q/ichimon/s/k4-i013/index.html"
+  },
+  {
+    "id": "k4-i012",
+    "field": "k4-kozo-denki",
+    "statement": "差動式分布型感知器（熱電対式）の一の検出部に接続する熱電対部の数は、30以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。20以下です（施行規則第23条第4項第4号の2ハ）。",
+    "publicPath": "q/ichimon/s/k4-i012/index.html"
+  },
+  {
+    "id": "k4-i015",
+    "field": "k4-kozo-denki",
+    "statement": "蓄積型の感知器を設ける場合、感知器の公称蓄積時間と中継器・受信機に設定された蓄積時間の最大時間の合計は、60秒を超えてはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第24条第7号イに定められています。",
+    "publicPath": "q/ichimon/s/k4-i015/index.html"
+  },
+  {
+    "id": "k4-i014",
+    "field": "k4-kozo-denki",
+    "statement": "感知器回路と大地との間の絶縁抵抗は、一の警戒区域ごとに直流500ボルトの絶縁抵抗計で計る。",
+    "correctAnswer": false,
+    "exp": "誤りです。自動火災報知設備の感知器回路は、直流250ボルトの絶縁抵抗計で計った値が0.1メガオーム以上です（施行規則第24条第1号ロ）。直流500ボルトの絶縁抵抗計は、ガス漏れ火災警報設備の電源回路の基準に出てきます（第24条の2の3第5号ロ）。",
+    "publicPath": "q/ichimon/s/k4-i014/index.html"
+  },
+  {
+    "id": "k4-i017",
+    "field": "k4-kikaku",
+    "statement": "蓄積式受信機の蓄積時間は、5秒を超え60秒以内とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。受信機規格省令第8条第1項第7号に定められています。発信機からの火災信号を検出したときは、蓄積機能を自動的に解除します。",
+    "publicPath": "q/ichimon/s/k4-i017/index.html"
+  },
+  {
+    "id": "k4-i016",
+    "field": "k4-kikaku",
+    "statement": "空気管式の差動式分布型感知器の空気管の肉厚は、0.5ミリメートル以上でなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。肉厚は0.3ミリメートル以上です（感知器等規格省令第8条第4号ニ）。",
+    "publicPath": "q/ichimon/s/k4-i016/index.html"
   }
 ];
