@@ -1,0 +1,35 @@
+{
+  "name": "税理士試験対策マスター",
+  "short_name": "税理士対策マスター",
+  "description": "税理士試験の簿記論・財務諸表論を、過去問形式・実践演習・一問一答で学べる無料の学習サイト。全問に解説と根拠（企業会計基準の項番号など）つき。",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/zeirishi/?utm_source=pwa",
+  "scope": "/zeirishi/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f0f1",
+  "theme_color": "#2B4C7E",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/zeirishi/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zeirishi/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/zeirishi/assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
