@@ -110,6 +110,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/shobosetsubishi/）として公開。subsites/shobosetsubishi で生成する。いまは乙種第6類・乙種第4類・甲種第4類
     {"name": "消防設備士試験 過去問対策サイト", "url": "https://shikaku-master.jp/shobosetsubishi/",
      "tagline": "乙種第6類・乙種第4類・甲種第4類（過去問形式・実践演習・一問一答）", "certs": ["c-4501", "c-4502"]},
+    # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。いまは簿記論・財務諸表論
+    {"name": "税理士試験 過去問対策サイト（簿記論・財務諸表論）", "url": "https://shikaku-master.jp/zeirishi/",
+     "tagline": "会計科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
@@ -2290,7 +2293,13 @@ def is_cbt(r):
 
 
 def is_noreq(r):
-    return bool(re.search(r"受験資格なし|受検資格なし|制限なし|誰でも", r.get("eligibility", "")))
+    e = r.get("eligibility", "")
+    pat = r"受験資格なし|受検資格なし|制限なし|誰でも"
+    # 「会計科目=受験資格なし/税法科目=…の要件」のように、一部の科目にだけ要件があるものは含めない
+    parts = e.split("/")
+    if len(parts) > 1 and all("=" in x for x in parts) and any("要件" in x and not re.search(pat, x) for x in parts):
+        return False
+    return bool(re.search(pat, e))
 
 
 def _badge(t):
@@ -2945,7 +2954,7 @@ COMPARE_PAIRS = [
      "設備管理ではどちらも重宝され、両方持つ人もいます。"),
     ("boki1-zeirishi", "c-3623", "c-2503",
      "日商簿記1級と税理士の比較です。簿記1級は<strong>高度な会計知識の証明</strong>"
-     "（税理士試験の受験資格にもなる）、税理士は<strong>税務の独占業務を持つ国家資格</strong>"
+     "（税理士試験の税法科目の受験資格にもなる）、税理士は<strong>税務の独占業務を持つ国家資格</strong>"
      "です。経理のステップアップか、独立できる士業かで方向性が分かれます。"),
     ("itpassport-mos", "c-1538", "c-3816",
      "ITパスポートとMOS（Excel等）の比較です。ITパスポートは"

@@ -1384,7 +1384,8 @@ def build_kakomon_hub_2(ichi: list[dict], prac: list[dict], mock: list[dict]) ->
 
 <section class="q-block">
 <h2 class="q-h2">ほかの級の過去問</h2>
-<ul><li><a href="{p}kakomon/index.html">{esc(exam_g(1))}の過去問・過去問対策</a></li></ul>
+<ul><li><a href="{p}kakomon/index.html">{esc(exam_g(1))}の過去問・過去問対策</a></li>
+<li><a href="https://shikaku-master.jp/zeirishi/kakomon/">2級の次のステップに：税理士試験（簿記論・財務諸表論）の過去問対策</a>（資格マスターの別サイト。簿記論・財務諸表論は受験資格なしで受験できます）</li></ul>
 <p class="site-page-note">掲載している問題は、商工会議所簿記検定試験出題区分表（2027年度適用）と改定項目の説明書、企業会計基準、原価計算基準、会社法などの公開情報をもとに編集部が作成したオリジナル問題です。本番の試験問題や公式のサンプル問題を再現したものではありません。</p>
 </section>
 </main>
