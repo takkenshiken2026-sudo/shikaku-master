@@ -479,5 +479,165 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。外面の25パーセント以上を赤色仕上げとします（規格省令第37条）。",
     "publicPath": "q/ichimon/s/o6-i060/index.html"
+  },
+  {
+    "id": "o4-i002",
+    "field": "o4-hourei-rui",
+    "statement": "自動火災報知設備の一の警戒区域の面積は、原則として1000平方メートル以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。原則は600平方メートル以下です。主要な出入口から内部を見通すことができる場合に、1000平方メートル以下とすることができます（施行令第21条第2項第2号）。",
+    "publicPath": "q/ichimon/s/o4-i002/index.html"
+  },
+  {
+    "id": "o4-i001",
+    "field": "o4-hourei-rui",
+    "statement": "自動火災報知設備には、非常電源を附置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第21条第2項第4号に定められています。",
+    "publicPath": "q/ichimon/s/o4-i001/index.html"
+  },
+  {
+    "id": "o4-i008",
+    "field": "o4-hourei-rui",
+    "statement": "地区音響装置は、各階ごとに、その階の各部分から一の地区音響装置までの水平距離が50メートル以下となるように設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。地区音響装置は水平距離25メートル以下です（施行規則第24条第5号ニ）。歩行距離50メートル以下は発信機の基準です（同条第8号の2イ）。",
+    "publicPath": "q/ichimon/s/o4-i008/index.html"
+  },
+  {
+    "id": "o4-i017",
+    "field": "o4-kiso-denki",
+    "statement": "抵抗を直列に接続したときの合成抵抗は、各抵抗の値の和になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。直列回路では同じ電流が流れ、各抵抗の電圧の和が全体の電圧になるため、合成抵抗は各抵抗の和になります。",
+    "publicPath": "q/ichimon/s/o4-i017/index.html"
+  },
+  {
+    "id": "o4-i018",
+    "field": "o4-kiso-denki",
+    "statement": "1オームは、1アンペアの直流の電流が流れる導体で、1ワットの電力が消費されるときの電気抵抗である。",
+    "correctAnswer": false,
+    "exp": "誤りです。1オームは、1アンペアの直流の電流が流れる導体の二点間の直流の電圧が1ボルトであるときの電気抵抗です（計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/o4-i018/index.html"
+  },
+  {
+    "id": "o4-i019",
+    "field": "o4-kiso-denki",
+    "statement": "直流回路の電力（ワット）は、電圧（ボルト）と電流（アンペア）の積で求められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。1ボルトは、1アンペアの直流の電流が流れる導体の二点間で消費される電力が1ワットであるときの電圧です（計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/o4-i019/index.html"
+  },
+  {
+    "id": "o4-i020",
+    "field": "o4-kiso-denki",
+    "statement": "2つの抵抗を並列に接続したときの合成抵抗は、2つの抵抗の値の和になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。並列の合成抵抗は各抵抗の逆数の和の逆数で、2つなら積÷和です。合成抵抗は、どちらの抵抗の値よりも小さくなります。",
+    "publicPath": "q/ichimon/s/o4-i020/index.html"
+  },
+  {
+    "id": "o4-i003",
+    "field": "o4-kozo-denki",
+    "statement": "取付け面の高さが15メートル以上20メートル未満の場所には、イオン化式スポット型又は光電式スポット型の一種の感知器を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第23条第4項第2号の表に定められています。",
+    "publicPath": "q/ichimon/s/o4-i003/index.html"
+  },
+  {
+    "id": "o4-i004",
+    "field": "o4-kozo-denki",
+    "statement": "定温式スポット型感知器の下端は、取付け面の下方0.6メートル以内の位置に設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。定温式・差動式・補償式スポット型などの熱感知器の下端は、取付け面の下方0.3メートル以内です（施行規則第23条第4項第3号イ）。0.6メートル以内は煙感知器の基準です（同項第7号ハ）。",
+    "publicPath": "q/ichimon/s/o4-i004/index.html"
+  },
+  {
+    "id": "o4-i005",
+    "field": "o4-kozo-denki",
+    "statement": "天井裏で、天井と上階の床との間の距離が0.5メートル未満の場所には、感知器を設けなくてよい。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第23条第4項第1号ハで、感知器を設ける部分から除かれています。",
+    "publicPath": "q/ichimon/s/o4-i005/index.html"
+  },
+  {
+    "id": "o4-i006",
+    "field": "o4-kozo-denki",
+    "statement": "空気管式の差動式分布型感知器の相対する空気管の相互間隔は、特定主要構造部を耐火構造とした防火対象物では6メートル以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。特定主要構造部を耐火構造とした防火対象物では9メートル以下、その他の構造では6メートル以下です（施行規則第23条第4項第4号ハ）。",
+    "publicPath": "q/ichimon/s/o4-i006/index.html"
+  },
+  {
+    "id": "o4-i007",
+    "field": "o4-kozo-denki",
+    "statement": "空気管式の差動式分布型感知器の空気管は、感知区域の取付け面の各辺から1.5メートル以内の位置に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第23条第4項第4号ハに定められています。",
+    "publicPath": "q/ichimon/s/o4-i007/index.html"
+  },
+  {
+    "id": "o4-i010",
+    "field": "o4-kozo-denki",
+    "statement": "P型三級受信機は、延べ面積500平方メートルの防火対象物に設けることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。P型三級受信機は、延べ面積が150平方メートルを超える防火対象物に設けてはなりません（施行規則第24条第2号リ）。",
+    "publicPath": "q/ichimon/s/o4-i010/index.html"
+  },
+  {
+    "id": "o4-i009",
+    "field": "o4-kozo-denki",
+    "statement": "受信機の操作スイッチは、いすに座って操作するものの場合、床面からの高さが0.6メートル以上1.5メートル以下の箇所に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第24条第2号ロに定められています（いすに座らないものは0.8メートル以上）。",
+    "publicPath": "q/ichimon/s/o4-i009/index.html"
+  },
+  {
+    "id": "o4-i011",
+    "field": "o4-kikaku",
+    "statement": "補償式スポット型感知器は、差動式スポット型感知器の性能と定温式スポット型感知器の性能を併せもち、一の火災信号を発信するものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。感知器等規格省令第2条第5号の2に定められています。二以上の火災信号を発信するものは熱複合式スポット型感知器です（同条第6号）。",
+    "publicPath": "q/ichimon/s/o4-i011/index.html"
+  },
+  {
+    "id": "o4-i012",
+    "field": "o4-kikaku",
+    "statement": "光電式分離型感知器は、一局所の煙による光電素子の受光量の変化により作動するものである。",
+    "correctAnswer": false,
+    "exp": "誤りです。光電式分離型感知器は、広範囲の煙の累積による光電素子の受光量の変化により作動します（感知器等規格省令第2条第10号）。一局所の煙によるものは光電式スポット型感知器です（同条第9号）。",
+    "publicPath": "q/ichimon/s/o4-i012/index.html"
+  },
+  {
+    "id": "o4-i013",
+    "field": "o4-kikaku",
+    "statement": "P型発信機の外箱の色は、赤色でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。感知器等規格省令第32条第8号に定められています（P型一級・二級とも）。",
+    "publicPath": "q/ichimon/s/o4-i013/index.html"
+  },
+  {
+    "id": "o4-i014",
+    "field": "o4-kikaku",
+    "statement": "定温式感知器の公称作動温度は、40度以上150度以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。公称作動温度は60度以上150度以下です（感知器等規格省令第14条第1項）。",
+    "publicPath": "q/ichimon/s/o4-i014/index.html"
+  },
+  {
+    "id": "o4-i015",
+    "field": "o4-kikaku",
+    "statement": "P型二級受信機で接続することができる回線の数は、5以下である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。受信機規格省令第8条第2項第1号に定められています。",
+    "publicPath": "q/ichimon/s/o4-i015/index.html"
+  },
+  {
+    "id": "o4-i016",
+    "field": "o4-kikaku",
+    "statement": "G型受信機の、ガス漏れ信号の受信開始からガス漏れ表示までの所要時間は、5秒以内である。",
+    "correctAnswer": false,
+    "exp": "誤りです。ガス漏れ表示までの所要時間は60秒以内です（受信機規格省令第11条第5号）。5秒以内は、P型受信機などの火災表示までの所要時間です（第8条第1項第3号）。",
+    "publicPath": "q/ichimon/s/o4-i016/index.html"
   }
 ];
