@@ -53,11 +53,29 @@ KAKO = "過去問形式"
 # トップの版表示（例「2027年版｜2027年度（第77回）試験対応」）。毎年 site.json の editionYear を更新する
 EDITION_LABEL = CFG.get("editionLabel", "{year}年版").replace("{year}", str(CFG.get("editionYear", date.today().year + 1)))
 # 科目（日商簿記サイトの「級」の仕組みを使う）。税法科目を足すときは 3 以降を足す
-GRADE_NAME = {1: "簿記論", 2: "財務諸表論"}
-GRADE_SLUG = {1: "boki-ron", 2: "zaimu"}
+GRADE_NAME = {1: "簿記論", 2: "財務諸表論", 3: "法人税法"}
+GRADE_SLUG = {1: "boki-ron", 2: "zaimu", 3: "houjin"}
 KAKO_LABEL = "過去問形式（{grade}）"
+# 税法に属する科目（受験資格が必要。法令は2027年4月1日時点で施行済みの条文で照合し、公告後に全問を見直す）
+TAX_GRADES = {3}
+ACC_GRADES = [g for g in GRADE_NAME if g not in TAX_GRADES]
+SUBJECTS_JP = "・".join(GRADE_NAME.values())
+TAX_REVIEW_NOTE = "2027年度試験の適用法令（受験案内の公告で示されます）と、令和9年度税制改正の内容を確認したうえで、全問を見直します"
+TAX_BASIS = "法人税法・同施行令（e-Gov法令検索の2027年4月1日時点で施行済みの条文）と法人税基本通達"
+
+
+BASIS_SHORT = {g: ("法人税法・同施行令・法人税基本通達" if g in TAX_GRADES else "企業会計基準・会社計算規則") for g in GRADE_NAME}
+BASIS_UNIT = {g: ("条文番号など" if g in TAX_GRADES else "会計基準の項番号など") for g in GRADE_NAME}
+
+
+def tax_note_html(g: int) -> str:
+    """税法科目のページに載せる注意書き（法令の基準と、公告後の見直し）。"""
+    if g not in TAX_GRADES:
+        return ""
+    return (f'<p class="site-page-note"><strong>法令の基準</strong>：{esc(GRADE_NAME[g])}の問題は、{TAX_BASIS}で照合しています。'
+            f'{TAX_REVIEW_NOTE}。税法に属する科目には受験資格が必要です（<a href="https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikaku/shikaku.htm" target="_blank" rel="noopener">国税庁「受験資格の概要」</a>）。</p>')
 LEVELS = ["基礎", "標準", "応用"]
-LEVEL_NOTE = {"基礎": "会計基準の定めや処理を1つ知っていれば解ける問題",
+LEVEL_NOTE = {"基礎": "会計基準・法令の定めや処理を1つ知っていれば解ける問題",
               "標準": "複数の処理を組み合わせて仕訳・計算・判断する問題",
               "応用": "資料を読んで複数の段階の計算・判断をする問題（本番の総合問題の一部に近いもの）"}
 # 分野別の過去問ページの住所（/kakomon/<科目>/<slug>/）
@@ -453,7 +471,11 @@ def level_badge(r: dict) -> str:
 
 
 def source_html(r: dict) -> str:
-    return f'<section class="q-source" aria-label="根拠"><h2 class="q-h2">根拠</h2><p>{esc(r["source"])}</p></section>' if r.get("source") else ""
+    if not r.get("source"):
+        return ""
+    g = FIELD_GRADE[r["field"]]
+    note = f'<p class="site-page-note">{esc(TAX_REVIEW_NOTE)}。</p>' if g in TAX_GRADES else ""
+    return f'<section class="q-source" aria-label="根拠"><h2 class="q-h2">根拠</h2><p>{esc(r["source"])}</p>{note}</section>'
 
 
 def nl2br(s: str) -> str:
@@ -615,8 +637,8 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
         else:
             title = f"{ex}の一問一答 {len(rows)}問（分野別・解説つき）｜{BRAND}"
             desc = (f"{ex}の一問一答{len(rows)}問を{n_f}分野に分けて掲載。"
-                    "企業会計基準・会社計算規則の定めを1文ずつ○×で確認できます。全問解説・根拠つき・無料。")
-            intro = about_block(g)
+                    f"{BASIS_SHORT[g]}の定めを1文ずつ○×で確認できます。全問解説・根拠つき・無料。")
+            intro = tax_note_html(g) + about_block(g)
         others = "".join(
             f'<li><a href="{rel(depth)}{ichi_index(o)}">{esc(exam_g(o))}の一問一答</a></li>' for o in GRADE_NAME if o != g)
         body = f"""<main class="q-static-main">
@@ -639,7 +661,7 @@ def about_block(g: int = 1) -> str:
     a = CFG["seoAbout"]
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in a["facts"])
     faq = "".join(f"<dt>{esc(q)}</dt><dd>{esc(ans)}</dd>" for q, ans in a["faq"])
-    return f"""<section class="q-block"><h2 class="q-h2">税理士試験（簿記論・財務諸表論）とは</h2>
+    return f"""<section class="q-block"><h2 class="q-h2">税理士試験（{esc(SUBJECTS_JP)}）とは</h2>
 <p>{esc(a['overview'])}</p>
 <table class="seo-info-table"><tbody>{facts}</tbody></table>
 <p class="site-page-note">試験の情報は国税庁の公式サイト（<a href="{OFFICIAL_URL}" target="_blank" rel="noopener">{OFFICIAL_URL}</a>）で最新のものを確認してください。</p>
@@ -733,10 +755,10 @@ def build_practice(prac: list[dict]) -> None:
                 for r in items)
             secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
         n_lv = {lv: sum(1 for r in rows if r["level"] == lv) for lv in LEVELS}
-        what = "仕訳・金額計算" if g == 1 else "理論（会計基準の定め）と計算"
+        what = {1: "仕訳・金額計算", 2: "理論（会計基準の定め）と計算"}.get(g, "法令の定めと所得・税額の計算")
         title = f"{ex}の実践演習 {len(rows)}問（{what}の四肢択一・分野別・解説つき）｜{BRAND}"
         desc = (f"{ex}の実践演習{len(rows)}問を分野別に掲載。{what}を四肢択一で解けます"
-                f"（基礎{n_lv['基礎']}問・標準{n_lv['標準']}問・応用{n_lv['応用']}問）。全問に解説と根拠（会計基準の項番号など）つき・無料。")
+                f"（基礎{n_lv['基礎']}問・標準{n_lv['標準']}問・応用{n_lv['応用']}問）。全問に解説と根拠（{BASIS_UNIT[g]}）つき・無料。")
         others = "".join(
             f'<li><a href="{rel(depth)}{prac_index(o)}">{esc(exam_g(o))}の実践演習</a></li>' for o in GRADE_NAME if o != g)
         body = f"""<main class="q-static-main">
@@ -744,6 +766,7 @@ def build_practice(prac: list[dict]) -> None:
 {tabs("practice", g)}
 <h1 class="q-h1">{esc(ex)} 実践演習一覧</h1>
 <p>{esc(desc)} 掲載している問題はすべて編集部が作成したオリジナル問題で、国税庁が公開している税理士試験の過去問を転載したものではありません。</p>
+{tax_note_html(g)}
 <div class="q-solve-cta-actions" style="margin:16px 0 24px">
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{rel(depth)}index.html#{anchor_g("orig", g)}">{gname + 'の'}実践演習を学習アプリで解く ▶</a>
 </div>
@@ -824,7 +847,7 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
         n_i = sum(1 for r in ichi if r["field"] == fid)
         title = f"{ex}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
         desc = (f"{ex}の「{fname}」を過去問形式で対策。本番で問われる論点を、"
-                f"企業会計基準などと照合したオリジナル問題{len(rows)}問（正答・解説・根拠つき）と要点まとめで確認できます。")
+                f"{BASIS_SHORT[g]}と照合したオリジナル問題{len(rows)}問（正答・解説・根拠つき）と要点まとめで確認できます。")
         points = "".join(f"<li>{esc(t)}</li>" for t in FIELD_POINTS[fid])
         others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(exam_g(g))}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
                          for o in grade_fields(g) if o != fid)
@@ -837,7 +860,8 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 {crumb(depth, crumbs)}
 {tabs("kakomon", g)}
 <h1 class="q-h1">{esc(ex)}の過去問（{esc(fname)}）</h1>
-<p>{esc(ex)}の過去の試験問題は国税庁が公開していますが、模範解答は公表されていません。このページでは「{esc(fname)}」の分野について、本番で問われる論点を確認できる<strong>過去問形式の問題</strong>（択一式）と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題で、企業会計基準などの本文と照合しています。年度ごとの本番の出題は<a href="{p}{grade_hub(g)}#k-years">{esc(ex)}の年度別の過去問</a>にまとめています。</p>
+<p>{esc(ex)}の過去の試験問題は国税庁が公開していますが、模範解答は公表されていません。このページでは「{esc(fname)}」の分野について、本番で問われる論点を確認できる<strong>過去問形式の問題</strong>（択一式）と、押さえておきたい要点をまとめています。問題は編集部が作成したオリジナル問題で、{esc(BASIS_SHORT[g])}の本文と照合しています。年度ごとの本番の出題は<a href="{p}{grade_hub(g)}#k-years">{esc(ex)}の年度別の過去問</a>にまとめています。</p>
+{tax_note_html(g)}
 <section class="q-block" aria-labelledby="k-pt">
 <h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2>
 <ul>{points}</ul>
@@ -881,6 +905,8 @@ EXAM_FORMAT = {
     2: [("第一問", "25点", "理論（会計基準の空欄補充と記述。概念フレームワークからの出題が続いている）"),
         ("第二問", "25点", "理論（会計基準の空欄補充・記述・簡単な計算）"),
         ("第三問", "50点", "計算（会社法・会社計算規則による貸借対照表・損益計算書の作成）")],
+    3: [("第一問", "50点", "理論（事例に法人税法の規定を当てはめて、取扱いと理由を記述する）"),
+        ("第二問", "50点", "計算（資料から所得の金額と法人税額を計算する総合問題）")],
 }
 KAKOMON_FAQ = [
     ("税理士試験の過去問はどこで手に入りますか？",
@@ -893,15 +919,19 @@ KAKOMON_FAQ = [
      "国税庁のサイトの内容は、公共データ利用規約（第1.0版）に従い、出典を書けば利用できます。ただし、試験問題には企業会計基準など他の機関の文章の引用が含まれます。"
      "そのため、このサイトでは本文を転載せず、公式のPDFへのリンクと、出題のポイントをもとに編集部がまとめた論点の一覧を載せています。"),
     ("このサイトの過去問形式の問題は、本番と同じ形式ですか？",
-     "いいえ。本番の簿記論は金額や語句を書き込む計算問題、財務諸表論は記述の理論問題と財務諸表を作る計算問題で、択一式の問題はありません。"
-     "このサイトの問題は、本番で問われる論点（会計基準の定め・処理・計算）を四肢択一で確認するためのオリジナル問題です。仕上げには、国税庁が公開している試験問題を時間を計って解いてください。"),
+     "いいえ。本番の簿記論は金額や語句を書き込む計算問題、財務諸表論は記述の理論問題と財務諸表を作る計算問題、法人税法は事例に規定を当てはめる理論問題と所得・税額の計算問題で、択一式の問題はありません。"
+     "このサイトの問題は、本番で問われる論点（会計基準・法令の定め・処理・計算）を四肢択一で確認するためのオリジナル問題です。仕上げには、国税庁が公開している試験問題を時間を計って解いてください。"),
     ("2027年度の試験は、いつの法令・会計基準で出題されますか？",
      "令和8年度の試験問題には「令和8年4月3日現在の施行法令等によって出題されています」と書かれていました（官報公告の日）。"
      "令和9年度（第77回）の官報公告は2027年4月1日の予定ですが、基準日は公告で発表されるため、現時点ではわかりません。"
-     "会計基準は改正や新しい基準の適用時期が年によって違うため、このサイトでは適用時期を本文で確かめ、扱いが定まっていない論点は問題にしていません。リース（2027年4月1日以後開始する年度から新しいリース会計基準を適用）は、2027年度の試験での扱いを受験案内の公告で確かめてから問題を追加します。"),
+     "会計基準は改正や新しい基準の適用時期が年によって違うため、このサイトでは適用時期を本文で確かめ、扱いが定まっていない論点は問題にしていません。リース（2027年4月1日以後開始する年度から新しいリース会計基準を適用）は、2027年度の試験での扱いを受験案内の公告で確かめてから問題を追加します。"
+     "法人税法の問題は、2027年4月1日時点で施行済みの条文で照合しています。" + TAX_REVIEW_NOTE + "。"),
     ("簿記論と財務諸表論はどちらから受けるのがよいですか？",
      "国税庁の公表では、令和7年度の合格率は簿記論11.1%、財務諸表論31.9%、令和6年度は簿記論17.4%、財務諸表論8.0%で、年によって大きく変わります。"
      "財務諸表論の第三問（50点）は簿記論と同じ計算力を使うため、同じ年に2科目を受ける人も多くいます。どちらも受験資格は不要です。"),
+    ("法人税法の受験に受験資格は必要ですか？",
+     "必要です。令和5年度（第73回）から受験資格が不要になったのは会計学に属する科目（簿記論・財務諸表論）だけで、法人税法などの税法に属する科目は、学識・資格・職歴などの受験資格が必要です（国税庁「税理士試験受験資格の概要」）。"
+     "令和7年度の法人税法は、受験者3,606人・合格者488人・合格率13.5%でした（国税庁「令和7年度（第75回）税理士試験結果」）。"),
 ]
 
 
@@ -959,13 +989,14 @@ def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> No
 <h2 id="y-pt" class="q-h2">大問ごとの出題の論点</h2>
 <p>国税庁「出題のポイント」と試験問題をもとに、編集部が大問ごとの論点をまとめました（出典：国税庁ホームページ「{esc(y['label'])}税理士試験出題のポイント」を加工して作成）。</p>
 {''.join(secs)}
+{tax_note_html(g)}
 </section>
 <section class="q-block" aria-labelledby="y-how">
 <h2 id="y-how" class="q-h2">この年度の過去問の使い方</h2>
 <ol>
 <li>答案用紙を印刷し、2時間を計って解く。</li>
 <li>出題のポイントで、大問ごとの論点と出題の意図を確かめる。</li>
-<li>解けなかった論点を、このサイトの<a href="{p}{grade_hub(g)}#k-field">分野別の過去問形式の問題</a>（{n_m}問）と<a href="{p}{prac_index(g)}">実践演習</a>で確認する。根拠に挙げた会計基準の項を読み直す。</li>
+<li>解けなかった論点を、このサイトの<a href="{p}{grade_hub(g)}#k-field">分野別の過去問形式の問題</a>（{n_m}問）と<a href="{p}{prac_index(g)}">実践演習</a>で確認する。根拠に挙げた{'条文' if g in TAX_GRADES else '会計基準の項'}を読み直す。</li>
 </ol>
 </section>
 <section class="q-block">
@@ -1030,6 +1061,7 @@ def build_subject_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <h2 id="k-ans" class="q-h2">{esc(GRADE_NAME[g])}の過去問は国税庁が公開しています</h2>
 <p>{esc(GRADE_NAME[g])}の試験問題と答案用紙は、国税庁が令和元年度以降のものを公開しています（{CHECKED}確認）。模範解答は公表されておらず、代わりに大問ごとの論点を説明した「出題のポイント」が公開されています。</p>
 <p>このページでは、年度別の出題の論点と公式のPDFへのリンク、本番の論点を確認できる<strong>過去問形式の問題{n_m}問</strong>（オリジナル・択一式）、実践演習{n_p}問・一問一答{n_i}問をまとめています。</p>{lease_note}
+{tax_note_html(g)}
 <div class="q-solve-cta-actions">
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#{anchor_g('past', g)}">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-years">年度別の過去問を見る</a>
@@ -1075,8 +1107,8 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     p = rel(depth)
     path = "kakomon/index.html"
     n_m, n_p, n_i = len(mock), len(prac), len(ichi)
-    title = f"{EXAM}の過去問｜簿記論・財務諸表論の公開状況と年度別の出題、過去問形式の問題{n_m}問（無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}の過去問は国税庁が令和元年度以降を公開しています（模範解答は非公表）。簿記論・財務諸表論の年度別の出題の論点と公式PDFへのリンク、"
+    title = f"{EXAM}の過去問｜{SUBJECTS_JP}の公開状況と年度別の出題、過去問形式の問題{n_m}問（無料・解説つき）｜{BRAND}"
+    desc = (f"{EXAM}の過去問は国税庁が令和元年度以降を公開しています（模範解答は非公表）。{SUBJECTS_JP}の年度別の出題の論点と公式PDFへのリンク、"
             f"論点を確認できる過去問形式の問題{n_m}問・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
     subj = "".join(
@@ -1097,7 +1129,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     body = f"""<main class="q-static-main">
 {crumb(depth, [("過去問対策", None)])}
 {tabs("kakomon")}
-<h1 class="q-h1">{esc(EXAM)}の過去問対策（簿記論・財務諸表論）</h1>
+<h1 class="q-h1">{esc(EXAM)}の過去問対策（{esc(SUBJECTS_JP)}）</h1>
 <p class="q-meta-line">最終更新：{t.year}年{t.month}月{t.day}日</p>
 
 <section class="q-block" aria-labelledby="k-ans">
@@ -1109,27 +1141,27 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <section class="q-block" aria-labelledby="k-subj">
 <h2 id="k-subj" class="q-h2">科目別の過去問</h2>
 <ul>{subj}</ul>
-<p class="site-page-note">税法に属する科目（所得税法・法人税法・相続税法・消費税法など）は、このサイトではまだ扱っていません。</p>
+<p class="site-page-note">税法に属する科目は、いまは法人税法だけを扱っています（所得税法・相続税法・消費税法などは未対応）。法人税法の問題は、2027年4月1日時点で施行済みの条文で照合しています。{esc(TAX_REVIEW_NOTE)}。</p>
 </section>
 
 <section class="q-block" aria-labelledby="k-terms">
 <h2 id="k-terms" class="q-h2">公開されている過去問の利用条件</h2>
 <p>国税庁のサイトの内容は、特に書かれていない限り「公共データ利用規約（第1.0版）」に従って利用できます。利用するときは出典（例：出典：国税庁ホームページ（ページのURL））を書き、編集・加工したときはそのことも書く必要があります。また、加工した情報を国が作ったように見せてはいけません（<a href="{NTA_COPY}" target="_blank" rel="noopener">国税庁「利用規約・免責事項・著作権」</a>）。</p>
-<p>試験問題には企業会計基準など他の機関の文章の引用も含まれるため、このサイトでは本文を転載せず、公式のPDFへのリンクと、出題のポイントをもとに編集部がまとめた論点（加工して作成）を載せています。</p>
+<p>試験問題には企業会計基準など他の機関の文章の引用も含まれることがあるため、このサイトでは本文を転載せず、公式のPDFへのリンクと、出題のポイントをもとに編集部がまとめた論点（加工して作成）を載せています。</p>
 </section>
 
 <section class="q-block" aria-labelledby="k-diff">
 <h2 id="k-diff" class="q-h2">本番の形式と、このサイトの問題の違い</h2>
-<p>本番はどちらの科目も2時間・100点満点で、満点の60%が合格基準です。簿記論は第一問から第三問まですべて計算問題、財務諸表論は第一問・第二問が理論（空欄補充と記述）、第三問が貸借対照表・損益計算書を作る計算問題です。択一式の問題はありません。</p>
-<p>このサイトの過去問形式の問題は、<strong>本番と同じ形式ではありません</strong>。本番で問われる論点（会計基準の定め・仕訳・金額の計算）を、四肢択一で1つずつ確認するためのオリジナル問題です。総合問題の練習と時間配分は、国税庁が公開している試験問題で行ってください。</p>
+<p>本番はどの科目も2時間・100点満点で、満点の60%が合格基準です。簿記論は第一問から第三問まですべて計算問題、財務諸表論は第一問・第二問が理論（空欄補充と記述）、第三問が貸借対照表・損益計算書を作る計算問題、法人税法は第一問（50点）が理論、第二問（50点）が所得・税額の計算問題です。択一式の問題はありません。</p>
+<p>このサイトの過去問形式の問題は、<strong>本番と同じ形式ではありません</strong>。本番で問われる論点（会計基準・法令の定め、仕訳・金額の計算）を、四肢択一で1つずつ確認するためのオリジナル問題です。総合問題の練習と時間配分は、国税庁が公開している試験問題で行ってください。</p>
 </section>
 
 <section class="q-block" aria-labelledby="k-how">
 <h2 id="k-how" class="q-h2">過去問を使った勉強法</h2>
 <ol>
-<li><strong>論点を1つずつ固める</strong>：一問一答で会計基準の定めを確認し、実践演習・過去問形式の問題で仕訳と計算を練習する。</li>
+<li><strong>論点を1つずつ固める</strong>：一問一答で会計基準・法令の定めを確認し、実践演習・過去問形式の問題で仕訳と計算を練習する。</li>
 <li><strong>過去問を時間を計って解く</strong>：国税庁の試験問題と答案用紙を印刷し、2時間で解く。簿記論は第三問（50点）の総合問題で、取れる論点から埋める練習をする。</li>
-<li><strong>出題のポイントで答え合わせの方向を確かめる</strong>：模範解答はないため、出題のポイントで論点をつかみ、会計基準の本文で処理を確かめる。</li>
+<li><strong>出題のポイントで答え合わせの方向を確かめる</strong>：模範解答はないため、出題のポイントで論点をつかみ、会計基準・法令の本文で処理を確かめる。</li>
 <li><strong>苦手な論点を分野別の問題で解き直す</strong>：学習アプリの「復習」で、間違えた問題だけを解き直せます（記録はお使いのブラウザ内にのみ保存）。</li>
 </ol>
 </section>
@@ -1167,8 +1199,8 @@ def build_q_indexes(ichi: list[dict], prac: list[dict]) -> None:
         p = rel(depth)
         lis = "".join(f'<li><a href="{p}{fn(g)}">{esc(exam_g(g))}の{label}（{sum(1 for r in rows if FIELD_GRADE[r["field"]] == g)}問）</a></li>'
                       for g in GRADE_NAME)
-        title = f"{EXAM}の{label}（簿記論・財務諸表論）｜{BRAND}"
-        desc = f"{EXAM}の簿記論・財務諸表論の{label}{len(rows)}問。科目を選んで、分野別の問題と解説を見られます。"
+        title = f"{EXAM}の{label}（{SUBJECTS_JP}）｜{BRAND}"
+        desc = f"{EXAM}の{SUBJECTS_JP}の{label}{len(rows)}問。科目を選んで、分野別の問題と解説を見られます。"
         body = f"""<main class="q-static-main">
 {crumb(depth, [(f"{label}一覧", None)])}
 {tabs(kind)}
@@ -1232,7 +1264,7 @@ GLOBAL_REPLACE = [
     ("登録販売者対策マスター", BRAND),
     ("登録販売者対策サイト", "税理士試験対策サイト"),
     ("登録販売者対策のトップへ", "税理士試験対策のトップへ"),
-    ("登録販売者試験", "税理士試験（簿記論・財務諸表論）"),
+    ("登録販売者試験", f"税理士試験（{SUBJECTS_JP}）"),
     ("登録販売者", EXAM),
     ("サイト名「アンダーライティング対策マスター」は長く", "サイト名は長く"),
     ("#2E7D5B", ACCENT),
@@ -1254,10 +1286,10 @@ def must_sub(s: str, old: str, new: str, label: str) -> str:
 
 
 def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
-    title = f"{EXAM} 簿記論・財務諸表論の過去問対策｜過去問形式・実践演習・一問一答（2027年度対応・無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}の簿記論・財務諸表論の過去問対策に。年度別の出題の論点と、"
+    title = f"{EXAM} {SUBJECTS_JP}の過去問対策｜過去問形式・実践演習・一問一答（2027年度対応・無料・解説つき）｜{BRAND}"
+    desc = (f"{EXAM}の{SUBJECTS_JP}の過去問対策に。年度別の出題の論点と、"
             f"過去問形式の問題{n_mock}問・実践演習{n_prac}問・一問一答{n_ichi}問を全問解説つきで無料公開。"
-            "企業会計基準・会社計算規則の本文と照合し、根拠（項番号など）を示しています。スマホですぐ学習できます。")
+            "企業会計基準・会社計算規則・法人税法などの本文と照合し、根拠（項番号・条文番号など）を示しています。スマホですぐ学習できます。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": BRAND, "url": f"{ORIGIN}/",
          "description": CFG["organizationDescription"],
@@ -1266,14 +1298,14 @@ def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
          "description": CFG["siteDescription"], "inLanguage": "ja", "publisher": {"@id": f"{ORIGIN}/#organization"}},
         {"@type": "EducationalApplication", "@id": f"{ORIGIN}/#app", "name": BRAND, "description": CFG["siteDescription"],
          "applicationCategory": "EducationApplication", "operatingSystem": "Web", "inLanguage": "ja",
-         "teaches": "税理士試験の簿記論・財務諸表論",
+         "teaches": f"税理士試験の{SUBJECTS_JP}",
          "offers": [{"@type": "Offer", "name": "無料", "price": "0", "priceCurrency": "JPY"}]},
     ]}
     return f"""<!--SITE_VERIFICATION_META_INJECT-->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="keywords" content="税理士試験,簿記論,財務諸表論,過去問,過去問形式,一問一答,企業会計基準,会社計算規則,2027年度">
+<meta name="keywords" content="税理士試験,簿記論,財務諸表論,法人税法,過去問,過去問形式,一問一答,企業会計基準,会社計算規則,2027年度">
 <meta name="robots" content="index, follow">
 <meta name="application-name" content="{esc(BRAND)}">
 <link rel="canonical" href="{ORIGIN}/" id="canonical-link">
@@ -1299,10 +1331,10 @@ def index_noscript() -> str:
     return f"""    <noscript>
       <div style="max-width:860px;margin:40px auto;padding:0 20px;font-family:sans-serif;line-height:1.8">
         <h1>{esc(BRAND)}｜{esc(EXAM)} 無料学習プラットフォーム</h1>
-        <p>税理士試験の簿記論・財務諸表論を学ぶ無料の学習プラットフォームです。本サービスをご利用いただくにはJavaScriptを有効にしてください。</p>
+        <p>税理士試験の{esc(SUBJECTS_JP)}を学ぶ無料の学習プラットフォームです。本サービスをご利用いただくにはJavaScriptを有効にしてください。</p>
         <h2>主な機能</h2>
         <ul>
-          <li><strong>一問一答</strong>：会計基準の定めと処理を1文ずつ○×で確認する問題</li>
+          <li><strong>一問一答</strong>：会計基準・法令の定めと処理を1文ずつ○×で確認する問題</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題（仕訳・金額計算・理論。オリジナル問題）</li>
           <li><strong>過去問形式</strong>：本番で問われる論点を分野別に確認するオリジナル問題（<a href="kakomon/index.html">過去問対策・年度別の出題</a>）</li>
         </ul>
@@ -1340,12 +1372,13 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
                lambda m: m.group(1) + esc(EDITION_LABEL) + m.group(2), s)
     # トップ下部の注意書き
     s = re.sub(r"※ 掲載問題は、厚生労働省「試験問題の作成に関する手引き.*?</div>",
-               lambda m: ("※ 掲載問題は、企業会計基準・会社計算規則などの公開資料をもとに編集部が作成したオリジナル問題で、"
-                          "国税庁が公開している税理士試験の過去問を転載・再現したものではありません。全問に根拠（資料の名称と項番号など）を示しています。"
+               lambda m: ("※ 掲載問題は、企業会計基準・会社計算規則・法人税法などの公開資料をもとに編集部が作成したオリジナル問題で、"
+                          "国税庁が公開している税理士試験の過去問を転載・再現したものではありません。全問に根拠（資料の名称と項番号・条文番号など）を示しています。"
+                          "法人税法の問題は2027年4月1日時点で施行済みの条文で照合しており、" + TAX_REVIEW_NOTE + "。"
                           f'試験日程・受験資格などは<a href="{OFFICIAL_URL}" target="_blank" rel="noopener" style="color:var(--text2);text-decoration:underline">国税庁</a>の公式情報をご確認ください。\n      </div>'),
                s, count=1, flags=re.S)
     s = must_sub(s, "章を選び、本試験と同じ五肢択一（正誤の組み合わせ・正しいものの組み合わせ・誤っているもの）で演習できます。",
-                 "分野を選び、仕訳・金額計算・会計基準の理論を四肢択一で演習できます。", "実践演習の説明")
+                 "分野を選び、仕訳・金額計算・会計基準と法令の定めを四肢択一で演習できます。", "実践演習の説明")
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
     s = must_sub(s, "'本番の出題傾向を押さえたい（' + years + '年分掲載）'",
@@ -1356,7 +1389,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("本番と同じ形式（4択", "択一式（4択")
     s = s.replace("本番と同じく分野（公式テキストの章）順に", "分野順に")
     # 学習アプリの級の表示（土台は 1=初級・2=中級・3=上級）
-    s = must_sub(s, "var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};", "var GRADE_LABEL={1:'簿記論',2:'財務諸表論'};", "科目の表示")
+    s = must_sub(s, "var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};", "var GRADE_LABEL={" + ",".join(f"{g}:'{n}'" for g, n in GRADE_NAME.items()) + "};", "科目の表示")
     s = s.replace("uw_study_grade", "zr_study_grade")
     # 学習画面の「級」の表示を「科目」にする（分野名の頭の【財務諸表論】も級名と同じように省いて表示する）
     s = s.replace("学習する級を選ぶ", "学習する科目を選ぶ").replace("級を選ぶ", "科目を選ぶ").replace('aria-label="級"', 'aria-label="科目"')
@@ -1386,20 +1419,20 @@ ABOUT_MAIN = """    <main class="site-page-main">
     </nav>
       <h1>このサイトについて</h1>
       <p class="site-page-lead">
-        「<strong>{brand}</strong>」は、<strong>税理士試験の簿記論・財務諸表論</strong>の学習を支援する無料のWebサイトです。過去問形式の問題・実践演習（四肢択一）・一問一答をブラウザ上で利用できます。
+        「<strong>{brand}</strong>」は、<strong>税理士試験の{subjects}</strong>の学習を支援する無料のWebサイトです。過去問形式の問題・実践演習（四肢択一）・一問一答をブラウザ上で利用できます。
       </p>
 
       <section class="site-page-section" aria-labelledby="sec-purpose">
         <h2 id="sec-purpose">目的</h2>
-        <p>税理士試験の会計学に属する科目（簿記論・財務諸表論）の受験者が、本番で問われる会計基準の定め・仕訳・計算を1つずつ確認できるようにすることを目的としています。2027年度（第77回）試験に向けて作成しています。</p>
+        <p>税理士試験の会計学に属する科目（簿記論・財務諸表論）と税法に属する科目（いまは法人税法）の受験者が、本番で問われる会計基準・法令の定め、仕訳・計算を1つずつ確認できるようにすることを目的としています。2027年度（第77回）試験に向けて作成しています。</p>
       </section>
 
       <section class="site-page-section" aria-labelledby="sec-features">
         <h2 id="sec-features">主な内容</h2>
         <ul>
-          <li><strong>一問一答</strong>：会計基準の定めと処理を1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
+          <li><strong>一問一答</strong>：会計基準・法令の定めと処理を1文ずつ○×で確認する問題です（{n_ichi}問）。</li>
           <li><strong>実践演習</strong>：分野別の四肢択一問題です（{n_prac}問）。仕訳・金額計算・理論を扱います。</li>
-          <li><strong>過去問形式</strong>：本番で問われる論点を分野別に確認するオリジナル問題です（簿記論・財務諸表論の計{n_mock}問）。分野別の要点まとめつき。</li>
+          <li><strong>過去問形式</strong>：本番で問われる論点を分野別に確認するオリジナル問題です（{subjects}の計{n_mock}問）。分野別の要点まとめつき。</li>
           <li><strong>年度別の過去問ページ</strong>：国税庁が公開している試験問題へのリンクと、出題のポイントをもとにした大問ごとの論点のまとめです。</li>
           <li><strong>問題ごとのページ</strong>：各問題に個別のURLがあり、解説と根拠をそのまま確認できます。</li>
           <li><strong>学習の記録</strong>：復習リストなどの記録は、お使いのブラウザ内にのみ保存されます。</li>
@@ -1411,8 +1444,9 @@ ABOUT_MAIN = """    <main class="site-page-main">
         <h2 id="sec-editorial">編集・制作の方針</h2>
         <ul>
           <li><strong>オリジナル問題</strong>：掲載している問題はすべて編集部が作成したオリジナル問題で、国税庁が公開している試験問題を転載・再現したものではありません。</li>
-          <li><strong>根拠と照合</strong>：企業会計基準（企業会計基準委員会）、企業会計審議会の会計基準、会社計算規則などの本文をもとに作成し、全問に根拠（資料の名称と項番号など）を示しています。作成のたびに資料の本文と照合し、その記録を残しています。問題文と解説の作成には生成AIを使っています。</li>
+          <li><strong>根拠と照合</strong>：企業会計基準（企業会計基準委員会）、企業会計審議会の会計基準、会社計算規則、法人税法・同施行令・法人税基本通達などの本文をもとに作成し、全問に根拠（資料の名称と項番号など）を示しています。作成のたびに資料の本文と照合し、その記録を残しています。問題文と解説の作成には生成AIを使っています。</li>
           <li><strong>適用時期</strong>：会計基準の改正や新しい基準は適用時期を本文で確かめています。2027年度の試験での扱いが定まっていない論点は問題にしていません。リース（2027年4月1日以後開始する年度から新しいリース会計基準を適用）は、2027年度の試験での扱いを受験案内の公告で確かめてから問題を追加します。</li>
+          <li><strong>税法の基準</strong>：法人税法の問題は、2027年4月1日時点で施行済みの条文（e-Gov法令検索）と法人税基本通達で照合しています。令和9年度税制改正の内容は前提にしていません。{tax_note}。金額の基準や期限付きの特例など改正で変わりやすい規定は、照合の記録に「改正確認対象」と記しています。</li>
           <li><strong>形式</strong>：本番は金額や語句を書き込む計算問題と記述の理論問題ですが、このサイトでは論点を確認するために四肢択一と○×にしています。</li>
           <li><strong>監修</strong>：現時点では、税理士・公認会計士による監修は受けていません。誤りに気づいた場合は修正します。</li>
           <li><strong>役割の明示</strong>：本サイトは学習支援を目的とする非公式サイトであり、国税審議会・国税庁とは関係ありません。</li>
@@ -1440,7 +1474,8 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     t = date.today()
     s = s[:i] + ABOUT_MAIN.format(brand=BRAND, n_ichi=n_ichi, n_prac=n_prac, n_mock=n_mock,
                                   fields="簿記論：" + "・".join(FIELD_NAME[f] for f in G1) + "。財務諸表論：" + "・".join(FIELD_NAME[f] for f in grade_fields(2)), official=OFFICIAL_URL,
-                                  domain=DOMAIN, today=f"{t.year}年{t.month}月{t.day}日") + s[j:]
+                                  domain=DOMAIN, today=f"{t.year}年{t.month}月{t.day}日",
+                                  subjects=SUBJECTS_JP, tax_note=TAX_REVIEW_NOTE) + s[j:]
     for old, new in GLOBAL_REPLACE:
         s = s.replace(old, new)
     write("about.html", s)

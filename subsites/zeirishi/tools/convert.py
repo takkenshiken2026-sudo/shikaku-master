@@ -34,7 +34,7 @@ OUT = ROOT / "data"
 CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 FIELD_ORDER = [f["id"] for f in CFG["fields"]]
 FIELD_GRADE = {f["id"]: int(f.get("grade", 1)) for f in CFG["fields"]}
-GRADE_NAME = {1: "簿記論", 2: "財務諸表論"}
+GRADE_NAME = {1: "簿記論", 2: "財務諸表論", 3: "法人税法"}
 VERDICTS = ("OK", "修正", "未確認")
 
 
@@ -159,7 +159,7 @@ def main() -> None:
     log = []
     head = ["no", "field", "level", "stem", "a", "b", "c", "d", "opt1", "opt2", "opt3", "opt4", "ans", "explanation", "source"]
     rows = []
-    n = {1: 0, 2: 0}
+    n = {g: 0 for g in GRADE_NAME}
     for q in prac:
         g = FIELD_GRADE[q["field"]]
         n[g] += 1
@@ -171,7 +171,7 @@ def main() -> None:
         w.writerow(head)
         w.writerows(rows)
     rows = []
-    n = {1: 0, 2: 0}
+    n = {g: 0 for g in GRADE_NAME}
     for q in mock:
         g = FIELD_GRADE[q["field"]]
         n[g] += 1
