@@ -1,5 +1,5 @@
 {
- "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
+ "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
  "years": [
   {
    "slug": "r08",
@@ -9,15 +9,18 @@
    "law_date": "令和8年4月3日",
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_houjin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_houjin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/01.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/02.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/02.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/04.pdf"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/touanyoushi.htm",
    "result": null,
@@ -96,6 +99,30 @@
        "附属明細書（販売費及び一般管理費の明細）"
       ]
      ]
+    ],
+    "3": [
+     [
+      "第一問（50点）",
+      "理論：所得計算の通則とグループ法人税制、人格のない社団等の収益事業",
+      [
+       "低廉譲渡を例に、所得の金額の計算の通則・収益の額・寄附金の損金不算入（資本関係がない場合）",
+       "同一の株主による完全支配関係がある場合の譲渡損益調整資産の繰延べ・寄附金・受贈益の益金不算入",
+       "譲受人が役員・使用人兼務役員・特殊関係使用人である場合の役員給与・過大な使用人給与の損金不算入",
+       "マンション管理組合（人格のない社団等）が収益事業を開始した場合の届出・区分経理・税率"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：租税公課・減価償却・受取配当等・貸倒引当金・交際費等とリース取引",
+      [
+       "法人税額等と納税充当金、賦課課税方式の租税公課・附帯税の損金算入の可否と時期",
+       "法定耐用年数経過後の資産の修理・改良（資本的支出）と令和8年度税制改正の減価償却の改正項目",
+       "受取配当等の益金不算入（株式等の区分）、資本の払戻しのみなし配当、所得税額の控除",
+       "中小法人等の貸倒引当金（個別評価・一括評価）と電子記録債権",
+       "交際費等の範囲と損金不算入額の計算",
+       "令和7年度税制改正で整備されたリース取引の規定と賃貸借取引の損金算入額"
+      ]
+     ]
     ]
    }
   },
@@ -106,15 +133,18 @@
    "date": "2025年8月5日〜7日",
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_houjin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_houjin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/01.htm",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/02.htm"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/02.htm",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/04.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/touanyoushi.htm",
    "result": {
@@ -127,6 +157,11 @@
      "15,629人",
      "4,980人",
      "31.9%"
+    ],
+    "3": [
+     "3,606人",
+     "488人",
+     "13.5%"
     ]
    },
    "subjects": {
@@ -199,6 +234,29 @@
        "諸税金・税効果会計"
       ]
      ]
+    ],
+    "3": [
+     [
+      "第一問（50点）",
+      "理論：収益の認識、寄附金・交際費等、組織再編成と欠損金",
+      [
+       "遡及的に値引きが行われる契約の収益の計上額（第22条の2）",
+       "グループ法人間の寄附金の損金不算入と寄附修正事由による子会社株式の帳簿価額の修正",
+       "資本又は出資を有しない法人（一般社団法人）の交際費等の定額控除限度額の判定",
+       "完全支配関係がある法人間の合併の適格判定、未処理欠損金額の引継ぎと特定引継資産の譲渡損失"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：同族会社である中小法人の所得金額の計算",
+      [
+       "保険差益の圧縮記帳（代替資産の先行取得、圧縮積立金による経理）と特別償却準備金",
+       "交換の圧縮記帳の要件と計算、中古資産の耐用年数",
+       "赤字法人の還付金等の扱いと別表5(一)の記載",
+       "役員給与（法人税法第34条第1項・第2項）、同族会社・使用人兼務役員の判定、特殊関係使用人の給与",
+       "中小企業向け賃上げ促進税制（令和6年度改正後）"
+      ]
+     ]
     ]
    },
    "law_date": "令和7年4月4日"
@@ -210,15 +268,18 @@
    "date": "2024年8月6日〜8日",
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_houjin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_houjin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/01.htm",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/02.htm"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/02.htm",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/04.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/touanyoushi.htm",
    "result": {
@@ -231,6 +292,11 @@
      null,
      null,
      "8.0%"
+    ],
+    "3": [
+     null,
+     null,
+     "16.4%"
     ]
    },
    "subjects": {
@@ -302,6 +368,29 @@
        "諸税金・税効果会計"
       ]
      ]
+    ],
+    "3": [
+     [
+      "第一問（50点）",
+      "理論：特定同族会社の留保金課税、災害による損害、仮装経理に基づく過大申告",
+      [
+       "特定同族会社の判定（期末の現況）と留保金額・留保控除額の計算",
+       "災害による棚卸資産の評価損、資本的支出と修繕費、保険金等で取得した代替資産の圧縮記帳と特別勘定",
+       "仮装経理に基づく過大申告の更正の特例と、還付に代えた税額控除"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：大法人に完全支配される法人（中小法人等に当たらない法人）の所得金額の計算",
+      [
+       "資本剰余金を財源とする払戻しの資本金等の額・利益積立金額の計算",
+       "法人税等・租税公課と利益積立金額の明細書（留保・社外流出）",
+       "寄附金の損金算入限度額（一般・特定公益増進法人・完全支配関係・災害）",
+       "中小法人等に当たらない法人の貸倒引当金と貸倒損失、外貨建取引の換算",
+       "減価償却（少額減価償却資産の特例の対象外、一括償却資産、資本的支出）",
+       "交際費等（飲食費の50%損金算入、1万円以下の飲食費）と欠損金の控除限度額"
+      ]
+     ]
     ]
    },
    "law_date": "令和6年4月5日"
@@ -313,15 +402,18 @@
    "date": "2023年8月8日〜10日",
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_houjin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_boki.pdf",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_zaimu.pdf"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_zaimu.pdf",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_houjin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/01.htm",
-    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/02.htm"
+    "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/02.htm",
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/04.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/touanyoushi.htm",
    "result": null,
@@ -394,6 +486,29 @@
        "諸税金・税効果会計",
        "附属明細書（販売費及び一般管理費）",
        "会計上の変更と誤謬の訂正"
+      ]
+     ]
+    ],
+    "3": [
+     [
+      "第一問（50点）",
+      "理論：グループ通算制度、過大支払利子税制、金銭債権の貸倒れ",
+      [
+       "グループ通算制度の対象法人と損益通算・欠損金の通算（当初申告額の固定）",
+       "過大支払利子税制（対象純支払利子等の額が調整所得金額の20%を超える部分）の適用判定",
+       "更生計画認可の決定による貸倒れと個別評価の貸倒引当金"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：中小法人の所得金額の計算",
+      [
+       "法人税等・租税公課（予定納税額の還付、納税充当金・仮払税金）と附帯税",
+       "受取配当等の益金不算入（株式等の区分）と所得税額の控除",
+       "事業承継に伴う役員給与（役員退職給与、報酬の変動、使用人が役員になった場合の賞与）",
+       "減価償却（圧縮記帳・特別償却、少額減価償却資産の令和4年度改正）",
+       "交際費等の範囲と損金不算入額",
+       "グループ会社間の寄附金・受贈益と譲渡損益調整資産の譲渡損益の繰延べ"
       ]
      ]
     ]

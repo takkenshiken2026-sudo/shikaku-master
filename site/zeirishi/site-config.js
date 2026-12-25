@@ -436,6 +436,44 @@ window.SITE_CONFIG = {
         "表示"
       ],
       "grade": 2
+    },
+    {
+      "id": "h01",
+      "name": "【法人税法】納税義務者・事業年度・届出",
+      "slug": "nozei-gimusha",
+      "aliases": [
+        "納税義務者",
+        "事業年度"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h02",
+      "name": "【法人税法】所得計算の通則・益金の額",
+      "slug": "ekikin",
+      "aliases": [
+        "益金",
+        "受取配当"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h03",
+      "name": "【法人税法】役員給与・使用人給与",
+      "slug": "yakuin-kyuyo",
+      "aliases": [
+        "役員給与"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h04",
+      "name": "【法人税法】租税公課・罰科金",
+      "slug": "sozei-koka",
+      "aliases": [
+        "租税公課"
+      ],
+      "grade": 3
     }
   ],
   "externalLinks": [
