@@ -1,0 +1,35 @@
+{
+  "name": "社労士試験対策マスター",
+  "short_name": "社労士対策",
+  "description": "社会保険労務士試験（社労士試験）を、本番と同じ選択式・択一式の過去問形式の問題・実践演習と一問一答で学べる無料の学習サイト",
+  "lang": "ja",
+  "dir": "ltr",
+  "start_url": "/sharoshi/?utm_source=pwa",
+  "scope": "/sharoshi/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0f0f1",
+  "theme_color": "#4F4A8C",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "/sharoshi/assets/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sharoshi/assets/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/sharoshi/assets/brand/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
