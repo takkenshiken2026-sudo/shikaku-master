@@ -107,9 +107,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/caremane/）として公開。subsites/caremane で生成する。
     {"name": "ケアマネ試験 過去問対策サイト", "url": "https://shikaku-master.jp/caremane/",
      "tagline": "介護支援専門員実務研修受講試験（過去問形式・実践演習・一問一答）", "certs": ["c-2308"]},
-    # 本体のディレクトリ（site/shobosetsubishi/）として公開。subsites/shobosetsubishi で生成する。いまは乙種第6類・乙種第4類・甲種第4類
+    # 本体のディレクトリ（site/shobosetsubishi/）として公開。subsites/shobosetsubishi で生成する。いまは乙種第6類・乙種第4類・甲種第4類・甲種第1類
     {"name": "消防設備士試験 過去問対策サイト", "url": "https://shikaku-master.jp/shobosetsubishi/",
-     "tagline": "乙種第6類・乙種第4類・甲種第4類（過去問形式・実践演習・一問一答）", "certs": ["c-4501", "c-4502"]},
+     "tagline": "乙種第6類・乙種第4類・甲種第4類・甲種第1類（過去問形式・実践演習・一問一答）", "certs": ["c-4501", "c-4502"]},
     # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。いまは簿記論・財務諸表論
     {"name": "税理士試験 過去問対策サイト（簿記論・財務諸表論）", "url": "https://shikaku-master.jp/zeirishi/",
      "tagline": "会計科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},

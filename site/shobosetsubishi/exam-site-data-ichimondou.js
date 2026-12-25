@@ -961,6 +961,326 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o4-i056/index.html"
   },
   {
+    "id": "k1-i001",
+    "field": "k1-hourei-kyotsu",
+    "statement": "甲種第1類の消防設備士は、屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備の工事と整備を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の3第1項に定められています。",
+    "publicPath": "q/ichimon/s/k1-i001/index.html"
+  },
+  {
+    "id": "k1-i002",
+    "field": "k1-hourei-kyotsu",
+    "statement": "スプリンクラー設備の水源の部分の工事は、消防設備士でなければ行ってはならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備の電源・水源・配管の部分は、消防設備士でなければ行えない工事から除かれています（施行令第36条の2第1項）。",
+    "publicPath": "q/ichimon/s/k1-i002/index.html"
+  },
+  {
+    "id": "k1-i003",
+    "field": "k1-hourei-kyotsu",
+    "statement": "動力消防ポンプ設備は、消防法令上、消火設備に該当する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第7条第2項第10号に掲げられています。",
+    "publicPath": "q/ichimon/s/k1-i003/index.html"
+  },
+  {
+    "id": "k1-i004",
+    "field": "k1-hourei-kyotsu",
+    "statement": "連結散水設備は、消防法令上、消火設備に該当する。",
+    "correctAnswer": false,
+    "exp": "誤りです。連結散水設備は、消火活動上必要な施設です（施行令第7条第6項）。",
+    "publicPath": "q/ichimon/s/k1-i004/index.html"
+  },
+  {
+    "id": "k1-i005",
+    "field": "k1-hourei-kyotsu",
+    "statement": "着工届は、甲種消防設備士が、工事に着手しようとする日の10日前までに消防長又は消防署長に届け出るものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の14に定められています。",
+    "publicPath": "q/ichimon/s/k1-i005/index.html"
+  },
+  {
+    "id": "k1-i006",
+    "field": "k1-hourei-kyotsu",
+    "statement": "消防設備士は、講習を受けた日以後における最初の4月1日から10年以内ごとに講習を受ければよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。最初の講習は免状の交付を受けた日以後の最初の4月1日から2年以内、その後は講習を受けた日以後の最初の4月1日から5年以内に受けます（施行規則第33条の17）。",
+    "publicPath": "q/ichimon/s/k1-i006/index.html"
+  },
+  {
+    "id": "k1-i007",
+    "field": "k1-hourei-rui",
+    "statement": "劇場・映画館など（別表第一（一）項）には、延べ面積が500平方メートル以上の場合に屋内消火栓設備を設置しなければならない（構造による面積の読み替えは考えないものとする）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第11条第1項第1号に定められています。",
+    "publicPath": "q/ichimon/s/k1-i007/index.html"
+  },
+  {
+    "id": "k1-i008",
+    "field": "k1-hourei-rui",
+    "statement": "事務所（別表第一（十五）項）には、延べ面積が700平方メートル以上の場合に屋内消火栓設備を設置しなければならない（構造による面積の読み替えは考えないものとする）。",
+    "correctAnswer": false,
+    "exp": "誤りです。事務所（（十五）項）と神社など（（十一）項）は、延べ面積1000平方メートル以上で必要です（施行令第11条第1項第3号）。",
+    "publicPath": "q/ichimon/s/k1-i008/index.html"
+  },
+  {
+    "id": "k1-i009",
+    "field": "k1-hourei-rui",
+    "statement": "特定主要構造部を耐火構造とし、壁及び天井の室内に面する部分の仕上げを難燃材料でした防火対象物では、屋内消火栓設備の設置基準の面積の数値を3倍にして判断する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第11条第2項に定められています（指定可燃物の基準（同条第1項第5号）を除く）。",
+    "publicPath": "q/ichimon/s/k1-i009/index.html"
+  },
+  {
+    "id": "k1-i010",
+    "field": "k1-hourei-rui",
+    "statement": "屋内消火栓設備の設置義務がある部分にスプリンクラー設備を技術上の基準に従って設置しても、その有効範囲内の部分について屋内消火栓設備を省略することはできない。",
+    "correctAnswer": false,
+    "exp": "誤りです。スプリンクラー設備などを技術上の基準に従い設置したときは、その有効範囲内の部分について屋内消火栓設備を設置しないことができます（施行令第11条第4項）。",
+    "publicPath": "q/ichimon/s/k1-i010/index.html"
+  },
+  {
+    "id": "k1-i011",
+    "field": "k1-hourei-rui",
+    "statement": "特定防火対象物以外の防火対象物でも、11階以上の階にはスプリンクラー設備を設置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第12条第1項第12号に定められています（総務省令で定める部分を除く）。",
+    "publicPath": "q/ichimon/s/k1-i011/index.html"
+  },
+  {
+    "id": "k1-i012",
+    "field": "k1-hourei-rui",
+    "statement": "スプリンクラー設備には、非常電源を附置しなくてよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。スプリンクラー設備には、非常電源を附置し、かつ、消防ポンプ自動車が容易に接近できる位置に双口形の送水口を附置します（施行令第12条第2項第7号。特定施設水道連結型スプリンクラー設備を除く）。",
+    "publicPath": "q/ichimon/s/k1-i012/index.html"
+  },
+  {
+    "id": "k1-i013",
+    "field": "k1-hourei-rui",
+    "statement": "屋外消火栓は、建築物の各部分から一のホース接続口までの水平距離が40メートル以下となるように設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第19条第3項第1号に定められています。",
+    "publicPath": "q/ichimon/s/k1-i013/index.html"
+  },
+  {
+    "id": "k1-i014",
+    "field": "k1-hourei-rui",
+    "statement": "屋外消火栓設備は、すべての屋外消火栓（最大2個）を同時に使用した場合に、ノズルの先端の放水圧力が0.17メガパスカル以上の性能のものとすればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋外消火栓設備は、放水圧力0.25メガパスカル以上、かつ、放水量350リットル毎分以上の性能が必要です（施行令第19条第3項第4号）。",
+    "publicPath": "q/ichimon/s/k1-i014/index.html"
+  },
+  {
+    "id": "k1-i015",
+    "field": "k1-hourei-rui",
+    "statement": "水噴霧消火設備を高圧の電気機器がある場所に設置する場合は、電気機器と噴霧ヘッド及び配管との間に、電気絶縁を保つための必要な空間を保つ。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第14条第3号に定められています。",
+    "publicPath": "q/ichimon/s/k1-i015/index.html"
+  },
+  {
+    "id": "k1-i016",
+    "field": "k1-hourei-rui",
+    "statement": "水噴霧消火設備を駐車の用に供される部分に設置するときでも、排水設備を設ける必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。道路の用に供される部分又は駐車の用に供される部分に設置するときは、有効な排水設備を設けます（施行令第14条第2号）。",
+    "publicPath": "q/ichimon/s/k1-i016/index.html"
+  },
+  {
+    "id": "k1-i017",
+    "field": "k1-kiso-kikai",
+    "statement": "1ニュートンは、1キログラムの物体に働くとき、その方向に1メートル毎秒毎秒の加速度を与える力である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。計量単位令 別表第一に定められています。",
+    "publicPath": "q/ichimon/s/k1-i017/index.html"
+  },
+  {
+    "id": "k1-i018",
+    "field": "k1-kiso-kikai",
+    "statement": "流量が一定のとき、管の内径を2倍にすると、流速も2倍になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。流量＝断面積×流速なので、内径を2倍にすると断面積が4倍になり、流速は4分の1になります。",
+    "publicPath": "q/ichimon/s/k1-i018/index.html"
+  },
+  {
+    "id": "k1-i019",
+    "field": "k1-kiso-kikai",
+    "statement": "温度が一定のとき、一定量の気体の体積は絶対圧力に反比例する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。ボイルの法則です。計算では絶対圧力を使います。",
+    "publicPath": "q/ichimon/s/k1-i019/index.html"
+  },
+  {
+    "id": "k1-i020",
+    "field": "k1-kiso-kikai",
+    "statement": "応力は、荷重に断面積を掛けて求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。応力は、荷重を断面積で割って求めます。単位はパスカル（ニュートン毎平方メートル）です（計量単位令 別表第一）。",
+    "publicPath": "q/ichimon/s/k1-i020/index.html"
+  },
+  {
+    "id": "k1-i021",
+    "field": "k1-kiso-kikai",
+    "statement": "ポンプの水動力は、水の密度・重力の加速度・流量・全揚程の積で求められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。例えば流量0.02立方メートル毎秒・全揚程50メートルなら、1000×9.8×0.02×50＝9800ワットです。",
+    "publicPath": "q/ichimon/s/k1-i021/index.html"
+  },
+  {
+    "id": "k1-i022",
+    "field": "k1-kiso-kikai",
+    "statement": "水深10メートルの位置の水だけによる圧力は、およそ1メガパスカルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。1000×9.8×10＝98000パスカルで、およそ0.1メガパスカルです。",
+    "publicPath": "q/ichimon/s/k1-i022/index.html"
+  },
+  {
+    "id": "k1-i023",
+    "field": "k1-kiso-denki",
+    "statement": "三相交流の消費電力は、√3×線間電圧×線電流×力率で求められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。例えば200ボルト・10アンペア・力率0.8なら、約2.8キロワットです。",
+    "publicPath": "q/ichimon/s/k1-i023/index.html"
+  },
+  {
+    "id": "k1-i024",
+    "field": "k1-kiso-denki",
+    "statement": "電動機の出力は、入力を効率で割って求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。出力＝入力×効率です。入力＝出力÷効率になります。",
+    "publicPath": "q/ichimon/s/k1-i024/index.html"
+  },
+  {
+    "id": "k1-i025",
+    "field": "k1-kozo-kikai",
+    "statement": "施行令第11条第3項第1号の基準による屋内消火栓設備のポンプの全揚程は、ホースの摩擦損失水頭・配管の摩擦損失水頭・落差の合計に17メートルを加えた値以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第7号ハ（ロ）に定められています。",
+    "publicPath": "q/ichimon/s/k1-i025/index.html"
+  },
+  {
+    "id": "k1-i026",
+    "field": "k1-kozo-kikai",
+    "statement": "屋内消火栓設備の加圧送水装置には、ノズルの先端の放水圧力が1メガパスカルを超えないための措置を講じればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋内消火栓設備（施行令第11条第3項第1号の基準によるもの）では0.7メガパスカルを超えないための措置を講じます（施行規則第12条第1項第7号ホ）。1メガパスカルは、スプリンクラーヘッドにおける放水圧力の基準です（第14条第1項第11号ニ）。",
+    "publicPath": "q/ichimon/s/k1-i026/index.html"
+  },
+  {
+    "id": "k1-i027",
+    "field": "k1-kozo-kikai",
+    "statement": "圧力水槽を用いる加圧送水装置の圧力水槽の水量は、圧力水槽の体積の3分の2以下とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第7号ロ（ロ）に定められています。",
+    "publicPath": "q/ichimon/s/k1-i027/index.html"
+  },
+  {
+    "id": "k1-i028",
+    "field": "k1-kozo-kikai",
+    "statement": "加圧送水装置の吐出側直近部分の配管には、逆止弁だけを設ければよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。加圧送水装置の吐出側直近部分の配管には、逆止弁及び止水弁を設けます（施行規則第12条第1項第6号ロ）。",
+    "publicPath": "q/ichimon/s/k1-i028/index.html"
+  },
+  {
+    "id": "k1-i029",
+    "field": "k1-kozo-kikai",
+    "statement": "配管の耐圧力は、加圧送水装置の締切圧力の1.5倍以上の水圧を加えた場合に、その水圧に耐えるものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第6号リに定められています。",
+    "publicPath": "q/ichimon/s/k1-i029/index.html"
+  },
+  {
+    "id": "k1-i030",
+    "field": "k1-kozo-kikai",
+    "statement": "閉鎖型スプリンクラーヘッドは、取り付ける場所の正常時における最高周囲温度が39度未満の場合、標示温度が79度以上のものを設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。最高周囲温度39度未満の場所には、標示温度79度未満のものを設けます（施行規則第14条第1項第7号の表）。",
+    "publicPath": "q/ichimon/s/k1-i030/index.html"
+  },
+  {
+    "id": "k1-i031",
+    "field": "k1-kozo-kikai",
+    "statement": "乾式又は予作動式の流水検知装置が設けられているスプリンクラー設備は、ヘッドが開放した場合に1分以内にそのヘッドから放水できるものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第14条第1項第8号の2に定められています。",
+    "publicPath": "q/ichimon/s/k1-i031/index.html"
+  },
+  {
+    "id": "k1-i032",
+    "field": "k1-kozo-kikai",
+    "statement": "スプリンクラー設備の制御弁は、床面からの高さが1.5メートル以上2.0メートル以下の箇所に設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。制御弁は、床面からの高さが0.8メートル以上1.5メートル以下の箇所に設け、みだりに閉止できない措置を講じ、直近に標識を設けます（施行規則第14条第1項第3号）。",
+    "publicPath": "q/ichimon/s/k1-i032/index.html"
+  },
+  {
+    "id": "k1-i033",
+    "field": "k1-kozo-denki",
+    "statement": "屋内消火栓設備の非常電源として設ける蓄電池設備の容量は、屋内消火栓設備を有効に30分間以上作動できるものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第4号ハで、ロ（イ）の規定の例によるとされています。",
+    "publicPath": "q/ichimon/s/k1-i033/index.html"
+  },
+  {
+    "id": "k1-i034",
+    "field": "k1-kozo-denki",
+    "statement": "屋内消火栓設備の加圧送水装置は、遠隔操作によっても停止できるものとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。加圧送水装置は、直接操作によってのみ停止されるものとします（施行規則第12条第1項第7号ト）。",
+    "publicPath": "q/ichimon/s/k1-i034/index.html"
+  },
+  {
+    "id": "k1-i035",
+    "field": "k1-kozo-denki",
+    "statement": "屋内消火栓設備の非常電源専用受電設備の開閉器には、屋内消火栓設備用である旨を表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第4号イ（ハ）に定められています。",
+    "publicPath": "q/ichimon/s/k1-i035/index.html"
+  },
+  {
+    "id": "k1-i036",
+    "field": "k1-kozo-denki",
+    "statement": "屋内消火栓設備の加圧送水装置に用いるポンプの原動機は、内燃機関によるものとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。施行規則第12条第1項第7号ハ（チ）で、原動機は電動機によるものとされています。",
+    "publicPath": "q/ichimon/s/k1-i036/index.html"
+  },
+  {
+    "id": "k1-i037",
+    "field": "k1-kikaku",
+    "statement": "閉鎖型スプリンクラーヘッドのうち標示温度が75度以上121度未満のものには、白の色別を表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。閉鎖型スプリンクラーヘッド規格省令第15条第2項の表に定められています。",
+    "publicPath": "q/ichimon/s/k1-i037/index.html"
+  },
+  {
+    "id": "k1-i038",
+    "field": "k1-kikaku",
+    "statement": "一斉開放弁は、起動装置を作動させた場合、内径にかかわらず60秒以内に開放すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。15秒（内径が200ミリメートルを超えるものは60秒）以内に開放するものとします（一斉開放弁規格省令第5条）。",
+    "publicPath": "q/ichimon/s/k1-i038/index.html"
+  },
+  {
+    "id": "k1-i039",
+    "field": "k1-kikaku",
+    "statement": "乾式流水検知装置は、一次側に加圧水等を、二次側に加圧空気を満たした状態にあり、閉鎖型スプリンクラーヘッド等が開放した場合に二次側の圧力低下により弁体が開くものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。流水検知装置規格省令第2条第3号の定義です。",
+    "publicPath": "q/ichimon/s/k1-i039/index.html"
+  },
+  {
+    "id": "k1-i040",
+    "field": "k1-kikaku",
+    "statement": "消防用ホースには、使用圧を表示しなくてよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。消防用ホースには、「使用圧」という文字及び使用圧を表示します（消防用ホース規格省令第5条第1項第6号）。製造者名又は商標・製造年・呼称・長さなども表示します。",
+    "publicPath": "q/ichimon/s/k1-i040/index.html"
+  },
+  {
     "id": "k4-i001",
     "field": "k4-hourei-kyotsu",
     "statement": "甲種消防設備士は、消防設備士でなければ行ってはならない工事に着手しようとする日の10日前までに、着工届を行わなければならない。",
