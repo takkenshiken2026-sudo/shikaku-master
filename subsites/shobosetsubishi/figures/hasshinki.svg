@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="壁に設けた発信機と表示灯の線画。A・B・Cの部品と、床面から押しボタンまでの高さhを示している">
+<title>発信機と表示灯（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <line x1="20" y1="290" x2="300" y2="290"/>
+  <line x1="40" y1="20" x2="40" y2="290"/>
+  <!-- 表示灯 -->
+  <circle cx="150" cy="60" r="18"/>
+  <!-- 発信機の外箱 -->
+  <rect x="105" y="100" width="90" height="100" rx="6"/>
+  <!-- 保護板 -->
+  <rect x="122" y="118" width="56" height="56" stroke-dasharray="6 4"/>
+  <!-- 押しボタン -->
+  <circle cx="150" cy="146" r="12"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="185" y="52">A</text>
+  <text x="200" y="128">B</text>
+  <text x="208" y="196">C</text>
+</g>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="195" y1="124" x2="180" y2="124"/>
+  <line x1="205" y1="190" x2="159" y2="154"/>
+  <line x1="182" y1="56" x2="170" y2="58"/>
+  <!-- 高さ h -->
+  <line x1="255" y1="146" x2="255" y2="290"/>
+  <line x1="245" y1="146" x2="265" y2="146"/>
+  <line x1="164" y1="146" x2="245" y2="146" stroke-dasharray="4 3"/>
+</g>
+<text x="267" y="225" font-family="sans-serif" font-size="18" font-weight="700" fill="#222">h</text>
+</svg>
