@@ -1945,6 +1945,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o5-i003/index.html"
   },
   {
+    "id": "o5-i022",
+    "field": "o5-hourei-kyotsu",
+    "statement": "乙種第5類の消防設備士は、緩降機の整備のほか、設置の工事も行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。乙種消防設備士が行うことができるのは整備で、工事を行えるのは甲種消防設備士です（消防法第17条の6第2項）。",
+    "publicPath": "q/ichimon/s/o5-i022/index.html"
+  },
+  {
+    "id": "o5-i021",
+    "field": "o5-hourei-kyotsu",
+    "statement": "乙種第5類の消防設備士が救助袋の整備の業務に従事するときは、消防設備士免状を携帯していなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防設備士は、その業務に従事するときは、消防設備士免状を携帯していなければなりません（消防法第17条の13）。",
+    "publicPath": "q/ichimon/s/o5-i021/index.html"
+  },
+  {
+    "id": "o5-i024",
+    "field": "o5-hourei-kyotsu",
+    "statement": "つり下げ式の金属製避難はしごの整備は、消防設備士でなければ行うことができない。",
+    "correctAnswer": false,
+    "exp": "誤りです。施行令第36条の2で消防設備士でなければ行えない整備の対象とされている金属製避難はしごは、固定式のものに限られます（同条第1項第11号・第2項第1号）。",
+    "publicPath": "q/ichimon/s/o5-i024/index.html"
+  },
+  {
+    "id": "o5-i023",
+    "field": "o5-hourei-kyotsu",
+    "statement": "固定式の金属製避難はしごの整備は、消防設備士でなければ行うことができない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第36条の2第1項第11号に「金属製避難はしご（固定式のものに限る。）」が掲げられ、同条第2項第1号で整備の対象とされています。",
+    "publicPath": "q/ichimon/s/o5-i023/index.html"
+  },
+  {
+    "id": "o5-i026",
+    "field": "o5-hourei-kyotsu",
+    "statement": "避難器具は、設置したときの届出と消防長又は消防署長の検査の対象から除かれている。",
+    "correctAnswer": false,
+    "exp": "誤りです。届出と検査の対象から除かれているのは、簡易消火用具と非常警報器具です（施行令第35条第2項）。",
+    "publicPath": "q/ichimon/s/o5-i026/index.html"
+  },
+  {
+    "id": "o5-i025",
+    "field": "o5-hourei-kyotsu",
+    "statement": "緩降機は、検定対象機械器具等である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第37条第12号に緩降機が掲げられています。金属製避難はしごも検定対象機械器具等です（同条第11号）。",
+    "publicPath": "q/ichimon/s/o5-i025/index.html"
+  },
+  {
+    "id": "o5-i028",
+    "field": "o5-hourei-kyotsu",
+    "statement": "救助袋の設置に係る工事は、消防設備士の免状を受けていない者でも行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。救助袋の設置に係る工事は、消防設備士でなければ行えない工事として施行令に掲げられています（施行令第36条の2第1項第12号）。",
+    "publicPath": "q/ichimon/s/o5-i028/index.html"
+  },
+  {
+    "id": "o5-i027",
+    "field": "o5-hourei-kyotsu",
+    "statement": "施行令では、避難器具は避難設備に含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。避難設備は、すべり台・避難はしご・救助袋・緩降機・避難橋その他の避難器具と、誘導灯及び誘導標識です（施行令第7条第4項）。",
+    "publicPath": "q/ichimon/s/o5-i027/index.html"
+  },
+  {
     "id": "o5-i004",
     "field": "o5-hourei-rui",
     "statement": "施行令第25条第1項の防火対象物では、11階以上の階にも避難器具を設置しなければならない。",
@@ -1985,6 +2049,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o5-i008/index.html"
   },
   {
+    "id": "o5-i029",
+    "field": "o5-hourei-rui",
+    "statement": "劇場など施行令第25条第1項第3号の防火対象物では、特定主要構造部を耐火構造とした建築物の2階は、同号による避難器具の設置対象から除かれている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同号は、2階以上の階（特定主要構造部を耐火構造とした建築物の2階を除く。）又は地階で収容人員50人以上のものを対象としています。",
+    "publicPath": "q/ichimon/s/o5-i029/index.html"
+  },
+  {
+    "id": "o5-i030",
+    "field": "o5-hourei-rui",
+    "statement": "工場（別表第一（十二）項イ）の3階（無窓階ではない）は、収容人員が100人以上のときに避難器具の設置が必要となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。3階以上の無窓階又は地階は100人以上、その他の階は150人以上で設置が必要です（施行令第25条第1項第4号）。",
+    "publicPath": "q/ichimon/s/o5-i030/index.html"
+  },
+  {
+    "id": "o5-i031",
+    "field": "o5-hourei-rui",
+    "statement": "施行令第25条第1項第3号の階では、収容人員が200人以下のとき、避難器具を1個以上設置する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同号の階は、200人以下で1個以上、200人を超えるときは200人までを増すごとに1個を加えます（施行令第25条第2項第1号）。",
+    "publicPath": "q/ichimon/s/o5-i031/index.html"
+  },
+  {
+    "id": "o5-i032",
+    "field": "o5-hourei-rui",
+    "statement": "施行令第25条第1項第4号の階では、収容人員100人ごとに避難器具を1個加える。",
+    "correctAnswer": false,
+    "exp": "誤りです。同号の階は、300人以下で1個以上、300人を超えるときは300人までを増すごとに1個を加えます（施行令第25条第2項第1号）。",
+    "publicPath": "q/ichimon/s/o5-i032/index.html"
+  },
+  {
+    "id": "o5-i033",
+    "field": "o5-hourei-rui",
+    "statement": "病院（別表第一（六）項イ）の2階で、下階に飲食店がある場合は、収容人員10人以上で避難器具の設置が必要となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。下階に（一）項〜（四）項・（九）項・（十二）項イ・（十三）項イ・（十四）項又は（十五）項の防火対象物が存するものは、10人以上です（施行令第25条第1項第1号）。",
+    "publicPath": "q/ichimon/s/o5-i033/index.html"
+  },
+  {
+    "id": "o5-i034",
+    "field": "o5-hourei-rui",
+    "statement": "特定主要構造部を耐火構造とした階であれば、避難階段や特別避難階段がなくても、避難器具の設置個数の算定で100人を200人に読み替えることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。読み替えができるのは、特定主要構造部を耐火構造とし、かつ、直通階段を避難階段又は特別避難階段としたものが2以上設けられている階です（施行規則第26条第1項）。",
+    "publicPath": "q/ichimon/s/o5-i034/index.html"
+  },
+  {
+    "id": "o5-i035",
+    "field": "o5-hourei-rui",
+    "statement": "緩降機のロープの長さは、取付位置から地盤面その他の降着面までの長さとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第27条第1項第6号ロに定められています。",
+    "publicPath": "q/ichimon/s/o5-i035/index.html"
+  },
+  {
+    "id": "o5-i036",
+    "field": "o5-hourei-rui",
+    "statement": "4階以上の階に設ける固定はしごは、金属製でなくてもよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。4階以上の階に固定はしごを設けるときは、金属製とします（施行規則第27条第1項第4号ホ（イ））。",
+    "publicPath": "q/ichimon/s/o5-i036/index.html"
+  },
+  {
     "id": "o5-i019",
     "field": "o5-kiso-kikai",
     "statement": "回転の中心から0.4メートルの位置に、腕と直角の方向に50ニュートンの力を加えたときの力のモーメントは、20ニュートンメートルである。",
@@ -1999,6 +2127,38 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。応力＝荷重÷断面積＝1000÷50＝20ニュートン毎平方ミリメートルです。",
     "publicPath": "q/ichimon/s/o5-i020/index.html"
+  },
+  {
+    "id": "o5-i057",
+    "field": "o5-kiso-kikai",
+    "statement": "10秒間に600ジュールの仕事をしたときの仕事率は、60ワットである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。仕事率＝仕事÷時間＝600÷10＝60ワットです。",
+    "publicPath": "q/ichimon/s/o5-i057/index.html"
+  },
+  {
+    "id": "o5-i058",
+    "field": "o5-kiso-kikai",
+    "statement": "安全率は、許容応力を引張強さで割って求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。安全率は、引張強さ（基準の強さ）を許容応力で割って求めます。",
+    "publicPath": "q/ichimon/s/o5-i058/index.html"
+  },
+  {
+    "id": "o5-i059",
+    "field": "o5-kiso-kikai",
+    "statement": "質量10キログラムの物体に働く重力は、約98ニュートンである（重力加速度を9.8メートル毎秒毎秒とする）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。重力＝質量×重力加速度＝10×9.8＝98ニュートンです。",
+    "publicPath": "q/ichimon/s/o5-i059/index.html"
+  },
+  {
+    "id": "o5-i060",
+    "field": "o5-kiso-kikai",
+    "statement": "0.04平方メートルの面に200ニュートンの力が垂直に一様に加わるときの圧力は、500パスカルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。圧力＝力÷面積＝200÷0.04＝5000パスカルです。",
+    "publicPath": "q/ichimon/s/o5-i060/index.html"
   },
   {
     "id": "o5-i009",
@@ -2049,6 +2209,102 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o5-i014/index.html"
   },
   {
+    "id": "o5-i037",
+    "field": "o5-kozo-kikai",
+    "statement": "避難はしごの取付部の開口部を床面の部分に設ける場合は、直径0.5メートル以上の円が内接することができる大きさとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第三 一（一）イに定められています。",
+    "publicPath": "q/ichimon/s/o5-i037/index.html"
+  },
+  {
+    "id": "o5-i038",
+    "field": "o5-kozo-kikai",
+    "statement": "避難はしごの操作面積は、0.3平方メートル以上あればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。避難はしごの操作面積は、0.5平方メートル以上（器具の水平投影面積を除く）で、一辺の長さはそれぞれ0.6メートル以上とします（平成8年消防庁告示第2号 第三 一（一）ニ）。",
+    "publicPath": "q/ichimon/s/o5-i038/index.html"
+  },
+  {
+    "id": "o5-i039",
+    "field": "o5-kozo-kikai",
+    "statement": "緩降機の降下空間は、緩降機を中心とした半径0.5メートルの円柱形に包含される範囲以上確保する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第三 二（三）に定められています（避難上支障のない突起物などの特例あり）。",
+    "publicPath": "q/ichimon/s/o5-i039/index.html"
+  },
+  {
+    "id": "o5-i040",
+    "field": "o5-kozo-kikai",
+    "statement": "緩降機は、使用の際、壁面からロープの中心までの距離が0.5メートル以上となるように設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。壁面からロープの中心までの距離は、0.15メートル以上0.3メートル以下とします（平成8年消防庁告示第2号 第三 二（三））。",
+    "publicPath": "q/ichimon/s/o5-i040/index.html"
+  },
+  {
+    "id": "o5-i041",
+    "field": "o5-kozo-kikai",
+    "statement": "斜降式の救助袋の操作面積は、操作に支障のない範囲内で形状を変える場合、2.25平方メートル以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。形状を変えない場合は、幅1.5メートル以上、奥行1.5メートル以上です（平成8年消防庁告示第2号 第三 三（一）ロ）。",
+    "publicPath": "q/ichimon/s/o5-i041/index.html"
+  },
+  {
+    "id": "o5-i042",
+    "field": "o5-kozo-kikai",
+    "statement": "斜降式の救助袋の降下空間は、救助袋の下方及び側面の方向に対し、上部35度・下部25度の範囲内とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。上部にあっては25度、下部にあっては35度の範囲内です（平成8年消防庁告示第2号 第三 三（一）ハ）。",
+    "publicPath": "q/ichimon/s/o5-i042/index.html"
+  },
+  {
+    "id": "o5-i043",
+    "field": "o5-kozo-kikai",
+    "statement": "避難器具用ハッチは、三動作以内で確実かつ容易に避難器具を展張できるものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 五（一）ヌに定められています。",
+    "publicPath": "q/ichimon/s/o5-i043/index.html"
+  },
+  {
+    "id": "o5-i044",
+    "field": "o5-kozo-kikai",
+    "statement": "避難器具専用室の入口に設ける防火戸は、高さ1.5メートル以上、幅0.6メートル以上とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。避難器具専用室の入口の防火戸は、高さ1.8メートル以上、幅0.75メートル以上です（平成8年消防庁告示第2号 第四 四）。",
+    "publicPath": "q/ichimon/s/o5-i044/index.html"
+  },
+  {
+    "id": "o5-i045",
+    "field": "o5-kozo-kikai",
+    "statement": "避難器具の取付け具に用いるボルト及びナットには、スプリングワッシャ、割ピン等の緩み止めの措置を講じる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 四（一）ヘに定められています。",
+    "publicPath": "q/ichimon/s/o5-i045/index.html"
+  },
+  {
+    "id": "o5-i046",
+    "field": "o5-kozo-kikai",
+    "statement": "避難器具の総合点検では、器具本体の外形だけを確認し、降下は行わない。",
+    "correctAnswer": false,
+    "exp": "誤りです。総合点検では、器具の取付け等、器具に応じた降下、器具に応じた格納が適正に行うことができることを確認します（点検の基準 別表第15 2）。",
+    "publicPath": "q/ichimon/s/o5-i046/index.html"
+  },
+  {
+    "id": "o5-i047",
+    "field": "o5-kozo-kikai",
+    "statement": "滑り台の滑り面の勾配は、25度以上35度以下とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。避難器具の基準 第四 一（六）に定められています。",
+    "publicPath": "q/ichimon/s/o5-i047/index.html"
+  },
+  {
+    "id": "o5-i048",
+    "field": "o5-kozo-kikai",
+    "statement": "避難ロープの太さは、直径8ミリメートル以上あればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。避難ロープの太さは、直径12ミリメートル以上です（避難器具の基準 第六 一（五））。",
+    "publicPath": "q/ichimon/s/o5-i048/index.html"
+  },
+  {
     "id": "o5-i015",
     "field": "o5-kikaku",
     "statement": "金属製避難はしごの横桟は、縦棒に同一間隔に取り付け、その間隔は25センチメートル以上35センチメートル以下とする。",
@@ -2079,6 +2335,70 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。可搬式緩降機の調速器の質量は、10キログラム以下です（規格省令第3条第3項第1号）。",
     "publicPath": "q/ichimon/s/o5-i018/index.html"
+  },
+  {
+    "id": "o5-i049",
+    "field": "o5-kikaku",
+    "statement": "金属製避難はしごの横桟は、直径14ミリメートル以上35ミリメートル以下の円形の断面又はこれと同等の握り太さの断面を有するものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第3条第5項に定められています。",
+    "publicPath": "q/ichimon/s/o5-i049/index.html"
+  },
+  {
+    "id": "o5-i050",
+    "field": "o5-kikaku",
+    "statement": "金属製の立てかけはしごの上部支持点は、先端から1メートル以内の任意の箇所とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。上部支持点は、先端から60センチメートル以内の任意の箇所です（規格省令第5条第1号）。",
+    "publicPath": "q/ichimon/s/o5-i050/index.html"
+  },
+  {
+    "id": "o5-i051",
+    "field": "o5-kikaku",
+    "statement": "金属製避難はしごは、100回の展開及び収納の操作を繰り返す試験で、著しい変形、亀裂又は破損を生じないものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第9条第1項に定められています。",
+    "publicPath": "q/ichimon/s/o5-i051/index.html"
+  },
+  {
+    "id": "o5-i052",
+    "field": "o5-kikaku",
+    "statement": "緩降機の降下速度は、200センチメートル毎秒以下であればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。降下速度試験では、16センチメートル毎秒以上150センチメートル毎秒以下です（規格省令第9条第1号）。",
+    "publicPath": "q/ichimon/s/o5-i052/index.html"
+  },
+  {
+    "id": "o5-i053",
+    "field": "o5-kikaku",
+    "statement": "緩降機の強度試験では、着用具に最大使用荷重に3.9を乗じて得た値に相当する静荷重を加えて5分間保持する（最大使用者数が1のもの）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第8条に定められています。",
+    "publicPath": "q/ichimon/s/o5-i053/index.html"
+  },
+  {
+    "id": "o5-i054",
+    "field": "o5-kikaku",
+    "statement": "緩降機には、降下速度を表示しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。緩降機の表示事項は、型式・型式番号・ロープ長・最大使用荷重・最大使用者数・製造者名又は商標・製造年月・製造番号・取扱い上の注意事項で、降下速度は含まれません（規格省令第16条）。",
+    "publicPath": "q/ichimon/s/o5-i054/index.html"
+  },
+  {
+    "id": "o5-i055",
+    "field": "o5-kikaku",
+    "statement": "固定式緩降機とは、常時取付け具に固定されて使用する緩降機をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第2条第2号の定義です。使用時に取付け具に取り付けて使用するものは可搬式緩降機です（同条第3号）。",
+    "publicPath": "q/ichimon/s/o5-i055/index.html"
+  },
+  {
+    "id": "o5-i056",
+    "field": "o5-kikaku",
+    "statement": "緩降機の含水降下試験では、ロープを水に24時間浸した後に降下させる。",
+    "correctAnswer": false,
+    "exp": "誤りです。含水降下試験では、ロープを水に1時間浸した後、直ちに降下させます（規格省令第10条）。",
+    "publicPath": "q/ichimon/s/o5-i056/index.html"
   },
   {
     "id": "k1-i001",

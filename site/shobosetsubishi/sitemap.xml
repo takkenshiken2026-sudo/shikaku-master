@@ -625,6 +625,17 @@
   <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/hourei-kyotsu/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/hourei-rui/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k01/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k02/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k03/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k04/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k05/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k06/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k07/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k08/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k09/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kanbetsu/k10/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kikaku/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kiso-kikai/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/kakomon/otsu5/kozo-kikai/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
@@ -1115,6 +1126,46 @@
   <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i018/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i019/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i020/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i021/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i022/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i023/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i024/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i025/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i026/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i027/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i028/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i029/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i030/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i031/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i032/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i033/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i034/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i035/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i036/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i037/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i038/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i039/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i040/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i041/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i042/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i043/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i044/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i045/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i046/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i047/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i048/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i049/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i050/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i051/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i052/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i053/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i054/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i055/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i056/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i057/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i058/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i059/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o5-i060/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o6-i001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o6-i002/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/shobosetsubishi/q/ichimon/s/o6-i003/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
