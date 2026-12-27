@@ -458,6 +458,66 @@ window.SITE_CONFIG = {
       "grade": 21
     },
     {
+      "id": "k5-hourei-kyotsu",
+      "name": "【甲種第5類】消防関係法令（共通）",
+      "slug": "hourei-kyotsu",
+      "aliases": [
+        "消防関係法令",
+        "法令共通"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "k5-hourei-rui",
+      "name": "【甲種第5類】消防関係法令（第5類）",
+      "slug": "hourei-rui",
+      "aliases": [
+        "消防関係法令",
+        "法令類別"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "k5-kiso-kikai",
+      "name": "【甲種第5類】基礎的知識（機械）",
+      "slug": "kiso-kikai",
+      "aliases": [
+        "基礎的知識",
+        "機械"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "k5-kozo-kikai",
+      "name": "【甲種第5類】構造・機能及び工事・整備（機械）",
+      "slug": "kozo-kikai",
+      "aliases": [
+        "構造・機能",
+        "工事・整備"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "k5-kikaku",
+      "name": "【甲種第5類】構造・機能及び工事・整備（規格）",
+      "slug": "kikaku",
+      "aliases": [
+        "規格",
+        "規格省令"
+      ],
+      "grade": 25
+    },
+    {
+      "id": "k5-seizu",
+      "name": "【甲種第5類】製図対策（計算・判断）",
+      "slug": "seizu",
+      "aliases": [
+        "製図",
+        "製図対策"
+      ],
+      "grade": 25
+    },
+    {
       "id": "k4-hourei-kyotsu",
       "name": "【甲種第4類】消防関係法令（共通）",
       "slug": "hourei-kyotsu",
@@ -532,7 +592,7 @@ window.SITE_CONFIG = {
     }
   ],
   "organizationDescription": "消防設備士試験の学習を支援する無料Webサイト「消防設備士試験対策マスター」の運営・編集主体。消防法令・規格省令などの公開資料をもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています（消防試験研究センターとは関係ありません）。",
-  "siteDescription": "消防設備士試験（乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類）の対策を、過去問形式の問題・実践演習（四肢択一）・一問一答で練習できる無料の学習サイト",
+  "siteDescription": "消防設備士試験（乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類）の対策を、過去問形式の問題・実践演習（四肢択一）・一問一答で練習できる無料の学習サイト",
   "brandTagline": "過去問形式・実践演習・一問一答",
   "ichimonIndex": "correct",
   "seoCopy": {
