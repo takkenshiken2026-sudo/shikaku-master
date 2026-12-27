@@ -1051,6 +1051,47 @@ window.SITE_CONFIG = {
         "事業主控除"
       ],
       "grade": 8
+    },
+    {
+      "id": "e06",
+      "name": "【事業税】収入割と課税標準の特例",
+      "slug": "jigyou-shunyuwari",
+      "aliases": [
+        "収入割",
+        "保険業 事業税"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e07",
+      "name": "【事業税】清算中の法人・修正申告・更正の請求",
+      "slug": "jigyou-kosei",
+      "aliases": [
+        "清算中の法人",
+        "更正の請求",
+        "eLTAX"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e08",
+      "name": "【事業税】中間申告・延滞金・事業年度",
+      "slug": "jigyou-chukan",
+      "aliases": [
+        "中間申告",
+        "延滞金 事業税"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e09",
+      "name": "【事業税】課税方式の判定・中間申告の分割・個人の手続",
+      "slug": "jigyou-hantei",
+      "aliases": [
+        "外形標準課税 子法人",
+        "個人事業税 申告"
+      ],
+      "grade": 8
     }
   ],
   "externalLinks": [
