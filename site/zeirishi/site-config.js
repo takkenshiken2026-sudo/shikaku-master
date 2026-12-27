@@ -599,6 +599,45 @@ window.SITE_CONFIG = {
         "一時所得"
       ],
       "grade": 4
+    },
+    {
+      "id": "s05",
+      "name": "【所得税法】不動産所得",
+      "slug": "fudosan",
+      "aliases": [
+        "不動産所得"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s06",
+      "name": "【所得税法】事業所得・必要経費",
+      "slug": "jigyo-hitsuyokeihi",
+      "aliases": [
+        "事業所得",
+        "必要経費"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s07",
+      "name": "【所得税法】給与所得・特定支出",
+      "slug": "kyuyo",
+      "aliases": [
+        "給与所得",
+        "特定支出控除"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s08",
+      "name": "【所得税法】譲渡所得",
+      "slug": "joto",
+      "aliases": [
+        "譲渡所得",
+        "みなし譲渡"
+      ],
+      "grade": 4
     }
   ],
   "externalLinks": [
