@@ -1001,6 +1001,62 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o1-i005/index.html"
   },
   {
+    "id": "o1-i021",
+    "field": "o1-hourei-kyotsu",
+    "statement": "乙種消防設備士は、工事に着手しようとする日の10日前までに着工届を行わなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。着工届は、甲種消防設備士が工事をしようとするときに行うものです（消防法第17条の14）。乙種消防設備士は工事を行えません。",
+    "publicPath": "q/ichimon/s/o1-i021/index.html"
+  },
+  {
+    "id": "o1-i022",
+    "field": "o1-hourei-kyotsu",
+    "statement": "消防用設備等の設置の届出は、防火対象物の関係者が、工事が完了した日から4日以内に行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の3第1項に定められています。",
+    "publicPath": "q/ichimon/s/o1-i022/index.html"
+  },
+  {
+    "id": "o1-i023",
+    "field": "o1-hourei-kyotsu",
+    "statement": "消防設備士の講習は、乙種消防設備士には義務付けられていない。",
+    "correctAnswer": false,
+    "exp": "誤りです。講習は、甲種・乙種の別にかかわらず消防設備士に義務付けられています（消防法第17条の10、施行規則第33条の17）。",
+    "publicPath": "q/ichimon/s/o1-i023/index.html"
+  },
+  {
+    "id": "o1-i024",
+    "field": "o1-hourei-kyotsu",
+    "statement": "消防設備士がその業務に従事するときは、免状を携帯していなければならない。乙種消防設備士も同じである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の13は、甲種・乙種を区別していません。",
+    "publicPath": "q/ichimon/s/o1-i024/index.html"
+  },
+  {
+    "id": "o1-i025",
+    "field": "o1-hourei-kyotsu",
+    "statement": "旅館（別表第一（五）項イ）は、特定防火対象物に該当しない。",
+    "correctAnswer": false,
+    "exp": "誤りです。旅館・ホテル等（（五）項イ）は特定防火対象物です（施行令第34条の4第2項）。",
+    "publicPath": "q/ichimon/s/o1-i025/index.html"
+  },
+  {
+    "id": "o1-i026",
+    "field": "o1-hourei-kyotsu",
+    "statement": "防火対象物の関係者は、消防用設備等の点検の結果を維持台帳に記録する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の6第3項に定められています。",
+    "publicPath": "q/ichimon/s/o1-i026/index.html"
+  },
+  {
+    "id": "o1-i027",
+    "field": "o1-hourei-kyotsu",
+    "statement": "消防設備士免状を亡失して再交付を受けた者が、亡失した免状を発見したときは、居住地を管轄する消防署長に提出する。",
+    "correctAnswer": false,
+    "exp": "誤りです。発見した免状は、10日以内に免状の再交付をした都道府県知事に提出します（施行令第36条の6第2項）。",
+    "publicPath": "q/ichimon/s/o1-i027/index.html"
+  },
+  {
     "id": "o1-i006",
     "field": "o1-hourei-rui",
     "statement": "百貨店（別表第一（四）項）には、延べ面積500平方メートル以上の場合に屋内消火栓設備を設置しなければならない（構造による面積の読み替えは考えないものとする）。",
@@ -1025,6 +1081,54 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o1-i008/index.html"
   },
   {
+    "id": "o1-i028",
+    "field": "o1-hourei-rui",
+    "statement": "事務所（別表第一（十五）項）には、延べ面積1000平方メートル以上の場合に屋内消火栓設備を設置しなければならない（構造による面積の読み替えは考えないものとする）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第11条第1項第3号に定められています。",
+    "publicPath": "q/ichimon/s/o1-i028/index.html"
+  },
+  {
+    "id": "o1-i029",
+    "field": "o1-hourei-rui",
+    "statement": "特定主要構造部を耐火構造とし内装を難燃材料でした防火対象物でも、屋内消火栓設備の設置基準の面積の数値を読み替えることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。その場合は数値を3倍にします（施行令第11条第2項）。",
+    "publicPath": "q/ichimon/s/o1-i029/index.html"
+  },
+  {
+    "id": "o1-i030",
+    "field": "o1-hourei-rui",
+    "statement": "地下街（別表第一（十六の二）項）には、延べ面積1000平方メートル以上の場合にスプリンクラー設備を設置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第12条第1項第6号に定められています。",
+    "publicPath": "q/ichimon/s/o1-i030/index.html"
+  },
+  {
+    "id": "o1-i031",
+    "field": "o1-hourei-rui",
+    "statement": "地階を除く階数が11以上の特定防火対象物では、11階以上の階だけにスプリンクラー設備を設置すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。地階を除く階数が11以上の特定防火対象物（（一）項〜（四）項・（五）項イ・（六）項・（九）項イ・（十六）項イ）は、建物全体（総務省令で定める部分を除く。）に設置します（施行令第12条第1項第3号）。",
+    "publicPath": "q/ichimon/s/o1-i031/index.html"
+  },
+  {
+    "id": "o1-i032",
+    "field": "o1-hourei-rui",
+    "statement": "スプリンクラー設備を設置しなければならない部分に水噴霧消火設備を技術上の基準に従って設置したときは、その有効範囲内の部分についてスプリンクラー設備を設置しないことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第12条第3項に定められています。",
+    "publicPath": "q/ichimon/s/o1-i032/index.html"
+  },
+  {
+    "id": "o1-i033",
+    "field": "o1-hourei-rui",
+    "statement": "準耐火建築物には、1階及び2階の部分の床面積の合計が3000平方メートル以上の場合に屋外消火栓設備を設置しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。準耐火建築物は6000平方メートル以上です。3000平方メートル以上は、耐火建築物・準耐火建築物以外の建築物の基準です（施行令第19条第1項）。",
+    "publicPath": "q/ichimon/s/o1-i033/index.html"
+  },
+  {
     "id": "o1-i009",
     "field": "o1-kiso-kikai",
     "statement": "管の内径が2分の1になると、同じ流量では流速は4倍になる。",
@@ -1041,12 +1145,60 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o1-i010/index.html"
   },
   {
+    "id": "o1-i034",
+    "field": "o1-kiso-kikai",
+    "statement": "応力の単位には、パスカル（ニュートン毎平方メートル）が用いられる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。計量単位令 別表第一に定められています。",
+    "publicPath": "q/ichimon/s/o1-i034/index.html"
+  },
+  {
+    "id": "o1-i035",
+    "field": "o1-kiso-kikai",
+    "statement": "密閉した容器内の液体に加えた圧力は、加えた点の近くだけに伝わり、離れた部分には伝わらない。",
+    "correctAnswer": false,
+    "exp": "誤りです。密閉した液体に加えた圧力は、すべての部分に等しく伝わります（パスカルの原理）。",
+    "publicPath": "q/ichimon/s/o1-i035/index.html"
+  },
+  {
+    "id": "o1-i036",
+    "field": "o1-kiso-kikai",
+    "statement": "圧力が一定のとき、一定量の気体の体積は絶対温度に比例する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。シャルルの法則です。",
+    "publicPath": "q/ichimon/s/o1-i036/index.html"
+  },
+  {
+    "id": "o1-i037",
+    "field": "o1-kiso-kikai",
+    "statement": "安全率は、許容応力を引張強さで割った値である。",
+    "correctAnswer": false,
+    "exp": "誤りです。安全率は、引張強さ（基準強さ）を許容応力で割った値で、1より大きくなります。",
+    "publicPath": "q/ichimon/s/o1-i037/index.html"
+  },
+  {
     "id": "o1-i011",
     "field": "o1-kiso-denki",
     "statement": "直列に接続した抵抗の両端の電圧は、それぞれの抵抗の値に比例して分かれる。",
     "correctAnswer": true,
     "exp": "正しい記述です。直列回路では各抵抗に同じ電流が流れるため、電圧＝電流×抵抗となり、抵抗に比例して分かれます。",
     "publicPath": "q/ichimon/s/o1-i011/index.html"
+  },
+  {
+    "id": "o1-i039",
+    "field": "o1-kiso-denki",
+    "statement": "並列に接続した抵抗の合成抵抗は、最も小さい抵抗の値より大きくなる。",
+    "correctAnswer": false,
+    "exp": "誤りです。並列の合成抵抗は、どの抵抗の値よりも小さくなります。",
+    "publicPath": "q/ichimon/s/o1-i039/index.html"
+  },
+  {
+    "id": "o1-i038",
+    "field": "o1-kiso-denki",
+    "statement": "抵抗で消費される電力は、電流の2乗と抵抗の積で求められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。電力＝電圧×電流＝電流×抵抗×電流です。",
+    "publicPath": "q/ichimon/s/o1-i038/index.html"
   },
   {
     "id": "o1-i013",
@@ -1081,6 +1233,94 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o1-i014/index.html"
   },
   {
+    "id": "o1-i040",
+    "field": "o1-kozo-kikai",
+    "statement": "施行令第11条第3項第2号イの基準による屋内消火栓（一般に「2号消火栓」と呼ばれるもの）の水源の水量は、設置個数（最大2）に1.2立方メートルを乗じた量以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第11条第3項第2号イ（4）に定められています。",
+    "publicPath": "q/ichimon/s/o1-i040/index.html"
+  },
+  {
+    "id": "o1-i041",
+    "field": "o1-kozo-kikai",
+    "statement": "施行令第11条第3項第2号ロの基準による屋内消火栓（一般に「広範囲型2号消火栓」と呼ばれるもの）の水平距離は、15メートル以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。同号ロの基準では、水平距離は25メートル以下です（施行令第11条第3項第2号ロ（1））。15メートル以下は同号イの基準です。",
+    "publicPath": "q/ichimon/s/o1-i041/index.html"
+  },
+  {
+    "id": "o1-i042",
+    "field": "o1-kozo-kikai",
+    "statement": "ポンプの吐出側には圧力計を、吸込側には連成計を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第7号ハ（ホ）に定められています。",
+    "publicPath": "q/ichimon/s/o1-i042/index.html"
+  },
+  {
+    "id": "o1-i043",
+    "field": "o1-kozo-kikai",
+    "statement": "呼水槽の容量は、加圧送水装置を有効に作動できるものであればよく、減水警報装置は設けなくてよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。呼水槽には、減水警報装置と呼水槽へ水を自動的に補給するための装置を設けます（施行規則第12条第1項第3号の2ハ）。",
+    "publicPath": "q/ichimon/s/o1-i043/index.html"
+  },
+  {
+    "id": "o1-i044",
+    "field": "o1-kozo-kikai",
+    "statement": "高架水槽には、水位計・排水管・溢水用排水管・補給水管及びマンホールを設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第7号イ（ロ）に定められています。",
+    "publicPath": "q/ichimon/s/o1-i044/index.html"
+  },
+  {
+    "id": "o1-i045",
+    "field": "o1-kozo-kikai",
+    "statement": "閉鎖型スプリンクラーヘッドを用いるスプリンクラー設備の末端試験弁は、放水圧力が最も高くなると予想される配管の部分に設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。末端試験弁は、配管の系統ごとに1個ずつ、放水圧力が最も低くなると予想される配管の部分に設けます（施行規則第14条第1項第5号の2イ）。",
+    "publicPath": "q/ichimon/s/o1-i045/index.html"
+  },
+  {
+    "id": "o1-i046",
+    "field": "o1-kozo-kikai",
+    "statement": "スプリンクラー設備の送水口の結合金具は、地盤面からの高さが0.5メートル以上1メートル以下の位置に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第14条第1項第6号ハに定められています。",
+    "publicPath": "q/ichimon/s/o1-i046/index.html"
+  },
+  {
+    "id": "o1-i047",
+    "field": "o1-kozo-kikai",
+    "statement": "ラック式倉庫に設けるスプリンクラー設備の流水検知装置は、予作動式とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。ラック式倉庫に設けるスプリンクラー設備の流水検知装置は、予作動式以外のものとします（施行規則第14条第1項第4号の3）。",
+    "publicPath": "q/ichimon/s/o1-i047/index.html"
+  },
+  {
+    "id": "o1-i048",
+    "field": "o1-kozo-kikai",
+    "statement": "標準型ヘッドは、幅又は奥行が1.2メートルを超えるダクトや棚などがある場合、その下面にも設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第13条の2第4項第1号ロに定められています。",
+    "publicPath": "q/ichimon/s/o1-i048/index.html"
+  },
+  {
+    "id": "o1-i049",
+    "field": "o1-kozo-kikai",
+    "statement": "屋外消火栓設備のポンプの吐出量は、屋外消火栓の設置個数（最大2）に150リットル毎分を乗じた量以上とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋外消火栓設備のポンプの吐出量は、設置個数（最大2）に400リットル毎分を乗じた量以上です（施行規則第22条第10号ハ（イ））。150リットル毎分は、施行令第11条第3項第1号の基準による屋内消火栓設備（一般に「1号消火栓」と呼ばれるもの）の値です。",
+    "publicPath": "q/ichimon/s/o1-i049/index.html"
+  },
+  {
+    "id": "o1-i050",
+    "field": "o1-kozo-kikai",
+    "statement": "地盤面下に設ける屋外消火栓のホース接続口は、地盤面からの深さが0.3メートル以内の位置に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第22条第1号に定められています。",
+    "publicPath": "q/ichimon/s/o1-i050/index.html"
+  },
+  {
     "id": "o1-i016",
     "field": "o1-kozo-denki",
     "statement": "延べ面積1500平方メートルの百貨店に設ける屋内消火栓設備の非常電源は、非常電源専用受電設備とすることができる。",
@@ -1105,6 +1345,46 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o1-i018/index.html"
   },
   {
+    "id": "o1-i052",
+    "field": "o1-kozo-denki",
+    "statement": "キュービクル式以外の非常電源専用受電設備は、操作面の前面に1メートル（操作面が相互に面する場合は1.2メートル）以上の幅の空地を有する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第4号イ（ト）に定められています。",
+    "publicPath": "q/ichimon/s/o1-i052/index.html"
+  },
+  {
+    "id": "o1-i051",
+    "field": "o1-kozo-denki",
+    "statement": "屋内消火栓設備の起動装置は、屋内消火栓箱の直近に設けたP型発信機から遠隔操作できるものとしてはならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。起動装置は、直接操作でき、かつ、屋内消火栓箱の内部又は直近の操作部（自動火災報知設備のP型発信機を含む。）から遠隔操作できるものとします（施行規則第12条第1項第7号ヘ）。",
+    "publicPath": "q/ichimon/s/o1-i051/index.html"
+  },
+  {
+    "id": "o1-i053",
+    "field": "o1-kozo-denki",
+    "statement": "直交変換装置を有しない蓄電池設備は、常用電源が復旧しても、手動で操作しない限り非常電源から常用電源に切り替わらないものとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。直交変換装置を有しない蓄電池設備は、常用電源が復旧したときは、自動的に非常電源から常用電源に切り替えられるものとします（施行規則第12条第1項第4号ハ（ロ））。",
+    "publicPath": "q/ichimon/s/o1-i053/index.html"
+  },
+  {
+    "id": "o1-i054",
+    "field": "o1-kozo-denki",
+    "statement": "スプリンクラー設備の自動警報装置の受信部には、ヘッドが開放した階又は放水区域が覚知できる表示装置を防災センター等に設ける（総合操作盤を設ける場合を除く）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第14条第1項第4号ニに定められています。",
+    "publicPath": "q/ichimon/s/o1-i054/index.html"
+  },
+  {
+    "id": "o1-i055",
+    "field": "o1-kozo-denki",
+    "statement": "屋外消火栓設備の操作回路の配線は、地中配線を行う場合でも、施行規則第12条第1項第5号の規定に準じて設けなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋外消火栓設備の操作回路の配線は同号の規定に準じて設けますが、地中配線を行う場合はこの限りではありません（施行規則第22条第7号）。",
+    "publicPath": "q/ichimon/s/o1-i055/index.html"
+  },
+  {
     "id": "o1-i019",
     "field": "o1-kikaku",
     "statement": "閉鎖型スプリンクラーヘッドのデフレクターは、放水口から流出する水流を細分させる作用を行うものである。",
@@ -1119,6 +1399,46 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。一斉開放弁の弁体は常時閉止の状態にあり、起動装置の作動により開放します（一斉開放弁規格省令第2条第1号）。",
     "publicPath": "q/ichimon/s/o1-i020/index.html"
+  },
+  {
+    "id": "o1-i056",
+    "field": "o1-kikaku",
+    "statement": "閉鎖型スプリンクラーヘッドのグラスバルブとは、ガラス球の中に液体等を封入した感熱体をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。閉鎖型スプリンクラーヘッド規格省令第2条第10号の定義です。",
+    "publicPath": "q/ichimon/s/o1-i056/index.html"
+  },
+  {
+    "id": "o1-i057",
+    "field": "o1-kikaku",
+    "statement": "閉鎖型スプリンクラーヘッドの標示温度が162度以上200度未満のものの色別は、青である。",
+    "correctAnswer": false,
+    "exp": "誤りです。162度以上200度未満は赤です。青は121度以上162度未満です（閉鎖型スプリンクラーヘッド規格省令第15条第2項）。",
+    "publicPath": "q/ichimon/s/o1-i057/index.html"
+  },
+  {
+    "id": "o1-i058",
+    "field": "o1-kikaku",
+    "statement": "流水検知装置には、流水方向を示す矢印を表示しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。流水検知装置規格省令第11条第10号に定められています。",
+    "publicPath": "q/ichimon/s/o1-i058/index.html"
+  },
+  {
+    "id": "o1-i059",
+    "field": "o1-kikaku",
+    "statement": "平ホースの長さは、乾燥させた状態で25メートルとすることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。平ホースの長さは、乾燥させた状態で10メートル・15メートル・20メートル又は30メートルです（消防用ホース規格省令第10条）。",
+    "publicPath": "q/ichimon/s/o1-i059/index.html"
+  },
+  {
+    "id": "o1-i060",
+    "field": "o1-kikaku",
+    "statement": "一斉開放弁は、弁体を開放した後に通水が中断した場合においても、再び通水できるものでなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一斉開放弁規格省令第2条第2号に定められています。",
+    "publicPath": "q/ichimon/s/o1-i060/index.html"
   },
   {
     "id": "k1-i001",
