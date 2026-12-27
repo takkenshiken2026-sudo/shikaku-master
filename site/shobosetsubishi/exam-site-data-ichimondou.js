@@ -3873,6 +3873,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i004/index.html"
   },
   {
+    "id": "k2-i021",
+    "field": "k2-hourei-kyotsu",
+    "statement": "甲種第2類の消防設備士免状を交付するのは、消防設備士試験に合格した者に対する都道府県知事である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防設備士免状は、消防設備士試験に合格した者に対し、都道府県知事が交付します（消防法第17条の7第1項）。",
+    "publicPath": "q/ichimon/s/k2-i021/index.html"
+  },
+  {
+    "id": "k2-i022",
+    "field": "k2-hourei-kyotsu",
+    "statement": "免状の返納を命ぜられた者は、その日から起算して3年を経過しなければ、免状の交付を受けることができない。",
+    "correctAnswer": false,
+    "exp": "誤りです。都道府県知事は、免状の返納を命ぜられその日から起算して1年を経過しない者に対し、免状の交付を行わないことができます（消防法第17条の7第2項で準用する第13条の2第4項）。",
+    "publicPath": "q/ichimon/s/k2-i022/index.html"
+  },
+  {
+    "id": "k2-i023",
+    "field": "k2-hourei-kyotsu",
+    "statement": "都道府県知事は、総務大臣の指定する者に、消防設備士試験の実施に関する事務を行わせることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の9第1項に定められています。",
+    "publicPath": "q/ichimon/s/k2-i023/index.html"
+  },
+  {
+    "id": "k2-i024",
+    "field": "k2-hourei-kyotsu",
+    "statement": "泡消火設備の設置工事が完了したときの消防長又は消防署長への届出は、工事を行った甲種消防設備士が行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。設置の届出は、防火対象物の関係者が、工事が完了した日から4日以内に行います（消防法第17条の3の2、施行規則第31条の3）。甲種消防設備士が行うのは、工事に着手する日の10日前までの着工届です。",
+    "publicPath": "q/ichimon/s/k2-i024/index.html"
+  },
+  {
+    "id": "k2-i025",
+    "field": "k2-hourei-kyotsu",
+    "statement": "延べ面積1000平方メートル以上の百貨店の消防用設備等は、消防設備士又は消防設備点検資格者に点検させなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。百貨店（別表第一（四）項）などの特定防火対象物で延べ面積1000平方メートル以上のものが該当します（施行令第36条第2項第1号）。",
+    "publicPath": "q/ichimon/s/k2-i025/index.html"
+  },
+  {
+    "id": "k2-i026",
+    "field": "k2-hourei-kyotsu",
+    "statement": "技術上の基準が改正されたときは、現に存する事務所（特定防火対象物でない）の泡消火設備も、改正後の基準に適合させなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。現に存する防火対象物の消防用設備等が改正後の規定に適合しないときは、従前の規定が適用されます（消防法第17条の2の5第1項）。消火器・避難器具や施行令第34条の設備は例外ですが、泡消火設備は含まれません。",
+    "publicPath": "q/ichimon/s/k2-i026/index.html"
+  },
+  {
+    "id": "k2-i027",
+    "field": "k2-hourei-kyotsu",
+    "statement": "市町村は、その地方の気候又は風土の特殊性により、条例で消防用設備等の技術上の基準に関して政令と異なる規定を設けることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条第2項に定められています。",
+    "publicPath": "q/ichimon/s/k2-i027/index.html"
+  },
+  {
+    "id": "k2-i028",
+    "field": "k2-hourei-kyotsu",
+    "statement": "連結散水設備は、施行令で定める消火設備に含まれる。",
+    "correctAnswer": false,
+    "exp": "誤りです。連結散水設備は、排煙設備・連結送水管・非常コンセント設備・無線通信補助設備とともに、消火活動上必要な施設です（施行令第7条第6項）。",
+    "publicPath": "q/ichimon/s/k2-i028/index.html"
+  },
+  {
     "id": "k2-i005",
     "field": "k2-hourei-rui",
     "statement": "1階にある自動車の修理又は整備の用に供される部分は、床面積500平方メートル以上で泡消火設備などの設置が必要となる。",
@@ -3897,6 +3961,62 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i007/index.html"
   },
   {
+    "id": "k2-i030",
+    "field": "k2-hourei-rui",
+    "statement": "指定可燃物の可燃性液体類を千倍以上貯蔵する建築物に設置する消火設備は、水噴霧消火設備又は泡消火設備に限られる。",
+    "correctAnswer": false,
+    "exp": "誤りです。可燃性液体類に係るものには、水噴霧・泡・不活性ガス・ハロゲン化物・粉末のいずれかの消火設備を設置します（施行令第13条第1項）。",
+    "publicPath": "q/ichimon/s/k2-i030/index.html"
+  },
+  {
+    "id": "k2-i029",
+    "field": "k2-hourei-rui",
+    "statement": "指定可燃物の綿花類を危険物政令別表第四で定める数量の千倍以上貯蔵する建築物には、水噴霧消火設備・泡消火設備又は全域放出方式の不活性ガス消火設備を設置する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第13条第1項の表に定められています。",
+    "publicPath": "q/ichimon/s/k2-i029/index.html"
+  },
+  {
+    "id": "k2-i031",
+    "field": "k2-hourei-rui",
+    "statement": "2階にある駐車の用に供される部分は、床面積200平方メートル以上で泡消火設備などの設置が必要となる（車両が同時に屋外に出られる構造の階を除く）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。地階又は2階以上の階は200平方メートル以上が対象です（施行令第13条第1項）。",
+    "publicPath": "q/ichimon/s/k2-i031/index.html"
+  },
+  {
+    "id": "k2-i032",
+    "field": "k2-hourei-rui",
+    "statement": "駐車の用に供される部分が屋上部分にある場合は、床面積500平方メートル以上で泡消火設備などの設置が必要となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。駐車の用に供される部分の屋上部分は、300平方メートル以上が対象です（施行令第13条第1項）。",
+    "publicPath": "q/ichimon/s/k2-i032/index.html"
+  },
+  {
+    "id": "k2-i033",
+    "field": "k2-hourei-rui",
+    "statement": "泡消火薬剤の貯蔵場所は、点検に便利で、火災の際の延焼のおそれ及び衝撃による損傷のおそれが少なく、薬剤が変質するおそれが少ない箇所に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。保護のための有効な措置を講じたときを除き、施行令第15条第6号に定められています。",
+    "publicPath": "q/ichimon/s/k2-i033/index.html"
+  },
+  {
+    "id": "k2-i034",
+    "field": "k2-hourei-rui",
+    "statement": "移動式の泡消火設備の消防用ホースは、ホース接続口からの水平距離が25メートルの範囲内の各部分に有効に放射できる長さとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。ホース接続口からの水平距離が15メートルの範囲内の防護対象物の各部分に有効に放射できる長さとします（施行令第15条第3号）。",
+    "publicPath": "q/ichimon/s/k2-i034/index.html"
+  },
+  {
+    "id": "k2-i035",
+    "field": "k2-hourei-rui",
+    "statement": "地階にある自動車の修理又は整備の用に供される部分は、床面積200平方メートル以上で泡消火設備などの設置が必要となる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。地階又は2階以上の階は200平方メートル以上、1階は500平方メートル以上が対象です（施行令第13条第1項）。",
+    "publicPath": "q/ichimon/s/k2-i035/index.html"
+  },
+  {
     "id": "k2-i009",
     "field": "k2-kiso-kikai",
     "statement": "セルシウス温度の0度は、熱力学温度でおよそ273ケルビンである。",
@@ -3913,6 +4033,46 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i008/index.html"
   },
   {
+    "id": "k2-i036",
+    "field": "k2-kiso-kikai",
+    "statement": "ダルシー・ワイスバッハの式によると、管の摩擦損失水頭は流速の2乗に比例する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。摩擦損失水頭＝管摩擦係数×管の長さ÷内径×流速の2乗÷（2×重力加速度）で表されます。",
+    "publicPath": "q/ichimon/s/k2-i036/index.html"
+  },
+  {
+    "id": "k2-i037",
+    "field": "k2-kiso-kikai",
+    "statement": "垂直抗力が200ニュートン、静止摩擦係数が0.4のとき、最大静止摩擦力は500ニュートンである。",
+    "correctAnswer": false,
+    "exp": "誤りです。最大静止摩擦力＝静止摩擦係数×垂直抗力＝0.4×200＝80ニュートンです。",
+    "publicPath": "q/ichimon/s/k2-i037/index.html"
+  },
+  {
+    "id": "k2-i038",
+    "field": "k2-kiso-kikai",
+    "statement": "相似則によると、同じポンプの吐出量は回転数に比例する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。吐出量は回転数に比例し、全揚程は回転数の2乗、軸動力は回転数の3乗に比例します。",
+    "publicPath": "q/ichimon/s/k2-i038/index.html"
+  },
+  {
+    "id": "k2-i039",
+    "field": "k2-kiso-kikai",
+    "statement": "密度が1立方メートル当たり1000キログラムの水3立方メートルの質量は、300キログラムである。",
+    "correctAnswer": false,
+    "exp": "誤りです。質量＝体積×密度＝3×1000＝3000キログラムです。",
+    "publicPath": "q/ichimon/s/k2-i039/index.html"
+  },
+  {
+    "id": "k2-i040",
+    "field": "k2-kiso-denki",
+    "statement": "コンデンサを並列に接続したときの合成静電容量は、各静電容量の逆数の和の逆数である。",
+    "correctAnswer": false,
+    "exp": "誤りです。並列接続の合成静電容量は各静電容量の和です。逆数の和の逆数になるのは直列接続のときです。",
+    "publicPath": "q/ichimon/s/k2-i040/index.html"
+  },
+  {
     "id": "k2-i010",
     "field": "k2-kiso-denki",
     "statement": "周波数60ヘルツ、4極の三相誘導電動機の同期速度は、毎分1800回転である。",
@@ -3921,12 +4081,20 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i010/index.html"
   },
   {
-    "id": "k2-i011",
-    "field": "k2-kozo-kikai",
-    "statement": "全域放出方式の高発泡用泡放出口は、一の防護区画の床面積1000平方メートルごとに1個以上設ければよい。",
+    "id": "k2-i041",
+    "field": "k2-kiso-denki",
+    "statement": "材質と断面積が同じ電線の長さを2倍にすると、電気抵抗は2分の1になる。",
     "correctAnswer": false,
-    "exp": "誤りです。一の防護区画の床面積500平方メートルごとに1個以上設けます（施行規則第18条第1項第3号イ（ロ））。",
-    "publicPath": "q/ichimon/s/k2-i011/index.html"
+    "exp": "誤りです。電気抵抗は長さに比例するので、長さを2倍にすると2倍になります。",
+    "publicPath": "q/ichimon/s/k2-i041/index.html"
+  },
+  {
+    "id": "k2-i042",
+    "field": "k2-kiso-denki",
+    "statement": "三相交流の消費電力は、線間電圧×線電流×力率で求められる。",
+    "correctAnswer": false,
+    "exp": "誤りです。三相交流の消費電力は、√3×線間電圧×線電流×力率で求めます。",
+    "publicPath": "q/ichimon/s/k2-i042/index.html"
   },
   {
     "id": "k2-i012",
@@ -3937,12 +4105,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i012/index.html"
   },
   {
-    "id": "k2-i013",
+    "id": "k2-i011",
     "field": "k2-kozo-kikai",
-    "statement": "道路の用に供される部分に設ける水成膜泡消火薬剤のフォームヘッドの放射量は、床面積1平方メートル当たり毎分6.5リットルである。",
+    "statement": "全域放出方式の高発泡用泡放出口は、一の防護区画の床面積1000平方メートルごとに1個以上設ければよい。",
     "correctAnswer": false,
-    "exp": "誤りです。道路・自動車の修理整備・駐車の部分の水成膜泡消火薬剤は毎分3.7リットルです。6.5リットルは、たん白泡消火薬剤の値です（施行規則第18条第1項第2号ハ）。",
-    "publicPath": "q/ichimon/s/k2-i013/index.html"
+    "exp": "誤りです。一の防護区画の床面積500平方メートルごとに1個以上設けます（施行規則第18条第1項第3号イ（ロ））。",
+    "publicPath": "q/ichimon/s/k2-i011/index.html"
   },
   {
     "id": "k2-i014",
@@ -3953,12 +4121,92 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i014/index.html"
   },
   {
+    "id": "k2-i013",
+    "field": "k2-kozo-kikai",
+    "statement": "道路の用に供される部分に設ける水成膜泡消火薬剤のフォームヘッドの放射量は、床面積1平方メートル当たり毎分6.5リットルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。道路・自動車の修理整備・駐車の部分の水成膜泡消火薬剤は毎分3.7リットルです。6.5リットルは、たん白泡消火薬剤の値です（施行規則第18条第1項第2号ハ）。",
+    "publicPath": "q/ichimon/s/k2-i013/index.html"
+  },
+  {
+    "id": "k2-i043",
+    "field": "k2-kozo-kikai",
+    "statement": "高発泡のうち、膨脹比が250以上500未満のものを第二種という。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第1項第3号イ（イ）の表に定められています。",
+    "publicPath": "q/ichimon/s/k2-i043/index.html"
+  },
+  {
     "id": "k2-i015",
     "field": "k2-kozo-kikai",
     "statement": "泡消火設備のポンプの全揚程を求める式には、落差は含まれない。",
     "correctAnswer": false,
     "exp": "誤りです。全揚程 H＝h1＋h2＋h3＋h4 のh3が落差です。h1は泡放出口の設計圧力換算水頭等、h2は配管の摩擦損失水頭、h4は移動式の消防用ホースの摩擦損失水頭です（施行規則第18条第4項第9号ハ（ロ））。",
     "publicPath": "q/ichimon/s/k2-i015/index.html"
+  },
+  {
+    "id": "k2-i045",
+    "field": "k2-kozo-kikai",
+    "statement": "局所放出方式の高発泡用泡放出口を用いる泡消火設備の水源は、床面積が最大となる放出区域に規定の放出量で20分間放出できる量以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第2項第3号ロに定められています。",
+    "publicPath": "q/ichimon/s/k2-i045/index.html"
+  },
+  {
+    "id": "k2-i044",
+    "field": "k2-kozo-kikai",
+    "statement": "第一種の高発泡用泡放出口を用いる全域放出方式の水源は、冠泡体積1立方メートルにつき0.013立方メートルの泡水溶液を作れる量とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。第一種は0.040立方メートルです。0.013立方メートルは第二種、0.008立方メートルは第三種の値です（施行規則第18条第2項第3号イ）。",
+    "publicPath": "q/ichimon/s/k2-i044/index.html"
+  },
+  {
+    "id": "k2-i047",
+    "field": "k2-kozo-kikai",
+    "statement": "道路の用に供される部分に設けるフォームヘッドの泡消火設備の水源は、床面積80平方メートルの区域のヘッドを同時に開放し、10分間放射できる量で算定する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第2項第2号に定められています。",
+    "publicPath": "q/ichimon/s/k2-i047/index.html"
+  },
+  {
+    "id": "k2-i046",
+    "field": "k2-kozo-kikai",
+    "statement": "天井部分に突き出したはり等のない駐車場のフォームヘッドの水源は、床面積100平方メートルの区域のヘッドを同時に開放した場合の量で算定する。",
+    "correctAnswer": false,
+    "exp": "誤りです。はり等のない場合は、床面積50平方メートルの区域で算定します（施行規則第18条第2項第2号）。",
+    "publicPath": "q/ichimon/s/k2-i046/index.html"
+  },
+  {
+    "id": "k2-i049",
+    "field": "k2-kozo-kikai",
+    "statement": "格納庫に設けるフォーム・ウォーター・スプリンクラーヘッドの泡消火設備の水源は、床面積の3分の1以上の部分の泡ヘッドを同時に開放し、10分間放射できる量で算定する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第2項第1号に定められています。",
+    "publicPath": "q/ichimon/s/k2-i049/index.html"
+  },
+  {
+    "id": "k2-i048",
+    "field": "k2-kozo-kikai",
+    "statement": "泡消火設備のポンプの全揚程の式 H＝h1＋h2＋h3＋h4 で、h4は配管の摩擦損失水頭である。",
+    "correctAnswer": false,
+    "exp": "誤りです。h4は移動式の泡消火設備の消防用ホースの摩擦損失水頭です。配管の摩擦損失水頭はh2です（施行規則第18条第4項第9号ハ（ロ））。",
+    "publicPath": "q/ichimon/s/k2-i048/index.html"
+  },
+  {
+    "id": "k2-i051",
+    "field": "k2-kozo-kikai",
+    "statement": "泡消火設備の配管は、他の消火設備の性能に支障を生じない場合などを除き、専用とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第6号イに準じて設けます（第18条第4項第8号）。",
+    "publicPath": "q/ichimon/s/k2-i051/index.html"
+  },
+  {
+    "id": "k2-i050",
+    "field": "k2-kozo-kikai",
+    "statement": "高発泡用泡放出口を用いる泡消火設備には、誤って停止しないよう、泡の放出を停止する装置を設けてはならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。高発泡用泡放出口を用いる泡消火設備には、泡の放出を停止するための装置を設けます（施行規則第18条第4項第11号）。",
+    "publicPath": "q/ichimon/s/k2-i050/index.html"
   },
   {
     "id": "k2-i016",
@@ -3975,6 +4223,46 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。起動装置の操作部には、有機ガラス等による有効な防護措置を施します（施行規則第18条第4項第10号ロ（ニ））。",
     "publicPath": "q/ichimon/s/k2-i017/index.html"
+  },
+  {
+    "id": "k2-i052",
+    "field": "k2-kozo-denki",
+    "statement": "泡消火設備の手動式の起動装置は、直接操作又は遠隔操作により、加圧送水装置、手動式開放弁及び泡消火薬剤混合装置を起動できるものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第4項第10号ロ（イ）に定められています。",
+    "publicPath": "q/ichimon/s/k2-i052/index.html"
+  },
+  {
+    "id": "k2-i053",
+    "field": "k2-kozo-denki",
+    "statement": "泡消火設備の起動装置の操作部には、その旨を表示した標識を設ける必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。起動装置の操作部及びホース接続口には、直近の見やすい箇所に、その旨を表示した標識を設けます（施行規則第18条第4項第10号ロ（ホ））。",
+    "publicPath": "q/ichimon/s/k2-i053/index.html"
+  },
+  {
+    "id": "k2-i054",
+    "field": "k2-kozo-denki",
+    "statement": "泡消火設備の非常電源にキュービクル式以外の自家発電設備を用いる場合、自家発電装置の周囲には0.6メートル以上の幅の空地を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第4号ロ（ハ）の例により設けます（第18条第4項第13号）。",
+    "publicPath": "q/ichimon/s/k2-i054/index.html"
+  },
+  {
+    "id": "k2-i055",
+    "field": "k2-kozo-denki",
+    "statement": "キュービクル式非常電源専用受電設備の前面には、0.6メートル以上の幅の空地があればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。キュービクル式非常電源専用受電設備は、前面に1メートル以上の幅の空地を有するものとします（施行規則第12条第1項第4号イ（ヘ））。",
+    "publicPath": "q/ichimon/s/k2-i055/index.html"
+  },
+  {
+    "id": "k2-i056",
+    "field": "k2-kozo-denki",
+    "statement": "受信機が防災センター等にあり、火災時に直ちに手動式の起動装置で起動できる場合は、泡消火設備の自動式の起動装置によらないことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第4項第10号イのただし書に定められています。",
+    "publicPath": "q/ichimon/s/k2-i056/index.html"
   },
   {
     "id": "k2-i019",
@@ -3999,6 +4287,38 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。泡消火薬剤の沈澱量は0.1容量パーセント以下でなければなりません（規格省令第9条第1項）。",
     "publicPath": "q/ichimon/s/k2-i020/index.html"
+  },
+  {
+    "id": "k2-i057",
+    "field": "k2-kikaku",
+    "statement": "合成界面活性剤泡消火薬剤の比重は、0.90以上1.20以下の範囲内でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第5条に定められています（温度20度で測定）。",
+    "publicPath": "q/ichimon/s/k2-i057/index.html"
+  },
+  {
+    "id": "k2-i058",
+    "field": "k2-kikaku",
+    "statement": "呼び10Kの一斉開放弁の弁箱は、1.5メガパスカルの圧力を2分間加えて漏水などを生じなければよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。弁箱の耐圧の試験圧力は、呼び10Kで2.0メガパスカルです。1.5メガパスカルは、呼び10Kの弁座の漏水試験の圧力です（一斉開放弁の規格省令第4条）。",
+    "publicPath": "q/ichimon/s/k2-i058/index.html"
+  },
+  {
+    "id": "k2-i059",
+    "field": "k2-kikaku",
+    "statement": "一斉開放弁には、流水方向を示す矢印と取付け方向を表示しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一斉開放弁の規格省令第6条に定められています。",
+    "publicPath": "q/ichimon/s/k2-i059/index.html"
+  },
+  {
+    "id": "k2-i060",
+    "field": "k2-kikaku",
+    "statement": "泡消火薬剤（耐寒用・超耐寒用を除く）の流動点は、温度零下2.5度以下であればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。流動点は温度零下7.5度（耐寒用は零下12.5度、超耐寒用は零下22.5度）以下でなければなりません（規格省令第7条）。",
+    "publicPath": "q/ichimon/s/k2-i060/index.html"
   },
   {
     "id": "k4-i001",
