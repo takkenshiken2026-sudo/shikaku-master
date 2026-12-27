@@ -961,6 +961,166 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o4-i056/index.html"
   },
   {
+    "id": "o1-i001",
+    "field": "o1-hourei-kyotsu",
+    "statement": "乙種第1類の消防設備士は、スプリンクラー設備の整備を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の3第3項の表で、第1類は屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備とされています。",
+    "publicPath": "q/ichimon/s/o1-i001/index.html"
+  },
+  {
+    "id": "o1-i002",
+    "field": "o1-hourei-kyotsu",
+    "statement": "乙種第1類の消防設備士は、屋内消火栓設備の設置工事を行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。乙種消防設備士が行うことができるのは整備で、工事は甲種消防設備士が行います（消防法第17条の6第2項）。",
+    "publicPath": "q/ichimon/s/o1-i002/index.html"
+  },
+  {
+    "id": "o1-i003",
+    "field": "o1-hourei-kyotsu",
+    "statement": "屋外消火栓設備の電源・水源・配管の部分の整備は、消防設備士でなくても行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第36条の2第2項第1号で、消防設備士でなければ行えない整備から除かれています。",
+    "publicPath": "q/ichimon/s/o1-i003/index.html"
+  },
+  {
+    "id": "o1-i004",
+    "field": "o1-hourei-kyotsu",
+    "statement": "工場（別表第一（十二）項イ）の関係者は、消防用設備等の点検の結果を1年に1回報告しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。工場など特定防火対象物以外の防火対象物は3年に1回です（施行規則第31条の6第3項第2号）。",
+    "publicPath": "q/ichimon/s/o1-i004/index.html"
+  },
+  {
+    "id": "o1-i005",
+    "field": "o1-hourei-kyotsu",
+    "statement": "免状の記載事項に変更を生じたときは、居住地を管轄する都道府県知事に書換えを申請することもできる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。書換えは、免状を交付した都道府県知事又は居住地若しくは勤務地を管轄する都道府県知事に申請します（施行令第36条の5）。",
+    "publicPath": "q/ichimon/s/o1-i005/index.html"
+  },
+  {
+    "id": "o1-i006",
+    "field": "o1-hourei-rui",
+    "statement": "百貨店（別表第一（四）項）には、延べ面積500平方メートル以上の場合に屋内消火栓設備を設置しなければならない（構造による面積の読み替えは考えないものとする）。",
+    "correctAnswer": false,
+    "exp": "誤りです。百貨店は延べ面積700平方メートル以上で必要です（施行令第11条第1項第2号）。500平方メートル以上は、劇場など（（一）項）の基準です（同項第1号）。",
+    "publicPath": "q/ichimon/s/o1-i006/index.html"
+  },
+  {
+    "id": "o1-i007",
+    "field": "o1-hourei-rui",
+    "statement": "屋内消火栓設備には、非常電源を附置しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第11条第3項の各号の基準に定められています。",
+    "publicPath": "q/ichimon/s/o1-i007/index.html"
+  },
+  {
+    "id": "o1-i008",
+    "field": "o1-hourei-rui",
+    "statement": "屋外消火栓設備の水源の水量は、屋外消火栓の設置個数（最大2）に2.6立方メートルを乗じた量以上とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋外消火栓設備は設置個数（最大2）に7立方メートルを乗じた量以上です（施行令第19条第3項第3号）。2.6立方メートルは、施行令第11条第3項第1号の基準による屋内消火栓（一般に「1号消火栓」と呼ばれるもの）の基準です。",
+    "publicPath": "q/ichimon/s/o1-i008/index.html"
+  },
+  {
+    "id": "o1-i009",
+    "field": "o1-kiso-kikai",
+    "statement": "管の内径が2分の1になると、同じ流量では流速は4倍になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。流量＝断面積×流速で、断面積は内径の2乗に比例するためです。",
+    "publicPath": "q/ichimon/s/o1-i009/index.html"
+  },
+  {
+    "id": "o1-i010",
+    "field": "o1-kiso-kikai",
+    "statement": "1メガパスカルは、100キロパスカルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。1メガパスカルは1000キロパスカルです。",
+    "publicPath": "q/ichimon/s/o1-i010/index.html"
+  },
+  {
+    "id": "o1-i011",
+    "field": "o1-kiso-denki",
+    "statement": "直列に接続した抵抗の両端の電圧は、それぞれの抵抗の値に比例して分かれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。直列回路では各抵抗に同じ電流が流れるため、電圧＝電流×抵抗となり、抵抗に比例して分かれます。",
+    "publicPath": "q/ichimon/s/o1-i011/index.html"
+  },
+  {
+    "id": "o1-i013",
+    "field": "o1-kozo-kikai",
+    "statement": "ポンプを用いる加圧送水装置の吸水管は、ポンプごとに専用とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第6号ハ（イ）に定められています。",
+    "publicPath": "q/ichimon/s/o1-i013/index.html"
+  },
+  {
+    "id": "o1-i012",
+    "field": "o1-kozo-kikai",
+    "statement": "屋内消火栓設備の加圧送水装置の吐出側直近部分の配管には、フート弁を設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。吐出側直近部分の配管には逆止弁及び止水弁を設けます（施行規則第12条第1項第6号ロ）。フート弁は、水源の水位がポンプより低い場合の吸水管に設けます（同号ハ）。",
+    "publicPath": "q/ichimon/s/o1-i012/index.html"
+  },
+  {
+    "id": "o1-i015",
+    "field": "o1-kozo-kikai",
+    "statement": "屋外消火栓箱は、屋外消火栓からの歩行距離が5メートル以内の箇所に設ける（建築物の外壁の見やすい箇所に設ける場合を除く）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第22条第2号に定められています。",
+    "publicPath": "q/ichimon/s/o1-i015/index.html"
+  },
+  {
+    "id": "o1-i014",
+    "field": "o1-kozo-kikai",
+    "statement": "閉鎖型スプリンクラーヘッドは、取り付ける場所の正常時の最高周囲温度にかかわらず、どの標示温度のものを設けてもよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。最高周囲温度に応じて定められた標示温度のヘッドを設けます。例えば39度未満の場所には79度未満、39度以上64度未満の場所には79度以上121度未満のものです（施行規則第14条第1項第7号の表）。",
+    "publicPath": "q/ichimon/s/o1-i014/index.html"
+  },
+  {
+    "id": "o1-i016",
+    "field": "o1-kozo-denki",
+    "statement": "延べ面積1500平方メートルの百貨店に設ける屋内消火栓設備の非常電源は、非常電源専用受電設備とすることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。延べ面積1000平方メートル以上の特定防火対象物では、自家発電設備・蓄電池設備又は燃料電池設備によります（施行規則第12条第1項第4号）。",
+    "publicPath": "q/ichimon/s/o1-i016/index.html"
+  },
+  {
+    "id": "o1-i017",
+    "field": "o1-kozo-denki",
+    "statement": "屋内消火栓設備の加圧送水装置の始動を明示する表示灯は、赤色とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第12条第1項第2号に定められています（屋内消火栓箱の内部又はその直近の箇所に設ける）。",
+    "publicPath": "q/ichimon/s/o1-i017/index.html"
+  },
+  {
+    "id": "o1-i018",
+    "field": "o1-kozo-denki",
+    "statement": "自家発電設備は、常用電源が停電したときに、手動で非常電源に切り替えるものとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。常用電源が停電したときは、自動的に常用電源から非常電源に切り替えられるものとします（施行規則第12条第1項第4号ロ（ロ））。",
+    "publicPath": "q/ichimon/s/o1-i018/index.html"
+  },
+  {
+    "id": "o1-i019",
+    "field": "o1-kikaku",
+    "statement": "閉鎖型スプリンクラーヘッドのデフレクターは、放水口から流出する水流を細分させる作用を行うものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。閉鎖型スプリンクラーヘッド規格省令第2条第3号の定義です。",
+    "publicPath": "q/ichimon/s/o1-i019/index.html"
+  },
+  {
+    "id": "o1-i020",
+    "field": "o1-kikaku",
+    "statement": "一斉開放弁の弁体は、常時開放の状態にあり、起動装置の作動により閉止する。",
+    "correctAnswer": false,
+    "exp": "誤りです。一斉開放弁の弁体は常時閉止の状態にあり、起動装置の作動により開放します（一斉開放弁規格省令第2条第1号）。",
+    "publicPath": "q/ichimon/s/o1-i020/index.html"
+  },
+  {
     "id": "k1-i001",
     "field": "k1-hourei-kyotsu",
     "statement": "甲種第1類の消防設備士は、屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備の工事と整備を行うことができる。",
