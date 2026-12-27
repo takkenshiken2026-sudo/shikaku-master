@@ -959,6 +959,47 @@ window.SITE_CONFIG = {
         "普通徴収"
       ],
       "grade": 7
+    },
+    {
+      "id": "j05",
+      "name": "【住民税】利子割・配当割・株式等譲渡所得割",
+      "slug": "juumin-rishiwari",
+      "aliases": [
+        "利子割",
+        "配当割",
+        "株式等譲渡所得割"
+      ],
+      "grade": 7
+    },
+    {
+      "id": "j06",
+      "name": "【住民税】法人の道府県民税・市町村民税",
+      "slug": "juumin-houjin",
+      "aliases": [
+        "法人住民税",
+        "法人税割"
+      ],
+      "grade": 7
+    },
+    {
+      "id": "j07",
+      "name": "【住民税】非課税基準・調整控除・申告特例",
+      "slug": "juumin-chosei",
+      "aliases": [
+        "調整控除",
+        "ワンストップ特例"
+      ],
+      "grade": 7
+    },
+    {
+      "id": "j08",
+      "name": "【住民税】賦課徴収・年金からの特別徴収・寄附金",
+      "slug": "juumin-nenkin",
+      "aliases": [
+        "年金特別徴収",
+        "寄附金税額控除の対象"
+      ],
+      "grade": 7
     }
   ],
   "externalLinks": [

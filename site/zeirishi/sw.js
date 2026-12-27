@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'zeirishi-pwa-30adc6e217';
+const CACHE = 'zeirishi-pwa-b5ebb87712';
 const CORE = ["/zeirishi/", "/zeirishi/index.html", "/zeirishi/site-pages.css", "/zeirishi/site-theme.css", "/zeirishi/seo-editorial.css", "/zeirishi/site-q-index.js", "/zeirishi/site-config.js", "/zeirishi/exam-site-data-past.js", "/zeirishi/exam-site-data-practice.js", "/zeirishi/exam-site-data-ichimondou.js", "/zeirishi/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
