@@ -261,8 +261,12 @@
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/houjin/yuka-shoken-hyokason/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/</loc><lastmod>2026-12-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-chosei/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-choshu/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-gimusha/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-houjin/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-nenkin/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-rishiwari/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-shotokuwari/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/juumin-zeiritsu/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
@@ -281,6 +285,17 @@
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q014/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q015/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q016/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q017/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q018/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q019/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q020/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q021/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q022/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q023/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q024/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q025/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q026/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/q027/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/r05/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/r06/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/kakomon/juumin/r07/</loc><lastmod>2026-12-27</lastmod><priority>0.8</priority></url>
@@ -891,6 +906,64 @@
   <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j04-012/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j04-013/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j04-014/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-002/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-003/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-004/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-005/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-006/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-007/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-008/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-009/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-010/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-011/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-012/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-013/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j05-014/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-002/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-003/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-004/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-005/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-006/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-007/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-008/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-009/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-010/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-011/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-012/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-013/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j06-014/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-002/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-003/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-004/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-005/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-006/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-007/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-008/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-009/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-010/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-011/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-012/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-013/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j07-014/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-002/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-003/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-004/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-005/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-006/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-007/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-008/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-009/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-010/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-011/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-012/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-013/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-014/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-015/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/j08-016/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/k01-001/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/k01-002/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/ichimon/s/k01-003/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
@@ -1909,9 +1982,40 @@
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p31/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p32/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p33/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p34/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p35/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p36/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p37/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p38/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p39/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p4/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p40/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p41/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p42/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p43/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p44/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p45/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p46/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p47/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p48/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p49/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p5/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p50/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p51/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p52/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p53/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p54/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p55/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p56/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p57/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p58/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p59/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p6/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p60/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p61/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p62/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p63/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
+  <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p64/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p7/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p8/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
   <url><loc>https://shikaku-master.jp/zeirishi/q/practice/juumin/p9/</loc><lastmod>2026-12-27</lastmod><priority>0.5</priority></url>
