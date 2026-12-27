@@ -2401,6 +2401,166 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o5-i056/index.html"
   },
   {
+    "id": "o2-i001",
+    "field": "o2-hourei-kyotsu",
+    "statement": "乙種第2類の消防設備士は、泡消火設備の整備を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の3第3項の表で、乙種の第2類は泡消火設備とされています。",
+    "publicPath": "q/ichimon/s/o2-i001/index.html"
+  },
+  {
+    "id": "o2-i002",
+    "field": "o2-hourei-kyotsu",
+    "statement": "泡消火設備の水源及び配管の部分の整備は、消防設備士でなくても行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。泡消火設備で消防設備士でなくても整備できるのは電源の部分だけで、水源や配管の部分は消防設備士でなければ整備できません（施行令第36条の2第1項第4号・第2項第1号）。",
+    "publicPath": "q/ichimon/s/o2-i002/index.html"
+  },
+  {
+    "id": "o2-i003",
+    "field": "o2-hourei-kyotsu",
+    "statement": "泡消火薬剤（総務省令で定めるものを除く）は、検定対象機械器具等である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第37条第3号に掲げられています。",
+    "publicPath": "q/ichimon/s/o2-i003/index.html"
+  },
+  {
+    "id": "o2-i004",
+    "field": "o2-hourei-rui",
+    "statement": "発電機・変圧器などの電気設備が設置されている部分（床面積200平方メートル以上）には、泡消火設備を設置することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。この部分に設置するのは、不活性ガス消火設備・ハロゲン化物消火設備・粉末消火設備のいずれかで、泡消火設備は含まれません（施行令第13条第1項）。",
+    "publicPath": "q/ichimon/s/o2-i004/index.html"
+  },
+  {
+    "id": "o2-i005",
+    "field": "o2-hourei-rui",
+    "statement": "移動式の泡消火設備のホース接続口は、防護対象物の各部分から一のホース接続口までの水平距離が15メートル以下となるように設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第15条第2号に定められています。",
+    "publicPath": "q/ichimon/s/o2-i005/index.html"
+  },
+  {
+    "id": "o2-i006",
+    "field": "o2-hourei-rui",
+    "statement": "移動式の泡消火設備には、高発泡の泡消火薬剤を用いることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。移動式の泡消火設備に用いる泡消火薬剤は、低発泡のものに限られます（施行規則第18条第4項第3号）。",
+    "publicPath": "q/ichimon/s/o2-i006/index.html"
+  },
+  {
+    "id": "o2-i019",
+    "field": "o2-kiso-kikai",
+    "statement": "管の中を流れる水の流量は、管の断面積と平均流速の積で求められる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。流量＝断面積×流速で、同じ流量なら断面積が小さいほど流速は大きくなります（連続の式）。",
+    "publicPath": "q/ichimon/s/o2-i019/index.html"
+  },
+  {
+    "id": "o2-i020",
+    "field": "o2-kiso-denki",
+    "statement": "40オームの抵抗に200ボルトの電圧を加えたとき、流れる電流は4アンペアである。",
+    "correctAnswer": false,
+    "exp": "誤りです。電流＝電圧÷抵抗＝200÷40＝5アンペアです（オームの法則）。",
+    "publicPath": "q/ichimon/s/o2-i020/index.html"
+  },
+  {
+    "id": "o2-i007",
+    "field": "o2-kozo-kikai",
+    "statement": "施行規則では、膨脹比が20以下の泡を低発泡としている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第1項第1号に定められています。膨脹比が80以上1000未満の泡は高発泡です。",
+    "publicPath": "q/ichimon/s/o2-i007/index.html"
+  },
+  {
+    "id": "o2-i008",
+    "field": "o2-kozo-kikai",
+    "statement": "フォームヘッドは、床面積8平方メートルにつき1個以上設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。フォームヘッドは床面積9平方メートルにつき1個以上です。8平方メートルにつき1個以上は、フォーム・ウォーター・スプリンクラーヘッドです（施行規則第18条第1項第2号）。",
+    "publicPath": "q/ichimon/s/o2-i008/index.html"
+  },
+  {
+    "id": "o2-i009",
+    "field": "o2-kozo-kikai",
+    "statement": "泡消火設備のフォーム・ウォーター・スプリンクラーヘッドの標準放射量は、毎分75リットルである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第32条の表に定められています。",
+    "publicPath": "q/ichimon/s/o2-i009/index.html"
+  },
+  {
+    "id": "o2-i010",
+    "field": "o2-kozo-kikai",
+    "statement": "道路の用に供される部分以外に設けるフォームヘッドを用いる泡消火設備の一の放射区域の面積は、80平方メートル以上160平方メートル以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。道路以外は50平方メートル以上100平方メートル以下で、80平方メートル以上160平方メートル以下は道路の用に供される部分の場合です（施行規則第18条第4項第5号）。",
+    "publicPath": "q/ichimon/s/o2-i010/index.html"
+  },
+  {
+    "id": "o2-i011",
+    "field": "o2-kozo-kikai",
+    "statement": "床面からの高さが5メートルを超える場所に設ける高発泡用泡放出口を用いる泡消火設備は、全域放出方式とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第4項第2号に定められています。",
+    "publicPath": "q/ichimon/s/o2-i011/index.html"
+  },
+  {
+    "id": "o2-i012",
+    "field": "o2-kozo-kikai",
+    "statement": "局所放出方式の高発泡用泡放出口を用いる泡消火設備の水源は、規定の放出量で10分間放出できる量とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。局所放出方式は、床面積が最大となる放出区域に規定の放出量で20分間放出できる量です（施行規則第18条第2項第3号ロ）。",
+    "publicPath": "q/ichimon/s/o2-i012/index.html"
+  },
+  {
+    "id": "o2-i013",
+    "field": "o2-kozo-denki",
+    "statement": "泡消火設備の手動式の起動装置の操作部は、床面からの高さが0.8メートル以上1.5メートル以下の箇所に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第18条第4項第10号ロ（ハ）に定められています。",
+    "publicPath": "q/ichimon/s/o2-i013/index.html"
+  },
+  {
+    "id": "o2-i014",
+    "field": "o2-kozo-denki",
+    "statement": "固定式の泡消火設備の総合点検は、常用電源のままで加圧送水装置を起動させて行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。総合点検は、非常電源に切り替えた状態で、手動式起動操作部の操作又は自動式起動装置の作動により加圧送水装置を起動させて行います（点検の基準 別表第5 2（1））。",
+    "publicPath": "q/ichimon/s/o2-i014/index.html"
+  },
+  {
+    "id": "o2-i015",
+    "field": "o2-kikaku",
+    "statement": "泡消火薬剤（耐寒用・超耐寒用を除く）の使用温度範囲は、零下5度以上30度以下である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第4条に定められています。",
+    "publicPath": "q/ichimon/s/o2-i015/index.html"
+  },
+  {
+    "id": "o2-i016",
+    "field": "o2-kikaku",
+    "statement": "泡消火薬剤の引火点は、温度30度以上であればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。泡消火薬剤の引火点は、温度60度以上でなければなりません（規格省令第10条）。",
+    "publicPath": "q/ichimon/s/o2-i016/index.html"
+  },
+  {
+    "id": "o2-i017",
+    "field": "o2-kikaku",
+    "statement": "内径200ミリメートル以下の一斉開放弁は、起動装置を作動させた場合、15秒以内に開放するものでなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。一斉開放弁の規格省令第5条第1項に定められています（内径200ミリメートルを超えるものは60秒以内）。",
+    "publicPath": "q/ichimon/s/o2-i017/index.html"
+  },
+  {
+    "id": "o2-i018",
+    "field": "o2-kikaku",
+    "statement": "水成膜泡消火薬剤は、たん白質を加水分解したものを基剤とする泡消火薬剤である。",
+    "correctAnswer": false,
+    "exp": "誤りです。水成膜泡消火薬剤は、合成界面活性剤を基剤とし、油面上に水成膜を生成するものです。たん白質を加水分解したものを基剤とするのは、たん白泡消火薬剤です（規格省令第2条）。",
+    "publicPath": "q/ichimon/s/o2-i018/index.html"
+  },
+  {
     "id": "k1-i001",
     "field": "k1-hourei-kyotsu",
     "statement": "甲種第1類の消防設備士は、屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備の工事と整備を行うことができる。",
