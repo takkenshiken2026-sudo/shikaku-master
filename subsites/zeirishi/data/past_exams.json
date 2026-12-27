@@ -1,5 +1,5 @@
 {
- "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
+ "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
  "years": [
   {
    "slug": "r08",
@@ -12,21 +12,24 @@
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kokuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kokuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/01.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/02.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/04.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/03.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/05.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/05.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/08.pdf"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/touanyoushi.htm",
    "result": null,
@@ -168,6 +171,26 @@
        "債務控除・葬式費用、生命保険金・退職手当金の非課税、贈与税の配偶者控除と生前贈与加算、配偶者の税額軽減・未成年者控除・相次相続控除"
       ]
      ]
+    ],
+    "6": [
+     [
+      "第一問（40点）",
+      "理論：質問検査権・納税緩和と差押えの解除、法定納期限等",
+      [
+       "徴収職員の質問検査権（任意調査であることと罰則）",
+       "納税の猶予・換価の猶予・滞納処分の停止の際の差押えの解除",
+       "法定納期限等の意義と、国税と抵当権で担保される債権との優先関係"
+      ]
+     ],
+     [
+      "第二問（60点）",
+      "理論（事例）：第二次納税義務の適用と追及可能額",
+      [
+       "合名会社等の社員の第二次納税義務（第33条。退社した社員を含む）",
+       "無償又は著しい低額の譲受人等の第二次納税義務（第39条）の要件と限度",
+       "清算人等の第二次納税義務（第34条）と「分配」の範囲"
+      ]
+     ]
     ]
    }
   },
@@ -181,21 +204,24 @@
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kokuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kokuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/01.htm",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/02.htm",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/04.htm",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/03.htm",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/05.htm"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/05.htm",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/08.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/touanyoushi.htm",
    "result": {
@@ -222,6 +248,11 @@
     "5": [
      "2,413人",
      "333人",
+     "13.8%"
+    ],
+    "6": [
+     "1,671人",
+     "231人",
      "13.8%"
     ]
    },
@@ -356,6 +387,26 @@
        "相続時精算課税の見直し、住宅取得等資金・教育資金・結婚子育て資金の贈与税の特例、居住用の区分所有財産の評価"
       ]
      ]
+    ],
+    "6": [
+     [
+      "第一問（40点）",
+      "理論：交付要求と参加差押え、換価、相続と差押え",
+      [
+       "交付要求（第82条）と参加差押え（第86条）の効果の違い",
+       "差押財産の換価は原則として公売、申請による換価の猶予",
+       "相続があった場合の差押え（第51条）と、相続による納付義務の承継（国税通則法第5条）"
+      ]
+     ],
+     [
+      "第二問（60点）",
+      "理論（事例）：差押えの範囲と第二次納税義務",
+      [
+       "損害保険に付されている財産の差押え（第53条）",
+       "差押禁止財産（第75条）と退職手当等の差押禁止額（第76条第4項）の計算",
+       "同族会社の株式等を有する滞納者と同族会社の第二次納税義務（第35条）"
+      ]
+     ]
     ]
    },
    "law_date": "令和7年4月4日"
@@ -370,21 +421,24 @@
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kokuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kokuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/01.htm",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/02.htm",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/04.htm",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/03.htm",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/05.htm"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/05.htm",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/08.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/touanyoushi.htm",
    "result": {
@@ -412,6 +466,11 @@
      null,
      null,
      "18.7%"
+    ],
+    "6": [
+     null,
+     null,
+     "13.0%"
     ]
    },
    "subjects": {
@@ -545,6 +604,25 @@
        "債務・葬式費用、生命保険金（契約による違い）と期間付終身定期金、相続時精算課税の基礎控除"
       ]
      ]
+    ],
+    "6": [
+     [
+      "第一問（60点）",
+      "理論：第二次納税義務・納税緩和・強制換価手続での優先",
+      [
+       "無償又は著しい低額の譲受人等の第二次納税義務（第39条）と、相続があった場合の滞納処分の続行（第139条）",
+       "納税の猶予（国税通則法第46条）と、第三者の財産を差し押さえる場合の制限",
+       "国税と他の国税・地方税・担保権との調整、担保権付財産を譲渡した場合の徴収（第22条）"
+      ]
+     ],
+     [
+      "第二問（40点）",
+      "理論（事例）：第二次納税義務の総合問題",
+      [
+       "清算人等（第34条）・事業を譲り受けた特殊関係者（第38条）などの第二次納税義務",
+       "第二次納税義務者の財産への滞納処分と、その限度"
+      ]
+     ]
     ]
    },
    "law_date": "令和6年4月5日"
@@ -559,21 +637,24 @@
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kokuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_zaimu.pdf",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_shotoku.pdf",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_souzoku.pdf"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_souzoku.pdf",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kokuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/01.htm",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/02.htm",
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/04.htm",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/03.htm",
-    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/05.htm"
+    "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/05.htm",
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/08.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/touanyoushi.htm",
    "result": null,
@@ -707,6 +788,26 @@
        "相続人と法定相続人の判定（第三順位）",
        "賃貸借の宅地の評価単位、不整形地、土地の無償返還に関する届出書がある貸宅地、地積規模の大きな宅地、定期借地権の目的となっている宅地",
        "取引相場のない株式（自己株式がある場合の同族株主の判定、特定の評価会社、純資産価額）、特定同族会社事業用宅地等"
+      ]
+     ]
+    ],
+    "6": [
+     [
+      "第一問（65点）",
+      "理論：第二次納税義務の性質・不服申立て・時効",
+      [
+       "第二次納税義務の補充性と付従性",
+       "不服申立てと国税の徴収の関係（国税通則法第105条）、納税の猶予",
+       "不服申立期限の特例（第171条）と違法性の承継",
+       "国税の徴収権の消滅時効（国税通則法第72条・第73条）の完成猶予と更新"
+      ]
+     ],
+     [
+      "第二問（35点）",
+      "理論（事例）：譲渡担保権者の物的納税責任",
+      [
+       "譲渡担保財産からの徴収の要件（第24条）",
+       "譲渡担保設定者の国税と譲渡担保権者の国税の競合（差押先着手・交付要求先着手）"
       ]
      ]
     ]
