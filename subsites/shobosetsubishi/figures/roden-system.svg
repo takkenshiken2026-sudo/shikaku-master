@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 320" width="340" height="320" role="img" aria-label="漏電火災警報器の構成の線画。変圧器から建築物への屋外の電路に取り付けた機器A、建築物の内部の機器B、Bにつないだ機器C、変圧器のB種接地線を示している">
+<title>漏電火災警報器の構成（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <!-- 変圧器 -->
+  <circle cx="55" cy="80" r="18"/>
+  <circle cx="55" cy="108" r="18"/>
+  <!-- 建築物に電気を供給する屋外の電路（2線） -->
+  <line x1="73" y1="88" x2="240" y2="88"/>
+  <line x1="73" y1="100" x2="240" y2="100"/>
+  <!-- B種接地線と接地 -->
+  <line x1="55" y1="126" x2="55" y2="270"/>
+  <line x1="35" y1="270" x2="75" y2="270"/>
+  <line x1="42" y1="278" x2="68" y2="278"/>
+  <line x1="49" y1="286" x2="61" y2="286"/>
+  <!-- 建築物 -->
+  <rect x="240" y="50" width="85" height="245"/>
+  <!-- 機器A（電路を囲む） -->
+  <ellipse cx="175" cy="94" rx="10" ry="22"/>
+  <!-- 機器B -->
+  <rect x="255" y="150" width="50" height="42"/>
+  <circle cx="268" cy="162" r="4"/>
+  <circle cx="292" cy="162" r="4"/>
+  <!-- 機器C -->
+  <circle cx="280" cy="250" r="16"/>
+  <line x1="280" y1="192" x2="280" y2="234"/>
+</g>
+<!-- AからBへの配線 -->
+<path d="M175 116 L175 171 L255 171" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="6 4"/>
+<g font-family="sans-serif" font-size="12" fill="#222">
+  <text x="55" y="45" text-anchor="middle">変圧器</text>
+  <text x="62" y="225">B種接地線</text>
+  <text x="282" y="68" text-anchor="middle">建築物</text>
+  <text x="118" y="80" text-anchor="middle">屋外の電路</text>
+</g>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="185" y1="80" x2="205" y2="45"/>
+  <line x1="305" y1="180" x2="322" y2="205"/>
+  <line x1="264" y1="258" x2="245" y2="285"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="203" y="40">A</text>
+  <text x="300" y="222">B</text>
+  <text x="226" y="300">C</text>
+</g>
+</svg>
