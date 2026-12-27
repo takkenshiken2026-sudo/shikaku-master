@@ -523,6 +523,43 @@ window.SITE_CONFIG = {
         "税率"
       ],
       "grade": 3
+    },
+    {
+      "id": "h10",
+      "name": "【法人税法】圧縮記帳",
+      "slug": "asshuku-kicho",
+      "aliases": [
+        "圧縮記帳"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h11",
+      "name": "【法人税法】有価証券・資産の評価損",
+      "slug": "yuka-shoken-hyokason",
+      "aliases": [
+        "有価証券",
+        "評価損"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h12",
+      "name": "【法人税法】交際費等（租税特別措置法）",
+      "slug": "kosaihi",
+      "aliases": [
+        "交際費"
+      ],
+      "grade": 3
+    },
+    {
+      "id": "h13",
+      "name": "【法人税法】欠損金の繰戻しによる還付",
+      "slug": "kurimodoshi",
+      "aliases": [
+        "繰戻し還付"
+      ],
+      "grade": 3
     }
   ],
   "externalLinks": [

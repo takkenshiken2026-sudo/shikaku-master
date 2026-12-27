@@ -61,7 +61,7 @@ TAX_GRADES = {3}
 ACC_GRADES = [g for g in GRADE_NAME if g not in TAX_GRADES]
 SUBJECTS_JP = "・".join(GRADE_NAME.values())
 TAX_REVIEW_NOTE = "2027年度試験の適用法令（受験案内の公告で示されます）と、令和9年度税制改正の内容を確認したうえで、全問を見直します"
-TAX_BASIS = "法人税法・同施行令（e-Gov法令検索の2027年4月1日時点で施行済みの条文）と法人税基本通達"
+TAX_BASIS = "法人税法・同施行令・租税特別措置法（交際費等・欠損金の繰戻し還付の特例）（e-Gov法令検索の2027年4月1日時点で施行済みの条文）と法人税基本通達"
 
 
 BASIS_SHORT = {g: ("法人税法・同施行令・法人税基本通達" if g in TAX_GRADES else "企業会計基準・会社計算規則") for g in GRADE_NAME}
