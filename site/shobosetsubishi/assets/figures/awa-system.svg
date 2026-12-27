@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" width="360" height="300" role="img" aria-label="泡消火設備の構成の線画。水源からの配管に設けた機器A、薬剤を貯える容器B、Bにつながる機器C、天井の配管の手前の弁D、天井のヘッドEを示している">
+<title>泡消火設備の構成（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <!-- 天井 -->
+  <line x1="150" y1="30" x2="350" y2="30"/>
+  <!-- 水源 -->
+  <rect x="15" y="200" width="70" height="70"/>
+  <!-- ポンプ A -->
+  <circle cx="125" cy="235" r="18"/>
+  <line x1="85" y1="235" x2="107" y2="235"/>
+  <line x1="143" y1="235" x2="190" y2="235"/>
+  <!-- 薬剤貯蔵槽 B -->
+  <rect x="165" y="140" width="40" height="55" rx="6"/>
+  <line x1="185" y1="195" x2="185" y2="225"/>
+  <!-- 混合装置 C -->
+  <rect x="190" y="225" width="36" height="20"/>
+  <line x1="226" y1="235" x2="260" y2="235"/>
+  <line x1="260" y1="235" x2="260" y2="120"/>
+  <!-- 一斉開放弁 D -->
+  <path d="M248 120 L272 120 L260 100 Z"/>
+  <path d="M248 80 L272 80 L260 100 Z"/>
+  <line x1="260" y1="80" x2="260" y2="50"/>
+  <!-- 天井下の配管とヘッド E -->
+  <line x1="180" y1="50" x2="340" y2="50"/>
+  <path d="M200 50 L192 64 L208 64 Z"/>
+  <path d="M240 50 L232 64 L248 64 Z"/>
+  <path d="M300 50 L292 64 L308 64 Z"/>
+  <path d="M330 50 L322 64 L338 64 Z"/>
+</g>
+<g font-family="sans-serif" font-size="12" fill="#222">
+  <text x="50" y="240" text-anchor="middle">水源</text>
+  <text x="250" y="24" text-anchor="middle">天井</text>
+</g>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="125" y1="217" x2="115" y2="190"/>
+  <line x1="165" y1="155" x2="135" y2="145"/>
+  <line x1="208" y1="245" x2="215" y2="275"/>
+  <line x1="248" y1="100" x2="228" y2="96"/>
+  <line x1="308" y1="64" x2="322" y2="92"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="106" y="186">A</text>
+  <text x="118" y="146">B</text>
+  <text x="210" y="292">C</text>
+  <text x="210" y="102">D</text>
+  <text x="318" y="110">E</text>
+</g>
+</svg>
