@@ -668,6 +668,76 @@ window.SITE_CONFIG = {
       "grade": 22
     },
     {
+      "id": "o3-hourei-kyotsu",
+      "name": "【乙種第3類】消防関係法令（共通）",
+      "slug": "hourei-kyotsu",
+      "aliases": [
+        "消防関係法令",
+        "法令共通"
+      ],
+      "grade": 13
+    },
+    {
+      "id": "o3-hourei-rui",
+      "name": "【乙種第3類】消防関係法令（第3類）",
+      "slug": "hourei-rui",
+      "aliases": [
+        "消防関係法令",
+        "法令類別"
+      ],
+      "grade": 13
+    },
+    {
+      "id": "o3-kiso-kikai",
+      "name": "【乙種第3類】基礎的知識（機械）",
+      "slug": "kiso-kikai",
+      "aliases": [
+        "基礎的知識",
+        "機械"
+      ],
+      "grade": 13
+    },
+    {
+      "id": "o3-kiso-denki",
+      "name": "【乙種第3類】基礎的知識（電気）",
+      "slug": "kiso-denki",
+      "aliases": [
+        "基礎的知識",
+        "電気"
+      ],
+      "grade": 13
+    },
+    {
+      "id": "o3-kozo-kikai",
+      "name": "【乙種第3類】構造・機能及び整備（機械）",
+      "slug": "kozo-kikai",
+      "aliases": [
+        "構造・機能",
+        "整備"
+      ],
+      "grade": 13
+    },
+    {
+      "id": "o3-kozo-denki",
+      "name": "【乙種第3類】構造・機能及び整備（電気）",
+      "slug": "kozo-denki",
+      "aliases": [
+        "構造・機能",
+        "整備"
+      ],
+      "grade": 13
+    },
+    {
+      "id": "o3-kikaku",
+      "name": "【乙種第3類】構造・機能及び整備（規格）",
+      "slug": "kikaku",
+      "aliases": [
+        "規格",
+        "規格省令"
+      ],
+      "grade": 13
+    },
+    {
       "id": "k4-hourei-kyotsu",
       "name": "【甲種第4類】消防関係法令（共通）",
       "slug": "hourei-kyotsu",
@@ -742,7 +812,7 @@ window.SITE_CONFIG = {
     }
   ],
   "organizationDescription": "消防設備士試験の学習を支援する無料Webサイト「消防設備士試験対策マスター」の運営・編集主体。消防法令・規格省令などの公開資料をもとにした過去問形式の問題・実践演習・一問一答を制作・公開しています（消防試験研究センターとは関係ありません）。",
-  "siteDescription": "消防設備士試験（乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類・乙種第2類・甲種第2類）の対策を、過去問形式の問題・実践演習（四肢択一）・一問一答で練習できる無料の学習サイト",
+  "siteDescription": "消防設備士試験（乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類・乙種第2類・甲種第2類・乙種第3類）の対策を、過去問形式の問題・実践演習（四肢択一）・一問一答で練習できる無料の学習サイト",
   "brandTagline": "過去問形式・実践演習・一問一答",
   "ichimonIndex": "correct",
   "seoCopy": {
