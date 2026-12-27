@@ -1,5 +1,5 @@
 {
- "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
+ "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法／住民税）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
  "years": [
   {
    "slug": "r08",
@@ -13,7 +13,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_juumin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_boki.pdf",
@@ -21,7 +22,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_juumin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/01.pdf",
@@ -29,7 +31,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/04.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/03.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/05.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/08.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/08.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/09.pdf"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/touanyoushi.htm",
    "result": null,
@@ -191,6 +194,26 @@
        "清算人等の第二次納税義務（第34条）と「分配」の範囲"
       ]
      ]
+    ],
+    "7": [
+     [
+      "第一問（50点）",
+      "理論：利子割・配当割・株式等譲渡所得割と、市町村民税の非課税",
+      [
+       "利子割・配当割・株式等譲渡所得割の納税義務者・税率（5%）・特別徴収",
+       "配当割額・株式等譲渡所得割額の所得割額からの控除（道府県5分の2・市町村5分の3）",
+       "市町村民税の非課税措置（生活扶助、障害者等で所得135万円以下、均等割の非課税限度額）"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：個人住民税の所得割額などの計算",
+      [
+       "所得税法の例による各種所得の金額の計算（給与・配当・譲渡・利子・雑など）",
+       "退職所得の課税の特例（分離課税）の計算",
+       "各種所得控除の適用判定と、住民税の非課税判定"
+      ]
+     ]
     ]
    }
   },
@@ -205,7 +228,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_juumin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_boki.pdf",
@@ -213,7 +237,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_juumin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/01.htm",
@@ -221,7 +246,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/04.htm",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/03.htm",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/05.htm",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/08.htm"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/08.htm",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/09.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/touanyoushi.htm",
    "result": {
@@ -254,6 +280,11 @@
      "1,671人",
      "231人",
      "13.8%"
+    ],
+    "7": [
+     "439人",
+     "78人",
+     "17.8%"
     ]
    },
    "subjects": {
@@ -407,6 +438,26 @@
        "同族会社の株式等を有する滞納者と同族会社の第二次納税義務（第35条）"
       ]
      ]
+    ],
+    "7": [
+     [
+      "第一問（50点）",
+      "理論：配偶者控除・配偶者特別控除と退職所得の分離課税",
+      [
+       "同一生計配偶者・控除対象配偶者の範囲と配偶者控除・配偶者特別控除",
+       "複数の納税義務者間での配偶者の取扱い",
+       "退職所得の分離課税（現年課税・特別徴収・税率4%と6%）の趣旨"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：個人住民税の所得割額などの計算",
+      [
+       "所得税法の例による各種所得の金額の計算（給与・配当・譲渡・利子・雑など）",
+       "退職所得の課税の特例（分離課税）の計算",
+       "各種所得控除の適用判定と、寄附金税額控除（一般・特例・申告特例）、住民税の非課税判定"
+      ]
+     ]
     ]
    },
    "law_date": "令和7年4月4日"
@@ -422,7 +473,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_juumin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_boki.pdf",
@@ -430,7 +482,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_juumin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/01.htm",
@@ -438,7 +491,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/04.htm",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/03.htm",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/05.htm",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/08.htm"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/08.htm",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/09.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/touanyoushi.htm",
    "result": {
@@ -471,6 +525,11 @@
      null,
      null,
      "13.0%"
+    ],
+    "7": [
+     null,
+     null,
+     "18.2%"
     ]
    },
    "subjects": {
@@ -623,6 +682,25 @@
        "第二次納税義務者の財産への滞納処分と、その限度"
       ]
      ]
+    ],
+    "7": [
+     [
+      "第一問（50点）",
+      "理論：所得控除の趣旨と、給与所得者の特別徴収",
+      [
+       "個人住民税の所得控除の趣旨（地域社会の会費）と、障害者控除・扶養控除",
+       "給与所得者に対する特別徴収の対象・手続と、特別徴収税額通知の電子化"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：個人住民税の所得割額などの計算",
+      [
+       "所得税法の例による各種所得の金額の計算（給与・配当・譲渡・利子・雑など）",
+       "退職所得の課税の特例（分離課税）の計算",
+       "各種所得控除の適用判定と、寄附金税額控除、住民税の非課税判定"
+      ]
+     ]
     ]
    },
    "law_date": "令和6年4月5日"
@@ -638,7 +716,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_juumin.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_boki.pdf",
@@ -646,7 +725,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_houjin.pdf",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_souzoku.pdf",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kokuzei.pdf"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kokuzei.pdf",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_juumin.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/01.htm",
@@ -654,7 +734,8 @@
     "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/04.htm",
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/03.htm",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/05.htm",
-    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/08.htm"
+    "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/08.htm",
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/09.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/touanyoushi.htm",
    "result": null,
@@ -808,6 +889,26 @@
       [
        "譲渡担保財産からの徴収の要件（第24条）",
        "譲渡担保設定者の国税と譲渡担保権者の国税の競合（差押先着手・交付要求先着手）"
+      ]
+     ]
+    ],
+    "7": [
+     [
+      "第一問（50点）",
+      "理論：住所と負担分任、個人住民税の申告",
+      [
+       "個人住民税の課税の根幹となる住所（住民基本台帳）と、均等割・所得割",
+       "翌年度課税・賦課課税・普通徴収と特別徴収・比例税率・独自の非課税制度",
+       "個人住民税の申告手続（所得税の確定申告書を提出した場合のみなし申告など）"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：個人住民税の所得割額などの計算",
+      [
+       "給与所得・譲渡所得の計算と退職所得の課税の特例",
+       "上場株式等の譲渡所得等と配当等の損益通算",
+       "住宅ローン控除・寄附金税額控除と基礎控除の適用判定"
       ]
      ]
     ]

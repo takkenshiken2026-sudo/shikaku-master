@@ -919,6 +919,46 @@ window.SITE_CONFIG = {
         "消滅時効"
       ],
       "grade": 6
+    },
+    {
+      "id": "j01",
+      "name": "【住民税】納税義務者・非課税・均等割",
+      "slug": "juumin-gimusha",
+      "aliases": [
+        "住民税 納税義務者",
+        "均等割"
+      ],
+      "grade": 7
+    },
+    {
+      "id": "j02",
+      "name": "【住民税】所得割の課税標準と所得控除",
+      "slug": "juumin-shotokuwari",
+      "aliases": [
+        "所得割",
+        "住民税 所得控除"
+      ],
+      "grade": 7
+    },
+    {
+      "id": "j03",
+      "name": "【住民税】所得割の税率と税額控除",
+      "slug": "juumin-zeiritsu",
+      "aliases": [
+        "住民税 税率",
+        "寄附金税額控除"
+      ],
+      "grade": 7
+    },
+    {
+      "id": "j04",
+      "name": "【住民税】申告・普通徴収・特別徴収",
+      "slug": "juumin-choshu",
+      "aliases": [
+        "特別徴収",
+        "普通徴収"
+      ],
+      "grade": 7
     }
   ],
   "externalLinks": [
