@@ -113,6 +113,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。いまは簿記論・財務諸表論
     {"name": "税理士試験 過去問対策サイト（簿記論・財務諸表論）", "url": "https://shikaku-master.jp/zeirishi/",
      "tagline": "会計科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},
+    # 本体のディレクトリ（site/sharoshi/）として公開。subsites/sharoshi で生成する。
+    {"name": "社労士試験 過去問対策サイト", "url": "https://shikaku-master.jp/sharoshi/",
+     "tagline": "選択式・択一式（過去問形式・実践演習・一問一答）", "certs": ["c-2510"]},
 ]
 PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
