@@ -26,6 +26,8 @@ FDMA2 = "消防庁ホームページ掲載の告示PDF（別表第12は2026年12
 LATER_KOKUJI = ("消防用設備等の点検の基準及び消防用設備等点検結果報告書に添付する点検票の様式を定める件（昭和50年消防庁告示第14号）別表第15",
                 "避難器具の基準（昭和53年消防庁告示第1号）", "避難器具の設置及び維持に関する技術上の基準の細目（平成8年消防庁告示第2号）")
 FDMA3 = "消防庁ホームページ掲載の告示PDF（2026年12月27日取得）"
+# 点検の期間の告示は名称に「消防法施行規則」を含むため、法令（e-Gov）と取り違えないよう、判定の前に名称を除く
+KIKAN = "消防法施行規則の規定に基づき、消防用設備等又は特殊消防用設備等の種類及び点検内容に応じて行う点検の期間、点検の方法並びに点検の結果についての報告書の様式を定める件（平成16年消防庁告示第9号）"
 
 # 作りながら直した問題： (種別, 番号, 指摘の内容, 直した内容)
 FIXES = {
@@ -171,7 +173,7 @@ FIXES = {
 def material(src: str) -> str:
     """根拠と、照合に使った本文の入手先。"""
     used = []
-    rest = src.replace(TENKEN12, "")
+    rest = src.replace(TENKEN12, "").replace(KIKAN, "告示")
     for w in LATER_LAWS + LATER_KOKUJI:
         rest = rest.replace(w, "")
     if any(w in rest for w in ("消防法", "省令", "計量単位令")):
@@ -210,6 +212,8 @@ def main() -> None:
     if log.exists():
         for r in csv.DictReader(open(log, encoding="utf-8")):
             m = r["確認に使った資料"]
+            if KIKAN in m:
+                m = material(m.split("／照合：")[0])   # 点検の期間の告示を e-Gov と記録していた行を直す
             if EGOV in m and V2 not in m:
                 m += "／" + V2   # 既存の行にも、改正の有無を確かめた結果を書き足す
             have[(r["種別"], r["問題の番号又はid"])] = [r["種別"], r["問題の番号又はid"], r["判定"], r["指摘の内容"], r["直した内容"], m]

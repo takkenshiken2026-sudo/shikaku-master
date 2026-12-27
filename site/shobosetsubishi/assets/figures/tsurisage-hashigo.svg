@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 340" width="320" height="340" role="img" aria-label="金属製のつり下げはしごの線画。上端の部分A、左右の縦の部分B、横の部分C、Cから壁側に出た部分Dを示している">
+<title>つり下げはしご（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <!-- 壁 -->
+  <line x1="40" y1="20" x2="40" y2="330"/>
+  <!-- つり下げ金具 -->
+  <path d="M110 40 Q110 20 92 20 L40 20"/>
+  <path d="M210 40 Q210 20 228 20 L250 20"/>
+  <!-- 縦棒（チェーン状の線） -->
+  <line x1="110" y1="40" x2="110" y2="320"/>
+  <line x1="210" y1="40" x2="210" y2="320"/>
+  <!-- 横桟 -->
+  <line x1="110" y1="80" x2="210" y2="80"/>
+  <line x1="110" y1="140" x2="210" y2="140"/>
+  <line x1="110" y1="200" x2="210" y2="200"/>
+  <line x1="110" y1="260" x2="210" y2="260"/>
+  <!-- 突子（壁側へ） -->
+  <line x1="110" y1="90" x2="52" y2="90"/>
+  <line x1="46" y1="82" x2="46" y2="98" stroke-width="4"/>
+  <line x1="110" y1="150" x2="52" y2="150"/>
+  <line x1="46" y1="142" x2="46" y2="158" stroke-width="4"/>
+  <line x1="110" y1="210" x2="52" y2="210"/>
+  <line x1="46" y1="202" x2="46" y2="218" stroke-width="4"/>
+  <line x1="110" y1="270" x2="52" y2="270"/>
+  <line x1="46" y1="262" x2="46" y2="278" stroke-width="4"/>
+</g>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="222" y1="22" x2="265" y2="45"/>
+  <line x1="210" y1="170" x2="262" y2="165"/>
+  <line x1="170" y1="200" x2="262" y2="225"/>
+  <line x1="80" y1="270" x2="75" y2="300"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="268" y="52">A</text>
+  <text x="266" y="170">B</text>
+  <text x="266" y="232">C</text>
+  <text x="68" y="320">D</text>
+</g>
+<text x="46" y="335" font-family="sans-serif" font-size="12" fill="#222">壁</text>
+</svg>

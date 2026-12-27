@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" width="340" height="340" role="img" aria-label="緩降機の線画。取付け具につり下げた部分A、Aと取付け具をつなぐ部分B、Aから左右に下がるC、Cの両端に付いたDを示している">
+<title>緩降機（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <!-- 取付け具（アーム） -->
+  <line x1="20" y1="30" x2="200" y2="30"/>
+  <line x1="20" y1="20" x2="20" y2="60"/>
+  <!-- 連結部（フックと環） -->
+  <path d="M170 30 L170 50"/>
+  <circle cx="170" cy="58" r="8"/>
+  <!-- 調速器 -->
+  <rect x="148" y="70" width="44" height="48" rx="8"/>
+  <circle cx="170" cy="94" r="10"/>
+  <!-- ロープ（左右） -->
+  <line x1="158" y1="118" x2="120" y2="250"/>
+  <line x1="182" y1="118" x2="225" y2="300"/>
+  <!-- 着用具（輪） -->
+  <ellipse cx="112" cy="268" rx="22" ry="12"/>
+  <ellipse cx="232" cy="318" rx="22" ry="12"/>
+  <line x1="120" y1="250" x2="114" y2="256"/>
+  <line x1="225" y1="300" x2="230" y2="306"/>
+</g>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="192" y1="85" x2="250" y2="75"/>
+  <line x1="178" y1="56" x2="250" y2="45"/>
+  <line x1="138" y1="190" x2="80" y2="185"/>
+  <line x1="90" y1="270" x2="50" y2="285"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="255" y="80">A</text>
+  <text x="255" y="50">B</text>
+  <text x="62" y="190">C</text>
+  <text x="32" y="295">D</text>
+</g>
+<text x="60" y="24" font-family="sans-serif" font-size="12" fill="#222">取付け具</text>
+</svg>
