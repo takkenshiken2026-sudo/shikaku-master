@@ -34,7 +34,7 @@ OUT = ROOT / "data"
 CFG = json.loads((ROOT / "site.json").read_text(encoding="utf-8"))
 FIELD_ORDER = [f["id"] for f in CFG["fields"]]
 FIELD_GRADE = {f["id"]: int(f.get("grade", 1)) for f in CFG["fields"]}
-GRADE_NAME = {1: "簿記論", 2: "財務諸表論", 3: "法人税法"}
+GRADE_NAME = {1: "簿記論", 2: "財務諸表論", 3: "法人税法", 4: "所得税法"}
 VERDICTS = ("OK", "修正", "未確認")
 
 

@@ -560,6 +560,45 @@ window.SITE_CONFIG = {
         "繰戻し還付"
       ],
       "grade": 3
+    },
+    {
+      "id": "s01",
+      "name": "【所得税法】納税義務者・課税所得の範囲・課税標準",
+      "slug": "nozei-gimusha",
+      "aliases": [
+        "納税義務者",
+        "課税標準"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s02",
+      "name": "【所得税法】非課税所得",
+      "slug": "hikazei",
+      "aliases": [
+        "非課税"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s03",
+      "name": "【所得税法】利子所得・配当所得・配当控除",
+      "slug": "rishi-haito",
+      "aliases": [
+        "配当所得",
+        "配当控除"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s04",
+      "name": "【所得税法】退職所得・一時所得・雑所得",
+      "slug": "taishoku-ichiji",
+      "aliases": [
+        "退職所得",
+        "一時所得"
+      ],
+      "grade": 4
     }
   ],
   "externalLinks": [
