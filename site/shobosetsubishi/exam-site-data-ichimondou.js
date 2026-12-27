@@ -1441,6 +1441,166 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o1-i060/index.html"
   },
   {
+    "id": "o7-i001",
+    "field": "o7-hourei-kyotsu",
+    "statement": "乙種第7類の消防設備士は、漏電火災警報器の整備を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の3第3項の表で、乙種の第7類は漏電火災警報器とされています。",
+    "publicPath": "q/ichimon/s/o7-i001/index.html"
+  },
+  {
+    "id": "o7-i002",
+    "field": "o7-hourei-kyotsu",
+    "statement": "漏電火災警報器は、型式適合検定に合格した旨の表示がなければ販売できない検定対象機械器具等である。",
+    "correctAnswer": false,
+    "exp": "誤りです。漏電火災警報器は自主表示対象機械器具等で（施行令第41条第6号）、検定対象機械器具等（施行令第37条）には含まれません。規格に適合する旨の表示が必要です（消防法第21条の16の2）。",
+    "publicPath": "q/ichimon/s/o7-i002/index.html"
+  },
+  {
+    "id": "o7-i003",
+    "field": "o7-hourei-kyotsu",
+    "statement": "漏電火災警報器は、技術上の基準が改正されたとき、既存の防火対象物であっても改正後の基準に適合させなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。漏電火災警報器は、従前の基準を適用する特例から除かれる消防用設備等です（消防法第17条の2の5第1項、施行令第34条第5号）。",
+    "publicPath": "q/ichimon/s/o7-i003/index.html"
+  },
+  {
+    "id": "o7-i005",
+    "field": "o7-hourei-rui",
+    "statement": "鉄網入りの壁等を有する重要文化財等の建造物（別表第一（十七）項）は、延べ面積にかかわらず漏電火災警報器の設置が必要である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。別表第一（十七）項の建築物は、延べ面積にかかわらず設置が必要です（施行令第22条第1項第1号）。",
+    "publicPath": "q/ichimon/s/o7-i005/index.html"
+  },
+  {
+    "id": "o7-i004",
+    "field": "o7-hourei-rui",
+    "statement": "鉄網入りの壁等を有する共同住宅は、延べ面積300平方メートル以上のものに限り、漏電火災警報器の設置が必要である。",
+    "correctAnswer": false,
+    "exp": "誤りです。共同住宅（別表第一（五）項ロ）は、延べ面積150平方メートル以上で設置が必要です（施行令第22条第1項第2号）。",
+    "publicPath": "q/ichimon/s/o7-i004/index.html"
+  },
+  {
+    "id": "o7-i007",
+    "field": "o7-hourei-rui",
+    "statement": "可燃性蒸気が滞留するおそれのある場所に漏電火災警報器を設ける場合は、作動と連動して電流を遮断する装置を、その場所以外の安全な場所に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第24条の3第5号に定められています。",
+    "publicPath": "q/ichimon/s/o7-i007/index.html"
+  },
+  {
+    "id": "o7-i006",
+    "field": "o7-hourei-rui",
+    "statement": "漏電火災警報器の音響装置は、変流器の直近に設けなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。音響装置は防災センター等に設けます（施行規則第24条の3第3号イ）。",
+    "publicPath": "q/ichimon/s/o7-i006/index.html"
+  },
+  {
+    "id": "o7-i019",
+    "field": "o7-kiso-denki",
+    "statement": "対地電圧100ボルトの電路で絶縁抵抗が0.1メガオームのとき、大地に漏れる電流は1ミリアンペアである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。電流＝100÷100000オーム＝0.001アンペア＝1ミリアンペアです（オームの法則）。",
+    "publicPath": "q/ichimon/s/o7-i019/index.html"
+  },
+  {
+    "id": "o7-i020",
+    "field": "o7-kiso-denki",
+    "statement": "8オームと8オームの抵抗を並列に接続したときの合成抵抗は、16オームである。",
+    "correctAnswer": false,
+    "exp": "誤りです。並列の合成抵抗は積÷和＝（8×8）÷（8＋8）＝4オームです。16オームは直列に接続した場合です。",
+    "publicPath": "q/ichimon/s/o7-i020/index.html"
+  },
+  {
+    "id": "o7-i013",
+    "field": "o7-kozo-denki",
+    "statement": "漏電火災警報器の点検の期間は、機器点検が6月、総合点検が1年である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成16年消防庁告示第9号 第3の表に定められています。",
+    "publicPath": "q/ichimon/s/o7-i013/index.html"
+  },
+  {
+    "id": "o7-i014",
+    "field": "o7-kozo-denki",
+    "statement": "漏電火災警報器の総合点検では、漏洩電流検出試験は行わず、外形の確認だけを行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。総合点検では漏洩電流検出試験を行い、作動範囲・漏電表示灯・音響装置の音圧などを確認します（点検の基準 別表第12 2）。外形は機器点検の項目です。",
+    "publicPath": "q/ichimon/s/o7-i014/index.html"
+  },
+  {
+    "id": "o7-i015",
+    "field": "o7-kozo-denki",
+    "statement": "使用電圧300ボルト以下で対地電圧150ボルト以下の低圧電路の、電路と大地との間の絶縁抵抗は、0.1メガオーム以上でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。電気設備に関する技術基準を定める省令 第58条に定められています。",
+    "publicPath": "q/ichimon/s/o7-i015/index.html"
+  },
+  {
+    "id": "o7-i016",
+    "field": "o7-kozo-denki",
+    "statement": "電気設備に関する技術基準を定める省令では、交流の低圧は300ボルト以下のものとされている。",
+    "correctAnswer": false,
+    "exp": "誤りです。低圧は、直流750ボルト以下、交流600ボルト以下のものです（電気設備に関する技術基準を定める省令 第2条第1項第1号）。",
+    "publicPath": "q/ichimon/s/o7-i016/index.html"
+  },
+  {
+    "id": "o7-i008",
+    "field": "o7-kikaku",
+    "statement": "漏電火災警報器の公称作動電流値は、500ミリアンペア以下でなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。公称作動電流値は200ミリアンペア以下です（規格省令第7条第1項）。",
+    "publicPath": "q/ichimon/s/o7-i008/index.html"
+  },
+  {
+    "id": "o7-i009",
+    "field": "o7-kikaku",
+    "statement": "感度調整装置を有する漏電火災警報器の調整範囲の最大値は、1アンペア以下でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第8条に定められています。",
+    "publicPath": "q/ichimon/s/o7-i009/index.html"
+  },
+  {
+    "id": "o7-i010",
+    "field": "o7-kikaku",
+    "statement": "漏電火災警報器は、電圧300ボルト以下の警戒電路の漏洩電流を検出するものと定義されている。",
+    "correctAnswer": false,
+    "exp": "誤りです。漏電火災警報器は、電圧600ボルト以下の警戒電路の漏洩電流を検出し、防火対象物の関係者に報知する設備で、変流器と受信機で構成されたものです（規格省令第2条第1号）。",
+    "publicPath": "q/ichimon/s/o7-i010/index.html"
+  },
+  {
+    "id": "o7-i011",
+    "field": "o7-kikaku",
+    "statement": "漏電火災警報器の受信機は、変流器から送信された信号を受信した場合、赤色の表示及び音響信号により漏電を自動的に表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第26条に定められています。",
+    "publicPath": "q/ichimon/s/o7-i011/index.html"
+  },
+  {
+    "id": "o7-i012",
+    "field": "o7-kikaku",
+    "statement": "規格省令では、変流器は構造に応じて貫通形と分割形に分類されている。",
+    "correctAnswer": false,
+    "exp": "誤りです。規格省令では、変流器は構造に応じて屋外型及び屋内型に分類されています（規格省令第3条）。",
+    "publicPath": "q/ichimon/s/o7-i012/index.html"
+  },
+  {
+    "id": "o7-i017",
+    "field": "o7-kikaku",
+    "statement": "漏電火災警報器の音響装置の音圧は、定格電圧で、音響装置の中心から1メートル離れた点で70デシベル以上でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第5条第1号ロに定められています（無響室で測定）。",
+    "publicPath": "q/ichimon/s/o7-i017/index.html"
+  },
+  {
+    "id": "o7-i018",
+    "field": "o7-kikaku",
+    "statement": "漏電火災警報器の受信機の試験装置は、受信機の背面で操作するものでなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。試験装置は、受信機の前面において手動により容易に試験できるものでなければなりません（規格省令第25条第2項第1号）。",
+    "publicPath": "q/ichimon/s/o7-i018/index.html"
+  },
+  {
     "id": "k1-i001",
     "field": "k1-hourei-kyotsu",
     "statement": "甲種第1類の消防設備士は、屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備の工事と整備を行うことができる。",
