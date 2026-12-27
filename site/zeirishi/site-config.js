@@ -638,6 +638,47 @@ window.SITE_CONFIG = {
         "みなし譲渡"
       ],
       "grade": 4
+    },
+    {
+      "id": "s09",
+      "name": "【所得税法】損益通算・純損失と雑損失の繰越控除",
+      "slug": "son-eki-tsusan",
+      "aliases": [
+        "損益通算",
+        "純損失の繰越控除"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s10",
+      "name": "【所得税法】所得控除",
+      "slug": "shotoku-kojo",
+      "aliases": [
+        "所得控除",
+        "雑損控除",
+        "医療費控除"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s11",
+      "name": "【所得税法】税額の計算・確定申告・予定納税",
+      "slug": "zeigaku-shinkoku",
+      "aliases": [
+        "確定申告",
+        "予定納税"
+      ],
+      "grade": 4
+    },
+    {
+      "id": "s12",
+      "name": "【所得税法】青色申告・純損失の繰戻し還付・記帳義務",
+      "slug": "aoiro",
+      "aliases": [
+        "青色申告",
+        "繰戻し還付"
+      ],
+      "grade": 4
     }
   ],
   "externalLinks": [
