@@ -1,5 +1,5 @@
 {
- "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法／住民税）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
+ "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法／住民税／事業税）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
  "years": [
   {
    "slug": "r08",
@@ -14,7 +14,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_jigyou.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_boki.pdf",
@@ -23,7 +24,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_jigyou.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/01.pdf",
@@ -32,7 +34,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/03.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/05.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/08.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/09.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/09.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/10.pdf"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/touanyoushi.htm",
    "result": null,
@@ -214,6 +217,29 @@
        "各種所得控除の適用判定と、住民税の非課税判定"
       ]
      ]
+    ],
+    "8": [
+     [
+      "第一問（50点）",
+      "理論：延滞金の計算・清算中の法人の申告納付と、付加価値割・分割基準",
+      [
+       "延滞金の発生事由と割合（年14.6%・年7.3%）、計算期間から控除される期間",
+       "清算中の法人の各事業年度の申告納付（課税方式の判定、申告納付を要する事業税の区分）",
+       "国外でも事業を行う製造業の付加価値割の課税標準（収益配分額と単年度損益、雇用安定控除）",
+       "製造業の分割基準（従業者数、資本金1億円以上の法人の工場の従業者数、著しい変動がある場合）"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：法人の確定申告・中間申告の事業税額と、個人の事業税額",
+      [
+       "所得割の課税標準（法人税の所得の計算の例によらない項目）と分割課税標準額",
+       "軽減税率の所得区分ごとの各県の税額、前事業年度の課税標準額の総額による中間申告（第72条の48第2項ただし書）",
+       "個人事業税の課税客体の判定（限定列挙。不動産貸付業・駐車場業の事業性、農業は対象外）",
+       "個人の事業の所得の計算（所得税の例によらない事項、事業専従者控除・事業主控除）",
+       "2以上の道府県での所得の総額の従業者数による按分と各県の税額"
+      ]
+     ]
     ]
    }
   },
@@ -229,7 +255,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_jigyou.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_boki.pdf",
@@ -238,7 +265,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_jigyou.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/01.htm",
@@ -247,7 +275,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/03.htm",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/05.htm",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/08.htm",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/09.htm"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/09.htm",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/10.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/touanyoushi.htm",
    "result": {
@@ -285,6 +314,11 @@
      "439人",
      "78人",
      "17.8%"
+    ],
+    "8": [
+     "310人",
+     "38人",
+     "12.3%"
     ]
    },
    "subjects": {
@@ -458,6 +492,27 @@
        "各種所得控除の適用判定と、寄附金税額控除（一般・特例・申告特例）、住民税の非課税判定"
       ]
      ]
+    ],
+    "8": [
+     [
+      "第一問（50点）",
+      "理論：事業税が課される場合・課されない場合と、所得割の課税標準",
+      [
+       "事務所等所在の道府県での課税とその例外、事務所等の範囲",
+       "非課税の範囲・非課税所得等の範囲",
+       "個人事業税の青色事業専従者・事業専従者の取扱い",
+       "所得割の課税標準の法人税との差異（繰越欠損金、所得税額等の損金不算入、外国法人税額）、分割基準、税率、税額控除"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：資本金1億円超の法人の事業税額と、生命保険業の収入割",
+      [
+       "所得割・付加価値割（労働者派遣、雇用安定控除）・資本割（資本金と資本準備金の合算額との比較、特定子会社の株式等に係る控除）",
+       "生命保険業の収入割（収入保険料からの控除と保険の区分に応じた乗率）",
+       "分割基準と各県の税額"
+      ]
+     ]
     ]
    },
    "law_date": "令和7年4月4日"
@@ -474,7 +529,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_jigyou.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_boki.pdf",
@@ -483,7 +539,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_jigyou.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/01.htm",
@@ -492,7 +549,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/03.htm",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/05.htm",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/08.htm",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/09.htm"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/09.htm",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/10.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/touanyoushi.htm",
    "result": {
@@ -530,6 +588,11 @@
      null,
      null,
      "18.2%"
+    ],
+    "8": [
+     null,
+     null,
+     "13.7%"
     ]
    },
    "subjects": {
@@ -701,6 +764,28 @@
        "各種所得控除の適用判定と、寄附金税額控除、住民税の非課税判定"
       ]
      ]
+    ],
+    "8": [
+     [
+      "第一問（50点）",
+      "理論：確定申告の申告納付期限の延長とeLTAXによる申告、付加価値割と分割基準",
+      [
+       "災害その他やむを得ない理由・定時総会が招集されない常況による申告納付期限の延長（通算法人を含む）",
+       "資本金1億円超の特定法人のeLTAXによる申告義務と、使用が困難な場合の承認",
+       "国外でも事業を行う製造業の付加価値割の課税標準（労働者派遣、雇用安定控除）",
+       "製造業の分割基準（資本金1億円以上の法人の工場、事業年度の中途で新設した事業所等）"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：小売電気事業を行う法人の事業税額と、個人の事業税額",
+      [
+       "小売電気事業の課税方式（収入割・付加価値割・資本割）と各課税標準の計算",
+       "個人事業税の課税客体の判定（限定列挙。不動産貸付業・駐車場業の事業性、農業は対象外）",
+       "個人の事業の所得の計算（所得税の例によらない事項、事業専従者控除・事業主控除）",
+       "2以上の道府県での所得の総額の従業者数による按分と各県の税額"
+      ]
+     ]
     ]
    },
    "law_date": "令和6年4月5日"
@@ -717,7 +802,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_jigyou.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_boki.pdf",
@@ -726,7 +812,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_shotoku.pdf",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_souzoku.pdf",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kokuzei.pdf",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_juumin.pdf"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_juumin.pdf",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_jigyou.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/01.htm",
@@ -735,7 +822,8 @@
     "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/03.htm",
     "5": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/05.htm",
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/08.htm",
-    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/09.htm"
+    "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/09.htm",
+    "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/10.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/touanyoushi.htm",
    "result": null,
@@ -909,6 +997,28 @@
        "給与所得・譲渡所得の計算と退職所得の課税の特例",
        "上場株式等の譲渡所得等と配当等の損益通算",
        "住宅ローン控除・寄附金税額控除と基礎控除の適用判定"
+      ]
+     ]
+    ],
+    "8": [
+     [
+      "第一問（50点）",
+      "理論：期限後申告・修正申告と更正の請求、複数の事業を併せて行う法人",
+      [
+       "期限後申告納付（決定の通知があるまで）と修正申告納付（分割法人は関係道府県ごと）",
+       "更正の請求（法定納期限から5年以内、判決等の場合2月以内、法人税の更正等・分割基準の誤り）",
+       "鉄道事業と小売電気事業を併せて行う法人の課税標準・分割基準（主たる事業、鉄軌道事業の区分）・税率"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：資本割額と、個人の事業税額（白色事業者）",
+      [
+       "資本割の課税標準（無償増資の加算、資本金と資本準備金の合算額との比較、月割、特定子会社の株式等・外国事業に係る控除、圧縮措置）",
+       "分割基準と各県の税額",
+       "個人事業税の課税客体の判定（限定列挙。不動産貸付業・駐車場業の事業性、農業は対象外）",
+       "個人の事業の所得の計算（所得税の例によらない事項、事業専従者控除・事業主控除）",
+       "2以上の道府県での所得の総額の従業者数による按分と各県の税額"
       ]
      ]
     ]
