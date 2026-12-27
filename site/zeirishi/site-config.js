@@ -764,6 +764,37 @@ window.SITE_CONFIG = {
         "貸家建付地"
       ],
       "grade": 5
+    },
+    {
+      "id": "u09",
+      "name": "【相続税法】配偶者居住権・未分割と更正の請求",
+      "slug": "haigusha-kyojuken",
+      "aliases": [
+        "配偶者居住権",
+        "更正の請求の特則"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u10",
+      "name": "【相続税法】取引相場のない株式の評価",
+      "slug": "hijojo-kabushiki",
+      "aliases": [
+        "取引相場のない株式",
+        "同族株主",
+        "配当還元方式"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u11",
+      "name": "【相続税法】贈与税の納税義務者・人格のない社団等への課税",
+      "slug": "jinkaku-nashi-shadan",
+      "aliases": [
+        "人格のない社団",
+        "持分の定めのない法人"
+      ],
+      "grade": 5
     }
   ],
   "externalLinks": [
