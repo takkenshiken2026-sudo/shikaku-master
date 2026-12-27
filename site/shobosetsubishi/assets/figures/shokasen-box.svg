@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" width="320" height="320" role="img" aria-label="壁に設けた屋内消火栓箱の線画。上部の灯火A、箱の内部の表示灯B、開閉弁C、ホースとノズルを示している">
+<title>屋内消火栓箱（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <line x1="20" y1="300" x2="300" y2="300"/>
+  <line x1="30" y1="20" x2="30" y2="300"/>
+  <!-- 上部の灯火 -->
+  <circle cx="160" cy="45" r="15"/>
+  <!-- 消火栓箱 -->
+  <rect x="80" y="75" width="160" height="200"/>
+  <!-- 表示灯（箱の内部） -->
+  <circle cx="215" cy="100" r="8"/>
+  <!-- 開閉弁 -->
+  <circle cx="120" cy="120" r="16"/>
+  <line x1="104" y1="120" x2="136" y2="120"/>
+  <!-- ホース（巻いた状態）とノズル -->
+  <circle cx="160" cy="200" r="45"/>
+  <circle cx="160" cy="200" r="30"/>
+  <path d="M200 225 L225 255 L232 250"/>
+</g>
+<text x="160" y="205" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#222">ホース</text>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="176" y1="42" x2="265" y2="35"/>
+  <line x1="223" y1="100" x2="265" y2="95"/>
+  <line x1="120" y1="104" x2="100" y2="60" />
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="270" y="40">A</text>
+  <text x="270" y="100">B</text>
+  <text x="88" y="56">C</text>
+</g>
+</svg>
