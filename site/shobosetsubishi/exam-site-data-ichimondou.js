@@ -2929,6 +2929,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k5-i006/index.html"
   },
   {
+    "id": "k5-i021",
+    "field": "k5-hourei-kyotsu",
+    "statement": "甲種消防設備士は、指定区分に応じた工事整備対象設備等の工事のほか、整備も行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。甲種消防設備士が行うことができる工事又は整備の種類は、免状の種類に応じて総務省令で定められています（消防法第17条の6第2項、施行規則第33条の3第1項）。",
+    "publicPath": "q/ichimon/s/k5-i021/index.html"
+  },
+  {
+    "id": "k5-i022",
+    "field": "k5-hourei-kyotsu",
+    "statement": "消防用設備等の工事の着工届は、防火対象物の関係者が行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。着工届は、工事を行う甲種消防設備士が、工事に着手しようとする日の10日前までに行います（消防法第17条の14）。",
+    "publicPath": "q/ichimon/s/k5-i022/index.html"
+  },
+  {
+    "id": "k5-i023",
+    "field": "k5-hourei-kyotsu",
+    "statement": "甲種消防設備士の着工届の届出先は、消防長又は消防署長である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の14に定められています。",
+    "publicPath": "q/ichimon/s/k5-i023/index.html"
+  },
+  {
+    "id": "k5-i024",
+    "field": "k5-hourei-kyotsu",
+    "statement": "避難器具の設置の届出には、工事の設計に関する計算書の写しを添付しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。設置の届出に添付するのは、平面図・配管及び配線の系統図と消防用設備等試験結果報告書です（施行規則第31条の3第1項第1号）。計算書の写しは、着工届に添付する書類です（施行規則第33条の18）。",
+    "publicPath": "q/ichimon/s/k5-i024/index.html"
+  },
+  {
+    "id": "k5-i025",
+    "field": "k5-hourei-kyotsu",
+    "statement": "検定対象機械器具等である緩降機は、型式適合検定に合格した旨の表示がなければ、設置の請負に係る工事に使用してはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第21条の2第4項に定められています。緩降機は検定対象機械器具等です（施行令第37条第12号）。",
+    "publicPath": "q/ichimon/s/k5-i025/index.html"
+  },
+  {
+    "id": "k5-i026",
+    "field": "k5-hourei-kyotsu",
+    "statement": "型式適合検定とは、検定対象機械器具等の型式に係る形状等が技術上の規格に適合している旨の承認をいう。",
+    "correctAnswer": false,
+    "exp": "誤りです。それは型式承認です（消防法第21条の2第2項）。型式適合検定は、個々の検定対象機械器具等の形状等が、型式承認を受けた型式に係る形状等に適合しているかどうかについて行う検定です（同条第3項）。",
+    "publicPath": "q/ichimon/s/k5-i026/index.html"
+  },
+  {
+    "id": "k5-i027",
+    "field": "k5-hourei-kyotsu",
+    "statement": "大学で建築に関する学科を修めて卒業した者は、甲種消防設備士試験を受けることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。機械、電気、工業化学、土木又は建築に関する学科又は課程を修めて卒業した者は、甲種消防設備士試験を受けることができます（消防法第17条の8第4項第1号）。",
+    "publicPath": "q/ichimon/s/k5-i027/index.html"
+  },
+  {
+    "id": "k5-i028",
+    "field": "k5-hourei-kyotsu",
+    "statement": "甲種第5類の消防設備士は、避難橋の設置の工事を行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。甲種第5類の工事又は整備の対象は、金属製避難はしご・救助袋・緩降機です（施行規則第33条の3第1項）。",
+    "publicPath": "q/ichimon/s/k5-i028/index.html"
+  },
+  {
     "id": "k5-i007",
     "field": "k5-hourei-rui",
     "statement": "施行令第25条第1項各号の防火対象物であっても、避難階には避難器具を設置することを要しない。",
@@ -2945,6 +3009,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k5-i008/index.html"
   },
   {
+    "id": "k5-i029",
+    "field": "k5-hourei-rui",
+    "statement": "避難橋を屋上広場に設けて直下階の避難器具の個数を減らす場合、屋上広場の有効面積は100平方メートル以上でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第26条第4項第1号に定められています。",
+    "publicPath": "q/ichimon/s/k5-i029/index.html"
+  },
+  {
+    "id": "k5-i030",
+    "field": "k5-hourei-rui",
+    "statement": "施行規則第26条第7項により屋上広場の直下階に避難器具を設置しないことができる場合、屋上広場の面積は1000平方メートル以上あればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。屋上広場の面積は1500平方メートル以上です（施行規則第26条第7項第1号）。",
+    "publicPath": "q/ichimon/s/k5-i030/index.html"
+  },
+  {
+    "id": "k5-i031",
+    "field": "k5-hourei-rui",
+    "statement": "算出した避難器具の個数から避難階段又は特別避難階段の数を引いた数が1に満たないときは、その階に避難器具を設置しないことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第26条第2項後段に定められています。",
+    "publicPath": "q/ichimon/s/k5-i031/index.html"
+  },
+  {
+    "id": "k5-i032",
+    "field": "k5-hourei-rui",
+    "statement": "4階以上の階に設けるつり下げはしごは、窓台に直接つり下げる方法で設けなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。4階以上の階のつり下げはしごは金属製とし、原則として安全かつ容易に避難できる構造のバルコニー等に設け、取付け具は避難器具用ハッチとします（施行規則第27条第1項第5号ニ）。",
+    "publicPath": "q/ichimon/s/k5-i032/index.html"
+  },
+  {
+    "id": "k5-i033",
+    "field": "k5-hourei-rui",
+    "statement": "固定はしごの横さんは、防火対象物から10センチメートル以上の距離を保有することとなるように設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第27条第1項第4号ハに定められています。",
+    "publicPath": "q/ichimon/s/k5-i033/index.html"
+  },
+  {
+    "id": "k5-i034",
+    "field": "k5-hourei-rui",
+    "statement": "救助袋の取付け具に用いる材料は、木材など、強度を問わない材料でよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。取付け具に用いる材料は、日本産業規格G3101若しくはG3444に適合するもの又はこれらと同等以上の強度及び耐久性を有するもので、耐食性を有しないものは耐食加工を施したものとします（施行規則第27条第1項第10号ニ）。",
+    "publicPath": "q/ichimon/s/k5-i034/index.html"
+  },
+  {
+    "id": "k5-i035",
+    "field": "k5-hourei-rui",
+    "statement": "特定一階段等防火対象物では、避難器具設置等場所がある階のエレベーターホール又は階段室の出入口付近に、避難器具設置等場所を明示した標識を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第27条第1項第3号ハに定められています（附室がある場合はその出入口付近）。",
+    "publicPath": "q/ichimon/s/k5-i035/index.html"
+  },
+  {
+    "id": "k5-i036",
+    "field": "k5-hourei-rui",
+    "statement": "事務所（別表第一（十五）項）の2階で、避難階又は地上に直通する階段が1つしかない場合は、収容人員10人以上で施行令第25条第1項第5号により避難器具の設置が必要となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。同号は3階以上の階（（二）項・（三）項の防火対象物などでは2階以上の階）が対象で、事務所の2階は対象になりません。",
+    "publicPath": "q/ichimon/s/k5-i036/index.html"
+  },
+  {
     "id": "k5-i019",
     "field": "k5-kiso-kikai",
     "statement": "回転の中心から0.6メートルの位置に、腕と直角の方向に150ニュートンの力を加えたときの力のモーメントは、90ニュートンメートルである。",
@@ -2959,6 +3087,38 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。定滑車は力の向きを変えるだけで、引く力は荷物の重さと同じです。1個の動滑車を用いると、2本のロープで支えるため半分になります。",
     "publicPath": "q/ichimon/s/k5-i020/index.html"
+  },
+  {
+    "id": "k5-i057",
+    "field": "k5-kiso-kikai",
+    "statement": "1メガパスカルは、1000キロパスカルである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。メガは100万倍、キロは1000倍を表します。",
+    "publicPath": "q/ichimon/s/k5-i057/index.html"
+  },
+  {
+    "id": "k5-i058",
+    "field": "k5-kiso-kikai",
+    "statement": "ひずみは、伸びの量そのものなので、ミリメートルなどの長さの単位で表す。",
+    "correctAnswer": false,
+    "exp": "誤りです。ひずみは伸びを元の長さで割った値で、単位のない数（比）です。",
+    "publicPath": "q/ichimon/s/k5-i058/index.html"
+  },
+  {
+    "id": "k5-i059",
+    "field": "k5-kiso-kikai",
+    "statement": "1つの点に互いに直角な方向へ30ニュートンと40ニュートンの力が働くとき、合力の大きさは50ニュートンである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。√（30²＋40²）＝√2500＝50ニュートンです。",
+    "publicPath": "q/ichimon/s/k5-i059/index.html"
+  },
+  {
+    "id": "k5-i060",
+    "field": "k5-kiso-kikai",
+    "statement": "仕事率は、仕事に時間を掛けて求める。",
+    "correctAnswer": false,
+    "exp": "誤りです。仕事率は、仕事を時間で割って求めます（ワット＝ジュール毎秒）。",
+    "publicPath": "q/ichimon/s/k5-i060/index.html"
   },
   {
     "id": "k5-i009",
@@ -3025,6 +3185,102 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k5-i016/index.html"
   },
   {
+    "id": "k5-i037",
+    "field": "k5-kozo-kikai",
+    "statement": "鉄筋にボルトを溶接する場合は、溶接部に当該鉄筋と同径で長さ0.3メートル以上の添筋を入れる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 四（二）イ（ニ）に定められています。",
+    "publicPath": "q/ichimon/s/k5-i037/index.html"
+  },
+  {
+    "id": "k5-i038",
+    "field": "k5-kozo-kikai",
+    "statement": "金属拡張アンカーのへりあきの寸法は、埋込深さの3.5倍以上とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。へりあきの寸法は埋込深さの2倍以上です。3.5倍以上は、金属拡張アンカーの相互の間隔です（平成8年消防庁告示第2号 第八 四（二）ロ（ロ）（ハ））。",
+    "publicPath": "q/ichimon/s/k5-i038/index.html"
+  },
+  {
+    "id": "k5-i039",
+    "field": "k5-kozo-kikai",
+    "statement": "呼び径M12の金属拡張アンカーの埋込深さは、仕上げ部分の厚さを除き50ミリメートルである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。穿孔深さの下限は70ミリメートルです（平成8年消防庁告示第2号 第八 四（二）ロ（イ）a）。",
+    "publicPath": "q/ichimon/s/k5-i039/index.html"
+  },
+  {
+    "id": "k5-i040",
+    "field": "k5-kozo-kikai",
+    "statement": "コンクリートの厚さが150ミリメートルの場合、金属拡張アンカーの穿孔深さの限度は70ミリメートル以下である。",
+    "correctAnswer": false,
+    "exp": "誤りです。厚さ150ミリメートルでは100ミリメートル以下です。70ミリメートル以下は厚さ120ミリメートルの場合です（平成8年消防庁告示第2号 第八 四（二）ロ（イ）b）。",
+    "publicPath": "q/ichimon/s/k5-i040/index.html"
+  },
+  {
+    "id": "k5-i041",
+    "field": "k5-kozo-kikai",
+    "statement": "主要構造部の両面を鋼材等で補強しボルトを貫通する工法では、補強用の鋼材等は厚さ3.2ミリメートル以上で0.1メートル角以上の平板又はこれと同等以上の強度を有する形鋼とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 四（四）ロ（イ）に定められています。",
+    "publicPath": "q/ichimon/s/k5-i041/index.html"
+  },
+  {
+    "id": "k5-i042",
+    "field": "k5-kozo-kikai",
+    "statement": "主要構造部の両面を鋼材等で補強しボルトを貫通する工法では、引張り力のかかる貫通ボルトは1本でよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。引張り力のかかる貫通ボルトは2本以上とし、締めつけ時に回転しない措置を講じたものとします（平成8年消防庁告示第2号 第八 四（四）ロ（ハ））。",
+    "publicPath": "q/ichimon/s/k5-i042/index.html"
+  },
+  {
+    "id": "k5-i043",
+    "field": "k5-kozo-kikai",
+    "statement": "フランジにより建物に取り付ける避難器具用ハッチのフランジは、幅5センチメートル以上、板厚1.2ミリメートル以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。4カ所以上をボルト等で固定できるものとします（平成8年消防庁告示第2号 第八 五（三）ニ）。",
+    "publicPath": "q/ichimon/s/k5-i043/index.html"
+  },
+  {
+    "id": "k5-i044",
+    "field": "k5-kozo-kikai",
+    "statement": "避難器具用ハッチの上ぶたの板厚は、1ミリメートル以上あればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。上ぶたの板厚は2ミリメートル以上です。補強等の措置を講じる場合は1.5ミリメートル以上とすることができます（平成8年消防庁告示第2号 第八 五（一）ハ（ハ））。",
+    "publicPath": "q/ichimon/s/k5-i044/index.html"
+  },
+  {
+    "id": "k5-i045",
+    "field": "k5-kozo-kikai",
+    "statement": "斜降式の救助袋の固定具の固定環等は、直径16ミリメートル以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 七（一）ロに定められています。",
+    "publicPath": "q/ichimon/s/k5-i045/index.html"
+  },
+  {
+    "id": "k5-i046",
+    "field": "k5-kozo-kikai",
+    "statement": "斜降式の救助袋の固定具は、救助袋を展張した場合に降着面等とおおむね60度となる位置に埋設する。",
+    "correctAnswer": false,
+    "exp": "誤りです。降着面等とおおむね35度となる位置で、袋本体に片たるみを生じない避難空地内に埋設します（平成8年消防庁告示第2号 第八 七（二）イ）。",
+    "publicPath": "q/ichimon/s/k5-i046/index.html"
+  },
+  {
+    "id": "k5-i047",
+    "field": "k5-kozo-kikai",
+    "statement": "取付け具を固定する呼び径M10のボルトの許容荷重は、1本につき引張14キロニュートン、せん断10キロニュートンである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 四（一）ハの表に定められています。",
+    "publicPath": "q/ichimon/s/k5-i047/index.html"
+  },
+  {
+    "id": "k5-i048",
+    "field": "k5-kozo-kikai",
+    "statement": "避難橋を取り付ける固定部に加える荷重（告示 別表第一のa欄）は、1平方メートル当たり1.3キロニュートンである。",
+    "correctAnswer": false,
+    "exp": "誤りです。避難橋のa欄は1平方メートル当たり3.3キロニュートンです（平成8年消防庁告示第2号 別表第一）。",
+    "publicPath": "q/ichimon/s/k5-i048/index.html"
+  },
+  {
     "id": "k5-i017",
     "field": "k5-kikaku",
     "statement": "緩降機の着用具のベルトは、最大使用荷重を最大使用者数で除した値に6.5を乗じた値に相当する引張荷重を加えて5分間保持しても、破断又は著しい変形を生じないものとする。",
@@ -3039,6 +3295,70 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。縦棒にワイヤロープ又はチェーンを用いるものは750ニュートンです。500ニュートンは、それ以外の縦棒2本のものの値です（規格省令第8条第1項）。",
     "publicPath": "q/ichimon/s/k5-i018/index.html"
+  },
+  {
+    "id": "k5-i049",
+    "field": "k5-kikaku",
+    "statement": "縦棒を3本以上とする金属製避難はしごの強度試験では、内側に設けられた縦棒1本について、2メートル又はその端数ごとに1000ニュートンの静荷重を加える。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第8条第1項の表に定められています。",
+    "publicPath": "q/ichimon/s/k5-i049/index.html"
+  },
+  {
+    "id": "k5-i050",
+    "field": "k5-kikaku",
+    "statement": "金属製避難はしごの繰り返し試験では、1000回の展開及び収納の操作を繰り返す。",
+    "correctAnswer": false,
+    "exp": "誤りです。繰り返し試験は100回です（規格省令第9条第1項）。",
+    "publicPath": "q/ichimon/s/k5-i050/index.html"
+  },
+  {
+    "id": "k5-i051",
+    "field": "k5-kikaku",
+    "statement": "金属製のつり下げはしごのつり下げ金具は、1個につき、2メートル又はその端数ごとに1500ニュートンの引張荷重を加える試験で、著しい変形、亀裂又は破損を生じないものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第9条第2項に定められています。",
+    "publicPath": "q/ichimon/s/k5-i051/index.html"
+  },
+  {
+    "id": "k5-i052",
+    "field": "k5-kikaku",
+    "statement": "金属製のつり下げはしごの突子の試験では、1本の横桟に取り付けられた突子に50ニュートンの圧縮荷重を加える。",
+    "correctAnswer": false,
+    "exp": "誤りです。突子の試験の圧縮荷重は150ニュートンです（規格省令第9条第3項）。",
+    "publicPath": "q/ichimon/s/k5-i052/index.html"
+  },
+  {
+    "id": "k5-i053",
+    "field": "k5-kikaku",
+    "statement": "緩降機の強度試験や降下速度試験は、周囲温度10度以上30度以下の状態で行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第7条に定められています。",
+    "publicPath": "q/ichimon/s/k5-i053/index.html"
+  },
+  {
+    "id": "k5-i054",
+    "field": "k5-kikaku",
+    "statement": "可搬式緩降機の落下試験では、調速器を床上3メートルの高さから落下させる。",
+    "correctAnswer": false,
+    "exp": "誤りです。落下試験の高さは床上1.5メートルで、5回繰り返します（規格省令第14条）。",
+    "publicPath": "q/ichimon/s/k5-i054/index.html"
+  },
+  {
+    "id": "k5-i055",
+    "field": "k5-kikaku",
+    "statement": "緩降機の降下速度試験の試験高度は、ロープの長さを最大限に使用する高さ（ロープの長さが15メートルを超えるものは15メートルの高さ）である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第9条に定められています。",
+    "publicPath": "q/ichimon/s/k5-i055/index.html"
+  },
+  {
+    "id": "k5-i056",
+    "field": "k5-kikaku",
+    "statement": "緩降機の最大使用者数とは、緩降機に加えることのできる最大荷重をいう。",
+    "correctAnswer": false,
+    "exp": "誤りです。最大使用者数は一回で降下できる使用者の最大数で（規格省令第4条第4項第7号）、緩降機に加えることのできる最大荷重は最大使用荷重です（同項第9号）。",
+    "publicPath": "q/ichimon/s/k5-i056/index.html"
   },
   {
     "id": "k4-i001",
