@@ -836,6 +836,46 @@ window.SITE_CONFIG = {
         "事業譲受人"
       ],
       "grade": 6
+    },
+    {
+      "id": "k05",
+      "name": "【国税徴収法】差押えの要件・通則・差押えの解除",
+      "slug": "sashiosae-tsusoku",
+      "aliases": [
+        "差押えの要件",
+        "差押えの解除"
+      ],
+      "grade": 6
+    },
+    {
+      "id": "k06",
+      "name": "【国税徴収法】差押えの手続と効力発生時期",
+      "slug": "sashiosae-tetsuzuki",
+      "aliases": [
+        "債権の差押え",
+        "不動産の差押え"
+      ],
+      "grade": 6
+    },
+    {
+      "id": "k07",
+      "name": "【国税徴収法】差押禁止財産・給与等の差押禁止",
+      "slug": "sashiosae-kinshi",
+      "aliases": [
+        "差押禁止財産",
+        "給与の差押禁止"
+      ],
+      "grade": 6
+    },
+    {
+      "id": "k08",
+      "name": "【国税徴収法】交付要求・参加差押え",
+      "slug": "kofu-yokyu",
+      "aliases": [
+        "交付要求",
+        "参加差押え"
+      ],
+      "grade": 6
     }
   ],
   "externalLinks": [
