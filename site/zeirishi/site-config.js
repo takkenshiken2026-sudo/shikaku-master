@@ -722,6 +722,48 @@ window.SITE_CONFIG = {
         "未成年者控除"
       ],
       "grade": 5
+    },
+    {
+      "id": "u05",
+      "name": "【相続税法】贈与税（暦年課税）とみなし贈与",
+      "slug": "zoyozei",
+      "aliases": [
+        "贈与税",
+        "みなし贈与",
+        "配偶者控除"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u06",
+      "name": "【相続税法】相続時精算課税",
+      "slug": "seisan-kazei",
+      "aliases": [
+        "相続時精算課税"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u07",
+      "name": "【相続税法】申告と納付・延納・物納",
+      "slug": "shinkoku-noufu",
+      "aliases": [
+        "申告期限",
+        "延納",
+        "物納"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u08",
+      "name": "【相続税法】財産評価・小規模宅地等の特例",
+      "slug": "zaisan-hyoka",
+      "aliases": [
+        "財産評価",
+        "小規模宅地等の特例",
+        "貸家建付地"
+      ],
+      "grade": 5
     }
   ],
   "externalLinks": [
