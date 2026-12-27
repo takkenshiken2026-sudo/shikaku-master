@@ -2881,6 +2881,166 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k1-i060/index.html"
   },
   {
+    "id": "k5-i001",
+    "field": "k5-hourei-kyotsu",
+    "statement": "甲種第5類の消防設備士は、救助袋の設置の工事を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。甲種消防設備士の第5類は、金属製避難はしご・救助袋・緩降機の工事又は整備です（施行規則第33条の3第1項）。",
+    "publicPath": "q/ichimon/s/k5-i001/index.html"
+  },
+  {
+    "id": "k5-i002",
+    "field": "k5-hourei-kyotsu",
+    "statement": "甲種消防設備士は、緩降機の設置工事に着手した日から10日以内に、消防長又は消防署長に着工の届出をすればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。着工届は、工事に着手しようとする日の10日前までに届け出なければなりません（消防法第17条の14）。",
+    "publicPath": "q/ichimon/s/k5-i002/index.html"
+  },
+  {
+    "id": "k5-i003",
+    "field": "k5-hourei-kyotsu",
+    "statement": "甲種消防設備士が着工届を行うときは、工事の設計に関する平面図、配管及び配線の系統図、計算書の写しを添付する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の18第1号に定められています。",
+    "publicPath": "q/ichimon/s/k5-i003/index.html"
+  },
+  {
+    "id": "k5-i004",
+    "field": "k5-hourei-kyotsu",
+    "statement": "避難器具の設置に係る工事が完了したときの設置の届出は、工事を行った甲種消防設備士が行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。設置の届出と検査の申請は、防火対象物の関係者が行います（消防法第17条の3の2、施行規則第31条の3第1項）。",
+    "publicPath": "q/ichimon/s/k5-i004/index.html"
+  },
+  {
+    "id": "k5-i005",
+    "field": "k5-hourei-kyotsu",
+    "statement": "検定対象機械器具等の型式承認とは、その型式に係る形状等が技術上の規格に適合している旨の承認をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第21条の2第2項の定義です。個々の製品が承認を受けた型式に適合しているかどうかの検定は、型式適合検定です（同条第3項）。",
+    "publicPath": "q/ichimon/s/k5-i005/index.html"
+  },
+  {
+    "id": "k5-i006",
+    "field": "k5-hourei-kyotsu",
+    "statement": "つり下げ式の金属製避難はしごの設置の工事は、消防設備士でなければ行ってはならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。消防設備士でなければ行えない工事の対象とされている金属製避難はしごは、固定式のものに限られます（施行令第36条の2第1項第11号）。",
+    "publicPath": "q/ichimon/s/k5-i006/index.html"
+  },
+  {
+    "id": "k5-i007",
+    "field": "k5-hourei-rui",
+    "statement": "施行令第25条第1項各号の防火対象物であっても、避難階には避難器具を設置することを要しない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。避難器具は、同項各号の防火対象物の階のうち、避難階及び11階以上の階を除いた階に設置します。",
+    "publicPath": "q/ichimon/s/k5-i007/index.html"
+  },
+  {
+    "id": "k5-i008",
+    "field": "k5-hourei-rui",
+    "statement": "工場（別表第一（十二）項イ）の地階は、収容人員が150人以上のときに避難器具の設置が必要となる。",
+    "correctAnswer": false,
+    "exp": "誤りです。3階以上の無窓階又は地階は100人以上で設置が必要です。150人以上は、その他の3階以上の階の場合です（施行令第25条第1項第4号）。",
+    "publicPath": "q/ichimon/s/k5-i008/index.html"
+  },
+  {
+    "id": "k5-i019",
+    "field": "k5-kiso-kikai",
+    "statement": "回転の中心から0.6メートルの位置に、腕と直角の方向に150ニュートンの力を加えたときの力のモーメントは、90ニュートンメートルである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。力のモーメント＝力×距離＝150×0.6＝90ニュートンメートルです。",
+    "publicPath": "q/ichimon/s/k5-i019/index.html"
+  },
+  {
+    "id": "k5-i020",
+    "field": "k5-kiso-kikai",
+    "statement": "1個の定滑車を用いると、荷物を引き上げる力は荷物の重さの半分になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。定滑車は力の向きを変えるだけで、引く力は荷物の重さと同じです。1個の動滑車を用いると、2本のロープで支えるため半分になります。",
+    "publicPath": "q/ichimon/s/k5-i020/index.html"
+  },
+  {
+    "id": "k5-i009",
+    "field": "k5-kozo-kikai",
+    "statement": "鉄筋にボルトを溶接して取付け具を固定する工法では、その鉄筋は径9ミリメートル以上、長さ0.9メートル以上のものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 四（二）イ（ロ）に定められています。",
+    "publicPath": "q/ichimon/s/k5-i009/index.html"
+  },
+  {
+    "id": "k5-i010",
+    "field": "k5-kozo-kikai",
+    "statement": "金属拡張アンカーの相互の間隔は、埋込深さの2倍以上あればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。相互の間隔は埋込深さの3.5倍以上です。2倍以上は、へりあきの寸法です（平成8年消防庁告示第2号 第八 四（二）ロ（ロ）（ハ））。",
+    "publicPath": "q/ichimon/s/k5-i010/index.html"
+  },
+  {
+    "id": "k5-i011",
+    "field": "k5-kozo-kikai",
+    "statement": "避難器具の取付け具を固定ベースに取り付ける場合、固定ベースの重量は固定部に発生する応力の1.5倍以上とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 四（三）ロに定められています。",
+    "publicPath": "q/ichimon/s/k5-i011/index.html"
+  },
+  {
+    "id": "k5-i012",
+    "field": "k5-kozo-kikai",
+    "statement": "避難器具の取付け具を固定するボルトは、呼び径M8以上のものを使用すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。ボルトは呼び径M10以上のものを使用します（平成8年消防庁告示第2号 第八 四（一）ハ）。",
+    "publicPath": "q/ichimon/s/k5-i012/index.html"
+  },
+  {
+    "id": "k5-i013",
+    "field": "k5-kozo-kikai",
+    "statement": "避難器具の取付け具に用いるワイヤロープの許容引張応力は、切断荷重の3分の1とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 二（二）ロに定められています。",
+    "publicPath": "q/ichimon/s/k5-i013/index.html"
+  },
+  {
+    "id": "k5-i014",
+    "field": "k5-kozo-kikai",
+    "statement": "緩降機を取り付ける固定部に加える荷重（告示 別表第一のa欄）は、最大使用者数に1.95キロニュートンを乗じた値である。",
+    "correctAnswer": false,
+    "exp": "誤りです。緩降機は、最大使用者数に3.9キロニュートンを乗じた値です。1.95キロニュートンは、避難はしごの有効長2メートル又はその端数ごとの値です（平成8年消防庁告示第2号 別表第一）。",
+    "publicPath": "q/ichimon/s/k5-i014/index.html"
+  },
+  {
+    "id": "k5-i015",
+    "field": "k5-kozo-kikai",
+    "statement": "避難器具用ハッチの下ぶたには、直径6ミリメートル以上の排水口を4個以上設け、又はこれと同等以上の面積の排水口を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第八 五（一）ニ（イ）に定められています。",
+    "publicPath": "q/ichimon/s/k5-i015/index.html"
+  },
+  {
+    "id": "k5-i016",
+    "field": "k5-kozo-kikai",
+    "statement": "避難器具用ハッチの本体の上端は、床面と同じ高さとしなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。本体の上端は、床面から1センチメートル以上の高さとします（平成8年消防庁告示第2号 第八 五（一）ロ（ロ））。",
+    "publicPath": "q/ichimon/s/k5-i016/index.html"
+  },
+  {
+    "id": "k5-i017",
+    "field": "k5-kikaku",
+    "statement": "緩降機の着用具のベルトは、最大使用荷重を最大使用者数で除した値に6.5を乗じた値に相当する引張荷重を加えて5分間保持しても、破断又は著しい変形を生じないものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第4条第4項第9号に定められています。",
+    "publicPath": "q/ichimon/s/k5-i017/index.html"
+  },
+  {
+    "id": "k5-i018",
+    "field": "k5-kikaku",
+    "statement": "縦棒にワイヤロープを用いる金属製避難はしご（縦棒2本）の強度試験では、2メートル又はその端数ごとに縦棒1本につき500ニュートンの静荷重を加える。",
+    "correctAnswer": false,
+    "exp": "誤りです。縦棒にワイヤロープ又はチェーンを用いるものは750ニュートンです。500ニュートンは、それ以外の縦棒2本のものの値です（規格省令第8条第1項）。",
+    "publicPath": "q/ichimon/s/k5-i018/index.html"
+  },
+  {
     "id": "k4-i001",
     "field": "k4-hourei-kyotsu",
     "statement": "甲種消防設備士は、消防設備士でなければ行ってはならない工事に着手しようとする日の10日前までに、着工届を行わなければならない。",
