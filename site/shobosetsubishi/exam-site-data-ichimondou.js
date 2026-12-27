@@ -1921,6 +1921,166 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o7-i060/index.html"
   },
   {
+    "id": "o5-i001",
+    "field": "o5-hourei-kyotsu",
+    "statement": "乙種第5類の消防設備士は、緩降機の整備を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の3第3項の表で、乙種の第5類は金属製避難はしご・救助袋・緩降機とされています。",
+    "publicPath": "q/ichimon/s/o5-i001/index.html"
+  },
+  {
+    "id": "o5-i002",
+    "field": "o5-hourei-kyotsu",
+    "statement": "救助袋は、型式適合検定に合格した旨の表示がなければ販売できない検定対象機械器具等である。",
+    "correctAnswer": false,
+    "exp": "誤りです。避難器具で検定対象機械器具等とされているのは、金属製避難はしごと緩降機です（施行令第37条第11号・第12号）。救助袋は、施行規則第27条第1項第11号により消防庁長官が定める基準（避難器具の基準）に適合するものとされています。",
+    "publicPath": "q/ichimon/s/o5-i002/index.html"
+  },
+  {
+    "id": "o5-i003",
+    "field": "o5-hourei-kyotsu",
+    "statement": "避難器具は、技術上の基準が改正されたとき、既存の防火対象物であっても改正後の基準に適合させなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。避難器具は、従前の基準を適用する特例から除かれています（消防法第17条の2の5第1項）。",
+    "publicPath": "q/ichimon/s/o5-i003/index.html"
+  },
+  {
+    "id": "o5-i004",
+    "field": "o5-hourei-rui",
+    "statement": "施行令第25条第1項の防火対象物では、11階以上の階にも避難器具を設置しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。避難器具は、施行令第25条第1項各号の防火対象物の階のうち、避難階及び11階以上の階を除いた階に設置します。",
+    "publicPath": "q/ichimon/s/o5-i004/index.html"
+  },
+  {
+    "id": "o5-i005",
+    "field": "o5-hourei-rui",
+    "statement": "共同住宅（別表第一（五）項ロ）の2階以上の階又は地階で、収容人員が30人以上のものには、避難器具の設置が必要である（下階の用途による特例がない場合）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第25条第1項第2号に定められています。下階に（一）項〜（四）項・（九）項などの用途があるときは10人以上です。",
+    "publicPath": "q/ichimon/s/o5-i005/index.html"
+  },
+  {
+    "id": "o5-i006",
+    "field": "o5-hourei-rui",
+    "statement": "病院（別表第一（六）項イ）の2階以上の階又は地階は、収容人員が50人以上のときに避難器具の設置が必要となる（下階の用途による特例がない場合）。",
+    "correctAnswer": false,
+    "exp": "誤りです。別表第一（六）項の防火対象物は、収容人員20人以上で設置が必要です（施行令第25条第1項第1号）。",
+    "publicPath": "q/ichimon/s/o5-i006/index.html"
+  },
+  {
+    "id": "o5-i007",
+    "field": "o5-hourei-rui",
+    "statement": "4階以上の階につり下げはしごを設けるときは、金属製のものとしなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。4階以上の階に設けるつり下げはしごは金属製とし、原則として安全かつ容易に避難できる構造のバルコニー等に設け、取付け具は避難器具用ハッチとします（施行規則第27条第1項第5号ニ）。",
+    "publicPath": "q/ichimon/s/o5-i007/index.html"
+  },
+  {
+    "id": "o5-i008",
+    "field": "o5-hourei-rui",
+    "statement": "すべり棒と避難ロープは、設置する開口部を相互に同一垂直線上にない位置としなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。開口部を相互に同一垂直線上にない位置とする規定からは、すべり棒・避難ロープ・避難橋・避難用タラップが除かれています（施行規則第27条第1項第2号）。",
+    "publicPath": "q/ichimon/s/o5-i008/index.html"
+  },
+  {
+    "id": "o5-i019",
+    "field": "o5-kiso-kikai",
+    "statement": "回転の中心から0.4メートルの位置に、腕と直角の方向に50ニュートンの力を加えたときの力のモーメントは、20ニュートンメートルである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。力のモーメント＝力×距離＝50×0.4＝20ニュートンメートルです。",
+    "publicPath": "q/ichimon/s/o5-i019/index.html"
+  },
+  {
+    "id": "o5-i020",
+    "field": "o5-kiso-kikai",
+    "statement": "断面積50平方ミリメートルの棒に1000ニュートンの引張荷重を加えたときの引張応力は、200ニュートン毎平方ミリメートルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。応力＝荷重÷断面積＝1000÷50＝20ニュートン毎平方ミリメートルです。",
+    "publicPath": "q/ichimon/s/o5-i020/index.html"
+  },
+  {
+    "id": "o5-i009",
+    "field": "o5-kozo-kikai",
+    "statement": "避難はしごを使用状態にした場合の最下部横桟から降着面等までの高さは、0.5メートル以下とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第三 一（一）リに定められています。",
+    "publicPath": "q/ichimon/s/o5-i009/index.html"
+  },
+  {
+    "id": "o5-i010",
+    "field": "o5-kozo-kikai",
+    "statement": "緩降機をつり下げるフックの取付位置は、床面から2メートル以上の高さとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。フックの取付位置は、床面から1.5メートル以上1.8メートル以下の高さとします（平成8年消防庁告示第2号 第三 二（四））。",
+    "publicPath": "q/ichimon/s/o5-i010/index.html"
+  },
+  {
+    "id": "o5-i011",
+    "field": "o5-kozo-kikai",
+    "statement": "垂直式の救助袋の降下空間は、器具の中心から半径1メートル以上の円柱形の範囲とする（壁との間隔の特例を除く）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成8年消防庁告示第2号 第三 三（二）イに定められています。",
+    "publicPath": "q/ichimon/s/o5-i011/index.html"
+  },
+  {
+    "id": "o5-i012",
+    "field": "o5-kozo-kikai",
+    "statement": "斜降式の救助袋の避難空地は、展張した袋本体の下端から前方1メートル以上あればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。斜降式の救助袋の避難空地は、袋本体の下端から前方2.5メートル及び中心線から左右それぞれ1メートル以上の幅とします（平成8年消防庁告示第2号 第三 三（一）ニ）。",
+    "publicPath": "q/ichimon/s/o5-i012/index.html"
+  },
+  {
+    "id": "o5-i013",
+    "field": "o5-kozo-kikai",
+    "statement": "避難器具の点検の期間は、機器点検が6月、総合点検が1年である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成16年消防庁告示第9号 第3の表で、避難器具は機器点検6月・総合点検1年とされています。",
+    "publicPath": "q/ichimon/s/o5-i013/index.html"
+  },
+  {
+    "id": "o5-i014",
+    "field": "o5-kozo-kikai",
+    "statement": "避難器具の位置を示す標識の大きさは、縦0.1メートル以上、横0.2メートル以上とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。標識の大きさは、縦0.12メートル以上、横0.36メートル以上とします（平成8年消防庁告示第2号 第五 一（二））。",
+    "publicPath": "q/ichimon/s/o5-i014/index.html"
+  },
+  {
+    "id": "o5-i015",
+    "field": "o5-kikaku",
+    "statement": "金属製避難はしごの横桟は、縦棒に同一間隔に取り付け、その間隔は25センチメートル以上35センチメートル以下とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第3条第6項に定められています。",
+    "publicPath": "q/ichimon/s/o5-i015/index.html"
+  },
+  {
+    "id": "o5-i016",
+    "field": "o5-kikaku",
+    "statement": "縦棒が2本以上の金属製避難はしごの縦棒の間隔は、内法寸法で20センチメートル以上40センチメートル以下とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。縦棒の間隔は、内法寸法で30センチメートル以上50センチメートル以下です（規格省令第3条第4項）。",
+    "publicPath": "q/ichimon/s/o5-i016/index.html"
+  },
+  {
+    "id": "o5-i017",
+    "field": "o5-kikaku",
+    "statement": "緩降機の最大使用荷重は、最大使用者数に1000ニュートンを乗じた値以上でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。規格省令第5条に定められています。",
+    "publicPath": "q/ichimon/s/o5-i017/index.html"
+  },
+  {
+    "id": "o5-i018",
+    "field": "o5-kikaku",
+    "statement": "可搬式緩降機の調速器の質量は、15キログラム以下であればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。可搬式緩降機の調速器の質量は、10キログラム以下です（規格省令第3条第3項第1号）。",
+    "publicPath": "q/ichimon/s/o5-i018/index.html"
+  },
+  {
     "id": "k1-i001",
     "field": "k1-hourei-kyotsu",
     "statement": "甲種第1類の消防設備士は、屋内消火栓設備・スプリンクラー設備・水噴霧消火設備・屋外消火栓設備の工事と整備を行うことができる。",
