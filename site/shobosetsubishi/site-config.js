@@ -278,6 +278,16 @@ window.SITE_CONFIG = {
       "grade": 21
     },
     {
+      "id": "k1-seizu",
+      "name": "【甲種第1類】製図対策（計算・判断）",
+      "slug": "seizu",
+      "aliases": [
+        "製図",
+        "製図対策"
+      ],
+      "grade": 21
+    },
+    {
       "id": "k4-hourei-kyotsu",
       "name": "【甲種第4類】消防関係法令（共通）",
       "slug": "hourei-kyotsu",
