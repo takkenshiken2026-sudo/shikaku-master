@@ -1000,6 +1000,57 @@ window.SITE_CONFIG = {
         "寄附金税額控除の対象"
       ],
       "grade": 7
+    },
+    {
+      "id": "e01",
+      "name": "【事業税】納税義務者・課税客体・非課税",
+      "slug": "jigyou-gimusha",
+      "aliases": [
+        "事業税 納税義務者",
+        "個人事業税 課税客体"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e02",
+      "name": "【事業税】法人事業税の課税方式と税率",
+      "slug": "jigyou-zeiritsu",
+      "aliases": [
+        "外形標準課税",
+        "法人事業税 税率"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e03",
+      "name": "【事業税】付加価値割と資本割の課税標準",
+      "slug": "jigyou-fukakachi",
+      "aliases": [
+        "付加価値割",
+        "資本割",
+        "雇用安定控除"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e04",
+      "name": "【事業税】所得割・申告納付・分割基準",
+      "slug": "jigyou-bunkatsu",
+      "aliases": [
+        "分割基準",
+        "法人事業税 申告"
+      ],
+      "grade": 8
+    },
+    {
+      "id": "e05",
+      "name": "【事業税】個人の事業税",
+      "slug": "jigyou-kojin",
+      "aliases": [
+        "個人事業税",
+        "事業主控除"
+      ],
+      "grade": 8
     }
   ],
   "externalLinks": [
