@@ -679,6 +679,49 @@ window.SITE_CONFIG = {
         "繰戻し還付"
       ],
       "grade": 4
+    },
+    {
+      "id": "u01",
+      "name": "【相続税法】納税義務者・課税財産の範囲・みなし相続財産",
+      "slug": "nozei-minashi",
+      "aliases": [
+        "納税義務者",
+        "みなし相続財産"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u02",
+      "name": "【相続税法】非課税財産・債務控除・葬式費用",
+      "slug": "hikazei-saimu",
+      "aliases": [
+        "非課税財産",
+        "債務控除",
+        "葬式費用"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u03",
+      "name": "【相続税法】相続人と法定相続分・基礎控除・相続税の総額",
+      "slug": "kiso-kojo-sogaku",
+      "aliases": [
+        "基礎控除",
+        "相続税の総額",
+        "2割加算"
+      ],
+      "grade": 5
+    },
+    {
+      "id": "u04",
+      "name": "【相続税法】生前贈与加算・税額控除",
+      "slug": "zoyo-kasan-zeigaku-kojo",
+      "aliases": [
+        "生前贈与加算",
+        "配偶者の税額軽減",
+        "未成年者控除"
+      ],
+      "grade": 5
     }
   ],
   "externalLinks": [
