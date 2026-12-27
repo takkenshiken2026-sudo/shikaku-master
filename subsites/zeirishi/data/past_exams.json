@@ -1,5 +1,5 @@
 {
- "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
+ "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
  "years": [
   {
    "slug": "r08",
@@ -10,17 +10,20 @@
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_shotoku.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_shotoku.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/01.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/02.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/04.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/04.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/03.pdf"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/touanyoushi.htm",
    "result": null,
@@ -123,6 +126,25 @@
        "令和7年度税制改正で整備されたリース取引の規定と賃貸借取引の損金算入額"
       ]
      ]
+    ],
+    "4": [
+     [
+      "第一問（50点）",
+      "理論：損害賠償金の課税関係と青色申告特別控除",
+      [
+       "事故で損害を与えた場合の損害賠償金の必要経費算入（事業に関連し、故意・重過失がない場合）",
+       "損害を受けた場合の損害賠償金（逸失利益は事業所得の収入金額、心身の損害に対する保険金は非課税）",
+       "65万円の青色申告特別控除の要件（正規の簿記、期限内申告、優良な電子帳簿又はe-Taxによる提出）"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：被相続人の事業所得の清算と相続人の債権債務の引継ぎ",
+      [
+       "所得の帰属（中小企業倒産防止共済の解約手当金、配当所得の帰属、事業廃止後の費用の必要経費算入、相続後に支給期が到来する給与）",
+       "暦年課税（その年中に権利が確定した収入と債務の確定した費用）"
+      ]
+     ]
     ]
    }
   },
@@ -134,17 +156,20 @@
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_shotoku.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_shotoku.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/01.htm",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/02.htm",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/04.htm"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/04.htm",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/03.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/touanyoushi.htm",
    "result": {
@@ -162,6 +187,11 @@
      "3,606人",
      "488人",
      "13.5%"
+    ],
+    "4": [
+     "1,120人",
+     "146人",
+     "13.0%"
     ]
    },
    "subjects": {
@@ -257,6 +287,25 @@
        "中小企業向け賃上げ促進税制（令和6年度改正後）"
       ]
      ]
+    ],
+    "4": [
+     [
+      "第一問（50点）",
+      "理論：上場株式等の譲渡損失と繰越控除、業務に係る記帳義務",
+      [
+       "上場株式等の譲渡所得等の申告分離課税（特定口座）と先物取引の雑所得等",
+       "上場株式等に係る譲渡損失の損益通算（申告分離課税の配当所得等）と翌年以後3年間の繰越控除",
+       "青色申告者・青色申告者以外の業務を行う者・業務に係る雑所得を有する者の記帳と書類の保存・添付"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：不動産所得を中心とした各種所得の計算",
+      [
+       "対価課税の原則（第36条）と、時価で収入金額を認識する例外（第40条・第59条）",
+       "発行会社への株式の譲渡（みなし配当と譲渡所得）、法人への贈与、配偶者への暗号資産の贈与"
+      ]
+     ]
     ]
    },
    "law_date": "令和7年4月4日"
@@ -269,17 +318,20 @@
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_shotoku.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_shotoku.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/01.htm",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/02.htm",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/04.htm"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/04.htm",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/03.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/touanyoushi.htm",
    "result": {
@@ -297,6 +349,11 @@
      null,
      null,
      "16.4%"
+    ],
+    "4": [
+     null,
+     null,
+     "12.6%"
     ]
    },
    "subjects": {
@@ -391,6 +448,26 @@
        "交際費等（飲食費の50%損金算入、1万円以下の飲食費）と欠損金の控除限度額"
       ]
      ]
+    ],
+    "4": [
+     [
+      "第一問（50点）",
+      "理論：動産の売却と生活に通常必要でない資産、確定申告義務",
+      [
+       "生活に通常必要でない資産の意義と、その譲渡による所得（総合課税の譲渡所得）・損失の扱い",
+       "生活に通常必要な動産の譲渡による所得の非課税と損失の扱い",
+       "確定申告義務（第120条）・還付等を受けるための申告（第122条）・確定損失申告（第123条）"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：相続した不動産・株式と各種所得・所得控除",
+      [
+       "相続で取得した賃貸不動産の不動産所得（減価償却方法・償却月数・相続関連費用）と譲渡所得（取得費加算の特例）",
+       "一般株式等の譲渡所得（相続取得株式と株式無償割当）、給与所得の特定支出、配当所得の課税方法と配当控除",
+       "雑損控除、障害者控除、所得控除の控除しきれない場合の計算、住宅借入金等特別控除"
+      ]
+     ]
     ]
    },
    "law_date": "令和6年4月5日"
@@ -403,17 +480,20 @@
    "mondai": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_shotoku.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_boki.pdf",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_zaimu.pdf",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_houjin.pdf"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_houjin.pdf",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_shotoku.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/01.htm",
     "2": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/02.htm",
-    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/04.htm"
+    "3": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/04.htm",
+    "4": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/03.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/touanyoushi.htm",
    "result": null,
@@ -509,6 +589,25 @@
        "減価償却（圧縮記帳・特別償却、少額減価償却資産の令和4年度改正）",
        "交際費等の範囲と損金不算入額",
        "グループ会社間の寄附金・受贈益と譲渡損益調整資産の譲渡損益の繰延べ"
+      ]
+     ]
+    ],
+    "4": [
+     [
+      "第一問（50点）",
+      "理論：上場株式の配当の課税方法と、災害による損失",
+      [
+       "配当の源泉徴収、負債の利子の控除、総合課税・申告分離課税・申告不要の選択と配当控除",
+       "居住用不動産の損失（雑損控除と3年間の繰越し）、事業用賃貸不動産の資産損失、生活に通常必要でない資産の損失"
+      ]
+     ],
+     [
+      "第二問（50点）",
+      "計算：退職・独立開業・法人成りと海外転勤・帰国",
+      [
+       "非居住者期間に国内外で受け取る給与、ストックオプションの行使による所得",
+       "特定役員退職手当等と一般退職手当等がある場合の退職所得、年の中途で廃業した場合の事業所得",
+       "法人成りした場合の事業用資産の引継ぎ、非居住者期間の社会保険料・生命保険料、エンジェル税制"
       ]
      ]
     ]
