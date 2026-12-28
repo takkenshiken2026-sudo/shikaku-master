@@ -5369,12 +5369,116 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i007/index.html"
   },
   {
-    "id": "kt-i008",
-    "field": "kt-kozo",
-    "statement": "パッケージ型自動消火設備は、屋内消火栓設備に代えて用いることができる設備である。",
+    "id": "kt-i022",
+    "field": "kt-kasai",
+    "statement": "消防庁の教育テキストでは、可燃性ガスの酸素中の燃焼範囲は、空気中のものと比較して狭くなると説明されている。",
     "correctAnswer": false,
-    "exp": "誤りです。パッケージ型自動消火設備はスプリンクラー設備に代えて、パッケージ型消火設備は屋内消火栓設備に代えて用いることができます（平成16年総務省令第92号 第1条・第2条）。",
-    "publicPath": "q/ichimon/s/kt-i008/index.html"
+    "exp": "誤りです。酸素中の可燃性ガスの燃焼範囲は、空気中のものと比較して広くなると説明されています（同テキスト 第2章第3節）。",
+    "publicPath": "q/ichimon/s/kt-i022/index.html"
+  },
+  {
+    "id": "kt-i021",
+    "field": "kt-kasai",
+    "statement": "消防庁の教育テキストでは、燃焼とは、酸化反応により熱を発生し、急激な温度上昇とともに光を発生させる現象と説明されている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防庁の標準的な教育テキスト（案）第2章第1節にこのように説明されています。",
+    "publicPath": "q/ichimon/s/kt-i021/index.html"
+  },
+  {
+    "id": "kt-i024",
+    "field": "kt-kasai",
+    "statement": "消防庁の教育テキストでは、消火の基本は、燃焼の継続に必要な三要素のすべてを同時に取り除くことであると説明されている。",
+    "correctAnswer": false,
+    "exp": "誤りです。消火の基本は、可燃物、支燃物（酸素）及び高温の維持の三要素の一つ以上を取り除いて、燃焼の継続を中止することと説明されています（同テキスト 第3章第1節）。",
+    "publicPath": "q/ichimon/s/kt-i024/index.html"
+  },
+  {
+    "id": "kt-i023",
+    "field": "kt-kasai",
+    "statement": "消防庁の安全管理マニュアルでは、バックドラフト現象は、気密性のよい室内で燃焼が衰えて可燃ガスが充満しているところに空気が流れ込み、可燃ガスが爆発的に燃える現象と説明されている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。警防活動時等における安全管理マニュアルにこのように説明されています。",
+    "publicPath": "q/ichimon/s/kt-i023/index.html"
+  },
+  {
+    "id": "kt-i026",
+    "field": "kt-kasai",
+    "statement": "建築基準法施行令では、準不燃材料は、加熱開始後20分間燃焼しないものなどとされている。",
+    "correctAnswer": false,
+    "exp": "誤りです。準不燃材料は加熱開始後10分間です。20分間は不燃材料の値です（建築基準法施行令第1条第5号、第108条の2）。",
+    "publicPath": "q/ichimon/s/kt-i026/index.html"
+  },
+  {
+    "id": "kt-i025",
+    "field": "kt-kasai",
+    "statement": "消防庁の教育テキストでは、静電気の放電エネルギーが可燃性混合ガスの最小発火エネルギーより大きければ、火源となると説明されている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同テキスト 第2章第1節にこのように説明されています。",
+    "publicPath": "q/ichimon/s/kt-i025/index.html"
+  },
+  {
+    "id": "kt-i028",
+    "field": "kt-kasai",
+    "statement": "建築基準法施行令の防火設備は、加熱開始後1時間、加熱面以外の面に火炎を出さないものでなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。防火設備は加熱開始後20分間です。1時間は特定防火設備の値です（建築基準法施行令第109条の2、第112条第1項）。",
+    "publicPath": "q/ichimon/s/kt-i028/index.html"
+  },
+  {
+    "id": "kt-i027",
+    "field": "kt-kasai",
+    "statement": "建築基準法施行令で定める防火設備には、防火戸のほか、ドレンチャーその他火炎を遮る設備が含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。建築基準法施行令第109条第1項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i027/index.html"
+  },
+  {
+    "id": "kt-i030",
+    "field": "kt-kasai",
+    "statement": "建築基準法施行令の耐火性能の技術的基準では、柱の時間は階の位置にかかわらず一律1時間である。",
+    "correctAnswer": false,
+    "exp": "誤りです。柱は、最上階から数えた階数に応じて1時間から3時間までと定められています（建築基準法施行令第107条第1号）。",
+    "publicPath": "q/ichimon/s/kt-i030/index.html"
+  },
+  {
+    "id": "kt-i029",
+    "field": "kt-kasai",
+    "statement": "建築基準法でいう主要構造部には、階段が含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。主要構造部は、壁、柱、床、はり、屋根又は階段をいいます（建築基準法第2条第5号）。局部的な小階段などは除かれます。",
+    "publicPath": "q/ichimon/s/kt-i029/index.html"
+  },
+  {
+    "id": "kt-i032",
+    "field": "kt-kasai",
+    "statement": "質量5キログラムの水を10ケルビン温めるのに必要な熱量は、21キロジュールである（水の比熱は1キログラム当たり4.2キロジュール毎ケルビン）。",
+    "correctAnswer": false,
+    "exp": "誤りです。熱量＝5×4.2×10＝210キロジュールです。",
+    "publicPath": "q/ichimon/s/kt-i032/index.html"
+  },
+  {
+    "id": "kt-i031",
+    "field": "kt-kasai",
+    "statement": "建築基準法施行令の防火区画（面積区画）では、延べ面積が1500平方メートルを超えるものは、床面積の合計1500平方メートル以内ごとに区画する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。建築基準法施行令第112条第1項に定められています（スプリンクラー設備などを設けた部分の扱いを除く）。",
+    "publicPath": "q/ichimon/s/kt-i031/index.html"
+  },
+  {
+    "id": "kt-i034",
+    "field": "kt-kasai",
+    "statement": "定常状態の熱伝導で、壁の熱伝導率が2倍になると、壁を通して伝わる熱流量は2分の1になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。熱流量は熱伝導率に比例するので、2倍になります。",
+    "publicPath": "q/ichimon/s/kt-i034/index.html"
+  },
+  {
+    "id": "kt-i033",
+    "field": "kt-kasai",
+    "statement": "物体の表面の絶対温度が2倍になると、放射によって放出される熱エネルギーは16倍になる（絶対温度の4乗に比例するとき）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。2の4乗で16倍です（ステファン・ボルツマンの法則）。",
+    "publicPath": "q/ichimon/s/kt-i033/index.html"
   },
   {
     "id": "kt-i009",
@@ -5385,12 +5489,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i009/index.html"
   },
   {
-    "id": "kt-i010",
+    "id": "kt-i008",
     "field": "kt-kozo",
-    "statement": "加圧防排煙設備には、非常電源を附置する必要はない。",
+    "statement": "パッケージ型自動消火設備は、屋内消火栓設備に代えて用いることができる設備である。",
     "correctAnswer": false,
-    "exp": "誤りです。加圧防排煙設備には、手動起動装置を設け、非常電源を附置します（平成21年総務省令第88号 第2条第2項）。",
-    "publicPath": "q/ichimon/s/kt-i010/index.html"
+    "exp": "誤りです。パッケージ型自動消火設備はスプリンクラー設備に代えて、パッケージ型消火設備は屋内消火栓設備に代えて用いることができます（平成16年総務省令第92号 第1条・第2条）。",
+    "publicPath": "q/ichimon/s/kt-i008/index.html"
   },
   {
     "id": "kt-i011",
@@ -5401,12 +5505,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i011/index.html"
   },
   {
-    "id": "kt-i012",
+    "id": "kt-i010",
     "field": "kt-kozo",
-    "statement": "特定駐車場の単純型平面式泡消火設備の水源の算定で、同時に開放する閉鎖型泡水溶液ヘッドの個数は、算定した個数が8以下の場合は4とする。",
+    "statement": "加圧防排煙設備には、非常電源を附置する必要はない。",
     "correctAnswer": false,
-    "exp": "誤りです。算定した個数が8以下の場合は8とします（平成26年総務省令第23号 第4条第2号イ）。",
-    "publicPath": "q/ichimon/s/kt-i012/index.html"
+    "exp": "誤りです。加圧防排煙設備には、手動起動装置を設け、非常電源を附置します（平成21年総務省令第88号 第2条第2項）。",
+    "publicPath": "q/ichimon/s/kt-i010/index.html"
   },
   {
     "id": "kt-i013",
@@ -5417,6 +5521,22 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i013/index.html"
   },
   {
+    "id": "kt-i012",
+    "field": "kt-kozo",
+    "statement": "特定駐車場の単純型平面式泡消火設備の水源の算定で、同時に開放する閉鎖型泡水溶液ヘッドの個数は、算定した個数が8以下の場合は4とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。算定した個数が8以下の場合は8とします（平成26年総務省令第23号 第4条第2号イ）。",
+    "publicPath": "q/ichimon/s/kt-i012/index.html"
+  },
+  {
+    "id": "kt-i035",
+    "field": "kt-kozo",
+    "statement": "パッケージ型消火設備は、ノズル、ホース、リール又はホース架、消火薬剤貯蔵容器、起動装置、加圧用ガス容器等を一の格納箱に収納したものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成16年総務省令第92号 第1条第1項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i035/index.html"
+  },
+  {
     "id": "kt-i014",
     "field": "kt-kozo",
     "statement": "特定共同住宅等の共同住宅用連結送水管の放水口は、各部分から一の放水口に至る歩行距離が100メートル以下となるように設ければよい。",
@@ -5425,12 +5545,100 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i014/index.html"
   },
   {
-    "id": "kt-i015",
-    "field": "kt-hourei",
-    "statement": "特殊消防用設備等の認定を受けようとする者は、あらかじめ、日本消防検定協会又は総務大臣の登録を受けた法人が行う性能評価を受けなければならない。",
+    "id": "kt-i037",
+    "field": "kt-kozo",
+    "statement": "加圧防排煙設備を用いることができる部分の条件の一つに、特定主要構造部が耐火構造であることがある。",
     "correctAnswer": true,
-    "exp": "正しい記述です。消防法第17条の2第1項に定められています。",
-    "publicPath": "q/ichimon/s/kt-i015/index.html"
+    "exp": "正しい記述です。平成21年総務省令第88号 第2条第1項第2号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i037/index.html"
+  },
+  {
+    "id": "kt-i036",
+    "field": "kt-kozo",
+    "statement": "加圧防排煙設備は、スプリンクラー設備に代えて用いることができる設備である。",
+    "correctAnswer": false,
+    "exp": "誤りです。加圧防排煙設備は、排煙設備に代えて用いることができる設備です（平成21年総務省令第88号 第2条）。",
+    "publicPath": "q/ichimon/s/kt-i036/index.html"
+  },
+  {
+    "id": "kt-i039",
+    "field": "kt-kozo",
+    "statement": "複合型居住施設は、別表第一（十六）項イの防火対象物のうち、延べ面積が500平方メートル未満で所定の条件を満たすものである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成22年総務省令第7号 第2条第1号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i039/index.html"
+  },
+  {
+    "id": "kt-i038",
+    "field": "kt-kozo",
+    "statement": "特定小規模施設用自動火災報知設備は、スプリンクラー設備に代えて用いることができる設備である。",
+    "correctAnswer": false,
+    "exp": "誤りです。特定小規模施設用自動火災報知設備は、自動火災報知設備に代えて用いることができる設備です（平成20年総務省令第156号 第3条第1項）。",
+    "publicPath": "q/ichimon/s/kt-i038/index.html"
+  },
+  {
+    "id": "kt-i041",
+    "field": "kt-kozo",
+    "statement": "特定駐車場用泡消火設備の有効感知範囲は、消防庁長官が定める試験方法でヘッドなどが火災の発生を有効に感知できる範囲として確認された範囲をいう。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成26年総務省令第23号 第2条第10号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i041/index.html"
+  },
+  {
+    "id": "kt-i040",
+    "field": "kt-kozo",
+    "statement": "特定駐車場は、床面から天井までの高さにかかわらず、所定の床面積以上の駐車の用に供される部分のすべてをいう。",
+    "correctAnswer": false,
+    "exp": "誤りです。特定駐車場は、所定の床面積以上の部分のうち、床面から天井までの高さが10メートル以下の部分などをいいます（平成26年総務省令第23号 第2条第1号）。",
+    "publicPath": "q/ichimon/s/kt-i040/index.html"
+  },
+  {
+    "id": "kt-i043",
+    "field": "kt-kozo",
+    "statement": "単純型平面式泡消火設備で、取り付ける場所の最高周囲温度が39度以上64度未満の場合は、標示温度79度以上121度未満の閉鎖型泡水溶液ヘッドを設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成26年総務省令第23号 第4条第1号イに定められています。",
+    "publicPath": "q/ichimon/s/kt-i043/index.html"
+  },
+  {
+    "id": "kt-i042",
+    "field": "kt-kozo",
+    "statement": "単純型平面式泡消火設備の流水検知装置の二次側は、空気を満たした状態とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。流水検知装置の二次側は、泡水溶液を満たした状態とします（平成26年総務省令第23号 第4条第3号ハ）。",
+    "publicPath": "q/ichimon/s/kt-i042/index.html"
+  },
+  {
+    "id": "kt-i045",
+    "field": "kt-kozo",
+    "statement": "特定共同住宅等の共同住宅用連結送水管の放水口は、3階及び当該階から上方に数えた階数3以内ごとに設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成17年総務省令第40号 第5条第2項第1号ロに定められています。",
+    "publicPath": "q/ichimon/s/kt-i045/index.html"
+  },
+  {
+    "id": "kt-i044",
+    "field": "kt-kozo",
+    "statement": "共同住宅用非常警報設備は、消防隊による活動を支援するための設備である。",
+    "correctAnswer": false,
+    "exp": "誤りです。共同住宅用非常警報設備は、火災時に安全に避難することを支援するための設備で、起動装置、音響装置、操作部等で構成されます（平成17年総務省令第40号 第2条第16号）。",
+    "publicPath": "q/ichimon/s/kt-i044/index.html"
+  },
+  {
+    "id": "kt-i047",
+    "field": "kt-kozo",
+    "statement": "施行令第29条の4でいう防火安全性能には、火災の拡大を初期に抑制する性能が含まれる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第29条の4第1項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i047/index.html"
+  },
+  {
+    "id": "kt-i046",
+    "field": "kt-kozo",
+    "statement": "特殊消防用設備等の設備等設置維持計画には、点検の基準や点検の期間を記載する必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。設備等設置維持計画には、特殊消防用設備等の点検の基準、点検の期間及び点検の結果についての報告の期間に関することを記載します（施行規則第31条の3の2第6号）。",
+    "publicPath": "q/ichimon/s/kt-i046/index.html"
   },
   {
     "id": "kt-i016",
@@ -5441,12 +5649,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i016/index.html"
   },
   {
-    "id": "kt-i017",
+    "id": "kt-i015",
     "field": "kt-hourei",
-    "statement": "甲種特類の消防設備士試験は、筆記試験だけで行われる。",
+    "statement": "特殊消防用設備等の認定を受けようとする者は、あらかじめ、日本消防検定協会又は総務大臣の登録を受けた法人が行う性能評価を受けなければならない。",
     "correctAnswer": true,
-    "exp": "正しい記述です。施行規則第33条の9第1号に定められています。",
-    "publicPath": "q/ichimon/s/kt-i017/index.html"
+    "exp": "正しい記述です。消防法第17条の2第1項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i015/index.html"
   },
   {
     "id": "kt-i018",
@@ -5457,12 +5665,12 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/kt-i018/index.html"
   },
   {
-    "id": "kt-i019",
+    "id": "kt-i017",
     "field": "kt-hourei",
-    "statement": "特殊消防用設備等の点検は、設備等設置維持計画に定める点検の期間ごとに行う。",
+    "statement": "甲種特類の消防設備士試験は、筆記試験だけで行われる。",
     "correctAnswer": true,
-    "exp": "正しい記述です。施行規則第31条の6第2項に定められています。",
-    "publicPath": "q/ichimon/s/kt-i019/index.html"
+    "exp": "正しい記述です。施行規則第33条の9第1号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i017/index.html"
   },
   {
     "id": "kt-i020",
@@ -5471,6 +5679,118 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。総務省令で定める軽微な変更は承認を要せず、変更をしたときに消防長又は消防署長に届け出ます（消防法第17条の2の3第2項ただし書・第4項）。",
     "publicPath": "q/ichimon/s/kt-i020/index.html"
+  },
+  {
+    "id": "kt-i019",
+    "field": "kt-hourei",
+    "statement": "特殊消防用設備等の点検は、設備等設置維持計画に定める点検の期間ごとに行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の6第2項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i019/index.html"
+  },
+  {
+    "id": "kt-i048",
+    "field": "kt-hourei",
+    "statement": "特殊消防用設備等の性能評価は、都道府県知事が行う。",
+    "correctAnswer": false,
+    "exp": "誤りです。性能評価は、日本消防検定協会又は総務大臣の登録を受けた法人が行います（消防法第17条の2第1項）。",
+    "publicPath": "q/ichimon/s/kt-i048/index.html"
+  },
+  {
+    "id": "kt-i049",
+    "field": "kt-hourei",
+    "statement": "総務大臣は、特殊消防用設備等が設備等設置維持計画に従って設置・維持されていないと認めるときは、その認定の効力を失わせることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の2の3第1項第2号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i049/index.html"
+  },
+  {
+    "id": "kt-i050",
+    "field": "kt-hourei",
+    "statement": "総務大臣が特殊消防用設備等の認定をしようとするとき、関係消防長に通知する必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。総務大臣は、認定をしようとするときは、その旨を関係消防長又は関係消防署長に通知しなければなりません（消防法第17条の2の2第3項）。",
+    "publicPath": "q/ichimon/s/kt-i050/index.html"
+  },
+  {
+    "id": "kt-i051",
+    "field": "kt-hourei",
+    "statement": "特殊消防用設備等を設置したときの設置の届出には、設備等設置維持計画を添付する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の3第1項第2号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i051/index.html"
+  },
+  {
+    "id": "kt-i052",
+    "field": "kt-hourei",
+    "statement": "甲種特類の消防設備士試験には、筆記試験のほか実技試験がある。",
+    "correctAnswer": false,
+    "exp": "誤りです。甲種特類は筆記試験だけです（施行規則第33条の9）。",
+    "publicPath": "q/ichimon/s/kt-i052/index.html"
+  },
+  {
+    "id": "kt-i053",
+    "field": "kt-hourei",
+    "statement": "甲種特類の筆記試験の合格基準は、試験科目ごとの成績がそれぞれ40パーセント以上で、かつ、全体の成績が60パーセント以上であることである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第33条の11の2第1項第1号に定められています。",
+    "publicPath": "q/ichimon/s/kt-i053/index.html"
+  },
+  {
+    "id": "kt-i054",
+    "field": "kt-hourei",
+    "statement": "甲種特類の筆記試験の科目には、機械又は電気に関する基礎的知識が含まれる。",
+    "correctAnswer": false,
+    "exp": "誤りです。甲種特類の科目は、工事整備対象設備等の性能に関する火災及び防火に係る知識、構造・機能及び工事又は整備の方法、消防関係法令です（施行規則第33条の10第1項）。",
+    "publicPath": "q/ichimon/s/kt-i054/index.html"
+  },
+  {
+    "id": "kt-i055",
+    "field": "kt-hourei",
+    "statement": "消防長又は消防署長は、特殊消防用設備等の検査で設備等設置維持計画に適合していると認めたときは、検査済証を交付する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の3第4項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i055/index.html"
+  },
+  {
+    "id": "kt-i056",
+    "field": "kt-hourei",
+    "statement": "特殊消防用設備等の点検結果の報告は、防火対象物の用途にかかわらず1年に1回である。",
+    "correctAnswer": false,
+    "exp": "誤りです。特殊消防用設備等は、設備等設置維持計画に定める点検の結果についての報告の期間ごとに報告します（施行規則第31条の6第3項ただし書）。",
+    "publicPath": "q/ichimon/s/kt-i056/index.html"
+  },
+  {
+    "id": "kt-i057",
+    "field": "kt-hourei",
+    "statement": "消防長又は消防署長は、特殊消防用設備等が設備等設置維持計画に従って設置・維持されていないと認めるときは、関係者で権原を有するものに必要な措置を命ずることができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の4第2項に定められています。",
+    "publicPath": "q/ichimon/s/kt-i057/index.html"
+  },
+  {
+    "id": "kt-i058",
+    "field": "kt-hourei",
+    "statement": "総務大臣が自ら性能評価を行う場合、その期間を公示する必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。総務大臣は、性能評価の全部又は一部を自ら行う場合は、あらかじめ、その期間を公示しなければなりません（消防法第17条の2の4第2項）。",
+    "publicPath": "q/ichimon/s/kt-i058/index.html"
+  },
+  {
+    "id": "kt-i059",
+    "field": "kt-hourei",
+    "statement": "甲種特類の消防設備士は、特殊消防用設備等の工事に着手しようとする日の10日前までに、消防長又は消防署長に着工の届出をしなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の14に定められています。",
+    "publicPath": "q/ichimon/s/kt-i059/index.html"
+  },
+  {
+    "id": "kt-i060",
+    "field": "kt-hourei",
+    "statement": "乙種消防設備士にも、特類の指定区分がある。",
+    "correctAnswer": false,
+    "exp": "誤りです。特類は甲種消防設備士だけの指定区分で、乙種は第1類から第7類までです（施行規則第33条の3）。",
+    "publicPath": "q/ichimon/s/kt-i060/index.html"
   },
   {
     "id": "k4-i001",
