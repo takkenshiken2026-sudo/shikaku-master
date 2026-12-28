@@ -1,5 +1,5 @@
 {
- "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法／住民税／事業税／固定資産税）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
+ "_note": "国税庁「税理士試験出題のポイント」（各年度・簿記論／財務諸表論／法人税法／所得税法／相続税法／国税徴収法／住民税／事業税／固定資産税／酒税法）と各年度の試験問題をもとに、編集部が論点を短くまとめたもの（加工して作成）。試験問題の本文は転載しない。",
  "years": [
   {
    "slug": "r08",
@@ -16,7 +16,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/mondai_shuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_boki.pdf",
@@ -27,7 +28,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/pdf/touan_shuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/01.pdf",
@@ -38,7 +40,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/08.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/09.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/10.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/11.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/11.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2026/pdf/07.pdf"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/76/touanyoushi.htm",
    "result": null,
@@ -263,6 +266,29 @@
        "船舶の課税標準の特例と、二以上の市町村の港に入港している場合の価格の配分"
       ]
      ]
+    ],
+    "10": [
+     [
+      "第一問（30点）",
+      "理論：発泡酒の定義、納期限の延長、輸出酒類販売場の免税、販売業免許の取消し、原料用酒類の移出、未納税移出",
+      [
+       "発泡酒の定義",
+       "納期限の延長の効果",
+       "輸出酒類販売場から移出する酒類の免税（租税特別措置法第87条の6）の趣旨",
+       "販売業免許の取消事由（第14条）",
+       "製造免許を受けないで製造した原料用酒類の移出の禁止（第44条第1項）の趣旨",
+       "未納税移出（第28条第1項）の趣旨と適用要件"
+      ]
+     ],
+     [
+      "第二問（70点）",
+      "計算：製造場から移出した酒類の品目判定と納付すべき酒税額",
+      [
+       "8つの酒類の品目判定とその理由（原料・製造方法・アルコール分・エキス分・発泡性）",
+       "課税標準数量と品目ごとの税率による税額、租税特別措置法の税率の特例",
+       "戻入れ控除の要件と控除額、納付すべき酒税額"
+      ]
+     ]
     ]
    }
   },
@@ -280,7 +306,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/mondai_shuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_boki.pdf",
@@ -291,7 +318,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/pdf/touan_shuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/01.htm",
@@ -302,7 +330,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/08.htm",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/09.htm",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/10.htm",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/11.htm"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/11.htm",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2025/07.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/75/touanyoushi.htm",
    "result": {
@@ -350,6 +379,11 @@
      "928人",
      "144人",
      "15.5%"
+    ],
+    "10": [
+     "590人",
+     "72人",
+     "12.2%"
     ]
    },
    "subjects": {
@@ -563,6 +597,29 @@
        "航空機・鉄道車両の課税標準の特例と、二以上の市町村にわたる飛行場の価格の配分"
       ]
      ]
+    ],
+    "10": [
+     [
+      "第一問（30点）",
+      "理論：酒類・アルコール分の定義、みなし製造、納税地、措置法第87条、製造免許、戻入れ・再移出等の控除",
+      [
+       "「酒類」と「アルコール分」の定義",
+       "みなし製造の適用除外",
+       "酒税の納税地",
+       "中小の酒類製造者の税率の特例（租税特別措置法第87条）と当年度酒税累計額",
+       "製造免許を要しない場合",
+       "戻入れ・再移出・原料使用の場合の酒税額の控除"
+      ]
+     ],
+     [
+      "第二問（70点）",
+      "計算：製造場から移出した酒類の品目判定と納付すべき酒税額",
+      [
+       "8つの酒類の品目判定とその理由（原料・製造方法・アルコール分・エキス分・発泡性）",
+       "課税標準数量と品目ごとの税率による税額、租税特別措置法の税率の特例",
+       "戻入れ控除の要件と控除額、納付すべき酒税額"
+      ]
+     ]
     ]
    },
    "law_date": "令和7年4月4日"
@@ -581,7 +638,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/mondai_shuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_boki.pdf",
@@ -592,7 +650,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/pdf/touan_shuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/01.htm",
@@ -603,7 +662,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/08.htm",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/09.htm",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/10.htm",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/11.htm"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/11.htm",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2024/07.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/74/touanyoushi.htm",
    "result": {
@@ -651,6 +711,11 @@
      null,
      null,
      "18.0%"
+    ],
+    "10": [
+     null,
+     null,
+     "12.1%"
     ]
    },
    "subjects": {
@@ -863,6 +928,29 @@
        "大規模償却資産の課税定額と道府県課税分"
       ]
      ]
+    ],
+    "10": [
+     [
+      "第一問（30点）",
+      "理論：アルコール分・エキス分、製造免許の相続、戻入れ控除の趣旨、記帳義務、酒母・もろみの処分、申告と担保",
+      [
+       "アルコール分・エキス分の定義",
+       "製造免許の相続の規定の趣旨",
+       "戻入れの場合の酒税額の控除の趣旨",
+       "記帳義務の趣旨",
+       "酒母・もろみの処分の承認",
+       "担保の提供に応じない場合の申告・納税と都度申告"
+      ]
+     ],
+     [
+      "第二問（70点）",
+      "計算：製造場から移出した酒類の品目判定と納付すべき酒税額",
+      [
+       "8つの酒類の品目判定とその理由（原料・製造方法・アルコール分・エキス分・発泡性）",
+       "課税標準数量と品目ごとの税率による税額、租税特別措置法の税率の特例",
+       "戻入れ控除の要件と控除額、納付すべき酒税額"
+      ]
+     ]
     ]
    },
    "law_date": "令和6年4月5日"
@@ -881,7 +969,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/mondai_shuzei.pdf"
    },
    "touan": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_boki.pdf",
@@ -892,7 +981,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kokuzei.pdf",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_juumin.pdf",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_jigyou.pdf",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kotei.pdf"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_kotei.pdf",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/pdf/touan_shuzei.pdf"
    },
    "point": {
     "1": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/01.htm",
@@ -903,7 +993,8 @@
     "6": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/08.htm",
     "7": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/09.htm",
     "8": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/10.htm",
-    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/11.htm"
+    "9": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/11.htm",
+    "10": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/point2023/07.htm"
    },
    "page": "https://www.nta.go.jp/taxes/zeirishi/zeirishishiken/shikenkekka/73/touanyoushi.htm",
    "result": null,
@@ -1118,6 +1209,29 @@
       [
        "特定市街化区域農地・一般農地・山林の負担調整措置",
        "船舶（外航船舶）の課税標準の特例と入港回数による価格の配分"
+      ]
+     ]
+    ],
+    "10": [
+     [
+      "第一問（30点）",
+      "理論：納税義務の成立、酒母・もろみの製造免許、保税地域からの引取りの申告、詰替えの届出、被災酒類の控除、納期限の延長",
+      [
+       "移出前でも納税義務が成立する場合（みなし移出）",
+       "酒母・もろみの製造免許の要否",
+       "保税地域から引き取る酒類の申告納税方式・賦課課税方式と特例申告",
+       "詰替えの届出",
+       "被災酒類の酒税の控除・還付の要件",
+       "特例輸入者とそれ以外の納期限の延長の違い"
+      ]
+     ],
+     [
+      "第二問（70点）",
+      "計算：製造場から移出した酒類の品目判定と納付すべき酒税額",
+      [
+       "8つの酒類の品目判定とその理由（原料・製造方法・アルコール分・エキス分・発泡性）",
+       "課税標準数量と品目ごとの税率による税額、租税特別措置法の税率の特例",
+       "戻入れ控除の要件と控除額、納付すべき酒税額"
       ]
      ]
     ]
