@@ -4833,6 +4833,166 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o3-i060/index.html"
   },
   {
+    "id": "k3-i001",
+    "field": "k3-hourei-kyotsu",
+    "statement": "甲種第3類の消防設備士は、粉末消火設備の設置の工事を行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。甲種消防設備士の第3類は、不活性ガス消火設備、ハロゲン化物消火設備又は粉末消火設備の工事又は整備を行うことができます（施行規則第33条の3第1項）。",
+    "publicPath": "q/ichimon/s/k3-i001/index.html"
+  },
+  {
+    "id": "k3-i002",
+    "field": "k3-hourei-kyotsu",
+    "statement": "不活性ガス消火設備の設置工事の着工届は、工事に着手した日から10日以内に行えばよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。甲種消防設備士は、工事に着手しようとする日の10日前までに、消防長又は消防署長に届け出なければなりません（消防法第17条の14）。",
+    "publicPath": "q/ichimon/s/k3-i002/index.html"
+  },
+  {
+    "id": "k3-i003",
+    "field": "k3-hourei-kyotsu",
+    "statement": "不活性ガス消火設備の電源の部分の工事は、消防設備士でなくても行うことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。不活性ガス消火設備は、電源の部分を除いて消防設備士でなければ工事・整備を行えません（施行令第36条の2）。",
+    "publicPath": "q/ichimon/s/k3-i003/index.html"
+  },
+  {
+    "id": "k3-i004",
+    "field": "k3-hourei-kyotsu",
+    "statement": "全域放出方式の不活性ガス消火設備は、どの消火剤を用いるものも、技術上の基準の改正後に改正後の基準を適用されることはない。",
+    "correctAnswer": false,
+    "exp": "誤りです。施行令第34条第2号は、全域放出方式で総務省令で定める不活性ガス消火剤を放射するもの（総務省令で定める基準の適用を受ける部分に限る）を、改正後の基準が適用される消防用設備等として掲げています。",
+    "publicPath": "q/ichimon/s/k3-i004/index.html"
+  },
+  {
+    "id": "k3-i005",
+    "field": "k3-hourei-rui",
+    "statement": "全域放出方式の不活性ガス消火設備の開口部の自動閉鎖装置に用いる防火設備は、防火戸とされている。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第16条第1号の総務省令で定める防火設備は防火戸です（施行規則第19条第1項）。",
+    "publicPath": "q/ichimon/s/k3-i005/index.html"
+  },
+  {
+    "id": "k3-i006",
+    "field": "k3-hourei-rui",
+    "statement": "道路の用に供される部分（屋上部分を除く）には、移動式の不活性ガス消火設備を設置することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。道路の用に供される部分に移動式の不活性ガス消火設備を設置する場合は、屋上部分に限られます（施行規則第19条第6項第5号の2）。",
+    "publicPath": "q/ichimon/s/k3-i006/index.html"
+  },
+  {
+    "id": "k3-i007",
+    "field": "k3-hourei-rui",
+    "statement": "ハロゲン化物消火設備の全域放出方式又は局所放出方式の噴射ヘッドの設置は、不活性ガス消火設備の噴射ヘッドの設置の例による。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第17条第1号に定められています。",
+    "publicPath": "q/ichimon/s/k3-i007/index.html"
+  },
+  {
+    "id": "k3-i009",
+    "field": "k3-kiso-kikai",
+    "statement": "充てん比1.5の容器に二酸化炭素30キログラムを充てんするには、内容積45リットルの容器が必要である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。内容積＝充てん比×消火剤の重量＝1.5×30＝45リットルです（施行規則第19条第5項第5号イの定義）。",
+    "publicPath": "q/ichimon/s/k3-i009/index.html"
+  },
+  {
+    "id": "k3-i008",
+    "field": "k3-kiso-kikai",
+    "statement": "体積が一定の密閉容器内の気体の温度を上げても、絶対圧力は変わらない。",
+    "correctAnswer": false,
+    "exp": "誤りです。体積が一定のとき、気体の絶対圧力は絶対温度に比例して上昇します（ボイル・シャルルの法則）。",
+    "publicPath": "q/ichimon/s/k3-i008/index.html"
+  },
+  {
+    "id": "k3-i010",
+    "field": "k3-kiso-denki",
+    "statement": "周波数50ヘルツの交流の周期は、0.5秒である。",
+    "correctAnswer": false,
+    "exp": "誤りです。周期＝1÷周波数＝1÷50＝0.02秒です。",
+    "publicPath": "q/ichimon/s/k3-i010/index.html"
+  },
+  {
+    "id": "k3-i011",
+    "field": "k3-kozo-kikai",
+    "statement": "二酸化炭素を放射する不活性ガス消火設備の高圧式の配管に用いる鋼管は、STPG370の呼び厚さスケジュール80以上で、亜鉛メッキ等による防食処理を施したものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第5項第7号ロ（イ）（１）に定められています。",
+    "publicPath": "q/ichimon/s/k3-i011/index.html"
+  },
+  {
+    "id": "k3-i012",
+    "field": "k3-kozo-kikai",
+    "statement": "二酸化炭素を放射する不活性ガス消火設備の低圧式の銅管は、16.5メガパスカル以上の圧力に耐えるものでなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。低圧式の銅管は3.75メガパスカル以上の圧力に耐えるものとします。16.5メガパスカル以上は高圧式の値です（施行規則第19条第5項第7号ロ（イ）（２））。",
+    "publicPath": "q/ichimon/s/k3-i012/index.html"
+  },
+  {
+    "id": "k3-i013",
+    "field": "k3-kozo-kikai",
+    "statement": "局所放出方式の不活性ガス消火設備の消火剤の量の算定で、防護対象物の一辺の長さが0.6メートル以下の場合は、その辺の長さを0.6メートルとして表面積を計算する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第4項第2号イに定められています。",
+    "publicPath": "q/ichimon/s/k3-i013/index.html"
+  },
+  {
+    "id": "k3-i014",
+    "field": "k3-kozo-kikai",
+    "statement": "第四種粉末を用いる全域放出方式の粉末消火設備の消火剤の量は、防護区画の体積1立方メートルにつき0.60キログラムである。",
+    "correctAnswer": false,
+    "exp": "誤りです。第四種粉末は0.24キログラムです。0.60キログラムは第一種粉末の値です（施行規則第21条第3項第1号イ）。",
+    "publicPath": "q/ichimon/s/k3-i014/index.html"
+  },
+  {
+    "id": "k3-i015",
+    "field": "k3-kozo-kikai",
+    "statement": "全域放出方式のハロゲン化物消火設備（FK-5-1-12を放射するもの）を設けた防護区画には、過度の温度低下を防止するための措置を講じる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。放射された消火剤が有効に拡散することができるように講じます（施行規則第20条第4項第16号の3）。",
+    "publicPath": "q/ichimon/s/k3-i015/index.html"
+  },
+  {
+    "id": "k3-i016",
+    "field": "k3-kozo-kikai",
+    "statement": "窒素を放射する全域放出方式の不活性ガス消火設備を設置した防護区画には、圧力上昇を防止するための措置は不要である。",
+    "correctAnswer": false,
+    "exp": "誤りです。窒素、IG-55又はIG-541を放射するものを設置した防護区画には、防護区画内の圧力上昇を防止するための措置を講じます（施行規則第19条第5項第22号の2）。",
+    "publicPath": "q/ichimon/s/k3-i016/index.html"
+  },
+  {
+    "id": "k3-i017",
+    "field": "k3-kozo-denki",
+    "statement": "二酸化炭素を放射する全域放出方式の不活性ガス消火設備では、起動用ガス容器と貯蔵容器の間の操作管又は集合管に、基準に適合する閉止弁を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第5項第19号イ（ハ）に定められています。",
+    "publicPath": "q/ichimon/s/k3-i017/index.html"
+  },
+  {
+    "id": "k3-i018",
+    "field": "k3-kozo-denki",
+    "statement": "窒素を放射する不活性ガス消火設備の起動装置は、手動式を原則とする。",
+    "correctAnswer": false,
+    "exp": "誤りです。窒素、IG-55又はIG-541を放射するものの起動装置は、自動式とします（施行規則第19条第5項第14号ロ）。手動式が原則なのは二酸化炭素を放射するものです。",
+    "publicPath": "q/ichimon/s/k3-i018/index.html"
+  },
+  {
+    "id": "k3-i019",
+    "field": "k3-kikaku",
+    "statement": "貯蔵容器に設ける容器弁の等価管長は、水により測定して20メートル以下でなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。昭和51年消防庁告示第9号 第3 七に定められています。",
+    "publicPath": "q/ichimon/s/k3-i019/index.html"
+  },
+  {
+    "id": "k3-i020",
+    "field": "k3-kikaku",
+    "statement": "選択弁は、常時開放状態にあり、火災時に閉止するものとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。選択弁は、常時閉止状態にあって、開放装置により開放でき、かつ、手動によっても容易に開放できるものとします（平成7年消防庁告示第2号 第2 一）。",
+    "publicPath": "q/ichimon/s/k3-i020/index.html"
+  },
+  {
     "id": "k4-i001",
     "field": "k4-hourei-kyotsu",
     "statement": "甲種消防設備士は、消防設備士でなければ行ってはならない工事に着手しようとする日の10日前までに、着工届を行わなければならない。",
