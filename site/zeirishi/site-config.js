@@ -1142,6 +1142,66 @@ window.SITE_CONFIG = {
         "区分所有 敷地"
       ],
       "grade": 9
+    },
+    {
+      "id": "f06",
+      "name": "【固定資産税】評価の仕組み・不足税額・減免・罰則",
+      "slug": "kotei-hyoka",
+      "aliases": [
+        "固定資産評価基準",
+        "固定資産税 減免"
+      ],
+      "grade": 9
+    },
+    {
+      "id": "f07",
+      "name": "【固定資産税】償却資産の課税標準の特例・大規模償却資産",
+      "slug": "kotei-shokyaku",
+      "aliases": [
+        "外航船舶",
+        "大規模償却資産"
+      ],
+      "grade": 9
+    },
+    {
+      "id": "t01",
+      "name": "【酒税法】酒類の定義と品目",
+      "slug": "shuzei-hinmoku",
+      "aliases": [
+        "酒類の定義",
+        "品目判定"
+      ],
+      "grade": 10
+    },
+    {
+      "id": "t02",
+      "name": "【酒税法】納税義務者・課税標準・税率",
+      "slug": "shuzei-zeiritsu",
+      "aliases": [
+        "酒税 税率",
+        "みなし移出"
+      ],
+      "grade": 10
+    },
+    {
+      "id": "t03",
+      "name": "【酒税法】製造免許・販売業免許",
+      "slug": "shuzei-menkyo",
+      "aliases": [
+        "製造免許",
+        "販売業免許"
+      ],
+      "grade": 10
+    },
+    {
+      "id": "t04",
+      "name": "【酒税法】免税・控除・申告と納付",
+      "slug": "shuzei-shinkoku",
+      "aliases": [
+        "未納税移出",
+        "戻入れ控除"
+      ],
+      "grade": 10
     }
   ],
   "externalLinks": [
