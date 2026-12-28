@@ -2577,6 +2577,22 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o2-i036/index.html"
   },
   {
+    "id": "o2-i061",
+    "field": "o2-hourei-rui",
+    "statement": "PFOS等を含む泡消火薬剤（化審法の省令の対象のもの）を入れた容器を業として保管する者は、容器と保管場所の見やすい箇所に、泡消火薬剤等を保管している旨を表示しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。取扱事業者は、泡消火薬剤等を入れた容器を保管するときは、容器及び保管している場所の見やすい箇所に、それぞれ保管している旨を表示します（省令第3条第1項）。2026年11月22日施行の改正後の省令による。",
+    "publicPath": "q/ichimon/s/o2-i061/index.html"
+  },
+  {
+    "id": "o2-i062",
+    "field": "o2-hourei-rui",
+    "statement": "PFOS等を含む泡消火薬剤（化審法の省令の対象のもの）の容器等を定期的に点検した結果の記録は、作成の日から1年間保存すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。取扱事業者は、点検の結果の記録を作成し、作成の日から起算して5年間保存しなければなりません（省令第5条第3項）。2026年11月22日施行の改正後の省令による。",
+    "publicPath": "q/ichimon/s/o2-i062/index.html"
+  },
+  {
     "id": "o2-i019",
     "field": "o2-kiso-kikai",
     "statement": "管の中を流れる水の流量は、管の断面積と平均流速の積で求められる。",
@@ -4017,6 +4033,22 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/k2-i035/index.html"
   },
   {
+    "id": "k2-i062",
+    "field": "k2-hourei-rui",
+    "statement": "PFOS等を含む泡消火薬剤（化審法の省令の対象のもの）の保管数量を記載した帳簿は、最終の記入をした日から1年間保存すればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。取扱事業者は、事業所ごとに保管数量を記載した帳簿を作成し、最終の記入をした日から5年間保存しなければなりません（省令第7条）。2026年11月22日施行の改正後の省令による。",
+    "publicPath": "q/ichimon/s/k2-i062/index.html"
+  },
+  {
+    "id": "k2-i061",
+    "field": "k2-hourei-rui",
+    "statement": "PFOS等を含む泡消火薬剤（化審法の省令の対象のもの）を業として取り扱う者は、訓練又は点検で使用した場合、放出した泡消火薬剤等を回収しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。取扱事業者は、消火器等を訓練又は点検において使用する場合は、放出した泡消火薬剤等を回収しなければなりません（省令第8条第1項）。2026年11月22日施行の改正後の省令による。",
+    "publicPath": "q/ichimon/s/k2-i061/index.html"
+  },
+  {
     "id": "k2-i009",
     "field": "k2-kiso-kikai",
     "statement": "セルシウス温度の0度は、熱力学温度でおよそ273ケルビンである。",
@@ -4337,6 +4369,70 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o3-i002/index.html"
   },
   {
+    "id": "o3-i021",
+    "field": "o3-hourei-kyotsu",
+    "statement": "消防設備士免状は、消防設備士試験に合格した者に対し、都道府県知事が交付するもので、その効力は交付した都道府県に限られない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。免状は都道府県知事が交付します（消防法第17条の7第1項）。交付した都道府県以外で業務に従事することを制限する規定はありません。",
+    "publicPath": "q/ichimon/s/o3-i021/index.html"
+  },
+  {
+    "id": "o3-i022",
+    "field": "o3-hourei-kyotsu",
+    "statement": "乙種第3類の消防設備士は、粉末消火設備の設置の工事を行うことができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。乙種消防設備士が行えるのは整備だけで、工事は甲種消防設備士が行います（消防法第17条の6、施行規則第33条の3）。",
+    "publicPath": "q/ichimon/s/o3-i022/index.html"
+  },
+  {
+    "id": "o3-i023",
+    "field": "o3-hourei-kyotsu",
+    "statement": "ハロゲン化物消火設備の点検は、機器点検を6月ごと、総合点検を1年ごとに行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成16年消防庁告示第9号 第3の表に定められています。",
+    "publicPath": "q/ichimon/s/o3-i023/index.html"
+  },
+  {
+    "id": "o3-i024",
+    "field": "o3-hourei-kyotsu",
+    "statement": "事務所（別表第一（十五）項）の消防用設備等の点検結果は、1年に1回、消防長又は消防署長に報告しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。（十五）項の防火対象物は3年に1回の報告です（施行規則第31条の6第3項第2号）。",
+    "publicPath": "q/ichimon/s/o3-i024/index.html"
+  },
+  {
+    "id": "o3-i025",
+    "field": "o3-hourei-kyotsu",
+    "statement": "消防用設備等の点検の結果は、維持台帳に記録しなければならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第31条の6第3項に定められています。",
+    "publicPath": "q/ichimon/s/o3-i025/index.html"
+  },
+  {
+    "id": "o3-i026",
+    "field": "o3-hourei-kyotsu",
+    "statement": "消防設備士は、講習を受けた日以後における最初の4月1日から10年以内ごとに講習を受ければよい（乙種第3類）。",
+    "correctAnswer": false,
+    "exp": "誤りです。講習を受けた日以後における最初の4月1日から5年以内ごとに受けます（施行規則第33条の17）。",
+    "publicPath": "q/ichimon/s/o3-i026/index.html"
+  },
+  {
+    "id": "o3-i027",
+    "field": "o3-hourei-kyotsu",
+    "statement": "消防設備士がその業務に従事するときは、消防設備士免状を携帯していなければならない（乙種第3類）。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。消防法第17条の13に定められています。",
+    "publicPath": "q/ichimon/s/o3-i027/index.html"
+  },
+  {
+    "id": "o3-i028",
+    "field": "o3-hourei-kyotsu",
+    "statement": "不活性ガス消火設備に用いる容器弁は、施行令第37条の検定対象機械器具等である。",
+    "correctAnswer": false,
+    "exp": "誤りです。施行令第37条の検定対象機械器具等に、不活性ガス消火設備の容器弁は含まれていません。容器弁は消防庁長官が定める基準（告示）に適合するものとされています（施行規則第19条第5項第8号）。",
+    "publicPath": "q/ichimon/s/o3-i028/index.html"
+  },
+  {
     "id": "o3-i003",
     "field": "o3-hourei-rui",
     "statement": "床面積200平方メートル以上の変圧器などの電気設備が設置されている部分には、不活性ガス消火設備・ハロゲン化物消火設備又は粉末消火設備を設置する。",
@@ -4369,12 +4465,108 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o3-i006/index.html"
   },
   {
+    "id": "o3-i029",
+    "field": "o3-hourei-rui",
+    "statement": "床面積200平方メートル以上の乾燥室には、不活性ガス消火設備・ハロゲン化物消火設備又は粉末消火設備を設置する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。鍛造場、ボイラー室、乾燥室その他多量の火気を使用する部分で床面積200平方メートル以上のものが対象です（施行令第13条第1項）。",
+    "publicPath": "q/ichimon/s/o3-i029/index.html"
+  },
+  {
+    "id": "o3-i030",
+    "field": "o3-hourei-rui",
+    "statement": "床面積500平方メートル以上の通信機器室には、水噴霧消火設備を設置することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。通信機器室に設置するのは、不活性ガス消火設備、ハロゲン化物消火設備又は粉末消火設備のいずれかです（施行令第13条第1項）。水噴霧消火設備・泡消火設備は含まれていません。",
+    "publicPath": "q/ichimon/s/o3-i030/index.html"
+  },
+  {
+    "id": "o3-i031",
+    "field": "o3-hourei-rui",
+    "statement": "移動式のハロゲン化物消火設備のホースの長さは、ホース接続口からの水平距離が20メートルの範囲内の防護対象物の各部分に有効に放射できる長さとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行令第17条第3号に定められています。",
+    "publicPath": "q/ichimon/s/o3-i031/index.html"
+  },
+  {
+    "id": "o3-i032",
+    "field": "o3-hourei-rui",
+    "statement": "移動式の不活性ガス消火設備には、非常電源を附置しなければならない。",
+    "correctAnswer": false,
+    "exp": "誤りです。非常電源を附置するのは、全域放出方式又は局所放出方式の不活性ガス消火設備です（施行令第16条第7号）。",
+    "publicPath": "q/ichimon/s/o3-i032/index.html"
+  },
+  {
+    "id": "o3-i033",
+    "field": "o3-hourei-rui",
+    "statement": "駐車の用に供される部分及び通信機器室には、全域放出方式のハロゲン化物消火設備を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。駐車の用に供される部分、通信機器室及び指定可燃物（可燃性固体類・可燃性液体類を除く）を貯蔵する部分には、全域放出方式のハロゲン化物消火設備を設けます（施行規則第20条第4項第1号）。",
+    "publicPath": "q/ichimon/s/o3-i033/index.html"
+  },
+  {
+    "id": "o3-i034",
+    "field": "o3-hourei-rui",
+    "statement": "局所放出方式のハロゲン化物消火設備には、HFC-227eaを使用することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。局所放出方式のハロゲン化物消火設備に使用する消火剤は、ハロン2402、ハロン1211又はハロン1301です（施行規則第20条第4項第2号の3）。",
+    "publicPath": "q/ichimon/s/o3-i034/index.html"
+  },
+  {
     "id": "o3-i020",
     "field": "o3-kiso-kikai",
     "statement": "温度一定のまま気体の絶対圧力を2倍にすると、体積は2分の1になる。",
     "correctAnswer": true,
     "exp": "正しい記述です。ボイルの法則により、温度一定のとき圧力と体積は反比例します。",
     "publicPath": "q/ichimon/s/o3-i020/index.html"
+  },
+  {
+    "id": "o3-i036",
+    "field": "o3-kiso-kikai",
+    "statement": "大気圧を0.1メガパスカルとすると、絶対圧力0.3メガパスカルの気体のゲージ圧力は0.4メガパスカルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。ゲージ圧力＝絶対圧力－大気圧＝0.3－0.1＝0.2メガパスカルです。",
+    "publicPath": "q/ichimon/s/o3-i036/index.html"
+  },
+  {
+    "id": "o3-i035",
+    "field": "o3-kiso-kikai",
+    "statement": "充てん比とは、容器の内容積の数値と消火剤の重量の数値との比である。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第5項第5号イに定められています。",
+    "publicPath": "q/ichimon/s/o3-i035/index.html"
+  },
+  {
+    "id": "o3-i038",
+    "field": "o3-kiso-kikai",
+    "statement": "引張強さ500ニュートン毎平方ミリメートルの材料を安全率5で使うときの許容応力は、2500ニュートン毎平方ミリメートルである。",
+    "correctAnswer": false,
+    "exp": "誤りです。許容応力＝引張強さ÷安全率＝500÷5＝100ニュートン毎平方ミリメートルです。",
+    "publicPath": "q/ichimon/s/o3-i038/index.html"
+  },
+  {
+    "id": "o3-i037",
+    "field": "o3-kiso-kikai",
+    "statement": "圧力を一定に保ったまま気体の絶対温度を2倍にすると、体積は2倍になる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。シャルルの法則により、圧力一定のとき体積は絶対温度に比例します。",
+    "publicPath": "q/ichimon/s/o3-i037/index.html"
+  },
+  {
+    "id": "o3-i039",
+    "field": "o3-kiso-denki",
+    "statement": "20オームの抵抗を2本並列に接続したときの合成抵抗は、10オームである。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。同じ抵抗を並列に2本接続すると、合成抵抗は2分の1になります。",
+    "publicPath": "q/ichimon/s/o3-i039/index.html"
+  },
+  {
+    "id": "o3-i040",
+    "field": "o3-kiso-denki",
+    "statement": "抵抗に流れる電流が2倍になると、消費電力も2倍になる。",
+    "correctAnswer": false,
+    "exp": "誤りです。消費電力は電流の2乗に比例する（電力＝電流×電流×抵抗）ので、4倍になります。",
+    "publicPath": "q/ichimon/s/o3-i040/index.html"
   },
   {
     "id": "o3-i007",
@@ -4441,6 +4633,86 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o3-i014/index.html"
   },
   {
+    "id": "o3-i041",
+    "field": "o3-kozo-kikai",
+    "statement": "全域放出方式の不活性ガス消火設備の噴射ヘッドは、放射された消火剤が防護区画の全域に均一に、かつ、速やかに拡散することができるように設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第2項第1号に定められています。",
+    "publicPath": "q/ichimon/s/o3-i041/index.html"
+  },
+  {
+    "id": "o3-i042",
+    "field": "o3-kozo-kikai",
+    "statement": "窒素を放射する不活性ガス消火設備の噴射ヘッドの放射圧力は、0.9メガパスカル以上であればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。窒素、IG-55又はIG-541を放射するものは1.9メガパスカル以上です（施行規則第19条第2項第2号ロ）。0.9メガパスカルは二酸化炭素の低圧式の値です。",
+    "publicPath": "q/ichimon/s/o3-i042/index.html"
+  },
+  {
+    "id": "o3-i043",
+    "field": "o3-kozo-kikai",
+    "statement": "局所放出方式の不活性ガス消火設備の噴射ヘッドは、消火剤の放射によって可燃物が飛び散らない箇所に設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第3項第2号に定められています。",
+    "publicPath": "q/ichimon/s/o3-i043/index.html"
+  },
+  {
+    "id": "o3-i044",
+    "field": "o3-kozo-kikai",
+    "statement": "全域放出方式の不活性ガス消火設備を設けた防護区画の換気装置は、消火剤の放射後に停止できればよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。防護区画の換気装置は、消火剤放射前に停止できる構造とします（施行規則第19条第5項第3号）。",
+    "publicPath": "q/ichimon/s/o3-i044/index.html"
+  },
+  {
+    "id": "o3-i045",
+    "field": "o3-kozo-kikai",
+    "statement": "二酸化炭素を放射する全域放出方式の不活性ガス消火設備を設けた部分の開口部は、階段室や非常用エレベーターの乗降ロビーなどに面して設けてはならない。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第5項第4号イ（イ）に定められています。",
+    "publicPath": "q/ichimon/s/o3-i045/index.html"
+  },
+  {
+    "id": "o3-i046",
+    "field": "o3-kozo-kikai",
+    "statement": "窒素、IG-55又はIG-541を放射する全域放出方式の不活性ガス消火設備を設けた防護区画では、開口部に自動閉鎖装置を設ける必要はない。",
+    "correctAnswer": false,
+    "exp": "誤りです。窒素、IG-55又はIG-541を放射するものは、開口部に消火剤放射前に閉鎖できる自動閉鎖装置を設けます（施行規則第19条第5項第4号ロ）。",
+    "publicPath": "q/ichimon/s/o3-i046/index.html"
+  },
+  {
+    "id": "o3-i047",
+    "field": "o3-kozo-kikai",
+    "statement": "ハロン1301を放射する全域放出方式のハロゲン化物消火設備では、遅延装置を設けないことができる。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。ハロン2402・1211・1301は20秒以上の遅延装置を設けますが、ハロン1301は設けないことができます（施行規則第20条第4項第14号イ（イ））。",
+    "publicPath": "q/ichimon/s/o3-i047/index.html"
+  },
+  {
+    "id": "o3-i048",
+    "field": "o3-kozo-kikai",
+    "statement": "ハロゲン化物消火設備の加圧式のものには、5メガパスカル以下の圧力に調整できる圧力調整装置を設ける。",
+    "correctAnswer": false,
+    "exp": "誤りです。加圧式のハロゲン化物消火設備には、2メガパスカル以下の圧力に調整できる圧力調整装置を設けます（施行規則第20条第4項第9号）。",
+    "publicPath": "q/ichimon/s/o3-i048/index.html"
+  },
+  {
+    "id": "o3-i049",
+    "field": "o3-kozo-kikai",
+    "statement": "粉末消火設備の加圧用又は蓄圧用ガスは、窒素ガス又は二酸化炭素とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第21条第4項第6号イに定められています。",
+    "publicPath": "q/ichimon/s/o3-i049/index.html"
+  },
+  {
+    "id": "o3-i050",
+    "field": "o3-kozo-kikai",
+    "statement": "粉末消火設備のクリーニングに必要な量のガスは、加圧用ガスと同じ容器に貯蔵する。",
+    "correctAnswer": false,
+    "exp": "誤りです。クリーニングに必要な量のガスは、別容器に貯蔵します（施行規則第21条第4項第6号ニ）。",
+    "publicPath": "q/ichimon/s/o3-i050/index.html"
+  },
+  {
     "id": "o3-i016",
     "field": "o3-kozo-denki",
     "statement": "不活性ガス消火設備の手動式の起動装置は、防護区画内で、防護対象物の直近に設ける。",
@@ -4465,6 +4737,54 @@ window.ICHIMONDOU_ROWS = [
     "publicPath": "q/ichimon/s/o3-i017/index.html"
   },
   {
+    "id": "o3-i051",
+    "field": "o3-kozo-denki",
+    "statement": "全域放出方式の不活性ガス消火設備（二酸化炭素を放射するもの）を設けた防護区画の出入口などには、二酸化炭素が人体に危害を及ぼすおそれがあることなどを表示した標識を設ける。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。貯蔵容器を設ける場所と防護区画の出入口等の見やすい箇所に設けます（施行規則第19条第5項第19号イ（ホ））。",
+    "publicPath": "q/ichimon/s/o3-i051/index.html"
+  },
+  {
+    "id": "o3-i052",
+    "field": "o3-kozo-denki",
+    "statement": "不活性ガス消火設備の手動式の起動装置は、2以上の防護区画で1個を共用することができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。起動装置は、一の防護区画又は防護対象物ごとに設けます（施行規則第19条第5項第15号ロ）。",
+    "publicPath": "q/ichimon/s/o3-i052/index.html"
+  },
+  {
+    "id": "o3-i053",
+    "field": "o3-kozo-denki",
+    "statement": "不活性ガス消火設備の起動装置又はその直近の箇所には、防護区画の名称、取扱い方法、保安上の注意事項等を表示する。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。施行規則第19条第5項第15号チに定められています。",
+    "publicPath": "q/ichimon/s/o3-i053/index.html"
+  },
+  {
+    "id": "o3-i054",
+    "field": "o3-kozo-denki",
+    "statement": "窒素、IG-55又はIG-541を放射する不活性ガス消火設備の自動式の起動装置は、放出用スイッチ等の作動から20秒以上経過してから容器弁を開放する。",
+    "correctAnswer": false,
+    "exp": "誤りです。窒素、IG-55又はIG-541を放射するものは、放出用スイッチ、引き栓等の作動により直ちに容器弁又は放出弁を開放するものとします（施行規則第19条第5項第16号ハ）。20秒以上の遅延装置は二酸化炭素を放射するものの規定です。",
+    "publicPath": "q/ichimon/s/o3-i054/index.html"
+  },
+  {
+    "id": "o3-i055",
+    "field": "o3-kozo-denki",
+    "statement": "不活性ガス消火設備の総合点検（全域放出方式）は、非常電源に切り替えた状態で起動させて行う。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。点検の基準 別表第6 2（1）に定められています。",
+    "publicPath": "q/ichimon/s/o3-i055/index.html"
+  },
+  {
+    "id": "o3-i056",
+    "field": "o3-kozo-denki",
+    "statement": "不活性ガス消火設備の非常電源には、非常電源専用受電設備を用いることができる。",
+    "correctAnswer": false,
+    "exp": "誤りです。不活性ガス消火設備の非常電源は、自家発電設備、蓄電池設備又は燃料電池設備によるものとします（施行規則第19条第5項第20号）。",
+    "publicPath": "q/ichimon/s/o3-i056/index.html"
+  },
+  {
     "id": "o3-i018",
     "field": "o3-kikaku",
     "statement": "不活性ガス消火設備の高圧式貯蔵容器（二酸化炭素を常温で貯蔵するもの）に設ける容器弁の弁箱は、24.5メガパスカルの水圧力を2分間加えて漏れ又は変形を生じないものとする。",
@@ -4479,6 +4799,38 @@ window.ICHIMONDOU_ROWS = [
     "correctAnswer": false,
     "exp": "誤りです。噴射ヘッドに表示するのは、製造者名又は商標、コード番号、型式記号、製造年（特殊なものを除く）です（平成7年消防庁告示第7号 第5）。",
     "publicPath": "q/ichimon/s/o3-i019/index.html"
+  },
+  {
+    "id": "o3-i057",
+    "field": "o3-kikaku",
+    "statement": "選択弁は、常時閉止状態にあって、電気式・ガス圧式等の開放装置により開放でき、手動によっても容易に開放できるものとする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成7年消防庁告示第2号 第2 一に定められています。",
+    "publicPath": "q/ichimon/s/o3-i057/index.html"
+  },
+  {
+    "id": "o3-i058",
+    "field": "o3-kikaku",
+    "statement": "容器弁の弁箱の耐圧試験では、所定の水圧力を30秒間加えて、漏れ又は変形を生じなければよい。",
+    "correctAnswer": false,
+    "exp": "誤りです。容器弁の弁箱には、所定の水圧力を2分間加えて、漏れ又は変形を生じないことを確かめます（昭和51年消防庁告示第9号 第3 二）。",
+    "publicPath": "q/ichimon/s/o3-i058/index.html"
+  },
+  {
+    "id": "o3-i059",
+    "field": "o3-kikaku",
+    "statement": "粉末消火設備の定圧作動装置は、みだりに設定圧力を調整できない構造とする。",
+    "correctAnswer": true,
+    "exp": "正しい記述です。平成7年消防庁告示第4号 第2 三に定められています。",
+    "publicPath": "q/ichimon/s/o3-i059/index.html"
+  },
+  {
+    "id": "o3-i060",
+    "field": "o3-kikaku",
+    "statement": "噴射ヘッドのホーンやデフレクターは、合成樹脂製のものとする。",
+    "correctAnswer": false,
+    "exp": "誤りです。噴射ヘッドのホーン、デフレクター等は、金属製のものとします（平成7年消防庁告示第7号 第3 三）。",
+    "publicPath": "q/ichimon/s/o3-i060/index.html"
   },
   {
     "id": "k4-i001",

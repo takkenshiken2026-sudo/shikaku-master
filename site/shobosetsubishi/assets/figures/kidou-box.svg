@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="手動式の起動装置の操作箱の線画。上部の小さな灯A、扉の内側の押しボタンB、ボタンを覆う透明な板C、扉の下の表示板Dを示している">
+<title>不活性ガス消火設備の手動式の起動装置（一般的な形の線画）</title>
+<g fill="none" stroke="#222" stroke-width="2.5" stroke-linejoin="round">
+  <!-- 操作箱 -->
+  <rect x="70" y="40" width="160" height="200" rx="6"/>
+  <!-- 電源表示灯 A -->
+  <circle cx="150" cy="70" r="10"/>
+  <!-- 放出用スイッチ B -->
+  <circle cx="150" cy="140" r="22"/>
+  <circle cx="150" cy="140" r="12"/>
+  <!-- 保護カバー C -->
+  <rect x="112" y="102" width="76" height="76" rx="4" stroke-dasharray="6 4"/>
+  <!-- 表示板 D -->
+  <rect x="95" y="196" width="110" height="30"/>
+  <line x1="105" y1="206" x2="195" y2="206"/>
+  <line x1="105" y1="216" x2="175" y2="216"/>
+</g>
+<g stroke="#666" stroke-width="1.2" fill="none">
+  <line x1="160" y1="66" x2="250" y2="56"/>
+  <line x1="172" y1="146" x2="250" y2="150"/>
+  <line x1="188" y1="112" x2="250" y2="106"/>
+  <line x1="205" y1="215" x2="250" y2="236"/>
+</g>
+<g font-family="sans-serif" font-size="18" font-weight="700" fill="#222">
+  <text x="254" y="62">A</text>
+  <text x="254" y="156">B</text>
+  <text x="254" y="112">C</text>
+  <text x="254" y="244">D</text>
+</g>
+</svg>
