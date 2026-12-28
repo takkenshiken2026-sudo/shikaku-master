@@ -1202,6 +1202,46 @@ window.SITE_CONFIG = {
         "戻入れ控除"
       ],
       "grade": 10
+    },
+    {
+      "id": "t05",
+      "name": "【酒税法】租税特別措置法の酒税の特例",
+      "slug": "shuzei-sochi",
+      "aliases": [
+        "酒税 措置法87条",
+        "輸出酒類販売場"
+      ],
+      "grade": 10
+    },
+    {
+      "id": "t06",
+      "name": "【酒税法】品目判定の応用と税額の計算",
+      "slug": "shuzei-hantei",
+      "aliases": [
+        "品目判定",
+        "みなし製造"
+      ],
+      "grade": 10
+    },
+    {
+      "id": "t07",
+      "name": "【酒税法】免許の取消し・申告義務・保税地域・罰則",
+      "slug": "shuzei-torikeshi",
+      "aliases": [
+        "製造免許の取消し",
+        "無免許製造"
+      ],
+      "grade": 10
+    },
+    {
+      "id": "t08",
+      "name": "【酒税法】未納税移出の手続・引取りの申告と納期限",
+      "slug": "shuzei-hikitori",
+      "aliases": [
+        "保税地域 酒税",
+        "特例申告"
+      ],
+      "grade": 10
     }
   ],
   "externalLinks": [
