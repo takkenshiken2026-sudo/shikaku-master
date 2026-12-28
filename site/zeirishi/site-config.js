@@ -1092,6 +1092,56 @@ window.SITE_CONFIG = {
         "個人事業税 申告"
       ],
       "grade": 8
+    },
+    {
+      "id": "f01",
+      "name": "【固定資産税】課税客体・納税義務者・非課税",
+      "slug": "kotei-gimusha",
+      "aliases": [
+        "固定資産税 納税義務者",
+        "償却資産"
+      ],
+      "grade": 9
+    },
+    {
+      "id": "f02",
+      "name": "【固定資産税】課税標準・税率・免税点・住宅用地",
+      "slug": "kotei-kazei",
+      "aliases": [
+        "免税点",
+        "住宅用地の特例"
+      ],
+      "grade": 9
+    },
+    {
+      "id": "f03",
+      "name": "【固定資産税】課税台帳・縦覧・評価・審査の申出",
+      "slug": "kotei-daichou",
+      "aliases": [
+        "縦覧",
+        "固定資産評価審査委員会"
+      ],
+      "grade": 9
+    },
+    {
+      "id": "f04",
+      "name": "【固定資産税】賦課徴収・申告・価格の配分",
+      "slug": "kotei-choshu",
+      "aliases": [
+        "固定資産税 納期",
+        "償却資産の申告"
+      ],
+      "grade": 9
+    },
+    {
+      "id": "f05",
+      "name": "【固定資産税】みなし所有者・区分所有の敷地・価格の修正",
+      "slug": "kotei-minashi",
+      "aliases": [
+        "仮換地 固定資産税",
+        "区分所有 敷地"
+      ],
+      "grade": 9
     }
   ],
   "externalLinks": [
