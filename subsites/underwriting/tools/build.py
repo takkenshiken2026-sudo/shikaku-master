@@ -50,6 +50,7 @@ KAKO = "過去問形式"
 EDITION_LABEL = CFG.get("editionLabel", "{year}年版").replace("{year}", str(CFG.get("editionYear", date.today().year + 1)))
 # 過去問形式の set 列は級（1=初級）。学習画面の「年度」の代わりに表示する
 GRADE_NAME = {1: "初級", 2: "中級", 3: "上級"}
+GRADES_JP = "・".join(GRADE_NAME.values())
 KAKO_LABEL = "過去問形式（{grade}）"
 LEVELS = ["基礎", "標準", "応用"]
 LEVEL_NOTE = {"基礎": "用語・基準値・条文を1つ知っていれば解ける問題",
@@ -466,6 +467,43 @@ def short(s: str, n: int = 38) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def fit_title(*parts: str, limit: int = 60) -> str:
+    """題名を「｜」でつなぐ。最後の要素はサイト名。limit を超えるときはサイト名を落とし、
+    それでも超えるときは間の補足を後ろから落とす。"""
+    ps = [p for p in parts if p]
+    if len("｜".join(ps)) > limit and len(ps) > 1:
+        ps = ps[:-1]
+    while len(ps) > 1 and len("｜".join(ps)) > limit:
+        del ps[-1]
+    return "｜".join(ps)
+
+
+def fit_desc(*cands: str, limit: int = 120) -> str:
+    """説明文の候補から、limit 文字以内に収まる最初のものを返す（どれも超えるときは最後の候補）。"""
+    for c in cands:
+        if len(c) <= limit:
+            return c
+    return cands[-1]
+
+
+def top_h1_fix(s: str, h1: str) -> str:
+    """トップの h1 を「試験名の過去問対策」が主旨の1つにまとめる。サイト名はロゴの p 要素に残す。"""
+    s = must_sub(s, ".auth-logo h1{", ".auth-logo h1,.auth-logo .auth-logo-name{", "ロゴの見出しの書式")
+    s = re.sub(r'(<div class="auth-logo">.*?)<h1>(.*?)</h1>', r'\1<p class="auth-logo-name">\2</p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<noscript>.*?)<h1>(.*?)</h1>', r'\1<p><strong>\2</strong></p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(h1) + m.group(2), s)
+    s = must_sub(s, "const _HOME_STATIC_TITLE = document.title;",
+                 "const _HOME_STATIC_TITLE = document.title;\n"
+                 "const _HOME_STATIC_H1 = (document.getElementById('doc-main-h1') || {}).textContent || '';",
+                 "トップの h1 の保持")
+    s = must_sub(s, "if (docH1) docH1.textContent = seo.title;",
+                 "if (docH1) docH1.textContent = (id === 'quiz-start' && _HOME_STATIC_H1) ? _HOME_STATIC_H1 : seo.title;",
+                 "トップの h1 の更新")
+    if s.count("<h1") != 1:
+        raise SystemExit(f"トップの h1 が1つになっていません: {s.count('<h1')}")
+    return s
+
+
 # ---------------------------------------------------------------- 一問一答
 def ichi_sorted(ichi: list[dict]) -> list[dict]:
     """区分順に並べ、区分内は○と×が偏らないよう比率に応じて交互に並べる（URLの番号は変えない）。"""
@@ -546,13 +584,14 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
             secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
         n_f = len([f for f in grade_fields(g) if any(r["field"] == f for r in rows)])
         if g == 1:
-            title = f"{EXAM}の一問一答 {len(rows)}問（分野別・解説つき）｜{BRAND}"
-            desc = CFG["seoCopy"]["ichimonIndexDescription"].replace("{count}", str(len(rows)))
+            title = fit_title(f"{EXAM} 一問一答 {len(rows)}問", "分野別・解説つき", BRAND)
+            desc = (f"{EXAM}の過去問対策に使える一問一答{len(rows)}問を分野別に掲載。"
+                    "保険法・医学的な基準・査定手法をもとにした解説つきで、無料で解けます。")
             intro = about_block()
         else:
-            title = f"{ex}の一問一答 {len(rows)}問（区分別・解説つき）｜{BRAND}"
-            desc = (f"{EXAM}資格試験{gname}の一問一答{len(rows)}問を{n_f}区分に分けて掲載。"
-                    f"{gname}で問われる病気の特徴・検査・治療・危険の評価を、1文ずつ○×で確認できます。全問解説つき・無料。")
+            title = fit_title(f"{ex} 一問一答 {len(rows)}問", "区分別・解説つき", BRAND)
+            desc = (f"{ex}の過去問対策に使える一問一答{len(rows)}問を{n_f}区分に分けて掲載。"
+                    "病気の特徴・検査・治療・危険の評価を、1文ずつ○×で確認できます。全問解説つき・無料。")
             intro = ""
         others = "".join(
             f'<li><a href="{rel(depth)}{ichi_index(o)}">{esc(exam_g(o))}の一問一答</a></li>' for o in GRADE_NAME if o != g)
@@ -669,12 +708,12 @@ def build_practice(prac: list[dict]) -> None:
                 for r in items)
             secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
         if g == 1:
-            title = f"{EXAM}の実践演習 {len(rows)}問（四肢択一・分野別・解説つき）｜{BRAND}"
-            desc = f"{EXAM}（生命保険の危険選択）の実践演習{len(rows)}問を分野別に掲載。四肢択一で、全問に解説つき。無料で解けます。"
+            title = fit_title(f"{EXAM} 実践演習 {len(rows)}問", "四肢択一・分野別・解説つき", BRAND)
+            desc = f"{EXAM}の過去問対策に使える実践演習{len(rows)}問を分野別に掲載。生命保険の危険選択を四肢択一で、全問に解説つき。無料で解けます。"
         else:
             n_lv = {lv: sum(1 for r in rows if r["level"] == lv) for lv in LEVELS}
-            title = f"{ex}の実践演習 {len(rows)}問（四肢択一・区分別・解説つき）｜{BRAND}"
-            desc = (f"{EXAM}資格試験{gname}の実践演習{len(rows)}問を区分別に掲載。四肢択一で、"
+            title = fit_title(f"{ex} 実践演習 {len(rows)}問", "四肢択一・区分別・解説つき", BRAND)
+            desc = (f"{ex}の過去問対策に使える実践演習{len(rows)}問を区分別に掲載。四肢択一で、"
                     f"基礎{n_lv['基礎']}問・標準{n_lv['標準']}問・応用（事例）{n_lv['応用']}問。全問解説つき・無料。")
         others = "".join(
             f'<li><a href="{rel(depth)}{prac_index(o)}">{esc(exam_g(o))}の実践演習</a></li>' for o in GRADE_NAME if o != g)
@@ -1022,9 +1061,10 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
         p = rel(depth)
         n_p = sum(1 for r in prac if r["field"] == fid)
         n_i = sum(1 for r in ichi if r["field"] == fid)
-        title = f"{ex}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
-        desc = (f"{EXAM}資格試験{'' if g == 1 else '（' + GRADE_NAME[g] + '）'}の「{fname}」を過去問形式で対策。過去問は公開されていないため、"
-                f"択一式のオリジナル問題{len(rows)}問を正答・解説つきで掲載し、要点もまとめています。")
+        title = fit_title(f"{ex}の過去問（{fname}）", "問題と解説・要点まとめ", BRAND)
+        desc = fit_desc(f"{ex}の過去問（{fname}）の対策。過去問は公開されていないため、"
+                        f"択一式のオリジナル問題{len(rows)}問を正答・解説つきで掲載し、要点もまとめています。",
+                        f"{ex}の過去問（{fname}）の対策。択一式のオリジナル問題{len(rows)}問を正答・解説つきで掲載し、要点もまとめています。")
         points = "".join(f"<li>{esc(t)}</li>" for t in FIELD_POINTS[fid])
         others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(exam_g(g))}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
                          for o in grade_fields(g) if o != fid)
@@ -1111,9 +1151,11 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     n_p1 = sum(1 for r in prac if FIELD_GRADE[r["field"]] == 1)
     n_ig = {g: sum(1 for r in ichi if FIELD_GRADE[r["field"]] == g) for g in GRADE_NAME}
     n_pg = {g: sum(1 for r in prac if FIELD_GRADE[r["field"]] == g) for g in GRADE_NAME}
-    title = f"{EXAM}の過去問｜公開状況と過去問形式の問題{n_m}問（初級・中級・上級／無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}資格試験（日本アンダーライティング協会）の過去問は公開・販売されていません。"
-            f"過去問の代わりに使える過去問形式の問題{n_m}問（初級{n_g[1]}問・中級{n_g[2]}問・上級{n_g[3]}問）・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。分野別の要点と勉強法も紹介します。")
+    title = fit_title(f"{EXAM} 過去問", f"{GRADES_JP}の過去問形式{n_m}問・公開状況（無料）", BRAND)
+    desc = fit_desc(f"{EXAM}の過去問は公開・販売されていません（日本アンダーライティング協会）。代わりに使える過去問形式{n_m}問"
+                    f"（初級{n_g[1]}問・中級{n_g[2]}問・上級{n_g[3]}問）・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。",
+                    f"{EXAM}の過去問は公開・販売されていません。代わりに使える過去問形式{n_m}問"
+                    f"（初級{n_g[1]}問・中級{n_g[2]}問・上級{n_g[3]}問）・実践演習{n_p}問・一問一答{n_i}問を全問解説つきで無料公開。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
     rows = sorted(mock1, key=lambda r: int(r["no"]))
     field_secs = []
@@ -1146,7 +1188,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     body = f"""<main class="q-static-main">
 {crumb(depth, [("過去問対策", None)])}
 {tabs("kakomon")}
-<h1 class="q-h1">{esc(EXAM)}資格試験の過去問対策</h1>
+<h1 class="q-h1">{esc(EXAM)}の過去問対策（{esc(GRADES_JP)}）</h1>
 <p class="q-meta-line">最終更新：{t.year}年{t.month}月{t.day}日</p>
 
 <section class="q-block" aria-labelledby="k-ans">
@@ -1262,10 +1304,11 @@ def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict
         fids = grade_fields(g)
         n_p = sum(1 for r in prac if FIELD_GRADE[r["field"]] == g)
         n_i = sum(1 for r in ichi if FIELD_GRADE[r["field"]] == g)
-        title = f"{ex}の過去問｜過去問形式の問題{n}問（無料・解説つき）｜{BRAND}"
-        desc = (f"{EXAM}資格試験（日本アンダーライティング協会）{gname}の過去問は公開されていません。"
-                f"過去問の代わりに使える{gname}の過去問形式の問題{n}問を、{len(fids)}区分・全問解説つきで無料公開。"
-                f"実践演習{n_p}問・一問一答{n_i}問もあり、区分別の要点と勉強法も紹介します。")
+        title = fit_title(f"{ex} 過去問", f"過去問形式{n}問と区分別の要点（無料・解説つき）", BRAND)
+        desc = fit_desc(f"{ex}の過去問は公開されていません。代わりに使える{gname}の過去問形式{n}問を、{len(fids)}区分・全問解説つきで無料公開。"
+                        f"実践演習{n_p}問・一問一答{n_i}問もあり、区分別の要点と勉強法も紹介します。",
+                        f"{ex}の過去問は公開されていません。代わりに使える{gname}の過去問形式{n}問を、{len(fids)}区分・全問解説つきで無料公開。"
+                        f"実践演習{n_p}問・一問一答{n_i}問もあります。")
         crumbs = [("過去問対策", "kakomon/index.html"), (f"{gname}の過去問", None)]
         level_list = "".join(
             f"<li>{level_badge({'level': lv})}　{esc(LEVEL_NOTE[lv])}（{sum(1 for r in rows if r['level'] == lv)}問）</li>" for lv in LEVELS)
@@ -1468,10 +1511,9 @@ def must_sub(s: str, old: str, new: str, label: str) -> str:
 
 
 def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> str:
-    title = f"{EXAM}の過去問対策｜過去問形式・実践演習・一問一答{n_ichi}問（無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}資格試験（日本アンダーライティング協会）の過去問対策に。過去問は公開されていないため、"
-            f"過去問形式の問題{n_mock}問・実践演習{n_prac}問・一問一答{n_ichi}問を全問解説つきで無料公開。"
-            "保険法・医学・財務・査定手法をスマホですぐ学習できます。")
+    title = fit_title(f"{EXAM} 過去問", f"{GRADES_JP}の過去問形式・一問一答（無料・解説つき）", BRAND)
+    desc = (f"{EXAM}の過去問対策サイト。過去問は公開されていないため、{GRADES_JP}の過去問形式{n_mock}問・"
+            f"実践演習{n_prac}問・一問一答{n_ichi}問を全問解説つきで無料公開。保険法・医学・査定手法を学べます。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": BRAND, "url": f"{ORIGIN}/",
          "description": CFG["organizationDescription"],
@@ -1543,7 +1585,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = replace_block(s, "<!--INDEX_SEO_HEAD-->", "<!--/INDEX_SEO_HEAD-->", seo)
     s = replace_block(s, "<!--INDEX_NOSCRIPT-->", "<!--/INDEX_NOSCRIPT-->", index_noscript())
     # 見出し（視覚的に隠した h1）
-    s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(title) + m.group(2), s)
+    s = top_h1_fix(s, f"{EXAM}の過去問対策（{GRADES_JP}）")
     # 分野の既定値（SITE_CONFIG が無い場合の予備）
     fields_js = ",\n".join(
         f'      {{ id: "{f["id"]}", name: "{f["name"]}", aliases: {json.dumps(f["aliases"], ensure_ascii=False)}, legacyGlossaryCat: "{f["id"]}" }}'
