@@ -1008,7 +1008,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </section>
 </main>
 """
-    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + with_related(body, depth) + foot(depth))
 
 
 # ---------------------------------------------------------------- SPA データ
@@ -1096,6 +1096,36 @@ APP_REPLACE = [
     ("予想模試", "有料の問題集"),
     ("4択 1–4", "番号キー"),
 ]
+
+
+def related_kakomon_links() -> list:
+    """関連する分野サイトの過去問の入口（subsites/related-kakomon.json の pairs で結んだ相手）。"""
+    rel = json.loads((ROOT.parent / "related-kakomon.json").read_text(encoding="utf-8"))
+    me = ROOT.name
+    others = [b if a == me else a for a, b in rel["pairs"] if me in (a, b)]
+    return [(o, rel["sites"][o]) for o in others]
+
+
+def related_kakomon_html(depth: int, top: bool = False) -> str:
+    """「関連する過去問対策」の欄。depth はサイトの入口からの深さ（本体のドメイン直下の相手サイトへ張る）。"""
+    links = related_kakomon_links()
+    if not links:
+        return ""
+    up = "../" * (depth + 1)
+    lis = "".join(f'<li><a href="{up}{d}/kakomon/">{esc(s["exam"])}の過去問（無料・解説つき）</a>：{esc(s["note"])}</li>'
+                  for d, s in links)
+    if top:
+        return ('<section class="top-related-kakomon" aria-labelledby="top-rel-h" style="margin:28px 0 8px;font-size:14px;line-height:1.9">'
+                '<h2 id="top-rel-h" style="font-size:15px;font-weight:700;margin:0 0 6px">関連する過去問対策</h2>'
+                f'<ul style="margin:0;padding-left:1.2em">{lis}</ul></section>')
+    return (f'<section class="q-block" aria-labelledby="k-rel"><h2 id="k-rel" class="q-h2">関連する過去問対策</h2>'
+            f'<ul>{lis}</ul></section>')
+
+
+def with_related(body: str, depth: int) -> str:
+    """本文の </main> の前に「関連する過去問対策」の欄を入れる。"""
+    i = body.rfind("</main>")
+    return body if i < 0 else body[:i] + related_kakomon_html(depth) + "\n" + body[i:]
 
 
 def replace_block(s: str, start: str, end: str, new: str) -> str:
@@ -1298,6 +1328,8 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("<head>", "<head>\n" + STORAGE_SHIM, 1)
     # 土台のプログラム内の注記に残る「4択」（動作には関係しない）も書き換える
     s = s.replace("4択", "選択式")
+    s = must_sub(s, '<div id="daily-status-wrap"></div>',
+                 '<div id="daily-status-wrap"></div>\n      ' + related_kakomon_html(0, top=True), "トップの関連する過去問対策")
     write("index.html", s)
 
 
@@ -1543,6 +1575,8 @@ def check_leftovers() -> None:
         if p.suffix not in (".html", ".js", ".json", ".webmanifest", ".css", ".xml", ".txt"):
             continue
         text = p.read_text(encoding="utf-8")
+        # 「関連する過去問対策」の欄は、ほかの分野サイトの名前を書くので対象外
+        text = re.sub(r'<section class="[^"]*" aria-labelledby="(?:top-rel-h|k-rel)".*?</section>', "", text, flags=re.S)
         rel_p = p.relative_to(DIST).as_posix()
         for w in LEFTOVER:
             # 学習アプリの「級」の仕組み（中級・上級の区分があるときだけ表示）は対象外

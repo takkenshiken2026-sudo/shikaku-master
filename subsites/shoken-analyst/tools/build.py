@@ -933,7 +933,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </section>
 </main>
 """
-    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + with_related(body, depth) + foot(depth))
 
 
 def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
@@ -1134,6 +1134,36 @@ APP_REPLACE = [
 ]
 
 
+def related_kakomon_links() -> list:
+    """関連する分野サイトの過去問の入口（subsites/related-kakomon.json の pairs で結んだ相手）。"""
+    rel = json.loads((ROOT.parent / "related-kakomon.json").read_text(encoding="utf-8"))
+    me = ROOT.name
+    others = [b if a == me else a for a, b in rel["pairs"] if me in (a, b)]
+    return [(o, rel["sites"][o]) for o in others]
+
+
+def related_kakomon_html(depth: int, top: bool = False) -> str:
+    """「関連する過去問対策」の欄。depth はサイトの入口からの深さ（本体のドメイン直下の相手サイトへ張る）。"""
+    links = related_kakomon_links()
+    if not links:
+        return ""
+    up = "../" * (depth + 1)
+    lis = "".join(f'<li><a href="{up}{d}/kakomon/">{esc(s["exam"])}の過去問（無料・解説つき）</a>：{esc(s["note"])}</li>'
+                  for d, s in links)
+    if top:
+        return ('<section class="top-related-kakomon" aria-labelledby="top-rel-h" style="margin:28px 0 8px;font-size:14px;line-height:1.9">'
+                '<h2 id="top-rel-h" style="font-size:15px;font-weight:700;margin:0 0 6px">関連する過去問対策</h2>'
+                f'<ul style="margin:0;padding-left:1.2em">{lis}</ul></section>')
+    return (f'<section class="q-block" aria-labelledby="k-rel"><h2 id="k-rel" class="q-h2">関連する過去問対策</h2>'
+            f'<ul>{lis}</ul></section>')
+
+
+def with_related(body: str, depth: int) -> str:
+    """本文の </main> の前に「関連する過去問対策」の欄を入れる。"""
+    i = body.rfind("</main>")
+    return body if i < 0 else body[:i] + related_kakomon_html(depth) + "\n" + body[i:]
+
+
 def replace_block(s: str, start: str, end: str, new: str) -> str:
     i, j = s.find(start), s.find(end)
     if i < 0 or j < 0:
@@ -1245,6 +1275,8 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("の公式情報をご確認ください。\n      </div>",
                   "の公式情報をご確認ください。"
                   f'過去問の公開状況と対策方法は<a href="kakomon/index.html" style="color:var(--text2);text-decoration:underline">{EXAM}1次試験の過去問対策</a>にまとめています。\n      </div>', 1)
+    s = must_sub(s, '<div id="daily-status-wrap"></div>',
+                 '<div id="daily-status-wrap"></div>\n      ' + related_kakomon_html(0, top=True), "トップの関連する過去問対策")
     write("index.html", s)
 
 
@@ -1453,6 +1485,8 @@ def check_links() -> None:
             if u.startswith(("http", "//", "mailto", "javascript")) or "${" in u:
                 continue
             target = (DIST / u[len(BASE_PATH) + 1:]) if u.startswith(BASE_PATH + "/") else (p.parent / u)
+            if not target.resolve().is_relative_to(DIST):
+                continue  # 本体の別のディレクトリ（ほかの分野サイト）へのリンクは、ここでは確かめない
             if target.is_dir() or u.endswith("/"):
                 target = target / "index.html"
             if not target.exists():
