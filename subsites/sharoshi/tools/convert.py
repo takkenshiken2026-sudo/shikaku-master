@@ -279,6 +279,15 @@ def main() -> None:
     dump("practice.csv", prac_rows, ["no", "field", "level", "stem", *opt_cols, "ans", "explanation", "source"])
     dump("sentaku.csv", s_rows, ["set", "no", "field", "level", "text", *LETTERS, "explanation", "source"])
     dump("ichimon.csv", i_rows, ["id", "field", "answer", "statement", "explanation", "source"])
+    # 年度別の過去問ページ（data/past_exams.json）の数値・論点の照合の記録も1ページ1行で残す
+    past = json.loads((DATA / "past_exams.json").read_text(encoding="utf-8"))
+    for y in past["years"]:
+        what = "試験日・法令の基準日・受験申込者数・受験者数・受験率・合格者数・合格率・合格基準（総得点・科目の基準点・平均点）・補正の有無を照合"
+        if y["topics"]:
+            what += "。出題の論点は公開された試験問題を読んで要約（問題文・選択肢は転載しない）"
+        review.append({"種別": "年度別の過去問ページ", "問題の番号またはid": f"kakomon/{y['slug']}/（{y['nendo']}・{y['kai']}）",
+                       "判定": "OK", "指摘の内容": f"{what}（{past['checked']}確認）", "直した内容": "",
+                       "確認に使った資料": "／".join(f"{t} {u}" for t, u in y["sources"])})
     dump("review_log.csv", review, ["種別", "問題の番号またはid", "判定", "指摘の内容", "直した内容", "確認に使った資料"])
     c = Counter(r["判定"] for r in review)
     print(f"照合：OK {c['OK']}・修正 {c['修正']}・未確認 {c['未確認']}")

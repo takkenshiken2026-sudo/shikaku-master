@@ -830,9 +830,10 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
         for g in gs)
     faq = CFG["kakomonFaq"]
     faq_html = "".join(f'<section class="q-block"><h3 class="q-h2">{esc(q)}</h3><p>{esc(a)}</p></section>' for q, a in faq)
-    item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（級別）", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "name": f"{exam_g(g)}の過去問",
-         "url": f"{ORIGIN}/{grade_hub(g)}".replace("/index.html", "/")} for i, g in enumerate(gs)]}
+    item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（級別・年度別）", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": name,
+         "url": f"{ORIGIN}/{u}".replace("/index.html", "/")} for i, (name, u) in enumerate(
+            [(f"{exam_g(g)}の過去問", grade_hub(g)) for g in gs] + [(f"{EXAM} {pg['label']}の過去問", year_path(pg)) for pg in PAST["pages"]])]}
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
     grades_tbl = "".join(f"<tr><th>{esc(n)}</th><td>{esc(c)}</td><td>{esc(lv)}</td><td>{esc(ps)}</td></tr>"
                          for n, c, lv, ps in CFG["gradeTable"])
@@ -857,6 +858,12 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <h2 id="k-grade" class="q-h2">級別の過去問対策</h2>
 <p>現在は{'・'.join(GRADE_NAME[g] for g in gs)}に対応しています。各級の志願者数・合格率は、級ごとの過去問対策のページにまとめています。ほかの級は順次追加する予定です。</p>
 <ul>{grade_links}</ul>
+</section>
+
+<section class="q-block" aria-labelledby="k-years" id="k-years-s">
+<h2 id="k-years" class="q-h2">年度・回ごとの過去問（級別の合格率）</h2>
+<p>協会が公表している級別の志願者数・合格率と、検定問題の公開状況を、年度・回ごとにまとめています。</p>
+<ul>{year_list_html(depth)}</ul>
 </section>
 
 <section class="q-block" aria-labelledby="k-exam">
@@ -884,6 +891,119 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </main>
 """
     write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld(faq), item_ld]) + body + foot(depth))
+
+
+# ---------------------------------------------------------------- 年度・回ごとの過去問ページ（kakomon/2026-1/・kakomon/2025/）
+PAST = json.loads((DATA / "past_exams.json").read_text(encoding="utf-8"))
+ROUNDS = {r["label"]: r for r in PAST["rounds"]}
+GRADE_BY_NAME = {GRADE_NAME[g]: g for g in GRADE_IDS}
+ANSWER_LABEL = {"mark": "マークシート", "kigou": "記号を書く", "mixed": "書く問題とマークシートの問題"}
+
+
+def year_path(pg: dict) -> str:
+    return f"kakomon/{pg['slug']}/index.html"
+
+
+def round_table(depth: int, r: dict) -> str:
+    p = rel(depth)
+    trs = []
+    for name, ap, ex, ok, rate in r["rows"]:
+        g = GRADE_BY_NAME.get(name)
+        th = f'<a href="{p}{grade_hub(g)}">{esc(name)}</a>' if g else esc(name)
+        trs.append(f"<tr><th>{th}</th><td>{esc(ap)}</td><td>{esc(ex)}</td><td>{esc(ok)}</td><td>{esc(rate)}</td></tr>")
+    return (f'<table class="kk-mix"><thead><tr><th>級</th><th>志願者数</th><th>受検者数</th><th>合格者数</th><th>合格率</th></tr></thead>'
+            f'<tbody>{"".join(trs)}</tbody></table>'
+            f'<p class="site-page-note">確定日{esc(r["fixed"])}（{esc(r["published"])}公開）。級名にリンクがあるのは、このサイトが対応している級です。</p>')
+
+
+def grade_rate(r: dict, g: int) -> str:
+    for name, _ap, _ex, _ok, rate in r["rows"]:
+        if name == GRADE_NAME[g]:
+            return rate
+    return ""
+
+
+def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    src = PAST["sources"]
+    for pg in PAST["pages"]:
+        path = year_path(pg)
+        depth = path.count("/")
+        p = rel(depth)
+        rs = [ROUNDS[x] for x in pg["rounds"]]
+        lab = pg["label"]
+        gs = [g for g in GRADE_IDS if any(int(r["set"]) == g for r in mock)]
+        title = f"{EXAM} {lab}の過去問｜級別の合格率と{'出題の構成' if pg['public'] else '過去問の入手方法'}｜{BRAND}"
+        rate_txt = "・".join(f"{GRADE_NAME[g]}{grade_rate(rs[0], g)}" for g in (3, 25, 2) if g in GRADE_IDS)
+        tail = "各級の出題分野と過去問形式の問題つき。" if pg["public"] else "過去問の入手方法と過去問形式の問題つき。"
+        desc = fit_desc(f"{EXAM}の過去問（{lab}）と受検データ。全級の受検者数・合格率（{rs[0]['label']}は{rate_txt}など）を協会の公表データで確認。" + tail,
+                        f"{EXAM}の過去問（{lab}）と受検データ。全級の受検者数・合格率を協会の公表データで確認。" + tail)
+        crumbs = [("過去問対策", "kakomon/index.html"), (lab, None)]
+        tables = "".join(f'<h3 class="q-h2">{esc(r["label"])}</h3>{round_table(depth, r)}' for r in rs) if len(rs) > 1 else round_table(depth, rs[0])
+        if pg["public"]:
+            prob = (f"<p>{esc(lab)}の検定問題と標準解答は、{org_ref()}の「問題例」のページで、1級から10級までの各級についてPDFで無料公開されています（{esc(PAST['checked'])}確認。公開されるのは直近1回分です）。</p>"
+                    "<p class=\"site-page-note\">過去問題の著作権は協会にあり、使用は著作権法の範囲内に限られます（協会の注意書き）。このページには検定問題の本文や出題された語を載せていません。</p>")
+            secs = []
+            for g in gs:
+                info = GRADE_INFO[g]
+                marks = "・".join(f"{FIELD_NAME[f]}（{ANSWER_LABEL[info['answerStyle'][FIELD_SLUG[f]]]}）"
+                                 for f in grade_fields(g) if info.get("answerStyle", {}).get(FIELD_SLUG[f]))
+                ans = f"記号やマークで答える分野は{marks}で、ほかの分野は手で書いて答えます。" if marks else "すべての分野を答案用紙に手で書いて答えます。"
+                secs.append(
+                    f'<section class="q-block"><h3 class="q-h2">{esc(GRADE_NAME[g])}（合格率{esc(grade_rate(rs[0], g))}）</h3>'
+                    f"<p><strong>出題の構成</strong>：{esc(info['examOrder'])}。</p><p>{esc(ans)}</p>"
+                    f"{grade_mix_table(g, mock, prac, ichi, depth)}"
+                    f'<p class="site-page-note">練習する：<a href="{p}{grade_hub(g)}">{esc(exam_g(g))}の過去問形式</a>・<a href="{p}{prac_index(g)}">実践演習</a>・<a href="{p}{ichi_index(g)}">一問一答</a></p></section>')
+            topics = (f"<p>{esc(lab)}の検定問題（協会の公開PDF）で、このサイトが対応している級の出題分野・問題数・配点と答え方を確かめました。"
+                      "準2級と2級では、この回は部首の問題が出ていません（協会の「各級の概要」では、部首も出題分野に入っています）。</p>" + "".join(secs))
+            date_row = f"<p>{esc(lab)}の公開会場（紙で受検）の検定日は{esc(pg['date'])}でした（協会の検定日程）。</p>"
+        else:
+            prob = (f"<p>{esc(lab)}の検定問題は、協会の公式サイトでは無料公開されていません（無料のPDFは直近1回分だけで、{esc(PAST['checked'])}時点では2026年度第1回）。"
+                    "過去の回の問題は、協会が発行する書籍『漢検 過去問題集』、公式オンラインストア限定の『過去問プリント』、コンビニのマルチコピー機で買える過去問で入手できます（協会の「問題例」のページの案内）。</p>")
+            rows = "".join(f'<tr><th><a href="{p}{grade_hub(g)}">{esc(GRADE_NAME[g])}</a></th>'
+                           + "".join(f"<td>{esc(grade_rate(r, g))}</td>" for r in rs) + "</tr>" for g in gs)
+            topics = ("<p>問題の本文は無料公開されていないため、論点のまとめは載せていません。級ごとの合格率は次のとおりです。</p>"
+                      f'<table class="kk-mix"><thead><tr><th>級</th>{"".join(f"<th>{esc(r["label"][-3:])}</th>" for r in rs)}</tr></thead><tbody>{rows}</tbody></table>'
+                      "<p>出題分野と問題数は、無料公開されている2026年度第1回の検定問題で確かめ、各級の過去問対策のページにまとめています。</p>")
+            date_row = ""
+        others = "".join(f'<li><a href="{p}{year_path(o)}">{esc(EXAM)} {esc(o["label"])}の過去問</a></li>' for o in PAST["pages"] if o is not pg)
+        srcs = "".join(f"<li>{esc(src[k][0])}</li>" for k in ("data", "sample", "schedule", "overview"))
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon", gs[0])}
+<h1 class="q-h1">{esc(EXAM)} {esc(lab)}の過去問</h1>
+<section class="q-block" aria-labelledby="y-res">
+<h2 id="y-res" class="q-h2">級別の志願者数・合格率（協会の公表データ）</h2>
+{date_row}
+{tables}
+<p>合格の目安は、2級が200点満点の80％程度、準2級〜5級が200点満点の70％程度です（協会の「各級の概要」）。</p>
+</section>
+<section class="q-block" aria-labelledby="y-prob">
+<h2 id="y-prob" class="q-h2">検定問題の公開状況</h2>
+{prob}
+</section>
+<section aria-labelledby="y-pt">
+<h2 id="y-pt" class="q-h2">{'出題の構成' if pg['public'] else '級ごとの合格率の推移'}</h2>
+{topics}
+</section>
+<section class="q-block" aria-labelledby="y-src">
+<h2 id="y-src" class="q-h2">確かめた資料（{esc(PAST['checked'])}確認）</h2>
+<ul>{srcs}</ul>
+<p class="site-page-note">協会サイトへのリンクには事前の連絡が必要なため、資料名だけを書いています。</p>
+</section>
+<section class="q-block">
+<h2 class="q-h2">ほかの年度・回の過去問</h2>
+<ul>{others}</ul>
+<p><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（入手方法・勉強法）</a></p>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+
+
+def year_list_html(depth: int) -> str:
+    p = rel(depth)
+    return "".join(f'<li><a href="{p}{year_path(pg)}">{esc(EXAM)} {esc(pg["label"])}の過去問</a>'
+                   f'（{"検定問題を無料公開・出題の構成" if pg["public"] else "級別の合格率・過去問の入手方法"}）</li>' for pg in PAST["pages"])
 
 
 def build_kakomon_grade_hubs(mock: list[dict], prac: list[dict], ichi: list[dict]) -> None:
@@ -1572,6 +1692,7 @@ def main() -> None:
     build_kakomon_questions(mock, prac)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    build_year_pages(ichi, prac, mock)
     build_kakomon_grade_hubs(mock, prac, ichi)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
