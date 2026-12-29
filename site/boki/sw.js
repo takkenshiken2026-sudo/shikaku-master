@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'boki-pwa-48a0ed8ba0';
-const CORE = ["/boki/", "/boki/index.html", "/boki/site-pages.css", "/boki/site-theme.css", "/boki/seo-editorial.css", "/boki/site-q-index.js", "/boki/site-config.js", "/boki/exam-site-data-past.js", "/boki/exam-site-data-practice.js", "/boki/exam-site-data-ichimondou.js", "/boki/assets/brand/icon-192.png", "/boki/assets/app-d54f4efdf046.css", "/boki/assets/app-2e6331c710fa.js", "/boki/assets/app-6c20ea6e630c.js", "/boki/assets/app-d723ba31715b.js", "/boki/assets/app-a7964b205ee9.js"];
+const CACHE = 'boki-pwa-6a4aa21e15';
+const CORE = ["/boki/", "/boki/index.html", "/boki/site-pages.css", "/boki/site-theme.css", "/boki/seo-editorial.css", "/boki/site-q-index.js", "/boki/site-config.js", "/boki/exam-site-data-past.js", "/boki/exam-site-data-practice.js", "/boki/exam-site-data-ichimondou.js", "/boki/assets/brand/icon-192.png", "/boki/assets/app-d54f4efdf046.css", "/boki/assets/app-02d421e308a7.js", "/boki/assets/app-6c20ea6e630c.js", "/boki/assets/app-d723ba31715b.js", "/boki/assets/app-a7964b205ee9.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -59,7 +59,7 @@ const BADGE_DEFS = [
   {id:'review_action',  icon:'review',   name:'復習を解く',        desc:'復習ページから問題に再挑戦'},
   {id:'bookmark_action',icon:'bookmark', name:'ブックマークを押す',desc:'気になる問題をブックマーク'},
   {id:'timer_action',   icon:'timer',    name:'タイマーを使う',    desc:'集中タイマーを開いて学習準備'},
-  {id:'all_fields',     icon:'grid',     name:'全分野タッチ',      desc:'全分野で1問以上正解'},
+  {id:'all_fields',     icon:'grid',     name:'全科目タッチ',      desc:'全科目で1問以上正解'},
   ...FIELDS.filter(f=>!(f.grade>1)).map(f => ({id:`field_master_${f.id}`, icon:'book', name:`${f.name} 得意`, desc:`${f.name}10問以上・正答率70%以上`, field:f.id})),
 ];
 
@@ -339,7 +339,7 @@ const WRONG_MSGS = [
   '引っかかりやすい問題だよ。よく出る論点',
   '似た問題がよく出る。解説の条文を確認して',
   'うっかりかも？落ち着いて読めば解ける問題',
-  'この論点、試験の頻出分野だよ。要復習',
+  'この論点、試験の頻出科目だよ。要復習',
   '正解の根拠を声に出して言えるようにしよう',
   '合格者も最初は間違える。くじけないで',
   '問題文の「原則」と「例外」を意識しよう',
@@ -358,7 +358,7 @@ function getFeedbackMsg(correct, streak){
 
 // --- Mission definitions (40 mission templates, picked by date hash) ---
 // ミッションは4カテゴリに分類し、毎日1つずつ異なるカテゴリから選ぶ
-// → 同一分野の重複なし、毎日バランスの取れた3ミッション
+// → 同一科目の重複なし、毎日バランスの取れた3ミッション
 const MISSION_POOL = {
   // カテゴリA: 解答数系
   A: [
@@ -386,7 +386,7 @@ const MISSION_POOL = {
     {id:'orig3',    text:'実践演習を3問解こう',  type:'mode', mode:'orig', target:3},
     {id:'review_any1', text:'復習を1問進めよう',       type:'review', target:1},
   ],
-  // カテゴリC: 分野系（site-config.json の fields から生成）
+  // カテゴリC: 科目系（site-config.json の fields から生成）
   C: [
     ...FIELDS.filter(f=>!(f.grade>1)).flatMap(f => [1,2,3,4].map(n => ({id:`field_${f.id}_${n}`, text:`${f.name}を${n}問解こう`, type:'field', field:f.id, target:n}))),
     {id:'past1',    text:'過去問形式を1問解こう',      type:'mode',  mode:'past',    target:1},
@@ -598,7 +598,7 @@ function renderBadgeGrid(targetId, compact){
     </div>`;
   }).join('');
   el.innerHTML=`<div class="badge-card-head">
-    <div class="section-label" style="margin-bottom:0"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.3L7 21l5-2.5 5 2.5-1.5-7.7"/></svg>獲得バッジ ${tip('学習の節目や連続正解、分野ごとの達成で獲得できます。未獲得のバッジも一覧で確認できます。')}</div>
+    <div class="section-label" style="margin-bottom:0"><svg class="sec-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.3L7 21l5-2.5 5 2.5-1.5-7.7"/></svg>獲得バッジ ${tip('学習の節目や連続正解、科目ごとの達成で獲得できます。未獲得のバッジも一覧で確認できます。')}</div>
     <div class="badge-count">${earnedCount}/${BADGE_DEFS.length}</div>
   </div><div class="badge-grid">${html}</div>`;
 }
@@ -619,11 +619,11 @@ function starIconsHTML(n, max, variant){
   const starClass=variant==='freq'?'freq-star':'diff-star';
   return Array.from({length:cap},(_,i)=>`<span class="${starClass} ${i<val?'on':'off'}">★</span>`).join('');
 }
-/** 頻出集計用：分野＋解説トピックから年度表記等を除いたクラスタキー */
+/** 頻出集計用：科目＋解説トピックから年度表記等を除いたクラスタキー */
 function getFrequencyTopicKey(q){
   const field=q.field||'';
   let raw=(q?.kaisetsu?.topic||q?.diagram?.title||'').trim();
-  raw=raw.replace(/^.{0,80}?(消防設備士|試験\s*番号|令和|平成)/,'');
+  raw=raw.replace(/^.{0,80}?(保育士|試験\s*番号|令和|平成)/,'');
   raw=raw.split(/[：:]/)[0].trim();
   let core=raw
     .replace(/\d{4}\s*年|令和\s*\d+\s*年|平成\s*\d+\s*年|昭和\s*\d+\s*年|第\s*\d+\s*問|問\s*\d+/g,'')
@@ -669,7 +669,7 @@ function getFrequencyEvidence(q){
   let detail='';
   if(yCount>=2&&maxY>=2){
     stars=Math.round(1+(yCount-1)*4/Math.max(1,maxY-1));
-    detail=`分野「${q.field||'—'}」内クラスタでは、収録過去問形式に${yCount}種類の出題年度が登場（データ全体で最大${maxY}年度）。`;
+    detail=`科目「${q.field||'—'}」内クラスタでは、収録過去問形式に${yCount}種類の出題年度が登場（データ全体で最大${maxY}年度）。`;
   }else if(qCount>=2&&maxC>=2){
     stars=Math.round(1+(qCount-1)*4/Math.max(1,maxC-1));
     detail=`同一クラスタに類似論点の問題が${qCount}問収録（データ内で同一クラスタは最大${maxC}問）。`;
@@ -756,12 +756,12 @@ let quizState = {mode:'past',fields:FIELDS.map(f=>f.id),years:((typeof YEARS!=='
 var _memStore = {};
 function _getItem(k){ try{ return localStorage.getItem(k); }catch(e){ return _memStore[k]||null; } }
 function _setItem(k,v){ try{ localStorage.setItem(k,v); }catch(e){ _memStore[k]=v; } }
-function loadDB(){ try{ var s=_getItem('shobo_exam_site_shell_v1'); db=s?JSON.parse(s):{} }catch(e){db={}} }
-function saveDB(){ try{ _setItem('shobo_exam_site_shell_v1',JSON.stringify(db)); }catch(e){} }
+function loadDB(){ try{ var s=_getItem('exam_site_shell_v1'); db=s?JSON.parse(s):{} }catch(e){db={}} }
+function saveDB(){ try{ _setItem('exam_site_shell_v1',JSON.stringify(db)); }catch(e){} }
 // 他試験サイト由来だった応援の手紙の文面（受け取り済みで端末に保存されたもの）を差し替える
 const LEGACY_LETTER_FIXES={
   '業法を柱に育てましょう':{title:'根拠を味方にしましょう',body:'法令・制度・用語の定義など、正誤の決め手になる根拠は得点の土台になりやすいですので、今日は「なぜそうなるか」を言葉で説明できるかを確かめながら解いていきましょう。'},
-  '四分野バランスを整えましょう':{title:'分野のバランスを整えましょう',body:'得意に偏りすぎると本番の得点がブレやすくなりますので、後回し分野へ一問だけ手を伸ばす勇気を、今日は称えていきましょう。'},
+  '四科目バランスを整えましょう':{title:'科目のバランスを整えましょう',body:'得意に偏りすぎると本番の得点がブレやすくなりますので、後回し科目へ一問だけ手を伸ばす勇気を、今日は称えていきましょう。'},
   '長い準備を一緒に進めましょう':{title:'長い準備を一緒に進めましょう',body:'試験日はまだ先でも、準備は日々の積み重ねですので、今日このアプリでの演習も、応援しています。'}
 };
 function fixLegacyLetters(letters){
@@ -1201,8 +1201,8 @@ const NAV_PAGE_MAP = {'orig':'orig','quiz-start':'quiz-start','review':'review',
 
 /*INDEX_SPA_PAGE_SEO*/
 // ページごとのSEOメタ情報（SITE_CONFIG から組み立て）
-function _cfgBrand(){ return (window.SITE_CONFIG && SITE_CONFIG.brandName) || '消防設備士試験対策マスター'; }
-function _cfgExam(){ return (window.SITE_CONFIG && SITE_CONFIG.examName) || '消防設備士'; }
+function _cfgBrand(){ return (window.SITE_CONFIG && SITE_CONFIG.brandName) || '保育士試験対策マスター'; }
+function _cfgExam(){ return (window.SITE_CONFIG && SITE_CONFIG.examName) || '保育士'; }
 function _cfgQuizStartTitle(){ return '「' + _cfgExam() + '」の問題を解く'; }
 function _cfgSiteLabel(){ return _cfgBrand() + '（' + _cfgExam() + '）'; }
 function _pageTitleFor(id){ return id === 'quiz-start' ? _cfgQuizStartTitle() : (PAGE_TITLES[id] || ''); }
@@ -1223,15 +1223,15 @@ const _HOME_STATIC_DESC = (document.querySelector('meta[name="description"]') ||
 const _HOME_SEO_FALLBACK = _pageSeo(_cfgQuizStartTitle(), '{exam}の学習モードを選択。実践演習・過去問形式・一問一答から選んで学習スタート。', '/', '');
 const PAGE_SEO = {
   'quiz-start': { title: _HOME_STATIC_TITLE || _HOME_SEO_FALLBACK.title, desc: _HOME_STATIC_DESC || _HOME_SEO_FALLBACK.desc, path: '/', hash: '' },
-  'past-config': _pageSeo('過去問形式の問題', '{exam}の過去問形式の問題を、区分・回・科目別に絞り込んで解けます。', '/#past', '#past'),
-  'orig': _pageSeo('実践演習', '{exam}対策の実践演習問題。分野別データで弱点克服。', '/#orig', '#orig'),
-  'review': _pageSeo('復習', '不正解・未解答の演習問題を分野別にまとめて復習。弱点問題を集中的に解いて定着率を上げる。', '/#review', '#review'),
+  'past-config': _pageSeo('過去問形式の問題', '{exam}の過去問形式（五肢択一）の問題を、回別・科目別に絞り込んで解けます。', '/#past', '#past'),
+  'orig': _pageSeo('実践演習', '{exam}対策の実践演習問題。科目別データで弱点克服。', '/#orig', '#orig'),
+  'review': _pageSeo('復習', '不正解・未解答の演習問題を科目別にまとめて復習。弱点問題を集中的に解いて定着率を上げる。', '/#review', '#review'),
   'ichimondou': _pageSeo('一問一答', '{exam}の重要知識を一問一答形式で確認。短時間で基礎知識の定着を進められます。', '/#ichimondou', '#ichimondou')
 };
 /*/INDEX_SPA_PAGE_SEO*/
 
 function publicCanonicalUrl(seoPath) {
-  const base = String((window.SITE_CONFIG && SITE_CONFIG.siteOrigin) || 'https://shikaku-master.jp/shobosetsubishi').replace(/\/$/, '');
+  const base = String((window.SITE_CONFIG && SITE_CONFIG.siteOrigin) || 'https://shikaku-master.jp/hoikushi').replace(/\/$/, '');
   const p = (seoPath || '/').trim();
   if (!p || p === '/' || p === '/index.html') return base + '/';
   // SPA の /#past 等はトップに正規化（ハッシュは別URLとして扱わない）
@@ -1355,8 +1355,8 @@ function updateQuizStartModeStats() {
   }
   if (pastPurpose) {
     pastPurpose.textContent = years > 0
-      ? '本番と同じ科目の並びで解きたい（1440問掲載）'
-      : '本番と同じ科目の並びで解きたい';
+      ? '本番と同じ9科目・問題数で解きたい（480問掲載）'
+      : '本番と同じ9科目・問題数で解きたい';
   }
   // exam-prep: 過去問形式0問なら過去問形式の入口を隠し、モード番号を振り直す
   (function () {
@@ -1387,7 +1387,6 @@ function updateQuizStartModeStats() {
       ? '本格的に実力をつけたい（' + formatQuizCountJa(practiceN) + '問以上掲載）'
       : '本格的に実力をつけたい';
   }
-  try { applyStudyGradeHash(); renderGradeChips(); } catch (e) {} /* exam-prep: 級のタブと級ごとの問題数 */
 }
 window.updateQuizStartModeStats = updateQuizStartModeStats;
 
@@ -1413,7 +1412,7 @@ function getBaseQuestionById(id) {
   return collectAllBaseQuestions().find(b=>b!=null&&String(b.id)===sid);
 }
 
-/** 出題用プール：分野で絞ったうえで全件をシャッフル（セッション開始時・各周回の頭で順序を変える） */
+/** 出題用プール：科目で絞ったうえで全件をシャッフル（セッション開始時・各周回の頭で順序を変える） */
 function isIchiConvertibleQuestion(q) {
   const stem = String(q && q.text ? q.text : '');
   const opts = Array.isArray(q && q.opts) ? q.opts.map(o => String(o || '').trim()) : [];
@@ -1428,7 +1427,7 @@ function buildIchiSourcePool(fieldFilter) {
   if (typeof ICHIMONDOU_ROWS !== 'undefined' && Array.isArray(ICHIMONDOU_ROWS) && ICHIMONDOU_ROWS.length) {
     let rows = ICHIMONDOU_ROWS;
     if (fieldFilter) rows = rows.filter(function (r) { return r.field === fieldFilter; });
-    else rows = rows.filter(function (r) { return fieldGrade(r.field) === studyGrade; }); /* exam-prep: 全分野は選んだ級の中だけ */
+    else rows = rows.filter(function (r) { return fieldGrade(r.field) === studyGrade; }); /* exam-prep: 全科目は選んだ級の中だけ */
     const items = rows.map(function (r) {
       return {
         _fromIchimondouCsv: true,
@@ -1641,7 +1640,7 @@ function beginIchimondouSession() {
   const fieldFilter = raw === '' || raw == null ? null : raw;
   const pool = buildIchiSourcePool(fieldFilter);
   if (!pool.length) {
-    alert('この分野に問題データがありません。別の分野を選んでください。');
+    alert('この科目に問題データがありません。別の科目を選んでください。');
     return;
   }
   ichiState.sourcePool = pool;
@@ -1676,7 +1675,7 @@ function continueIchiSession() {
   const fieldFilter = ichiState.fieldFilter;
   const pool = buildIchiSourcePool(fieldFilter);
   if (!pool.length) {
-    alert('この分野に問題データがありません。別の分野を選んでください。');
+    alert('この科目に問題データがありません。別の科目を選んでください。');
     return;
   }
   ichiState.sourcePool = pool;
@@ -2078,9 +2077,9 @@ function _resolveInitialPage() {
     '#past':'past-config','#orig':'orig','#ichimondou':'ichimondou',
     '#review':'review','#mocktest':'mocktest'
   };
-  if (/^#past-g\d+$/.test(hash)) return 'past-config';
-  if (/^#orig-g\d+$/.test(hash)) return 'orig';
-  if (/^#ichimondou-g\d+$/.test(hash)) return 'ichimondou';
+  if (/^#past-g\d$/.test(hash)) return 'past-config';
+  if (/^#orig-g\d$/.test(hash)) return 'orig';
+  if (/^#ichimondou-g\d$/.test(hash)) return 'ichimondou';
   return pathMap[path] || hashMap[hash] || 'quiz-start';
 }
 
@@ -2161,7 +2160,7 @@ function performanceTagHTML(pct){
 function renderFieldBars(cid){
   const el=document.getElementById(cid); if(!el)return;
   /* exam-prep: 中級・上級の区分は解いたことがあるときだけ出す */
-  el.innerHTML=FIELDS.filter(f=>!(f.grade&&f.grade!==16)||fieldStats(f.id).pct!==null).map(f=>{
+  el.innerHTML=FIELDS.filter(f=>!(f.grade>1)||fieldStats(f.id).pct!==null).map(f=>{
     const s=fieldStats(f.id), pct=s.pct!==null?s.pct:0;
     return `<div class="field-row"><div class="field-row-head">
       <span class="field-row-name">${f.name}${performanceTagHTML(s.pct)}</span>
@@ -2297,79 +2296,53 @@ function isCsvPracticePoolQuestion(q){
 }
 function isLegacyOrigQuestion(q){ return !!(q && q.unit); }
 function isAnyOrigQuestion(q){ return isLegacyOrigQuestion(q) || isCsvPracticePoolQuestion(q); }
-/* shobo: 学習する区分（甲種・乙種と類）。一問一答・実践演習・過去問形式で共通にし、ブラウザに保存する。
-   #past-g16・#orig-g16・#ichimondou-g16 のように区分を指定して開ける。
-   過去問形式の year は「区分×10＋回」（乙種第6類の第1回＝161）。区分を選んでから回を選ぶ */
-var GRADE_LABEL={"16": "乙種第6類", "14": "乙種第4類", "11": "乙種第1類", "17": "乙種第7類", "15": "乙種第5類", "12": "乙種第2類", "21": "甲種第1類", "24": "甲種第4類", "25": "甲種第5類", "22": "甲種第2類", "13": "乙種第3類", "23": "甲種第3類", "20": "甲種特類"};var GRADE_ORDER=[16, 14, 11, 17, 15, 12, 21, 24, 25, 22, 13, 23, 20];var GRADE_KIND={"16": "乙種", "14": "乙種", "11": "乙種", "17": "乙種", "15": "乙種", "12": "乙種", "21": "甲種", "24": "甲種", "25": "甲種", "22": "甲種", "13": "乙種", "23": "甲種", "20": "甲種"};
-var studyGrade=(function(){var v=Number(_getItem('shobo_study_grade'));return GRADE_LABEL[v]?v:16;})(), studyGradeHashUsed=false;
-function studyGrades(){return [...new Set(FIELDS.map(f=>f.grade||16))].sort((a,b)=>GRADE_ORDER.indexOf(a)-GRADE_ORDER.indexOf(b));}
-function fieldGrade(fid){const f=FIELDS.find(x=>x.id===fid);return f?(f.grade||16):16;}
-function pastYearGrade(y){return Math.floor(Number(y)/10);}
-function gradeKinds(){return [...new Set(studyGrades().map(g=>GRADE_KIND[g]))];}
+/* exam-prep: 学習する級（1=初級, 2=中級, 3=上級）。一問一答・実践演習・過去問形式で共通にし、ブラウザに保存する。
+   #past-g2・#orig-g2・#ichimondou-g2 のように級を指定して開ける */
+var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};
+var studyGrade=(function(){var v=Number(_getItem('hk_study_grade'));return (v>=1&&v<=3)?v:1;})(), studyGradeHashUsed=false;
+function studyGrades(){return [...new Set(FIELDS.map(f=>f.grade||1))].sort((a,b)=>a-b);}
+function fieldGrade(fid){const f=FIELDS.find(x=>x.id===fid);return f?(f.grade||1):1;}
 function applyStudyGradeHash(){
-  if(!studyGrades().includes(studyGrade)) studyGrade=studyGrades()[0]||16;
+  if(!studyGrades().includes(studyGrade)) studyGrade=studyGrades()[0]||1;
   if(studyGradeHashUsed)return; studyGradeHashUsed=true;
-  const m=(location.hash||'').match(/^#(?:past|orig|ichimondou)-g(\d+)$/);
-  if(m&&studyGrades().includes(Number(m[1]))){studyGrade=Number(m[1]);_setItem('shobo_study_grade',String(studyGrade));}
-}
-function gradeCounts(g){
-  const past=(typeof QUESTIONS!=='undefined'?QUESTIONS:[]).filter(q=>q&&typeof q.year==='number'&&pastYearGrade(q.year)===g).length;
-  const prac=(typeof collectPracticeQuestionsFlat==='function'?collectPracticeQuestionsFlat():[]).filter(q=>q&&fieldGrade(q.field)===g).length;
-  const ichi=(typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)?ICHIMONDOU_ROWS:[]).filter(r=>fieldGrade(r.field)===g).length;
-  return {past,prac,ichi};
-}
-function gradeTabsHTML(withCount){
-  const gs=studyGrades(), kinds=gradeKinds();
-  const btn=g=>{
-    const n=withCount?gradeCounts(g):null;
-    const sub=n?`<span class="grade-tab-n">${n.past+n.prac+n.ichi}問</span>`:'';
-    const label=kinds.length>1?String(GRADE_LABEL[g]||g).replace(GRADE_KIND[g],''):(GRADE_LABEL[g]||g);
-    return `<button type="button" class="grade-tab ${g===studyGrade?'on':''}" role="tab" aria-selected="${g===studyGrade}" data-grade="${g}" onclick="setStudyGrade(${g})">${label}${sub}</button>`;
-  };
-  if(kinds.length<=1) return gs.map(btn).join('');
-  /* 甲種と乙種があるときは、上の段で種類、下の段で類を選ぶ */
-  const cur=GRADE_KIND[studyGrade];
-  const kindRow=kinds.map(k=>{const first=gs.includes(studyGrade)&&GRADE_KIND[studyGrade]===k?studyGrade:gs.find(g=>GRADE_KIND[g]===k);
-    return `<button type="button" class="grade-tab ${k===cur?'on':''}" role="tab" aria-selected="${k===cur}" onclick="setStudyGrade(${first})">${k}</button>`;}).join('');
-  return `<div class="grade-tabs" role="tablist" aria-label="種類">${kindRow}</div>`
-    +`<div class="grade-tabs" role="tablist" aria-label="類" style="margin-top:6px">${gs.filter(g=>GRADE_KIND[g]===cur).map(btn).join('')}</div>`;
+  const m=(location.hash||'').match(/^#(?:past|orig|ichimondou)-g(\d)$/);
+  if(m&&studyGrades().includes(Number(m[1]))){studyGrade=Number(m[1]);_setItem('hk_study_grade',String(studyGrade));}
 }
 function renderGradeChips(){
-  const gs=studyGrades(), two=gradeKinds().length>1;
-  [['ichi-grade-chips-wrap','ichi-grade-chips',false],['orig-grade-chips-wrap','orig-grade-chips',false],['grade-chips-wrap','grade-chips',false],['home-grade-wrap','home-grade-tabs',true]].forEach(function(a){
+  const gs=studyGrades();
+  const html=gs.map(g=>`<button type="button" class="chip ${g===studyGrade?'on':''}" role="radio" aria-checked="${g===studyGrade}" data-grade="${g}" onclick="setStudyGrade(${g})">${GRADE_LABEL[g]||g}</button>`).join('');
+  [['ichi-grade-chips-wrap','ichi-grade-chips'],['orig-grade-chips-wrap','orig-grade-chips']].forEach(function(a){
     const w=document.getElementById(a[0]),c=document.getElementById(a[1]);
-    if(c){c.innerHTML=gradeTabsHTML(a[2]);c.classList.toggle('grade-tabs',!two);}
-    if(w){ if(a[0]==='home-grade-wrap') w.hidden=gs.length<=1; else w.style.display=gs.length>1?'':'none'; }
+    if(c)c.innerHTML=html; if(w)w.style.display=gs.length>1?'':'none';
   });
-  updateGradeModeStats();
-}
-function updateGradeModeStats(){
-  if(studyGrades().length<=1)return;
-  const n=gradeCounts(studyGrade), L=GRADE_LABEL[studyGrade]||'';
-  const set=(id,t)=>{const el=document.getElementById(id); if(el) el.textContent=t;};
-  set('mode-ichi-purpose',`${L}：隙間時間に知識を定着させたい（${n.ichi}問）`);
-  set('mode-past-purpose',`${L}：本番と同じ科目の並びで解きたい（${n.past}問）`);
-  set('mode-orig-purpose',`${L}：科目別に実力をつけたい（${n.prac}問）`);
 }
 function setStudyGrade(g){
-  studyGrade=g; _setItem('shobo_study_grade',String(g));
-  pastGrade=g; quizState.fields=FIELDS.map(f=>f.id);
-  origState.fields=FIELDS.filter(f=>(f.grade||16)===g).map(f=>f.id);
-  buildIchiFieldChips(); buildYearGrid(); renderOrigPage(); renderGradeChips();
+  studyGrade=g; _setItem('hk_study_grade',String(g));
+  quizState.fields=FIELDS.map(f=>f.id);
+  origState.fields=FIELDS.filter(f=>(f.grade||1)===g).map(f=>f.id);
+  buildIchiFieldChips(); buildYearGrid(); renderOrigPage();
 }
-let pastGrade=null;
+/* hoikushi: 過去問形式の「回」は級（studyGrade）と切り離して選ぶ。#past-g2 で第2回を開ける。選んだ回はブラウザに保存する */
+let pastGrade=null, pastGradeHashUsed=false;
 function buildYearGrid(){
+  const allYears=getPastOnlyYearsSorted().slice().sort((a,b)=>a-b);
   applyStudyGradeHash();
-  pastGrade=studyGrade;
-  const ys=getPastOnlyYearsSorted().filter(y=>pastYearGrade(y)===pastGrade).sort((a,b)=>a-b);
-  quizState.years=[...ys];
-  renderGradeChips();
-  const grid=document.getElementById('year-grid'), kw=document.getElementById('kai-wrap');
-  if(grid) grid.innerHTML=ys.map(y=>`<button type="button" class="year-btn on" id="yb${y}" onclick="toggleYear(${y})">${String(formatPastYearLabel(y)).replace(/^.*\s(第\d+回)$/,'$1')}</button>`).join('');
-  if(kw) kw.style.display=ys.length>1?'':'none';
+  if(!pastGradeHashUsed){
+    pastGradeHashUsed=true;
+    const m=(location.hash||'').match(/^#past-g(\d+)$/);
+    const v=m?Number(m[1]):Number(_getItem('hk_past_set'));
+    if(allYears.includes(v)) pastGrade=v;
+  }
+  if(pastGrade==null||!allYears.includes(pastGrade)) pastGrade=allYears[0];
+  quizState.years=pastGrade==null?[]:[pastGrade];
+  const wrap=document.getElementById('grade-chips-wrap'), el=document.getElementById('grade-chips');
+  if(el) el.innerHTML=allYears.map(y=>`<button type="button" class="chip ${y===pastGrade?'on':''}" id="yb${y}" role="radio" aria-checked="${y===pastGrade}" onclick="selectPastGrade(${y})">${formatPastYearLabel(y).replace(/^過去問形式（(.*)）$/,'$1')}</button>`).join('');
+  if(wrap) wrap.style.display=allYears.length>1?'':'none';
+  const grid=document.getElementById('year-grid');
+  if(grid) grid.innerHTML='';
   buildFieldChips();
 }
-function selectPastGrade(y){ setStudyGrade(y); }
+function selectPastGrade(y){ pastGrade=y; _setItem('hk_past_set',String(y)); quizState.fields=FIELDS.map(f=>f.id); buildYearGrid(); }
 function getPastOnlyYearsSorted(){
   const origSet=(typeof CSV_IMPORTED_PRACTICE_POOL_YEARS!=='undefined'&&Array.isArray(CSV_IMPORTED_PRACTICE_POOL_YEARS))
     ? new Set(CSV_IMPORTED_PRACTICE_POOL_YEARS):new Set();
@@ -2387,19 +2360,19 @@ function clearAllYears(){ const allYears=getPastOnlyYearsSorted();if(!allYears.l
 function buildIchiFieldChips(){
   const el=document.getElementById('ichi-field-chips');
   if(!el)return;
-  /* exam-prep: 選んだ級の分野のうち、問題のある分野だけを出す（級名の【中級】などは省く） */
+  /* exam-prep: 選んだ級の科目のうち、問題のある科目だけを出す（級名の【中級】などは省く） */
   applyStudyGradeHash(); renderGradeChips();
-  const _gf=FIELDS.filter(f=>(f.grade||16)===studyGrade);
-  el.innerHTML='<button type="button" class="chip on" data-field="" onclick="selectIchiField(this)">全分野</button>'
-    +((typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)&&ICHIMONDOU_ROWS.length)?_gf.filter(f=>ICHIMONDOU_ROWS.some(r=>r.field===f.id)):_gf).map(f=>`<button type="button" class="chip" data-field="${f.id}" onclick="selectIchiField(this)">${f.name.replace(/^【[^】]*】/,'')}</button>`).join('');
+  const _gf=FIELDS.filter(f=>(f.grade||1)===studyGrade);
+  el.innerHTML='<button type="button" class="chip on" data-field="" onclick="selectIchiField(this)">全科目</button>'
+    +((typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)&&ICHIMONDOU_ROWS.length)?_gf.filter(f=>ICHIMONDOU_ROWS.some(r=>r.field===f.id)):_gf).map(f=>`<button type="button" class="chip" data-field="${f.id}" onclick="selectIchiField(this)">${f.name.replace(/^【.級】/,'')}</button>`).join('');
 }
 function buildFieldChips(){
-  /* exam-prep: 選んだ級に問題がある分野だけを出す（級名の【中級】などは省く） */
+  /* exam-prep: 選んだ級に問題がある科目だけを出す（級名の【中級】などは省く） */
   const ys=quizState.years||[];
   const has=new Set((Array.isArray(QUESTIONS)?QUESTIONS:[]).filter(q=>ys.includes(q.year)).map(q=>q.field));
   const fs=has.size?FIELDS.filter(f=>has.has(f.id)):FIELDS;
   document.getElementById('field-chips').innerHTML=fs.map(f=>
-    `<div class="chip ${quizState.fields.includes(f.id)?'on':''}" id="chip-${f.id}" onclick="toggleChip('${f.id}')">${f.name.replace(/^【[^】]*】/,'')}</div>`).join('');
+    `<div class="chip ${quizState.fields.includes(f.id)?'on':''}" id="chip-${f.id}" onclick="toggleChip('${f.id}')">${f.name.replace(/^【.級】/,'')}</div>`).join('');
 }
 function toggleChip(fid){
   const idx=quizState.fields.indexOf(fid);
@@ -2421,14 +2394,14 @@ let origState = {fields: getFieldIds(), count: 10};
 function buildOrigFieldChips(){
   const el=document.getElementById('orig-field-chips');
   if(!el)return;
-  /* exam-prep: 選んだ級の分野のうち、問題のある分野だけを出す（級名の【中級】などは省く） */
+  /* exam-prep: 選んだ級の科目のうち、問題のある科目だけを出す（級名の【中級】などは省く） */
   applyStudyGradeHash(); renderGradeChips();
   const _pq=collectPracticeQuestionsFlat();
-  const _gf=FIELDS.filter(f=>(f.grade||16)===studyGrade);
+  const _gf=FIELDS.filter(f=>(f.grade||1)===studyGrade);
   const _fs=_pq.length?_gf.filter(f=>_pq.some(q=>q.field===f.id)):_gf;
   if(_pq.length){const _ids=_fs.map(f=>f.id);origState.fields=origState.fields.filter(x=>_ids.includes(x));if(!origState.fields.length)origState.fields=_ids;}
   el.innerHTML=_fs.map(f=>
-    `<div class="chip ${origState.fields.includes(f.id)?'on':''}" id="ochip-${f.id}" onclick="toggleOrigChip('${f.id}')">${f.name.replace(/^【[^】]*】/,'')}</div>`
+    `<div class="chip ${origState.fields.includes(f.id)?'on':''}" id="ochip-${f.id}" onclick="toggleOrigChip('${f.id}')">${f.name.replace(/^【.級】/,'')}</div>`
   ).join('');
 }
 function toggleOrigChip(fid){
@@ -2452,7 +2425,7 @@ function updateOrigSelSummary(){
   const sumEl=document.getElementById('orig-sel-summary');
   if(!sumEl)return;
   const pool=getCsvOrigPracticePool();
-  sumEl.textContent=`分野 ${origState.fields.length}・該当 ${pool.length}問`;
+  sumEl.textContent=`科目 ${origState.fields.length}・該当 ${pool.length}問`;
 }
 
 function renderOrigPage(){
@@ -2470,7 +2443,7 @@ function beginOrigQuiz(){
   showNextBtn(false, null);
   const pool=getCsvOrigPracticePool();
   if(!pool.length){
-    alert('条件に該当する実践演習がありません。data/practice_questions.csv の有無・内容と、分野の選択を確認してください。');
+    alert('条件に該当する実践演習がありません。data/practice_questions.csv の有無・内容と、科目の選択を確認してください。');
     return;
   }
   const ordered = shuffleArray(pool.slice());
@@ -3113,9 +3086,9 @@ function drawMissionCert(){
   // メインテキスト
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 32px sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || '消防設備士試験対策マスター', W/2, 210);
+  ctx.fillText(SITE_CONFIG.brandName || '保育士試験対策マスター', W/2, 210);
   ctx.font = 'bold 15px sans-serif';
-  ctx.fillText('消防設備士', W/2, 238);
+  ctx.fillText('保育士', W/2, 238);
   ctx.font = 'bold 28px sans-serif';
   ctx.fillText('本日のミッション全完了', W/2, 278);
 
@@ -3144,9 +3117,9 @@ function drawMissionCert(){
   // サイト名
   ctx.fillStyle = 'rgba(200,150,12,0.7)';
   ctx.font = '16px sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || '消防設備士試験対策マスター', W/2, 452);
+  ctx.fillText(SITE_CONFIG.brandName || '保育士試験対策マスター', W/2, 452);
   ctx.font = '13px sans-serif';
-  ctx.fillText('消防設備士', W/2, 472);
+  ctx.fillText('保育士', W/2, 472);
 }
 
 function saveMissionCert(){
@@ -3208,7 +3181,7 @@ function tryOpenNextBadgeEarnPopup(){
   openBadgeShare(id);
 }
 
-const SHARE_URL = (SITE_CONFIG.siteOrigin || 'https://shikaku-master.jp/shobosetsubishi');
+const SHARE_URL = (SITE_CONFIG.siteOrigin || 'https://shikaku-master.jp/hoikushi');
 function twitterHashtagToken(value){
   return String(value||'').trim().replace(/#/g,'').replace(/\s+/g,'');
 }
@@ -3427,8 +3400,8 @@ function buildDailyVisitLetter(){
       body:'キーフレーズには論点のヒントがありますので、「原則・例外」など言い換えに敏感になる練習を、今日も一問から励まし合いましょう。'
     },
     {
-      title:'分野のバランスを整えましょう',
-      body:'得意に偏りすぎると本番の得点がブレやすくなりますので、後回し分野へ一問だけ手を伸ばす勇気を、今日は称えていきましょう。'
+      title:'科目のバランスを整えましょう',
+      body:'得意に偏りすぎると本番の得点がブレやすくなりますので、後回し科目へ一問だけ手を伸ばす勇気を、今日は称えていきましょう。'
     },
     {
       title:'過去問形式の問題で力試ししましょう',
@@ -3508,7 +3481,7 @@ function handleDailyFirstVisit(){
   // quiz-startが既に表示中なら即反映、そうでなければgotoPage('quiz-start')時に拾う
   const quizStartActive=document.getElementById('page-quiz-start')?.classList.contains('active');
   if(quizStartActive) renderDailyStatus();
-  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）
+  window.__smPendingLetter = letterId; // 表示は解き終えて画面を移ったとき（tools/subsite_assets.py）
 }
 
 function getBadgeShareColors(badge){
@@ -3610,9 +3583,9 @@ function drawBadgeShareCard(badge){
   ctx.textAlign='center';
   ctx.fillStyle='#555555';
   ctx.font='700 28px "Noto Sans JP", sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || '消防設備士試験対策マスター', W/2, 128);
+  ctx.fillText(SITE_CONFIG.brandName || '保育士試験対策マスター', W/2, 128);
   ctx.font='600 17px "Noto Sans JP", sans-serif';
-  ctx.fillText('消防設備士', W/2, 154);
+  ctx.fillText('保育士', W/2, 154);
   ctx.fillStyle=accent;
   ctx.font='700 34px "Noto Sans JP", sans-serif';
   ctx.fillText('学習バッジ獲得', W/2, 198);
@@ -3673,9 +3646,9 @@ function drawLevelUpShareCard(lu){
   ctx.textAlign='center';
   ctx.fillStyle='#555555';
   ctx.font='700 28px "Noto Sans JP", sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || '消防設備士試験対策マスター', W/2, 124);
+  ctx.fillText(SITE_CONFIG.brandName || '保育士試験対策マスター', W/2, 124);
   ctx.font='600 17px "Noto Sans JP", sans-serif';
-  ctx.fillText('消防設備士', W/2, 150);
+  ctx.fillText('保育士', W/2, 150);
   ctx.fillStyle=accent;
   ctx.font='700 38px "Noto Sans JP", sans-serif';
   ctx.fillText('レベルアップ', W/2, 196);
@@ -4244,7 +4217,7 @@ function renderReview(){
     </div>`;
   }
 
-	  // 分野→単元/年度でグループ化して描画（折りたたみ対応）
+	  // 科目→単元/年度でグループ化して描画（折りたたみ対応）
 		  function renderGroup(qs,isWrong,isBookmarkedGroup=false,groupKey='',noteFocused=false,startOpen=true){
 		    let html='';
 	    FIELDS.forEach(f=>{
@@ -4730,22 +4703,49 @@ if((document.readyState==='loading'||!window.__smDomReady)){
 // 試験日は地域等で異なるため、日数カウント表示は廃止（旧 DAILY_MSGS は削除）
 
 
-// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+// ===== 演習中の窓を後ろにずらす（tools/subsite_assets.py が追加） =====
 (function(){
-  var answered = false;
-  function showPending(){
+  var missionPending = false;
+  function solving(){ return document.body.classList.contains('is-solving'); }
+  function wrap(name, make){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = make(orig);
+  }
+  // 解いている間はバッジ獲得の窓を出さない（取っておいた分は _badgeEarnQueue に残る）
+  wrap('tryOpenNextBadgeEarnPopup', function(orig){
+    return function(){ if(solving()) return; return orig.apply(this, arguments); };
+  });
+  // 解いている間はミッション達成の窓を出さない
+  wrap('showMissionPopup', function(orig){
+    return function(){ if(solving()){ missionPending = true; return; } return orig.apply(this, arguments); };
+  });
+  function release(){
+    if(solving()) return;
+    if(missionPending){
+      missionPending = false;
+      if(!anyBadgeBlockingOverlayOpen()){ showMissionPopup(); return; }
+    }
+    if(_badgeEarnQueue.length){ tryOpenNextBadgeEarnPopup(); return; }
     var id = window.__smPendingLetter;
-    if(!id || !answered) return;
+    if(!id) return;
+    var badgeOv = document.getElementById('badge-share-overlay');
+    if(anyBadgeBlockingOverlayOpen() || (badgeOv && badgeOv.classList.contains('open'))) return;
     window.__smPendingLetter = null;
     try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
   }
-  function wrap(name, fn){
-    var orig = window[name];
-    if(typeof orig !== 'function') return;
-    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
-  }
-  wrap('pickOpt', function(){ answered = true; });
-  wrap('answerIchi', function(){ answered = true; });
-  wrap('handleNextFloat', showPending);
-  wrap('nextIchi', showPending);
+  var wasSolving = false;
+  wrap('gotoPage', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      var now = solving();
+      if(wasSolving && !now) setTimeout(release, 650);
+      wasSolving = now;
+      return r;
+    };
+  });
+  // 一問一答は gotoPage を通らずに解き始めることがあるので、答えたときにも状態を拾う
+  ['pickOpt','answerIchi'].forEach(function(n){
+    wrap(n, function(orig){ return function(){ var r = orig.apply(this, arguments); wasSolving = wasSolving || solving(); return r; }; });
+  });
 })();

@@ -3475,7 +3475,7 @@ function handleDailyFirstVisit(){
   // quiz-startが既に表示中なら即反映、そうでなければgotoPage('quiz-start')時に拾う
   const quizStartActive=document.getElementById('page-quiz-start')?.classList.contains('active');
   if(quizStartActive) renderDailyStatus();
-  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）
+  window.__smPendingLetter = letterId; // 表示は解き終えて画面を移ったとき（tools/subsite_assets.py）
 }
 
 function getBadgeShareColors(badge){
@@ -4697,22 +4697,49 @@ if((document.readyState==='loading'||!window.__smDomReady)){
 // 試験日は地域等で異なるため、日数カウント表示は廃止（旧 DAILY_MSGS は削除）
 
 
-// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+// ===== 演習中の窓を後ろにずらす（tools/subsite_assets.py が追加） =====
 (function(){
-  var answered = false;
-  function showPending(){
+  var missionPending = false;
+  function solving(){ return document.body.classList.contains('is-solving'); }
+  function wrap(name, make){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = make(orig);
+  }
+  // 解いている間はバッジ獲得の窓を出さない（取っておいた分は _badgeEarnQueue に残る）
+  wrap('tryOpenNextBadgeEarnPopup', function(orig){
+    return function(){ if(solving()) return; return orig.apply(this, arguments); };
+  });
+  // 解いている間はミッション達成の窓を出さない
+  wrap('showMissionPopup', function(orig){
+    return function(){ if(solving()){ missionPending = true; return; } return orig.apply(this, arguments); };
+  });
+  function release(){
+    if(solving()) return;
+    if(missionPending){
+      missionPending = false;
+      if(!anyBadgeBlockingOverlayOpen()){ showMissionPopup(); return; }
+    }
+    if(_badgeEarnQueue.length){ tryOpenNextBadgeEarnPopup(); return; }
     var id = window.__smPendingLetter;
-    if(!id || !answered) return;
+    if(!id) return;
+    var badgeOv = document.getElementById('badge-share-overlay');
+    if(anyBadgeBlockingOverlayOpen() || (badgeOv && badgeOv.classList.contains('open'))) return;
     window.__smPendingLetter = null;
     try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
   }
-  function wrap(name, fn){
-    var orig = window[name];
-    if(typeof orig !== 'function') return;
-    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
-  }
-  wrap('pickOpt', function(){ answered = true; });
-  wrap('answerIchi', function(){ answered = true; });
-  wrap('handleNextFloat', showPending);
-  wrap('nextIchi', showPending);
+  var wasSolving = false;
+  wrap('gotoPage', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      var now = solving();
+      if(wasSolving && !now) setTimeout(release, 650);
+      wasSolving = now;
+      return r;
+    };
+  });
+  // 一問一答は gotoPage を通らずに解き始めることがあるので、答えたときにも状態を拾う
+  ['pickOpt','answerIchi'].forEach(function(n){
+    wrap(n, function(orig){ return function(){ var r = orig.apply(this, arguments); wasSolving = wasSolving || solving(); return r; }; });
+  });
 })();

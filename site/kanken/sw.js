@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'kk-pwa-592fb366a6';
-const CORE = ["/kanken/", "/kanken/index.html", "/kanken/site-pages.css", "/kanken/site-theme.css", "/kanken/seo-editorial.css", "/kanken/site-q-index.js", "/kanken/site-config.js", "/kanken/exam-site-data-past.js", "/kanken/exam-site-data-practice.js", "/kanken/exam-site-data-ichimondou.js", "/kanken/assets/brand/icon-192.png", "/kanken/assets/app-d54f4efdf046.css", "/kanken/assets/app-ff3430f00afd.js", "/kanken/assets/app-31d50cbabfba.js", "/kanken/assets/app-6c20ea6e630c.js", "/kanken/assets/app-708752353034.js", "/kanken/assets/app-7ce15fe7a0b0.js"];
+const CACHE = 'kk-pwa-a3a65484b9';
+const CORE = ["/kanken/", "/kanken/index.html", "/kanken/site-pages.css", "/kanken/site-theme.css", "/kanken/seo-editorial.css", "/kanken/site-q-index.js", "/kanken/site-config.js", "/kanken/exam-site-data-past.js", "/kanken/exam-site-data-practice.js", "/kanken/exam-site-data-ichimondou.js", "/kanken/assets/brand/icon-192.png", "/kanken/assets/app-d54f4efdf046.css", "/kanken/assets/app-ff3430f00afd.js", "/kanken/assets/app-7f7ab22d9d59.js", "/kanken/assets/app-6c20ea6e630c.js", "/kanken/assets/app-708752353034.js", "/kanken/assets/app-7ce15fe7a0b0.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

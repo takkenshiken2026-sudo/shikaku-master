@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'uw-pwa-3316e8efe4';
-const CORE = ["/underwriting/", "/underwriting/index.html", "/underwriting/site-pages.css", "/underwriting/site-theme.css", "/underwriting/seo-editorial.css", "/underwriting/site-q-index.js", "/underwriting/site-config.js", "/underwriting/exam-site-data-past.js", "/underwriting/exam-site-data-practice.js", "/underwriting/exam-site-data-ichimondou.js", "/underwriting/assets/brand/icon-192.png", "/underwriting/assets/app-d54f4efdf046.css", "/underwriting/assets/app-f48bfcc8eacc.js", "/underwriting/assets/app-6c20ea6e630c.js", "/underwriting/assets/app-2f8c00722079.js", "/underwriting/assets/app-375249e9ccff.js"];
+const CACHE = 'uw-pwa-8955dbfd8f';
+const CORE = ["/underwriting/", "/underwriting/index.html", "/underwriting/site-pages.css", "/underwriting/site-theme.css", "/underwriting/seo-editorial.css", "/underwriting/site-q-index.js", "/underwriting/site-config.js", "/underwriting/exam-site-data-past.js", "/underwriting/exam-site-data-practice.js", "/underwriting/exam-site-data-ichimondou.js", "/underwriting/assets/brand/icon-192.png", "/underwriting/assets/app-d54f4efdf046.css", "/underwriting/assets/app-1c1ba8cc0cb5.js", "/underwriting/assets/app-6c20ea6e630c.js", "/underwriting/assets/app-2f8c00722079.js", "/underwriting/assets/app-375249e9ccff.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
