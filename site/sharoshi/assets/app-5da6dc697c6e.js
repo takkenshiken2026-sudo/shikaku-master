@@ -623,7 +623,7 @@ function starIconsHTML(n, max, variant){
 function getFrequencyTopicKey(q){
   const field=q.field||'';
   let raw=(q?.kaisetsu?.topic||q?.diagram?.title||'').trim();
-  raw=raw.replace(/^.{0,80}?(ケアマネ試験|試験\s*番号|令和|平成)/,'');
+  raw=raw.replace(/^.{0,80}?(社労士試験|試験\s*番号|令和|平成)/,'');
   raw=raw.split(/[：:]/)[0].trim();
   let core=raw
     .replace(/\d{4}\s*年|令和\s*\d+\s*年|平成\s*\d+\s*年|昭和\s*\d+\s*年|第\s*\d+\s*問|問\s*\d+/g,'')
@@ -1201,8 +1201,8 @@ const NAV_PAGE_MAP = {'orig':'orig','quiz-start':'quiz-start','review':'review',
 
 /*INDEX_SPA_PAGE_SEO*/
 // ページごとのSEOメタ情報（SITE_CONFIG から組み立て）
-function _cfgBrand(){ return (window.SITE_CONFIG && SITE_CONFIG.brandName) || 'ケアマネ試験対策マスター'; }
-function _cfgExam(){ return (window.SITE_CONFIG && SITE_CONFIG.examName) || 'ケアマネ試験'; }
+function _cfgBrand(){ return (window.SITE_CONFIG && SITE_CONFIG.brandName) || '社労士試験対策マスター'; }
+function _cfgExam(){ return (window.SITE_CONFIG && SITE_CONFIG.examName) || '社労士試験'; }
 function _cfgQuizStartTitle(){ return '「' + _cfgExam() + '」の問題を解く'; }
 function _cfgSiteLabel(){ return _cfgBrand() + '（' + _cfgExam() + '）'; }
 function _pageTitleFor(id){ return id === 'quiz-start' ? _cfgQuizStartTitle() : (PAGE_TITLES[id] || ''); }
@@ -1218,11 +1218,12 @@ function _pageSeo(pageTitle, descTemplate, path, hash) {
 // トップ（quiz-start）は <head> に静的に書いた title / description をそのまま使う
 // （検索エンジンはJS実行後の値を採用するため、ここで別の文言に書き換えない）。
 const _HOME_STATIC_TITLE = document.title;
+const _HOME_STATIC_H1 = (document.getElementById('doc-main-h1') || {}).textContent || '';
 const _HOME_STATIC_DESC = (document.querySelector('meta[name="description"]') || {}).content || '';
 const _HOME_SEO_FALLBACK = _pageSeo(_cfgQuizStartTitle(), '{exam}の学習モードを選択。実践演習・過去問形式・一問一答から選んで学習スタート。', '/', '');
 const PAGE_SEO = {
   'quiz-start': { title: _HOME_STATIC_TITLE || _HOME_SEO_FALLBACK.title, desc: _HOME_STATIC_DESC || _HOME_SEO_FALLBACK.desc, path: '/', hash: '' },
-  'past-config': _pageSeo('過去問形式の問題', '{exam}の過去問形式の問題（60問×3回分）を、回別・分野別に絞り込んで解けます。', '/#past', '#past'),
+  'past-config': _pageSeo('過去問形式の問題', '{exam}の過去問形式の問題（選択式・択一式）を、回別・科目別に絞り込んで解けます。', '/#past', '#past'),
   'orig': _pageSeo('実践演習', '{exam}対策の実践演習問題。分野別データで弱点克服。', '/#orig', '#orig'),
   'review': _pageSeo('復習', '不正解・未解答の演習問題を分野別にまとめて復習。弱点問題を集中的に解いて定着率を上げる。', '/#review', '#review'),
   'ichimondou': _pageSeo('一問一答', '{exam}の重要知識を一問一答形式で確認。短時間で基礎知識の定着を進められます。', '/#ichimondou', '#ichimondou')
@@ -1230,7 +1231,7 @@ const PAGE_SEO = {
 /*/INDEX_SPA_PAGE_SEO*/
 
 function publicCanonicalUrl(seoPath) {
-  const base = String((window.SITE_CONFIG && SITE_CONFIG.siteOrigin) || 'https://shikaku-master.jp/caremane').replace(/\/$/, '');
+  const base = String((window.SITE_CONFIG && SITE_CONFIG.siteOrigin) || 'https://shikaku-master.jp/sharoshi').replace(/\/$/, '');
   const p = (seoPath || '/').trim();
   if (!p || p === '/' || p === '/index.html') return base + '/';
   // SPA の /#past 等はトップに正規化（ハッシュは別URLとして扱わない）
@@ -1252,7 +1253,7 @@ function _updatePageMeta(id, opts) {
   if (canonicalEl) canonicalEl.href = publicCanonicalUrl(seo.path);
   // 常設h1を更新（クローラー向け・現在ページを正確に反映）
   const docH1 = document.getElementById('doc-main-h1');
-  if (docH1) docH1.textContent = seo.title;
+  if (docH1) docH1.textContent = (id === 'quiz-start' && _HOME_STATIC_H1) ? _HOME_STATIC_H1 : seo.title;
   // meta descriptionを更新（なければ作成）
   let metaDesc = document.querySelector('meta[name="description"]');
   if (!metaDesc) { metaDesc = document.createElement('meta'); metaDesc.name = 'description'; document.head.appendChild(metaDesc); }
@@ -1354,8 +1355,8 @@ function updateQuizStartModeStats() {
   }
   if (pastPurpose) {
     pastPurpose.textContent = years > 0
-      ? '本番と同じ60問・同じ分野の配分で解きたい（3回分・180問）'
-      : '本番と同じ60問・同じ分野の配分で解きたい';
+      ? '本番と同じ構成で解きたい（択一式210問・選択式つき）'
+      : '本番と同じ構成で解きたい';
   }
   // exam-prep: 過去問形式0問なら過去問形式の入口を隠し、モード番号を振り直す
   (function () {
@@ -2674,7 +2675,7 @@ function updateOptsKeyHint(show,optCount){
   if(!el) return;
   if(!show||!optCount||optCount<1){ el.hidden=true; el.innerHTML=''; return; }
   const keys=Array.from({length:optCount},(_,i)=>`<span class="opts-key-cap" aria-hidden="true">${i+1}</span>`).join('');
-  el.innerHTML=`<span class="opts-key-hint-label">キーボードの番号キー</span>${keys}<span class="opts-key-hint-label">${(quizState.queue&&quizState.queue[quizState.idx]&&quizState.queue[quizState.idx].multi)?'で選べます':'で回答できます'}</span>`;
+  el.innerHTML=`<span class="opts-key-hint-label">キーボードの番号キー</span>${keys}<span class="opts-key-hint-label">で回答できます</span>`;
   el.hidden=false;
 }
 function renderQScoreReplay(sr){
@@ -2694,11 +2695,11 @@ function renderQScoreReplay(sr){
   updateBookmarkButton(q);
   document.getElementById('q-body').textContent=formatExamQuestionBodyText(q.text||'');
   document.getElementById('opts').innerHTML=q.opts.map((o,j)=>
-    `<div class="opt disabled" id="opt${j}"><span class="opt-num">${j+1}</span><span>${o}</span></div>`).join('');
+    `<div class="opt disabled" id="opt${j}"><span class="opt-num">${optLabel(q,j)}</span><span>${o}</span></div>`).join('');
   updateOptsKeyHint(false);
   document.querySelectorAll('.opt').forEach((el,j)=>{
-    if(isAnsIdx(q,j))el.classList.add('correct');
-    else if(isPickedIdx(q,i,j)&&!correct)el.classList.add('wrong');
+    if(j===q.ans) el.classList.add('correct');
+    else if(j===i&&!correct) el.classList.add('wrong');
   });
   const diagramHTML=q.diagram?buildDiagram(q.diagram):'';
   const kaisetsuHTML=(quizState.mode==='past'||!q.kaisetsu)?'':buildKaisetsu(q.kaisetsu,q);
@@ -2710,7 +2711,7 @@ function renderQScoreReplay(sr){
     : `<div class="answer-feedback wrong">不正解</div>`;
   document.getElementById('q-result').innerHTML=`
     <div class="exp-box ${correct?'exp-correct':'exp-wrong'}">
-      ${feedbackLabel}${multiAnsLine(q,i)}
+      ${feedbackLabel}
       ${expHTML}
       ${yearHistHTML}
       ${diagramHTML}
@@ -2755,7 +2756,7 @@ function renderQ(){ window.scrollTo({top:0,behavior:"instant"});
 	  updateBookmarkButton(q);
 	  document.getElementById('q-body').textContent=formatExamQuestionBodyText(q.text||'');
   document.getElementById('opts').innerHTML=q.opts.map((o,i)=>
-    `<div class="opt" id="opt${i}" onclick="${q.multi?'toggleMultiOpt':'pickOpt'}(${i})"${q.multi?' role="button" aria-pressed="false"':''}><span class="opt-num">${i+1}</span><span>${o}</span></div>`).join('')+(q.multi?multiSubmitHTML(q):'');
+    `<div class="opt" id="opt${i}" onclick="pickOpt(${i})"><span class="opt-num">${optLabel(q,i)}</span><span>${o}</span></div>`).join('');
   updateOptsKeyHint(true,q.opts.length);
   document.getElementById('q-result').innerHTML='';
   showNextBtn(false, null);
@@ -2767,37 +2768,9 @@ function renderQ(){ window.scrollTo({top:0,behavior:"instant"});
 }
 
 
-/* caremane: 5つの選択肢から2つ・3つ選ぶ問題（q.multi = 選ぶ数、q.ans = 選択肢の組のビットの和）。
-   指示された数をすべて正しく選んだときだけ正解にする。tools/build.py の patch_app_multi が差し込む */
-function isAnsIdx(q,j){return q&&q.multi?((Number(q.ans)>>j)&1)===1:j===q.ans;}
-function isPickedIdx(q,i,j){return q&&q.multi?((Number(i)>>j)&1)===1:j===i;}
-function multiNums(m){const a=[];for(let j=0;j<8;j++)if((Number(m)>>j)&1)a.push(j+1);return a.join('・');}
-function multiSubmitHTML(q){return `<div class="multi-submit-wrap" id="multi-submit-wrap"><p class="multi-hint" id="multi-hint" aria-live="polite">${q.multi}つ選んでください（${q.multi}つすべて正しいときだけ正解）</p><button type="button" class="multi-submit" id="multi-submit" disabled onclick="submitMultiOpt()">解答する</button></div>`;}
-function updateMultiHint(q){
-  const n=document.querySelectorAll('#opts .opt.picked').length;
-  const b=document.getElementById('multi-submit'),h=document.getElementById('multi-hint');
-  if(b)b.disabled=n!==q.multi;
-  if(h)h.textContent=n===q.multi?`${q.multi}つ選びました。「解答する」を押してください`:(n>q.multi?`選びすぎです（${q.multi}つ選ぶ問題）`:`あと${q.multi-n}つ選んでください（${q.multi}つ選ぶ問題）`);
-}
-function toggleMultiOpt(j){
-  if(quizState.scoreReplayMode)return;
-  const el=document.getElementById('opt'+j);
-  if(!el||el.classList.contains('disabled'))return;
-  const q=quizState.queue[quizState.idx];
-  if(!el.classList.contains('picked')&&document.querySelectorAll('#opts .opt.picked').length>=q.multi){updateMultiHint(q);return;}
-  el.classList.toggle('picked');
-  el.setAttribute('aria-pressed',el.classList.contains('picked')?'true':'false');
-  updateMultiHint(q);
-}
-function submitMultiOpt(){
-  const q=quizState.queue[quizState.idx];
-  let m=0; document.querySelectorAll('#opts .opt.picked').forEach(el=>{m|=1<<Number(el.id.slice(3));});
-  if(multiNums(m).split('・').filter(Boolean).length!==q.multi)return;
-  const w=document.getElementById('multi-submit-wrap'); if(w)w.remove();
-  document.querySelectorAll('#opts .opt.picked').forEach(el=>el.classList.remove('picked'));
-  pickOpt(m);
-}
-function multiAnsLine(q,i){return q&&q.multi?`<div class="multi-ans-line">正解：${multiNums(q.ans)}　／　あなたの解答：${multiNums(i)}</div>`:'';}
+/* sharoshi: 選択肢の表示名（択一式は A〜E、選択式は語群の番号 ①〜⑳）。q.labels が無い問題は 1, 2, 3… のまま。
+   tools/build.py の patch_app_labels が差し込む */
+function optLabel(q,i){return q&&q.labels&&q.labels[i]!=null?q.labels[i]:String(i+1);}
 
 function pickOpt(i){
   if(quizState.scoreReplayMode)return;
@@ -2821,8 +2794,8 @@ function pickOpt(i){
   updateOptsKeyHint(false);
   document.querySelectorAll('.opt').forEach((el,j)=>{
     el.classList.add('disabled');
-    if(isAnsIdx(q,j))el.classList.add('correct');
-    else if(isPickedIdx(q,i,j)&&!correct)el.classList.add('wrong');
+    if(j===q.ans)el.classList.add('correct');
+    else if(j===i&&!correct)el.classList.add('wrong');
   });
   const diagramHTML = q.diagram ? buildDiagram(q.diagram) : '';
   const kaisetsuHTML = (quizState.mode === 'past' || !q.kaisetsu) ? '' : buildKaisetsu(q.kaisetsu, q);
@@ -2835,7 +2808,7 @@ function pickOpt(i){
     : `<div class="answer-feedback wrong">不正解</div>`;
   document.getElementById('q-result').innerHTML=`
     <div class="exp-box ${correct?'exp-correct':'exp-wrong'}">
-      ${feedbackLabel}${multiAnsLine(q,i)}
+      ${feedbackLabel}
       ${expHTML}
       ${yearHistHTML}
       ${diagramHTML}
@@ -2963,7 +2936,7 @@ function tryPickOptByKey(e){
   const idx=n-1;
   if(!document.getElementById('opt'+idx)) return false;
   e.preventDefault();
-  {const _q=quizState.queue[quizState.idx]; if(_q&&_q.multi) toggleMultiOpt(idx); else pickOpt(idx);}
+  pickOpt(idx);
   return true;
 }
 function tryAnswerIchiByKey(e){
@@ -3111,9 +3084,9 @@ function drawMissionCert(){
   // メインテキスト
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 32px sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'ケアマネ試験対策マスター', W/2, 210);
+  ctx.fillText(SITE_CONFIG.brandName || '社労士試験対策マスター', W/2, 210);
   ctx.font = 'bold 15px sans-serif';
-  ctx.fillText('ケアマネ試験', W/2, 238);
+  ctx.fillText('社労士試験', W/2, 238);
   ctx.font = 'bold 28px sans-serif';
   ctx.fillText('本日のミッション全完了', W/2, 278);
 
@@ -3142,9 +3115,9 @@ function drawMissionCert(){
   // サイト名
   ctx.fillStyle = 'rgba(200,150,12,0.7)';
   ctx.font = '16px sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'ケアマネ試験対策マスター', W/2, 452);
+  ctx.fillText(SITE_CONFIG.brandName || '社労士試験対策マスター', W/2, 452);
   ctx.font = '13px sans-serif';
-  ctx.fillText('ケアマネ試験', W/2, 472);
+  ctx.fillText('社労士試験', W/2, 472);
 }
 
 function saveMissionCert(){
@@ -3206,7 +3179,7 @@ function tryOpenNextBadgeEarnPopup(){
   openBadgeShare(id);
 }
 
-const SHARE_URL = (SITE_CONFIG.siteOrigin || 'https://shikaku-master.jp/caremane');
+const SHARE_URL = (SITE_CONFIG.siteOrigin || 'https://shikaku-master.jp/sharoshi');
 function twitterHashtagToken(value){
   return String(value||'').trim().replace(/#/g,'').replace(/\s+/g,'');
 }
@@ -3506,7 +3479,7 @@ function handleDailyFirstVisit(){
   // quiz-startが既に表示中なら即反映、そうでなければgotoPage('quiz-start')時に拾う
   const quizStartActive=document.getElementById('page-quiz-start')?.classList.contains('active');
   if(quizStartActive) renderDailyStatus();
-  forceShowDailyFirstVisitLetter(u, letterId);
+  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）
 }
 
 function getBadgeShareColors(badge){
@@ -3608,9 +3581,9 @@ function drawBadgeShareCard(badge){
   ctx.textAlign='center';
   ctx.fillStyle='#555555';
   ctx.font='700 28px "Noto Sans JP", sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'ケアマネ試験対策マスター', W/2, 128);
+  ctx.fillText(SITE_CONFIG.brandName || '社労士試験対策マスター', W/2, 128);
   ctx.font='600 17px "Noto Sans JP", sans-serif';
-  ctx.fillText('ケアマネ試験', W/2, 154);
+  ctx.fillText('社労士試験', W/2, 154);
   ctx.fillStyle=accent;
   ctx.font='700 34px "Noto Sans JP", sans-serif';
   ctx.fillText('学習バッジ獲得', W/2, 198);
@@ -3671,9 +3644,9 @@ function drawLevelUpShareCard(lu){
   ctx.textAlign='center';
   ctx.fillStyle='#555555';
   ctx.font='700 28px "Noto Sans JP", sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'ケアマネ試験対策マスター', W/2, 124);
+  ctx.fillText(SITE_CONFIG.brandName || '社労士試験対策マスター', W/2, 124);
   ctx.font='600 17px "Noto Sans JP", sans-serif';
-  ctx.fillText('ケアマネ試験', W/2, 150);
+  ctx.fillText('社労士試験', W/2, 150);
   ctx.fillStyle=accent;
   ctx.font='700 38px "Noto Sans JP", sans-serif';
   ctx.fillText('レベルアップ', W/2, 196);
@@ -4727,3 +4700,23 @@ if((document.readyState==='loading'||!window.__smDomReady)){
 }
 // 試験日は地域等で異なるため、日数カウント表示は廃止（旧 DAILY_MSGS は削除）
 
+
+// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+(function(){
+  var answered = false;
+  function showPending(){
+    var id = window.__smPendingLetter;
+    if(!id || !answered) return;
+    window.__smPendingLetter = null;
+    try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
+  }
+  function wrap(name, fn){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
+  }
+  wrap('pickOpt', function(){ answered = true; });
+  wrap('answerIchi', function(){ answered = true; });
+  wrap('handleNextFloat', showPending);
+  wrap('nextIchi', showPending);
+})();

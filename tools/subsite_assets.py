@@ -3,8 +3,9 @@
 学習アプリのトップ index.html には、画面の CSS（約105KB）と学習アプリの JavaScript（約260KB）が
 直接書き込まれていて、1ページが約460KBある。これを外部ファイルに出し、
 
-- 中身が同じものは全サイトで1つのファイルを共有する（ファイル名に中身の要約値を入れる: /assets/app-<要約値>.css）
-- 中身が変わればファイル名も変わるので、端末や Service Worker の古い控えは使われない
+- 出力先は各サイトの出力先（--out）の中の assets/app-<中身の要約値>.css / .js
+  （中身が変わればファイル名も変わるので、端末や Service Worker の古い控えは使われない。
+  出力先はビルドのたびに作り直されるので、使われなくなったファイルは残らない）
 - JavaScript は defer で読み込み、HTML の解析と描画を止めない
 
 各サイトの tools/build.py が、検査（check_leftovers など）をすべて終えたあとに externalize_index(DIST) を呼ぶ。
@@ -32,13 +33,6 @@ _ASSIGN_ONLY = re.compile(r"^\s*(?:window\.[\w$]+\s*=\s*(?:\"[^\"\\]*\"|'[^'\\]*
 _READY_CHECK = re.compile(r"document\.readyState\s*===\s*(['\"])loading\1")
 _READY_REPLACED = "(document.readyState==='loading'||!window.__smDomReady)"
 DOM_READY_FLAG = ("<script>document.addEventListener('DOMContentLoaded',function(){window.__smDomReady=1},{once:true});</script>")
-_ASSET_NAME = re.compile(r"^app-[0-9a-f]{12}\.(?:css|js)$")
-
-
-def _site_root(dist: Path) -> Path | None:
-    """資格マスター本体の公開物（site/）に出力しているときはその場所。確認用の dist/ なら None。"""
-    parent = dist.parent
-    return parent if (parent / "CNAME").exists() else None
 
 
 def _write_asset(out_dir: Path, body: str, ext: str) -> str:
@@ -51,13 +45,47 @@ def _write_asset(out_dir: Path, body: str, ext: str) -> str:
     return name
 
 
+# ===== 応援レター（毎日の最初の訪問で届く手紙）の自動表示 =====
+# もとは訪問して起動した0.52秒後に、画面全体を覆う窓で表示していた。検索から来た人に最初に全面の窓を
+# 出すのは Google の「煩わしいインタースティシャル」に当たるおそれがあり、LCP（最大の描画）もこの窓になっていた。
+# そこで、その日の最初の1問に答えて「次へ」進んだとき（一問一答・過去問形式・実践演習）に表示する。
+# 手紙そのもの（受け取り・一覧への追加・1日の表示回数の上限）は変えない。
+_LETTER_OLD = "  forceShowDailyFirstVisitLetter(u, letterId);\n}"
+_LETTER_NEW = "  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）\n}"
+_LETTER_HOOK = """
+// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+(function(){
+  var answered = false;
+  function showPending(){
+    var id = window.__smPendingLetter;
+    if(!id || !answered) return;
+    window.__smPendingLetter = null;
+    try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
+  }
+  function wrap(name, fn){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
+  }
+  wrap('pickOpt', function(){ answered = true; });
+  wrap('answerIchi', function(){ answered = true; });
+  wrap('handleNextFloat', showPending);
+  wrap('nextIchi', showPending);
+})();
+"""
+
+
+def patch_support_letter(js: str) -> str:
+    if js.count(_LETTER_OLD) != 1:
+        raise SystemExit("応援レターの自動表示の差し替え対象が1か所ではありません")
+    return js.replace(_LETTER_OLD, _LETTER_NEW) + _LETTER_HOOK
+
+
 def externalize_index(dist: Path, page: str = "index.html") -> list[str]:
     """dist/index.html の大きな <style>・<script> を外部ファイルに出す。出したファイルの住所の一覧を返す。"""
-    root = _site_root(dist)
-    if root is not None:
-        out_dir, href_prefix = root / "assets", "/assets/"
-    else:
-        out_dir, href_prefix = dist / "assets", "assets/"
+    # 出力先は必ず --out の中（dist/assets/）。--out をどこにしても同じ結果になり、
+    # dist ごと作り直されるので古いファイルも溜まらない
+    out_dir, href_prefix = dist / "assets", "assets/"
     idx = dist / page
     s = idx.read_text(encoding="utf-8")
     comments = [(m.start(), m.end()) for m in re.finditer(r"<!--.*?-->", s, flags=re.S)]
@@ -69,6 +97,7 @@ def externalize_index(dist: Path, page: str = "index.html") -> list[str]:
     pieces: list[str] = []
     last = 0
     deferred = False
+    patched_letter = False
     for m in re.finditer(r"<(script|style)>(.*?)</\1>", s, flags=re.S):
         if in_comment(m.start()):
             continue
@@ -83,6 +112,9 @@ def externalize_index(dist: Path, page: str = "index.html") -> list[str]:
             if size < MIN_SCRIPT_BYTES and not (deferred and not _ASSIGN_ONLY.match(body)):
                 continue
             body = _READY_CHECK.sub(_READY_REPLACED, body)
+            if _LETTER_OLD in body:
+                body = patch_support_letter(body)
+                patched_letter = True
             name = _write_asset(out_dir, body, "js")
             tag = f'<script defer src="{href_prefix}{name}"></script>'
             if not deferred:
@@ -107,9 +139,9 @@ def externalize_index(dist: Path, page: str = "index.html") -> list[str]:
                 raise SystemExit(f"{idx}: defer にしたスクリプトの後ろに同期読み込みのスクリプトがあります: {attrs}")
     idx.write_text(t, encoding="utf-8")
 
+    if not patched_letter:
+        raise SystemExit(f"{idx}: 応援レターの自動表示の差し替え対象が見つかりません")
     _add_to_service_worker(dist, out)
-    if root is not None:
-        _remove_unused_assets(root)
     return out
 
 
@@ -157,18 +189,3 @@ def _add_to_service_worker(dist: Path, urls: list[str]) -> None:
     key = hashlib.md5(t.encode("utf-8")).hexdigest()[:10]
     t = t[: cm.start()] + f"const CACHE = '{cm.group(1)}{key}';" + t[cm.end():]
     sw.write_text(t, encoding="utf-8")
-
-
-def _remove_unused_assets(root: Path) -> None:
-    """どの分野サイトのトップからも使われなくなった app-*.css / app-*.js を消す（公開物に古いファイルを溜めない）。"""
-    assets = root / "assets"
-    if not assets.exists():
-        return
-    used = set()
-    pages = [root / "index.html"] + sorted(root.glob("*/index.html"))
-    for p in pages:
-        if p.exists():
-            used.update(re.findall(r'/assets/(app-[0-9a-f]{12}\.(?:css|js))"', p.read_text(encoding="utf-8")))
-    for f in assets.iterdir():
-        if _ASSET_NAME.match(f.name) and f.name not in used:
-            f.unlink()

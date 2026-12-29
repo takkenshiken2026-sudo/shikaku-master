@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'cm-pwa-be8ec928b4';
-const CORE = ["/caremane/", "/caremane/index.html", "/caremane/site-pages.css", "/caremane/site-theme.css", "/caremane/seo-editorial.css", "/caremane/site-q-index.js", "/caremane/site-config.js", "/caremane/exam-site-data-past.js", "/caremane/exam-site-data-practice.js", "/caremane/exam-site-data-ichimondou.js", "/caremane/assets/brand/icon-192.png"];
+const CACHE = 'cm-pwa-52fbf7fbb3';
+const CORE = ["/caremane/", "/caremane/index.html", "/caremane/site-pages.css", "/caremane/site-theme.css", "/caremane/seo-editorial.css", "/caremane/site-q-index.js", "/caremane/site-config.js", "/caremane/exam-site-data-past.js", "/caremane/exam-site-data-practice.js", "/caremane/exam-site-data-ichimondou.js", "/caremane/assets/brand/icon-192.png", "/caremane/assets/app-41007d5cd93b.css", "/caremane/assets/app-a689c534ab3f.js", "/caremane/assets/app-6c20ea6e630c.js", "/caremane/assets/app-b7e0e791d019.js", "/caremane/assets/app-ac9476c90dd8.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

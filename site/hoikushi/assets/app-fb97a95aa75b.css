@@ -119,7 +119,7 @@ body{font-family:var(--font);font-size:var(--fs-body);background:#f0f0f1;color:v
 .auth-wrap{width:100%;max-width:380px;padding:0 20px}
 .auth-logo{text-align:center;margin-bottom:32px}
 .auth-logo-mark{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:12px;background:var(--ink);font-size:16px;font-weight:700;color:var(--bg2);margin-bottom:14px;font-family:var(--font);letter-spacing:.02em}
-.auth-logo h1{font-size:24px;font-weight:700;letter-spacing:-0.02em;font-family:var(--font)}
+.auth-logo h1,.auth-logo .auth-logo-name{font-size:24px;font-weight:700;letter-spacing:-0.02em;font-family:var(--font)}
 .auth-logo p{font-size:14px;color:var(--text2);margin-top:5px;letter-spacing:.02em}
 .auth-logo-fullname{font-size:13px!important;color:var(--text2)!important;margin-top:4px!important;font-weight:600!important;letter-spacing:.02em!important}
 .auth-card{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r2);padding:28px;box-shadow:var(--sh2)}

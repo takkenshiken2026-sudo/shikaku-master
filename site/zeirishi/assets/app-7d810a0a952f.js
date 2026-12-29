@@ -623,7 +623,7 @@ function starIconsHTML(n, max, variant){
 function getFrequencyTopicKey(q){
   const field=q.field||'';
   let raw=(q?.kaisetsu?.topic||q?.diagram?.title||'').trim();
-  raw=raw.replace(/^.{0,80}?(アンダーライティング|試験\s*番号|令和|平成)/,'');
+  raw=raw.replace(/^.{0,80}?(税理士試験|試験\s*番号|令和|平成)/,'');
   raw=raw.split(/[：:]/)[0].trim();
   let core=raw
     .replace(/\d{4}\s*年|令和\s*\d+\s*年|平成\s*\d+\s*年|昭和\s*\d+\s*年|第\s*\d+\s*問|問\s*\d+/g,'')
@@ -1201,8 +1201,8 @@ const NAV_PAGE_MAP = {'orig':'orig','quiz-start':'quiz-start','review':'review',
 
 /*INDEX_SPA_PAGE_SEO*/
 // ページごとのSEOメタ情報（SITE_CONFIG から組み立て）
-function _cfgBrand(){ return (window.SITE_CONFIG && SITE_CONFIG.brandName) || 'アンダーライティング対策マスター'; }
-function _cfgExam(){ return (window.SITE_CONFIG && SITE_CONFIG.examName) || 'アンダーライティング'; }
+function _cfgBrand(){ return (window.SITE_CONFIG && SITE_CONFIG.brandName) || '税理士試験対策マスター'; }
+function _cfgExam(){ return (window.SITE_CONFIG && SITE_CONFIG.examName) || '税理士試験'; }
 function _cfgQuizStartTitle(){ return '「' + _cfgExam() + '」の問題を解く'; }
 function _cfgSiteLabel(){ return _cfgBrand() + '（' + _cfgExam() + '）'; }
 function _pageTitleFor(id){ return id === 'quiz-start' ? _cfgQuizStartTitle() : (PAGE_TITLES[id] || ''); }
@@ -1218,6 +1218,7 @@ function _pageSeo(pageTitle, descTemplate, path, hash) {
 // トップ（quiz-start）は <head> に静的に書いた title / description をそのまま使う
 // （検索エンジンはJS実行後の値を採用するため、ここで別の文言に書き換えない）。
 const _HOME_STATIC_TITLE = document.title;
+const _HOME_STATIC_H1 = (document.getElementById('doc-main-h1') || {}).textContent || '';
 const _HOME_STATIC_DESC = (document.querySelector('meta[name="description"]') || {}).content || '';
 const _HOME_SEO_FALLBACK = _pageSeo(_cfgQuizStartTitle(), '{exam}の学習モードを選択。実践演習・過去問形式・一問一答から選んで学習スタート。', '/', '');
 const PAGE_SEO = {
@@ -1230,7 +1231,7 @@ const PAGE_SEO = {
 /*/INDEX_SPA_PAGE_SEO*/
 
 function publicCanonicalUrl(seoPath) {
-  const base = String((window.SITE_CONFIG && SITE_CONFIG.siteOrigin) || 'https://shikaku-master.jp/underwriting').replace(/\/$/, '');
+  const base = String((window.SITE_CONFIG && SITE_CONFIG.siteOrigin) || 'https://shikaku-master.jp/zeirishi').replace(/\/$/, '');
   const p = (seoPath || '/').trim();
   if (!p || p === '/' || p === '/index.html') return base + '/';
   // SPA の /#past 等はトップに正規化（ハッシュは別URLとして扱わない）
@@ -1252,7 +1253,7 @@ function _updatePageMeta(id, opts) {
   if (canonicalEl) canonicalEl.href = publicCanonicalUrl(seo.path);
   // 常設h1を更新（クローラー向け・現在ページを正確に反映）
   const docH1 = document.getElementById('doc-main-h1');
-  if (docH1) docH1.textContent = seo.title;
+  if (docH1) docH1.textContent = (id === 'quiz-start' && _HOME_STATIC_H1) ? _HOME_STATIC_H1 : seo.title;
   // meta descriptionを更新（なければ作成）
   let metaDesc = document.querySelector('meta[name="description"]');
   if (!metaDesc) { metaDesc = document.createElement('meta'); metaDesc.name = 'description'; document.head.appendChild(metaDesc); }
@@ -1354,8 +1355,8 @@ function updateQuizStartModeStats() {
   }
   if (pastPurpose) {
     pastPurpose.textContent = years > 0
-      ? '択一式で全分野を解きたい（340問掲載）'
-      : '択一式で全分野を解きたい';
+      ? '本番の論点を分野別に解きたい（530問掲載）'
+      : '本番の論点を分野別に解きたい';
   }
   // exam-prep: 過去問形式0問なら過去問形式の入口を隠し、モード番号を振り直す
   (function () {
@@ -2298,15 +2299,15 @@ function isLegacyOrigQuestion(q){ return !!(q && q.unit); }
 function isAnyOrigQuestion(q){ return isLegacyOrigQuestion(q) || isCsvPracticePoolQuestion(q); }
 /* exam-prep: 学習する級（1=初級, 2=中級, 3=上級）。一問一答・実践演習・過去問形式で共通にし、ブラウザに保存する。
    #past-g2・#orig-g2・#ichimondou-g2 のように級を指定して開ける */
-var GRADE_LABEL={1:'初級',2:'中級',3:'上級'};
-var studyGrade=(function(){var v=Number(_getItem('uw_study_grade'));return (v>=1&&v<=3)?v:1;})(), studyGradeHashUsed=false;
+var GRADE_LABEL={1:'簿記論',2:'財務諸表論',3:'法人税法',4:'所得税法',5:'相続税法',6:'国税徴収法',7:'住民税',8:'事業税',9:'固定資産税',10:'酒税法'};
+var studyGrade=(function(){var v=Number(_getItem('zr_study_grade'));return (v>=1&&v<=3)?v:1;})(), studyGradeHashUsed=false;
 function studyGrades(){return [...new Set(FIELDS.map(f=>f.grade||1))].sort((a,b)=>a-b);}
 function fieldGrade(fid){const f=FIELDS.find(x=>x.id===fid);return f?(f.grade||1):1;}
 function applyStudyGradeHash(){
   if(!studyGrades().includes(studyGrade)) studyGrade=studyGrades()[0]||1;
   if(studyGradeHashUsed)return; studyGradeHashUsed=true;
   const m=(location.hash||'').match(/^#(?:past|orig|ichimondou)-g(\d)$/);
-  if(m&&studyGrades().includes(Number(m[1]))){studyGrade=Number(m[1]);_setItem('uw_study_grade',String(studyGrade));}
+  if(m&&studyGrades().includes(Number(m[1]))){studyGrade=Number(m[1]);_setItem('zr_study_grade',String(studyGrade));}
 }
 function gradeCounts(g){
   const past=(typeof QUESTIONS!=='undefined'?QUESTIONS:[]).filter(q=>q&&q.year===g).length;
@@ -2339,7 +2340,7 @@ function updateGradeModeStats(){
   set('mode-orig-purpose',`${L}：分野別に実力をつけたい（${n.prac}問）`);
 }
 function setStudyGrade(g){
-  studyGrade=g; _setItem('uw_study_grade',String(g));
+  studyGrade=g; _setItem('zr_study_grade',String(g));
   pastGrade=g; quizState.fields=FIELDS.map(f=>f.id);
   origState.fields=FIELDS.filter(f=>(f.grade||1)===g).map(f=>f.id);
   buildIchiFieldChips(); buildYearGrid(); renderOrigPage(); renderGradeChips();
@@ -2380,7 +2381,7 @@ function buildIchiFieldChips(){
   applyStudyGradeHash(); renderGradeChips();
   const _gf=FIELDS.filter(f=>(f.grade||1)===studyGrade);
   el.innerHTML='<button type="button" class="chip on" data-field="" onclick="selectIchiField(this)">全分野</button>'
-    +((typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)&&ICHIMONDOU_ROWS.length)?_gf.filter(f=>ICHIMONDOU_ROWS.some(r=>r.field===f.id)):_gf).map(f=>`<button type="button" class="chip" data-field="${f.id}" onclick="selectIchiField(this)">${f.name.replace(/^【.級】/,'')}</button>`).join('');
+    +((typeof ICHIMONDOU_ROWS!=='undefined'&&Array.isArray(ICHIMONDOU_ROWS)&&ICHIMONDOU_ROWS.length)?_gf.filter(f=>ICHIMONDOU_ROWS.some(r=>r.field===f.id)):_gf).map(f=>`<button type="button" class="chip" data-field="${f.id}" onclick="selectIchiField(this)">${f.name.replace(/^【[^】]+】/,'')}</button>`).join('');
 }
 function buildFieldChips(){
   /* exam-prep: 選んだ級に問題がある分野だけを出す（級名の【中級】などは省く） */
@@ -2388,7 +2389,7 @@ function buildFieldChips(){
   const has=new Set((Array.isArray(QUESTIONS)?QUESTIONS:[]).filter(q=>ys.includes(q.year)).map(q=>q.field));
   const fs=has.size?FIELDS.filter(f=>has.has(f.id)):FIELDS;
   document.getElementById('field-chips').innerHTML=fs.map(f=>
-    `<div class="chip ${quizState.fields.includes(f.id)?'on':''}" id="chip-${f.id}" onclick="toggleChip('${f.id}')">${f.name.replace(/^【.級】/,'')}</div>`).join('');
+    `<div class="chip ${quizState.fields.includes(f.id)?'on':''}" id="chip-${f.id}" onclick="toggleChip('${f.id}')">${f.name.replace(/^【[^】]+】/,'')}</div>`).join('');
 }
 function toggleChip(fid){
   const idx=quizState.fields.indexOf(fid);
@@ -2417,7 +2418,7 @@ function buildOrigFieldChips(){
   const _fs=_pq.length?_gf.filter(f=>_pq.some(q=>q.field===f.id)):_gf;
   if(_pq.length){const _ids=_fs.map(f=>f.id);origState.fields=origState.fields.filter(x=>_ids.includes(x));if(!origState.fields.length)origState.fields=_ids;}
   el.innerHTML=_fs.map(f=>
-    `<div class="chip ${origState.fields.includes(f.id)?'on':''}" id="ochip-${f.id}" onclick="toggleOrigChip('${f.id}')">${f.name.replace(/^【.級】/,'')}</div>`
+    `<div class="chip ${origState.fields.includes(f.id)?'on':''}" id="ochip-${f.id}" onclick="toggleOrigChip('${f.id}')">${f.name.replace(/^【[^】]+】/,'')}</div>`
   ).join('');
 }
 function toggleOrigChip(fid){
@@ -3102,9 +3103,9 @@ function drawMissionCert(){
   // メインテキスト
   ctx.fillStyle = '#ffffff';
   ctx.font = 'bold 32px sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'アンダーライティング対策マスター', W/2, 210);
+  ctx.fillText(SITE_CONFIG.brandName || '税理士試験対策マスター', W/2, 210);
   ctx.font = 'bold 15px sans-serif';
-  ctx.fillText('アンダーライティング', W/2, 238);
+  ctx.fillText('税理士試験', W/2, 238);
   ctx.font = 'bold 28px sans-serif';
   ctx.fillText('本日のミッション全完了', W/2, 278);
 
@@ -3133,9 +3134,9 @@ function drawMissionCert(){
   // サイト名
   ctx.fillStyle = 'rgba(200,150,12,0.7)';
   ctx.font = '16px sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'アンダーライティング対策マスター', W/2, 452);
+  ctx.fillText(SITE_CONFIG.brandName || '税理士試験対策マスター', W/2, 452);
   ctx.font = '13px sans-serif';
-  ctx.fillText('アンダーライティング', W/2, 472);
+  ctx.fillText('税理士試験', W/2, 472);
 }
 
 function saveMissionCert(){
@@ -3197,7 +3198,7 @@ function tryOpenNextBadgeEarnPopup(){
   openBadgeShare(id);
 }
 
-const SHARE_URL = (SITE_CONFIG.siteOrigin || 'https://shikaku-master.jp/underwriting');
+const SHARE_URL = (SITE_CONFIG.siteOrigin || 'https://shikaku-master.jp/zeirishi');
 function twitterHashtagToken(value){
   return String(value||'').trim().replace(/#/g,'').replace(/\s+/g,'');
 }
@@ -3497,7 +3498,7 @@ function handleDailyFirstVisit(){
   // quiz-startが既に表示中なら即反映、そうでなければgotoPage('quiz-start')時に拾う
   const quizStartActive=document.getElementById('page-quiz-start')?.classList.contains('active');
   if(quizStartActive) renderDailyStatus();
-  forceShowDailyFirstVisitLetter(u, letterId);
+  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）
 }
 
 function getBadgeShareColors(badge){
@@ -3599,9 +3600,9 @@ function drawBadgeShareCard(badge){
   ctx.textAlign='center';
   ctx.fillStyle='#555555';
   ctx.font='700 28px "Noto Sans JP", sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'アンダーライティング対策マスター', W/2, 128);
+  ctx.fillText(SITE_CONFIG.brandName || '税理士試験対策マスター', W/2, 128);
   ctx.font='600 17px "Noto Sans JP", sans-serif';
-  ctx.fillText('アンダーライティング', W/2, 154);
+  ctx.fillText('税理士試験', W/2, 154);
   ctx.fillStyle=accent;
   ctx.font='700 34px "Noto Sans JP", sans-serif';
   ctx.fillText('学習バッジ獲得', W/2, 198);
@@ -3662,9 +3663,9 @@ function drawLevelUpShareCard(lu){
   ctx.textAlign='center';
   ctx.fillStyle='#555555';
   ctx.font='700 28px "Noto Sans JP", sans-serif';
-  ctx.fillText(SITE_CONFIG.brandName || 'アンダーライティング対策マスター', W/2, 124);
+  ctx.fillText(SITE_CONFIG.brandName || '税理士試験対策マスター', W/2, 124);
   ctx.font='600 17px "Noto Sans JP", sans-serif';
-  ctx.fillText('アンダーライティング', W/2, 150);
+  ctx.fillText('税理士試験', W/2, 150);
   ctx.fillStyle=accent;
   ctx.font='700 38px "Noto Sans JP", sans-serif';
   ctx.fillText('レベルアップ', W/2, 196);
@@ -4718,3 +4719,23 @@ if((document.readyState==='loading'||!window.__smDomReady)){
 }
 // 試験日は地域等で異なるため、日数カウント表示は廃止（旧 DAILY_MSGS は削除）
 
+
+// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+(function(){
+  var answered = false;
+  function showPending(){
+    var id = window.__smPendingLetter;
+    if(!id || !answered) return;
+    window.__smPendingLetter = null;
+    try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
+  }
+  function wrap(name, fn){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
+  }
+  wrap('pickOpt', function(){ answered = true; });
+  wrap('answerIchi', function(){ answered = true; });
+  wrap('handleNextFloat', showPending);
+  wrap('nextIchi', showPending);
+})();
