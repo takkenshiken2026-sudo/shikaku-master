@@ -36,6 +36,11 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
+import sys
+# 資格マスター共通の部品（トップの CSS・JS を外部ファイルに出す。tools/subsite_assets.py）
+sys.path.append(str(Path(__file__).resolve().parents[3] / "tools"))
+from subsite_assets import externalize_index  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "base"
 DATA = ROOT / "data"
@@ -1905,6 +1910,8 @@ def main() -> None:
     add_root_robots()
     check_leftovers()
     check_duplicates(ichi, prac, mock)
+    # 検査がすべて済んでから、トップの大きな CSS・JS を外部ファイルに出す（表示速度の改善）
+    externalize_index(DIST)
     n_pages = len(list(DIST.rglob("*.html")))
     print(f"一問一答 {n_ichi}問 / 実践演習（アプリの問題数）{n_prac}問 / 過去問形式（アプリの問題数）{n_mock}問 / 選択式 {len(sen)}問 → {DIST}（HTML {n_pages}ページ）")
 

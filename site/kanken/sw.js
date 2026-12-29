@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'kk-pwa-bf4c03e8f1';
-const CORE = ["/kanken/", "/kanken/index.html", "/kanken/site-pages.css", "/kanken/site-theme.css", "/kanken/seo-editorial.css", "/kanken/site-q-index.js", "/kanken/site-config.js", "/kanken/exam-site-data-past.js", "/kanken/exam-site-data-practice.js", "/kanken/exam-site-data-ichimondou.js", "/kanken/assets/brand/icon-192.png"];
+const CACHE = 'kk-pwa-35dd2020d2';
+const CORE = ["/kanken/", "/kanken/index.html", "/kanken/site-pages.css", "/kanken/site-theme.css", "/kanken/seo-editorial.css", "/kanken/site-q-index.js", "/kanken/site-config.js", "/kanken/exam-site-data-past.js", "/kanken/exam-site-data-practice.js", "/kanken/exam-site-data-ichimondou.js", "/kanken/assets/brand/icon-192.png", "/assets/app-cb36545a8740.css", "/assets/app-ff3430f00afd.js", "/assets/app-d05abbd166f7.js", "/assets/app-6c20ea6e630c.js", "/assets/app-708752353034.js", "/assets/app-7ce15fe7a0b0.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

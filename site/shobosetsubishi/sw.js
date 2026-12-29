@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sb-pwa-a169fb87bd';
-const CORE = ["/shobosetsubishi/", "/shobosetsubishi/index.html", "/shobosetsubishi/site-pages.css", "/shobosetsubishi/site-theme.css", "/shobosetsubishi/seo-editorial.css", "/shobosetsubishi/site-q-index.js", "/shobosetsubishi/site-config.js", "/shobosetsubishi/exam-site-data-past.js", "/shobosetsubishi/exam-site-data-practice.js", "/shobosetsubishi/exam-site-data-ichimondou.js", "/shobosetsubishi/assets/brand/icon-192.png"];
+const CACHE = 'sb-pwa-3fb38f3c59';
+const CORE = ["/shobosetsubishi/", "/shobosetsubishi/index.html", "/shobosetsubishi/site-pages.css", "/shobosetsubishi/site-theme.css", "/shobosetsubishi/seo-editorial.css", "/shobosetsubishi/site-q-index.js", "/shobosetsubishi/site-config.js", "/shobosetsubishi/exam-site-data-past.js", "/shobosetsubishi/exam-site-data-practice.js", "/shobosetsubishi/exam-site-data-ichimondou.js", "/shobosetsubishi/assets/brand/icon-192.png", "/assets/app-cb36545a8740.css", "/assets/app-88532cee02de.js", "/assets/app-825474f9fe56.js", "/assets/app-6c20ea6e630c.js", "/assets/app-208194e10b5d.js", "/assets/app-8301448e0891.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

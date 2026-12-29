@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'hk-pwa-65fc33e71b';
-const CORE = ["/hoikushi/", "/hoikushi/index.html", "/hoikushi/site-pages.css", "/hoikushi/site-theme.css", "/hoikushi/seo-editorial.css", "/hoikushi/site-q-index.js", "/hoikushi/site-config.js", "/hoikushi/exam-site-data-past.js", "/hoikushi/exam-site-data-practice.js", "/hoikushi/exam-site-data-ichimondou.js", "/hoikushi/assets/brand/icon-192.png"];
+const CACHE = 'hk-pwa-8b57bb2a84';
+const CORE = ["/hoikushi/", "/hoikushi/index.html", "/hoikushi/site-pages.css", "/hoikushi/site-theme.css", "/hoikushi/seo-editorial.css", "/hoikushi/site-q-index.js", "/hoikushi/site-config.js", "/hoikushi/exam-site-data-past.js", "/hoikushi/exam-site-data-practice.js", "/hoikushi/exam-site-data-ichimondou.js", "/hoikushi/assets/brand/icon-192.png", "/assets/app-3816f9387564.css", "/assets/app-9e73e24a286f.js", "/assets/app-6c20ea6e630c.js", "/assets/app-d8c1c4a4f69c.js", "/assets/app-8afb90a92336.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
