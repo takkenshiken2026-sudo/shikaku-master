@@ -1,0 +1,191 @@
+"""分野サイト（subsites/*）のトップページ index.html を軽くする（表示速度の改善）。
+
+学習アプリのトップ index.html には、画面の CSS（約105KB）と学習アプリの JavaScript（約260KB）が
+直接書き込まれていて、1ページが約460KBある。これを外部ファイルに出し、
+
+- 出力先は各サイトの出力先（--out）の中の assets/app-<中身の要約値>.css / .js
+  （中身が変わればファイル名も変わるので、端末や Service Worker の古い控えは使われない。
+  出力先はビルドのたびに作り直されるので、使われなくなったファイルは残らない）
+- JavaScript は defer で読み込み、HTML の解析と描画を止めない
+
+各サイトの tools/build.py が、検査（check_leftovers など）をすべて終えたあとに externalize_index(DIST) を呼ぶ。
+検査は従来どおり、書き込まれた状態の index.html に対して行われる。
+
+defer にしたときの注意:
+  もとの書き込みスクリプトは HTML の解析中に実行され、`document.readyState==='loading'` を見て
+  DOMContentLoaded まで起動を待っていた。defer の外部ファイルは解析の後（readyState が interactive）に
+  実行されるため、そのままだと起動がその場で走り、後に続くスクリプト（本番形式テストなど）より先に動いてしまう。
+  そこで外部に出したスクリプトの中の判定を「DOMContentLoaded がまだ来ていない」に置き換え、
+  起動の順番をもとと同じにする（window.__smDomReady は index.html に残す小さなスクリプトが立てる）。
+"""
+from __future__ import annotations
+
+import hashlib
+import re
+from pathlib import Path
+
+# これより小さい <style> は書き込みのまま残す（ファイルを分けると通信が1回増えるだけで得がない）
+MIN_STYLE_BYTES = 8000
+# これより小さい <script> も残す。ただし defer にしたスクリプトより後ろにあるものは、実行の順番を保つため外に出す
+MIN_SCRIPT_BYTES = 8000
+# 外に出すスクリプトより後ろにあっても、値を入れるだけの小さなスクリプトは残す（先に実行されても困らない）
+_ASSIGN_ONLY = re.compile(r"^\s*(?:window\.[\w$]+\s*=\s*(?:\"[^\"\\]*\"|'[^'\\]*'|\d+|true|false|null)\s*;\s*)+$")
+_READY_CHECK = re.compile(r"document\.readyState\s*===\s*(['\"])loading\1")
+_READY_REPLACED = "(document.readyState==='loading'||!window.__smDomReady)"
+DOM_READY_FLAG = ("<script>document.addEventListener('DOMContentLoaded',function(){window.__smDomReady=1},{once:true});</script>")
+
+
+def _write_asset(out_dir: Path, body: str, ext: str) -> str:
+    data = body.encode("utf-8")
+    name = f"app-{hashlib.sha256(data).hexdigest()[:12]}.{ext}"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    f = out_dir / name
+    if not f.exists() or f.read_bytes() != data:
+        f.write_bytes(data)
+    return name
+
+
+# ===== 応援レター（毎日の最初の訪問で届く手紙）の自動表示 =====
+# もとは訪問して起動した0.52秒後に、画面全体を覆う窓で表示していた。検索から来た人に最初に全面の窓を
+# 出すのは Google の「煩わしいインタースティシャル」に当たるおそれがあり、LCP（最大の描画）もこの窓になっていた。
+# そこで、その日の最初の1問に答えて「次へ」進んだとき（一問一答・過去問形式・実践演習）に表示する。
+# 手紙そのもの（受け取り・一覧への追加・1日の表示回数の上限）は変えない。
+_LETTER_OLD = "  forceShowDailyFirstVisitLetter(u, letterId);\n}"
+_LETTER_NEW = "  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）\n}"
+_LETTER_HOOK = """
+// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+(function(){
+  var answered = false;
+  function showPending(){
+    var id = window.__smPendingLetter;
+    if(!id || !answered) return;
+    window.__smPendingLetter = null;
+    try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
+  }
+  function wrap(name, fn){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
+  }
+  wrap('pickOpt', function(){ answered = true; });
+  wrap('answerIchi', function(){ answered = true; });
+  wrap('handleNextFloat', showPending);
+  wrap('nextIchi', showPending);
+})();
+"""
+
+
+def patch_support_letter(js: str) -> str:
+    if js.count(_LETTER_OLD) != 1:
+        raise SystemExit("応援レターの自動表示の差し替え対象が1か所ではありません")
+    return js.replace(_LETTER_OLD, _LETTER_NEW) + _LETTER_HOOK
+
+
+def externalize_index(dist: Path, page: str = "index.html") -> list[str]:
+    """dist/index.html の大きな <style>・<script> を外部ファイルに出す。出したファイルの住所の一覧を返す。"""
+    # 出力先は必ず --out の中（dist/assets/）。--out をどこにしても同じ結果になり、
+    # dist ごと作り直されるので古いファイルも溜まらない
+    out_dir, href_prefix = dist / "assets", "assets/"
+    idx = dist / page
+    s = idx.read_text(encoding="utf-8")
+    comments = [(m.start(), m.end()) for m in re.finditer(r"<!--.*?-->", s, flags=re.S)]
+
+    def in_comment(pos: int) -> bool:
+        return any(a <= pos < b for a, b in comments)
+
+    out: list[str] = []
+    pieces: list[str] = []
+    last = 0
+    deferred = False
+    patched_letter = False
+    for m in re.finditer(r"<(script|style)>(.*?)</\1>", s, flags=re.S):
+        if in_comment(m.start()):
+            continue
+        kind, body = m.group(1), m.group(2)
+        size = len(body.encode("utf-8"))
+        if kind == "style":
+            if size < MIN_STYLE_BYTES:
+                continue
+            name = _write_asset(out_dir, body, "css")
+            tag = f'<link rel="stylesheet" href="{href_prefix}{name}">'
+        else:
+            if size < MIN_SCRIPT_BYTES and not (deferred and not _ASSIGN_ONLY.match(body)):
+                continue
+            body = _READY_CHECK.sub(_READY_REPLACED, body)
+            if _LETTER_OLD in body:
+                body = patch_support_letter(body)
+                patched_letter = True
+            name = _write_asset(out_dir, body, "js")
+            tag = f'<script defer src="{href_prefix}{name}"></script>'
+            if not deferred:
+                deferred = True
+                tag = DOM_READY_FLAG + "\n" + tag
+        pieces.append(s[last:m.start()])
+        pieces.append(tag)
+        last = m.end()
+        out.append(href_prefix + name)
+    if not out:
+        return out
+    pieces.append(s[last:])
+    t = "".join(pieces)
+    t = _keep_defer_order(t, href_prefix)
+
+    # defer にしたスクリプトより後ろに、すぐ実行される外部スクリプト（defer・async なし）があると順番が変わるので止める
+    first_defer_at = t.find(DOM_READY_FLAG)
+    if first_defer_at >= 0:
+        for sm in re.finditer(r"<script\b[^>]*\bsrc=[^>]*>", t[first_defer_at:]):
+            attrs = sm.group(0)
+            if not re.search(r"\b(?:defer|async)\b", attrs) and 'type="application/ld+json"' not in attrs:
+                raise SystemExit(f"{idx}: defer にしたスクリプトの後ろに同期読み込みのスクリプトがあります: {attrs}")
+    idx.write_text(t, encoding="utf-8")
+
+    if not patched_letter:
+        raise SystemExit(f"{idx}: 応援レターの自動表示の差し替え対象が見つかりません")
+    _add_to_service_worker(dist, out)
+    return out
+
+
+def _keep_defer_order(t: str, href_prefix: str) -> str:
+    """もとから defer だったスクリプト（問題データ exam-site-data-*.js など）は、書き込みのスクリプトがすべて
+    実行された後に実行されていた。外に出したスクリプトも defer になるので、もとの defer のスクリプトのうち
+    外に出したものより前にあるものを、外に出した最後のスクリプトの直後へ移し、実行の順番をもとと同じにする。"""
+    ours = [m for m in re.finditer(r'<script defer src="([^"]+)"></script>', t) if m.group(1).startswith(href_prefix + "app-")]
+    if not ours:
+        return t
+    last_end = ours[-1].end()
+    moved = []
+    for m in re.finditer(r'<script defer src="([^"]+)"></script>\n?', t[:last_end]):
+        if not m.group(1).startswith(href_prefix + "app-"):
+            moved.append(m)
+    if not moved:
+        return t
+    head = t[:last_end]
+    for m in reversed(moved):
+        head = head[: m.start()] + head[m.end():]
+    return head + "\n" + "\n".join(m.group(0).rstrip("\n") for m in moved) + t[last_end:]
+
+
+def _add_to_service_worker(dist: Path, urls: list[str]) -> None:
+    """PWA の Service Worker（sw.js）の事前キャッシュ一覧に足し、キャッシュ名を中身から決め直す。"""
+    sw = dist / "sw.js"
+    if not sw.exists():
+        return
+    t = sw.read_text(encoding="utf-8")
+    m = re.search(r"const CORE = \[(.*?)\];", t, flags=re.S)
+    if not m:
+        raise SystemExit(f"{sw}: 事前キャッシュの一覧（const CORE）が見つかりません")
+    # dist/ に出したとき（確認用）は basePath なしの相対住所になるので、sw.js の住所に合わせる
+    base = ""
+    first = re.search(r"[\"'](/[^\"']*?/)[\"']", m.group(1))
+    if first and not urls[0].startswith("/"):
+        base = first.group(1)
+    add = [u if u.startswith("/") else base + u for u in urls]
+    items = m.group(1).rstrip()
+    new_items = items + "".join(f', "{u}"' for u in add if f'"{u}"' not in items)
+    t = t[: m.start(1)] + new_items + t[m.end(1):]
+    cm = re.search(r"const CACHE = '([^']*-)[^'-]*';", t)
+    if not cm:
+        raise SystemExit(f"{sw}: キャッシュ名（const CACHE）が見つかりません")
+    key = hashlib.md5(t.encode("utf-8")).hexdigest()[:10]
+    t = t[: cm.start()] + f"const CACHE = '{cm.group(1)}{key}';" + t[cm.end():]
+    sw.write_text(t, encoding="utf-8")
