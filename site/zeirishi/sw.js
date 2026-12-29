@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'zeirishi-pwa-70162531a2';
-const CORE = ["/zeirishi/", "/zeirishi/index.html", "/zeirishi/site-pages.css", "/zeirishi/site-theme.css", "/zeirishi/seo-editorial.css", "/zeirishi/site-q-index.js", "/zeirishi/site-config.js", "/zeirishi/exam-site-data-past.js", "/zeirishi/exam-site-data-practice.js", "/zeirishi/exam-site-data-ichimondou.js", "/zeirishi/assets/brand/icon-192.png", "/assets/app-cb36545a8740.css", "/assets/app-700c6f32c490.js", "/assets/app-6c20ea6e630c.js", "/assets/app-d723ba31715b.js", "/assets/app-a7964b205ee9.js"];
+const CACHE = 'zeirishi-pwa-1097070a90';
+const CORE = ["/zeirishi/", "/zeirishi/index.html", "/zeirishi/site-pages.css", "/zeirishi/site-theme.css", "/zeirishi/seo-editorial.css", "/zeirishi/site-q-index.js", "/zeirishi/site-config.js", "/zeirishi/exam-site-data-past.js", "/zeirishi/exam-site-data-practice.js", "/zeirishi/exam-site-data-ichimondou.js", "/zeirishi/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

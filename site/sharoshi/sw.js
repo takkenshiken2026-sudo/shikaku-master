@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sr-pwa-494e72c716';
-const CORE = ["/sharoshi/", "/sharoshi/index.html", "/sharoshi/site-pages.css", "/sharoshi/site-theme.css", "/sharoshi/seo-editorial.css", "/sharoshi/site-q-index.js", "/sharoshi/site-config.js", "/sharoshi/exam-site-data-past.js", "/sharoshi/exam-site-data-practice.js", "/sharoshi/exam-site-data-ichimondou.js", "/sharoshi/assets/brand/icon-192.png", "/assets/app-17b0c4a7bc82.css", "/assets/app-107d4305dba5.js", "/assets/app-6c20ea6e630c.js", "/assets/app-a54d0e4dd9e6.js", "/assets/app-185529e8625c.js"];
+const CACHE = 'sr-pwa-1f7978c43b';
+const CORE = ["/sharoshi/", "/sharoshi/index.html", "/sharoshi/site-pages.css", "/sharoshi/site-theme.css", "/sharoshi/seo-editorial.css", "/sharoshi/site-q-index.js", "/sharoshi/site-config.js", "/sharoshi/exam-site-data-past.js", "/sharoshi/exam-site-data-practice.js", "/sharoshi/exam-site-data-ichimondou.js", "/sharoshi/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

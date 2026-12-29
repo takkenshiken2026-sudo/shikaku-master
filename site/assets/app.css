@@ -268,6 +268,10 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .page-feature .hub-grp + .all-certs-table-wrap{margin-top:4px}
 .page-bunya .all-certs-cell--cat,
 .page-feature .all-certs-cell--cat{white-space:normal;min-width:8em;max-width:14em}
+.bunya-kakomon{margin:14px 0 18px;padding:14px 18px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius)}
+.bunya-kakomon h2{font-size:1.05rem;margin:0 0 .4em}
+.bunya-kakomon-list{margin:0;padding-left:1.2em;line-height:1.9}
+.partner-kakomon-links{margin:12px 0 0;padding-left:1.2em;line-height:1.9}
 
 /* Stats page */
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}

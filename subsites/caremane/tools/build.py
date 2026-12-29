@@ -482,6 +482,43 @@ def short(s: str, n: int = 38) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def fit_title(*parts: str, limit: int = 60) -> str:
+    """題名を「｜」でつなぐ。最後の要素はサイト名。limit を超えるときはサイト名を落とし、
+    それでも超えるときは間の補足を後ろから落とす。"""
+    ps = [p for p in parts if p]
+    if len("｜".join(ps)) > limit and len(ps) > 1:
+        ps = ps[:-1]
+    while len(ps) > 1 and len("｜".join(ps)) > limit:
+        del ps[-1]
+    return "｜".join(ps)
+
+
+def fit_desc(*cands: str, limit: int = 120) -> str:
+    """説明文の候補から、limit 文字以内に収まる最初のものを返す（どれも超えるときは最後の候補）。"""
+    for c in cands:
+        if len(c) <= limit:
+            return c
+    return cands[-1]
+
+
+def top_h1_fix(s: str, h1: str) -> str:
+    """トップの h1 を「試験名の過去問対策」が主旨の1つにまとめる。サイト名はロゴの p 要素に残す。"""
+    s = must_sub(s, ".auth-logo h1{", ".auth-logo h1,.auth-logo .auth-logo-name{", "ロゴの見出しの書式")
+    s = re.sub(r'(<div class="auth-logo">.*?)<h1>(.*?)</h1>', r'\1<p class="auth-logo-name">\2</p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<noscript>.*?)<h1>(.*?)</h1>', r'\1<p><strong>\2</strong></p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(h1) + m.group(2), s)
+    s = must_sub(s, "const _HOME_STATIC_TITLE = document.title;",
+                 "const _HOME_STATIC_TITLE = document.title;\n"
+                 "const _HOME_STATIC_H1 = (document.getElementById('doc-main-h1') || {}).textContent || '';",
+                 "トップの h1 の保持")
+    s = must_sub(s, "if (docH1) docH1.textContent = seo.title;",
+                 "if (docH1) docH1.textContent = (id === 'quiz-start' && _HOME_STATIC_H1) ? _HOME_STATIC_H1 : seo.title;",
+                 "トップの h1 の更新")
+    if s.count("<h1") != 1:
+        raise SystemExit(f"トップの h1 が1つになっていません: {s.count('<h1')}")
+    return s
+
+
 # ---------------------------------------------------------------- 一問一答
 def ichi_sorted(ichi: list[dict]) -> list[dict]:
     """分野順に並べ、分野内は○と×が偏らないよう比率に応じて交互に並べる（URLの番号は変えない）。"""
@@ -554,8 +591,9 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
                 f'<li class="q-similar-item"><a class="q-similar-card" href="{rel(depth)}{ichi_path(r)}"><span class="q-similar-text">{esc(r["statement"])}</span></a></li>'
                 for r in items)
             secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><p class="site-page-note">{esc(area)}</p><ul class="q-similar-list">{lis}</ul></section>')
-    title = f"{EXAM}の一問一答 {len(rows)}問（分野別・解説つき）｜{BRAND}"
-    desc = CFG["seoCopy"]["ichimonIndexDescription"].replace("{count}", str(len(rows)))
+    title = fit_title(f"{EXAM} 一問一答 {len(rows)}問", "分野別・解説つき", BRAND)
+    desc = (f"{EXAM}の過去問対策に使える一問一答{len(rows)}問を分野別に掲載。"
+            "介護保険法などの定めを1文ずつ○×で確認できます。全問解説・根拠つき・無料。")
     body = f"""<main class="q-static-main">
 {crumb(depth, [(list_label, None)])}
 {tabs("ichimon")}
@@ -662,9 +700,11 @@ def build_practice(prac: list[dict]) -> None:
                 for r in items)
             secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><p class="site-page-note">{esc(area)}</p><ul class="q-similar-list">{lis}</ul></section>')
     k2 = sum(1 for r in rows if len(r["ans"]) == 2)
-    title = f"{EXAM}の実践演習 {len(rows)}問（5つから2つ・3つ選ぶ・分野別・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}（{EXAM_FULL}）の実践演習{len(rows)}問を分野別に掲載。本番と同じく5つの選択肢から正しいものを"
-            f"2つ（{k2}問）または3つ（{len(rows) - k2}問）選ぶ形式で、全問に解説と根拠つき。無料で解けます。")
+    title = fit_title(f"{EXAM} 実践演習 {len(rows)}問", "5つから2つ・3つ選ぶ・解説つき", BRAND)
+    desc = fit_desc(f"{EXAM}の過去問対策に使える実践演習{len(rows)}問を分野別に掲載。本番と同じく5つの選択肢から"
+                    f"2つ（{k2}問）または3つ（{len(rows) - k2}問）選ぶ形式で、全問に解説と根拠つき。無料で解けます。",
+                    f"{EXAM}の過去問対策に使える実践演習{len(rows)}問を分野別に掲載。本番と同じく5つの選択肢から"
+                    "2つまたは3つ選ぶ形式で、全問に解説と根拠つき。無料で解けます。")
     body = f"""<main class="q-static-main">
 {crumb(depth, [(list_label, None)])}
 {tabs("practice")}
@@ -810,9 +850,10 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
         p = rel(depth)
         n_p = sum(1 for r in prac if r["field"] == fid)
         n_i = sum(1 for r in ichi if r["field"] == fid)
-        title = f"{EXAM}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
-        desc = (f"{EXAM}（{EXAM_FULL}）の「{fname}」を過去問形式で対策。本番と同じ5つの選択肢から選ぶ問題{len(rows)}問を"
-                f"正答・解説・根拠つきで掲載し、要点もまとめています。")
+        title = fit_title(f"{EXAM}の過去問（{fname}）", "問題と解説・要点まとめ", BRAND)
+        desc = fit_desc(f"{EXAM}の過去問（{fname}）の対策。本番と同じ5つの選択肢から選ぶ問題{len(rows)}問を"
+                        "正答・解説・根拠つきで掲載し、要点もまとめています。",
+                        f"{EXAM}の過去問（{fname}）の対策。5つの選択肢から選ぶ問題{len(rows)}問を正答・解説・根拠つきで掲載。")
         pts = "".join(f"<li>{esc(t)}</li>" for t in points.get(fid, []))
         pts_html = f'<section class="q-block" aria-labelledby="k-pt"><h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2><ul>{pts}</ul></section>' if pts else ""
         others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
@@ -847,6 +888,122 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 
 
 # ---------------------------------------------------------------- 過去問対策の入口（「過去問」で検索する人向け）
+# ---------------------------------------------------------------- 年度別の過去問ページ（kakomon/dai25kai/〜）
+PAST = json.loads((DATA / "past_exams.json").read_text(encoding="utf-8"))
+YEARS = PAST["years"]
+TOKYO_DOC = "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/"
+
+
+def year_path(y: dict) -> str:
+    return f"kakomon/{y['slug']}/index.html"
+
+
+def year_label(y: dict) -> str:
+    return f"{y['kai']}（{y['nendo']}）"
+
+
+def field_links(depth: int, fids: list[str], mock: list[dict], prac: list[dict], ichi: list[dict]) -> str:
+    p = rel(depth)
+    return "<br>".join(
+        f'<a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}の過去問形式（{sum(1 for r in mock if r["field"] == f)}問）</a>'
+        f'・<a href="{p}q/practice/index.html#{f}">実践演習（{sum(1 for r in prac if r["field"] == f)}問）</a>'
+        f'・<a href="{p}q/ichimon/index.html#{f}">一問一答（{sum(1 for r in ichi if r["field"] == f)}問）</a>' for f in fids)
+
+
+def year_sources(y: dict) -> list[tuple[str, str]]:
+    return [(f"厚生労働省「{y['kai']}介護支援専門員実務研修受講試験の実施状況について」", y["mhlw"]),
+            (f"東京都「{y['nendo']}（{y['kai']}）」正答番号・合格基準（PDF）", TOKYO_DOC + y["tokyo"]["seitou"]),
+            (f"東京都「{y['nendo']}（{y['kai']}）」試験問題（PDF）", TOKYO_DOC + y["tokyo"]["mondai"]),
+            ("東京都福祉局「介護支援専門員の試験情報」", TOKYO_URL)]
+
+
+def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    for y in YEARS:
+        path = year_path(y)
+        depth = path.count("/")
+        p = rel(depth)
+        lab = year_label(y)
+        title = f"ケアマネ試験 {lab}の過去問｜合格率・合格基準と出題の論点｜{BRAND}"
+        desc = fit_desc(f"{EXAM}の過去問（{lab}・{y['date'][:5]}実施）。受験者{y['exam']}・合格率{y['rate']}、"
+                        f"合格基準（介護支援分野{y['kijun'][0]}・保健医療福祉サービス分野{y['kijun'][1]}）と出題の論点、過去問形式の問題つき。",
+                        f"{EXAM}の過去問（{lab}）。合格率{y['rate']}、"
+                        f"合格基準（介護支援分野{y['kijun'][0]}・保健医療福祉サービス分野{y['kijun'][1]}）と出題の論点、過去問形式の問題つき。")
+        crumbs = [("過去問対策", "kakomon/index.html"), (lab, None)]
+        topics = "".join(
+            f'<section class="q-block"><h3 class="q-h2">{esc(name)}</h3><p>{esc(text)}</p>'
+            f'<p class="site-page-note">この分野を練習する：<br>{field_links(depth, fids, mock, prac, ichi)}</p></section>'
+            for fids, name, text in y["topics"])
+        srcs = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in year_sources(y))
+        others = "".join(f'<li><a href="{p}{year_path(o)}">ケアマネ試験 {esc(year_label(o))}の過去問</a>（合格率{esc(o["rate"])}）</li>'
+                         for o in YEARS if o is not y)
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon")}
+<h1 class="q-h1">ケアマネ試験 {esc(lab)}の過去問</h1>
+<section class="q-block" aria-labelledby="y-res">
+<h2 id="y-res" class="q-h2">試験の結果（厚生労働省の発表）</h2>
+<table class="seo-info-table"><tbody>
+<tr><th>試験日</th><td>{esc(y['date'])}</td></tr>
+<tr><th>受験者数（全国）</th><td>{esc(y['exam'])}</td></tr>
+<tr><th>合格者数（全国）</th><td>{esc(y['pass'])}</td></tr>
+<tr><th>合格率</th><td>{esc(y['rate'])}</td></tr>
+</tbody></table>
+</section>
+<section class="q-block" aria-labelledby="y-kijun">
+<h2 id="y-kijun" class="q-h2">合格基準と補正</h2>
+<table class="cm-table"><thead><tr><th>分野</th><th>問題数</th><th>合格点</th></tr></thead><tbody>
+<tr><th>介護支援分野</th><td>25問</td><td>{esc(y['kijun'][0])}以上</td></tr>
+<tr><th>保健医療福祉サービス分野</th><td>35問</td><td>{esc(y['kijun'][1])}以上</td></tr>
+</tbody></table>
+<p>配点は1問1点で、2つの分野の両方で合格点に達した人が合格です。合格点は、分野ごとに正答率70％を基準とし、問題の難易度で補正して決められています（{esc(y['kai'])}も補正あり）。</p>
+</section>
+<section class="q-block" aria-labelledby="y-prob">
+<h2 id="y-prob" class="q-h2">試験問題と正答番号</h2>
+<p>{esc(y['kai'])}の試験問題と正答番号・合格基準は、東京都が公式サイトで公開しています。</p>
+<ul>
+<li><a href="{TOKYO_DOC}{y['tokyo']['mondai']}" target="_blank" rel="noopener">{esc(y['kai'])} 試験問題（PDF・東京都）</a></li>
+<li><a href="{TOKYO_DOC}{y['tokyo']['seitou']}" target="_blank" rel="noopener">{esc(y['kai'])} 正答番号・合格基準（PDF・東京都）</a></li>
+<li><a href="{TOKYO_URL}" target="_blank" rel="noopener">介護支援専門員の試験情報（東京都福祉局）</a></li>
+</ul>
+<p class="site-page-note">問題の作成機関である社会福祉振興・試験センターの「<a href="{SSSC_PAST_URL}" target="_blank" rel="noopener">過去問題利用にあたっての留意事項等</a>」に従い、このページでは問題の文言を載せず、論点だけを編集部の言葉でまとめています。このページの説明は試験センター・東京都とは関係がありません。</p>
+</section>
+<section aria-labelledby="y-pt">
+<h2 id="y-pt" class="q-h2">出題の論点</h2>
+<p>東京都が公開している{esc(y['kai'])}の試験問題を読み、区分ごとに問われた主な論点を編集部がまとめました。その後の制度改正で結論が変わる論点があるため、今の制度での確認には、各分野のページの問題を使ってください。</p>
+{topics}
+</section>
+<section class="q-block" aria-labelledby="y-how">
+<h2 id="y-how" class="q-h2">この回の過去問の使い方</h2>
+<ol>
+<li>公開されている60問を、本番と同じく時間を計って通して解き、介護支援分野と保健医療福祉サービス分野のそれぞれで合格点に届いたかを確かめる。</li>
+<li>間違えた論点を、このサイトの分野別の<a href="{p}kakomon/index.html#k-field">過去問形式の問題</a>・実践演習・一問一答で、今の制度で確認する。</li>
+<li>本番と同じ60問で通して解くなら、<a href="{p}{set_path(1)}">過去問形式（{SET_NAME[1]}）</a>を使う。</li>
+</ol>
+</section>
+<section class="q-block" aria-labelledby="y-src">
+<h2 id="y-src" class="q-h2">確かめた資料（{esc(PAST['checked'])}確認）</h2>
+<ul>{srcs}</ul>
+</section>
+<section class="q-block">
+<h2 class="q-h2">ほかの回の過去問</h2>
+<ul>{others}</ul>
+<p><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（公開状況・勉強法）</a></p>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+
+
+def year_list_html(depth: int) -> str:
+    p = rel(depth)
+    rows = "".join(
+        f'<tr><th><a href="{p}{year_path(y)}">{esc(year_label(y))}</a></th><td>{esc(y["date"][:y["date"].index("（")])}</td>'
+        f'<td>{esc(y["exam"])}</td><td>{esc(y["pass"])}</td><td>{esc(y["rate"])}</td>'
+        f'<td>介護支援{esc(y["kijun"][0])}・保健医療福祉{esc(y["kijun"][1])}</td></tr>' for y in YEARS)
+    return (f'<table class="cm-table"><thead><tr><th>回</th><th>試験日</th><th>受験者</th><th>合格者</th><th>合格率</th><th>合格点</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table>')
+
+
 KAKOMON_FAQ = [
     ("ケアマネ試験の過去問はどこで見られますか？",
      "東京都が公式サイトで、第21回（2018年度）から第29回（2026年度）までの試験問題と、正答番号・合格基準を公開しています。"
@@ -889,9 +1046,11 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     path = "kakomon/index.html"
     n_i, n_p, n_m = len(ichi), len(prac), len(mock)
     sets = sorted({int(r["set"]) for r in mock})
-    title = f"{EXAM}の過去問｜公開状況・利用の条件と過去問形式{n_m}問（60問×{len(sets)}回分・無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}（{EXAM_FULL}）の過去問は東京都が第21回〜第29回の問題を公開し、正答番号と合格基準は各府県も公表しています。"
-            f"公開状況と使うときの注意、本番と同じ形式の過去問形式{n_m}問（60問×{len(sets)}回分）・実践演習{n_p}問・一問一答{n_i}問、勉強法を紹介します。")
+    title = fit_title(f"{EXAM} 過去問", f"公開状況と過去問形式{n_m}問（60問×{len(sets)}回分・無料）", BRAND)
+    desc = fit_desc(f"{EXAM}の過去問は東京都が第21回〜第29回の問題を公開し、正答番号と合格基準は各府県も公表しています。"
+                    f"公開状況と使うときの注意、過去問形式{n_m}問・実践演習{n_p}問・一問一答{n_i}問を紹介。",
+                    f"{EXAM}の過去問は東京都が第21回〜第29回の問題を公開しています。"
+                    f"公開状況と使うときの注意、過去問形式{n_m}問・実践演習{n_p}問・一問一答{n_i}問を紹介。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
     set_links = "".join(
         f'<li><a href="{p}{set_path(s)}">{esc(EXAM)}の過去問形式（{SET_NAME[s]}）全{sum(1 for r in mock if int(r["set"]) == s)}問</a></li>' for s in sets)
@@ -906,6 +1065,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
     ld_items = [(f"{EXAM}の過去問形式（{SET_NAME[s]}）", set_path(s)) for s in sets]
+    ld_items += [(f"ケアマネ試験 {year_label(y)}の過去問", year_path(y)) for y in YEARS]
     ld_items += [(f"{EXAM}の過去問（{FIELD_NAME[f]}）", field_path(f)) for f in FIELD_ORDER]
     item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（回別・分野別）", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": name,
@@ -952,6 +1112,12 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <ul>{set_links}</ul>
 <p>各問題には、次の3つの水準を表示しています。</p>
 <ul>{level_list}</ul>
+</section>
+
+<section class="q-block" aria-labelledby="k-years-h" id="k-years">
+<h2 id="k-years-h" class="q-h2">回ごとの過去問（合格率・合格基準・出題の論点）</h2>
+<p>直近5回について、試験日・受験者数・合格率（厚生労働省の発表）、合格基準（東京都が公開している資料）、公式の問題へのリンクと分野ごとの出題の論点をまとめています。</p>
+{year_list_html(depth)}
 </section>
 
 <section class="q-block" aria-labelledby="k-field">
@@ -1013,7 +1179,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 </section>
 </main>
 """
-    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + body + foot(depth))
+    write(path, head(depth, title, desc, path, crumbs=[("過去問対策", None)], extra_ld=[faq_ld, item_ld]) + with_related(body, depth) + foot(depth))
 
 
 # ---------------------------------------------------------------- SPA データ
@@ -1101,6 +1267,36 @@ APP_REPLACE = [
     ("予想模試", "有料の問題集"),
     ("4択 1–4", "番号キー"),
 ]
+
+
+def related_kakomon_links() -> list:
+    """関連する分野サイトの過去問の入口（subsites/related-kakomon.json の pairs で結んだ相手）。"""
+    rel = json.loads((ROOT.parent / "related-kakomon.json").read_text(encoding="utf-8"))
+    me = ROOT.name
+    others = [b if a == me else a for a, b in rel["pairs"] if me in (a, b)]
+    return [(o, rel["sites"][o]) for o in others]
+
+
+def related_kakomon_html(depth: int, top: bool = False) -> str:
+    """「関連する過去問対策」の欄。depth はサイトの入口からの深さ（本体のドメイン直下の相手サイトへ張る）。"""
+    links = related_kakomon_links()
+    if not links:
+        return ""
+    up = "../" * (depth + 1)
+    lis = "".join(f'<li><a href="{up}{d}/kakomon/">{esc(s["exam"])}の過去問（無料・解説つき）</a>：{esc(s["note"])}</li>'
+                  for d, s in links)
+    if top:
+        return ('<section class="top-related-kakomon" aria-labelledby="top-rel-h" style="margin:28px 0 8px;font-size:14px;line-height:1.9">'
+                '<h2 id="top-rel-h" style="font-size:15px;font-weight:700;margin:0 0 6px">関連する過去問対策</h2>'
+                f'<ul style="margin:0;padding-left:1.2em">{lis}</ul></section>')
+    return (f'<section class="q-block" aria-labelledby="k-rel"><h2 id="k-rel" class="q-h2">関連する過去問対策</h2>'
+            f'<ul>{lis}</ul></section>')
+
+
+def with_related(body: str, depth: int) -> str:
+    """本文の </main> の前に「関連する過去問対策」の欄を入れる。"""
+    i = body.rfind("</main>")
+    return body if i < 0 else body[:i] + related_kakomon_html(depth) + "\n" + body[i:]
 
 
 def replace_block(s: str, start: str, end: str, new: str) -> str:
@@ -1205,9 +1401,11 @@ def patch_app_sets(s: str) -> str:
 
 
 def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> tuple[str, str]:
-    title = f"{EXAM}（{EXAM_FULL}）の過去問対策｜過去問形式・実践演習・一問一答（無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}（{EXAM_FULL}）の過去問対策に。本番と同じ5つの選択肢から2つ・3つ選ぶ形式の過去問形式{n_mock}問（60問×3回分）・"
-            f"実践演習{n_prac}問・一問一答{n_ichi}問を、介護保険法などの根拠と解説つきで無料公開。スマホですぐ学習できます。")
+    title = fit_title(f"{EXAM} 過去問", f"過去問形式{n_mock}問・実践演習・一問一答（無料・解説つき）", BRAND)
+    desc = fit_desc(f"{EXAM}の過去問対策サイト（{EXAM_FULL}）。本番と同じ形式の過去問形式{n_mock}問（60問×3回分）・"
+                    f"実践演習{n_prac}問・一問一答{n_ichi}問を、介護保険法などの根拠と解説つきで無料公開。",
+                    f"{EXAM}の過去問対策サイト。本番と同じ形式の過去問形式{n_mock}問（60問×3回分）・"
+                    f"実践演習{n_prac}問・一問一答{n_ichi}問を、介護保険法などの根拠と解説つきで無料公開。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": BRAND, "url": f"{ORIGIN}/",
          "description": CFG["organizationDescription"],
@@ -1276,7 +1474,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     seo, title = index_seo_head(n_ichi, n_prac, n_mock)
     s = replace_block(s, "<!--INDEX_SEO_HEAD-->", "<!--/INDEX_SEO_HEAD-->", seo)
     s = replace_block(s, "<!--INDEX_NOSCRIPT-->", "<!--/INDEX_NOSCRIPT-->", index_noscript())
-    s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(title) + m.group(2), s)
+    s = top_h1_fix(s, f"{EXAM}の過去問対策（{EXAM_FULL}）")
     fields_js = ",\n".join(
         f'      {{ id: "{f["id"]}", name: "{f["name"]}", aliases: {json.dumps(f["aliases"], ensure_ascii=False)}, legacyGlossaryCat: "{f["id"]}" }}'
         for f in FIELDS)
@@ -1303,6 +1501,8 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int) -> None:
     s = s.replace("<head>", "<head>\n" + STORAGE_SHIM, 1)
     # 土台のプログラム内の注記に残る「4択」（動作には関係しない）も書き換える
     s = s.replace("4択", "選択式")
+    s = must_sub(s, '<div id="daily-status-wrap"></div>',
+                 '<div id="daily-status-wrap"></div>\n      ' + related_kakomon_html(0, top=True), "トップの関連する過去問対策")
     write("index.html", s)
 
 
@@ -1548,6 +1748,8 @@ def check_leftovers() -> None:
         if p.suffix not in (".html", ".js", ".json", ".webmanifest", ".css", ".xml", ".txt"):
             continue
         text = p.read_text(encoding="utf-8")
+        # 「関連する過去問対策」の欄は、ほかの分野サイトの名前を書くので対象外
+        text = re.sub(r'<section class="[^"]*" aria-labelledby="(?:top-rel-h|k-rel)".*?</section>', "", text, flags=re.S)
         rel_p = p.relative_to(DIST).as_posix()
         for w in LEFTOVER:
             # 学習アプリの「級」の仕組み（中級・上級の区分があるときだけ表示）は対象外
@@ -1590,6 +1792,7 @@ def main() -> None:
     build_kakomon_sets(mock)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    build_year_pages(ichi, prac, mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()

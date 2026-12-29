@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'uw-pwa-0d5c9fb76b';
-const CORE = ["/underwriting/", "/underwriting/index.html", "/underwriting/site-pages.css", "/underwriting/site-theme.css", "/underwriting/seo-editorial.css", "/underwriting/site-q-index.js", "/underwriting/site-config.js", "/underwriting/exam-site-data-past.js", "/underwriting/exam-site-data-practice.js", "/underwriting/exam-site-data-ichimondou.js", "/underwriting/assets/brand/icon-192.png", "/assets/app-cb36545a8740.css", "/assets/app-842fd8c3fdc9.js", "/assets/app-6c20ea6e630c.js", "/assets/app-2f8c00722079.js", "/assets/app-375249e9ccff.js"];
+const CACHE = 'uw-pwa-f943a91688';
+const CORE = ["/underwriting/", "/underwriting/index.html", "/underwriting/site-pages.css", "/underwriting/site-theme.css", "/underwriting/seo-editorial.css", "/underwriting/site-q-index.js", "/underwriting/site-config.js", "/underwriting/exam-site-data-past.js", "/underwriting/exam-site-data-practice.js", "/underwriting/exam-site-data-ichimondou.js", "/underwriting/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

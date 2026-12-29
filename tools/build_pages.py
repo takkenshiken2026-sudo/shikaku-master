@@ -110,9 +110,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/shobosetsubishi/）として公開。subsites/shobosetsubishi で生成する。いまは乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類・乙種第2類・甲種第2類・乙種第3類・甲種第3類・甲種特類
     {"name": "消防設備士試験 過去問対策サイト", "url": "https://shikaku-master.jp/shobosetsubishi/",
      "tagline": "乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類・乙種第2類・甲種第2類・乙種第3類・甲種第3類・甲種特類（過去問形式・実践演習・一問一答）", "certs": ["c-4501", "c-4502"]},
-    # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。いまは簿記論・財務諸表論
-    {"name": "税理士試験 過去問対策サイト（簿記論・財務諸表論）", "url": "https://shikaku-master.jp/zeirishi/",
-     "tagline": "会計科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},
+    # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。簿記論・財務諸表論と税法8科目の全10科目
+    {"name": "税理士試験 過去問対策サイト（全10科目）", "url": "https://shikaku-master.jp/zeirishi/",
+     "tagline": "簿記論・財務諸表論・法人税法など全10科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},
     # 本体のディレクトリ（site/sharoshi/）として公開。subsites/sharoshi で生成する。
     {"name": "社労士試験 過去問対策サイト", "url": "https://shikaku-master.jp/sharoshi/",
      "tagline": "選択式・択一式（過去問形式・実践演習・一問一答）", "certs": ["c-2510"]},
@@ -121,6 +121,49 @@ PARTNER_BY_CERT = {}
 for _p in PARTNER_SITES:
     for _c in _p["certs"]:
         PARTNER_BY_CERT.setdefault(_c, []).append(_p)
+
+# 本体のディレクトリとして公開している分野サイト（site/<dir>/）の過去問の入口。
+# 分野別ページ（bunya/<slug>.html）と資格詳細ページ（c/<slug>.html）から、同じサイト内のリンクとして張る。
+# bunya: 載せる分野別ページの slug（MAJOR_SLUGS の値）。certs: 資格 slug → (過去問の入口のパス, リンク文の試験名)。
+SUBSITE_KAKOMON = [
+    {"dir": "zeirishi", "exam": "税理士試験", "note": "全10科目の年度別の出題と過去問形式の問題",
+     "bunya": ["finance"], "certs": {"c-2503": ("kakomon/", "税理士試験")}},
+    {"dir": "boki", "exam": "日商簿記（3級・2級）", "note": "2027年度の出題区分表に対応した過去問形式の問題",
+     "bunya": ["finance"], "certs": {"c-3625": ("kakomon/", "日商簿記3級"), "c-3624": ("kakomon/2kyu/", "日商簿記2級")}},
+    {"dir": "shoken-analyst", "exam": "証券アナリスト1次試験", "note": "科目Ⅰ・Ⅱ・Ⅲの過去問形式の問題",
+     "bunya": ["finance"], "certs": {"c-2504": ("kakomon/", "証券アナリスト1次試験")}},
+    {"dir": "sharoshi", "exam": "社労士試験", "note": "選択式・択一式の過去問形式の問題と合格基準",
+     "bunya": ["law", "finance"], "certs": {"c-2510": ("kakomon/", "社労士試験")}},
+    {"dir": "underwriting", "exam": "アンダーライティング", "note": "生命保険の危険選択（初級・中級・上級）の過去問形式の問題",
+     "bunya": ["finance"], "certs": {}},
+    {"dir": "caremane", "exam": "ケアマネ試験", "note": "介護支援専門員実務研修受講試験の過去問形式の問題",
+     "bunya": ["welfare"], "certs": {"c-2308": ("kakomon/", "ケアマネ試験")}},
+    {"dir": "hoikushi", "exam": "保育士試験", "note": "筆記9科目の過去問形式の問題",
+     "bunya": ["welfare", "education"], "certs": {"c-2303": ("kakomon/", "保育士試験")}},
+    {"dir": "shobosetsubishi", "exam": "消防設備士", "note": "乙種・甲種 全13区分の過去問形式の問題",
+     "bunya": ["safety"], "certs": {"c-4501": ("kakomon/", "消防設備士（甲種）"), "c-4502": ("kakomon/", "消防設備士（乙種）")}},
+    {"dir": "kanken", "exam": "漢検", "note": "日本漢字能力検定 5級〜2級の過去問形式の問題",
+     "bunya": ["language"], "certs": {"c-3512": ("kakomon/2kyu/", "漢検2級")}},
+]
+
+
+def bunya_kakomon_html(bslug):
+    """分野別ページに、その分野の分野サイトの過去問の入口を並べる（同じサイト内のリンク）。"""
+    subs = [s for s in SUBSITE_KAKOMON if bslug in s["bunya"]]
+    if not subs:
+        return ""
+    items = "".join(
+        f'<li><a href="../{s["dir"]}/kakomon/">{esc(s["exam"])}の過去問（無料・解説つき）</a>'
+        f'<span class="muted">：{esc(s["note"])}</span></li>' for s in subs)
+    return ('<section class="bunya-kakomon" aria-labelledby="bk-h">'
+            '<h2 id="bk-h">この分野の過去問対策（無料・解説つき）</h2>'
+            f'<ul class="bunya-kakomon-list">{items}</ul></section>')
+
+
+def cert_kakomon_links(slug):
+    """資格詳細ページから、対応する分野サイトの過去問の入口へのリンク（同じサイト内）。"""
+    return [(f'../{s["dir"]}/{s["certs"][slug][0]}', s["certs"][slug][1])
+            for s in SUBSITE_KAKOMON if slug in s["certs"]]
 
 
 def partner_cards_html():
@@ -141,9 +184,12 @@ def partner_detail_html(slug):
         f'<a class="partner-detail-card" href="{esc(p["url"])}" target="_blank" rel="noopener">'
         f'<span class="pd-name">{esc(p["name"])}<span class="partner-ext" aria-hidden="true">↗</span></span>'
         f'<span class="pd-tag">{esc(p["tagline"])}</span></a>' for p in ps)
+    kako = "".join(f'<li><a href="{esc(u)}">{esc(lb)}の過去問（無料・解説つき）</a></li>'
+                   for u, lb in cert_kakomon_links(slug))
+    kako = f'<ul class="partner-kakomon-links">{kako}</ul>' if kako else ""
     return ('<section class="detail-section detail-section--partner" aria-labelledby="pd-h">'
             '<h2 class="detail-section-title" id="pd-h">この資格の対策サイト</h2>'
-            f'<div class="partner-detail-grid">{items}</div>'
+            f'<div class="partner-detail-grid">{items}</div>{kako}'
             '<p class="detail-footnote">当サイト運営者が制作している学習・対策サイトです。</p>'
             '</section>')
 
@@ -2687,6 +2733,7 @@ def build_category_pages(indexable, popular_slugs=None):
             f"合格率・実施団体・公式サイトを詳細ページで確認できます。</p>"
             f'<p class="muted">区分の内訳: {esc(tparts)}。'
             f"主なカテゴリ: {esc('、'.join(cats[:12]))}{'ほか' if len(cats) > 12 else ''}。</p>"
+            + bunya_kakomon_html(slug)
             + _category_table(items, depth=1, popular_slugs=popular_slugs)
             + "</div>"
         )
@@ -6084,6 +6131,10 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .page-feature .hub-grp + .all-certs-table-wrap{margin-top:4px}
 .page-bunya .all-certs-cell--cat,
 .page-feature .all-certs-cell--cat{white-space:normal;min-width:8em;max-width:14em}
+.bunya-kakomon{margin:14px 0 18px;padding:14px 18px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius)}
+.bunya-kakomon h2{font-size:1.05rem;margin:0 0 .4em}
+.bunya-kakomon-list{margin:0;padding-left:1.2em;line-height:1.9}
+.partner-kakomon-links{margin:12px 0 0;padding-left:1.2em;line-height:1.9}
 
 /* Stats page */
 .stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
