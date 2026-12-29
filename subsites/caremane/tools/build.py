@@ -842,6 +842,120 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict]) -
 
 
 # ---------------------------------------------------------------- 過去問対策の入口（「過去問」で検索する人向け）
+# ---------------------------------------------------------------- 年度別の過去問ページ（kakomon/dai25kai/〜）
+PAST = json.loads((DATA / "past_exams.json").read_text(encoding="utf-8"))
+YEARS = PAST["years"]
+TOKYO_DOC = "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/"
+
+
+def year_path(y: dict) -> str:
+    return f"kakomon/{y['slug']}/index.html"
+
+
+def year_label(y: dict) -> str:
+    return f"{y['kai']}（{y['nendo']}）"
+
+
+def field_links(depth: int, fids: list[str], mock: list[dict], prac: list[dict], ichi: list[dict]) -> str:
+    p = rel(depth)
+    return "<br>".join(
+        f'<a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}の過去問形式（{sum(1 for r in mock if r["field"] == f)}問）</a>'
+        f'・<a href="{p}q/practice/index.html#{f}">実践演習（{sum(1 for r in prac if r["field"] == f)}問）</a>'
+        f'・<a href="{p}q/ichimon/index.html#{f}">一問一答（{sum(1 for r in ichi if r["field"] == f)}問）</a>' for f in fids)
+
+
+def year_sources(y: dict) -> list[tuple[str, str]]:
+    return [(f"厚生労働省「{y['kai']}介護支援専門員実務研修受講試験の実施状況について」", y["mhlw"]),
+            (f"東京都「{y['nendo']}（{y['kai']}）」正答番号・合格基準（PDF）", TOKYO_DOC + y["tokyo"]["seitou"]),
+            (f"東京都「{y['nendo']}（{y['kai']}）」試験問題（PDF）", TOKYO_DOC + y["tokyo"]["mondai"]),
+            ("東京都福祉局「介護支援専門員の試験情報」", TOKYO_URL)]
+
+
+def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    for y in YEARS:
+        path = year_path(y)
+        depth = path.count("/")
+        p = rel(depth)
+        lab = year_label(y)
+        title = f"ケアマネ試験 {lab}の過去問｜合格率・合格基準と出題の論点｜{BRAND}"
+        desc = (f"{EXAM_FULL}{lab}（{y['date'][:5]}実施）の結果と過去問。受験者{y['exam']}・合格者{y['pass']}・合格率{y['rate']}、"
+                f"合格基準（介護支援分野{y['kijun'][0]}・保健医療福祉サービス分野{y['kijun'][1]}）を公式の発表で確認。分野ごとの出題の論点と対応する過去問形式の問題つき。")
+        crumbs = [("過去問対策", "kakomon/index.html"), (lab, None)]
+        topics = "".join(
+            f'<section class="q-block"><h3 class="q-h2">{esc(name)}</h3><p>{esc(text)}</p>'
+            f'<p class="site-page-note">この分野を練習する：<br>{field_links(depth, fids, mock, prac, ichi)}</p></section>'
+            for fids, name, text in y["topics"])
+        srcs = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in year_sources(y))
+        others = "".join(f'<li><a href="{p}{year_path(o)}">ケアマネ試験 {esc(year_label(o))}の過去問</a>（合格率{esc(o["rate"])}）</li>'
+                         for o in YEARS if o is not y)
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon")}
+<h1 class="q-h1">ケアマネ試験 {esc(lab)}の過去問</h1>
+<section class="q-block" aria-labelledby="y-res">
+<h2 id="y-res" class="q-h2">試験の結果（厚生労働省の発表）</h2>
+<table class="seo-info-table"><tbody>
+<tr><th>試験日</th><td>{esc(y['date'])}</td></tr>
+<tr><th>受験者数（全国）</th><td>{esc(y['exam'])}</td></tr>
+<tr><th>合格者数（全国）</th><td>{esc(y['pass'])}</td></tr>
+<tr><th>合格率</th><td>{esc(y['rate'])}</td></tr>
+</tbody></table>
+</section>
+<section class="q-block" aria-labelledby="y-kijun">
+<h2 id="y-kijun" class="q-h2">合格基準と補正</h2>
+<table class="cm-table"><thead><tr><th>分野</th><th>問題数</th><th>合格点</th></tr></thead><tbody>
+<tr><th>介護支援分野</th><td>25問</td><td>{esc(y['kijun'][0])}以上</td></tr>
+<tr><th>保健医療福祉サービス分野</th><td>35問</td><td>{esc(y['kijun'][1])}以上</td></tr>
+</tbody></table>
+<p>配点は1問1点で、2つの分野の両方で合格点に達した人が合格です。合格点は、分野ごとに正答率70％を基準とし、問題の難易度で補正して決められています（{esc(y['kai'])}も補正あり）。</p>
+</section>
+<section class="q-block" aria-labelledby="y-prob">
+<h2 id="y-prob" class="q-h2">試験問題と正答番号</h2>
+<p>{esc(y['kai'])}の試験問題と正答番号・合格基準は、東京都が公式サイトで公開しています。</p>
+<ul>
+<li><a href="{TOKYO_DOC}{y['tokyo']['mondai']}" target="_blank" rel="noopener">{esc(y['kai'])} 試験問題（PDF・東京都）</a></li>
+<li><a href="{TOKYO_DOC}{y['tokyo']['seitou']}" target="_blank" rel="noopener">{esc(y['kai'])} 正答番号・合格基準（PDF・東京都）</a></li>
+<li><a href="{TOKYO_URL}" target="_blank" rel="noopener">介護支援専門員の試験情報（東京都福祉局）</a></li>
+</ul>
+<p class="site-page-note">問題の作成機関である社会福祉振興・試験センターの「<a href="{SSSC_PAST_URL}" target="_blank" rel="noopener">過去問題利用にあたっての留意事項等</a>」に従い、このページでは問題の文言を載せず、論点だけを編集部の言葉でまとめています。このページの説明は試験センター・東京都とは関係がありません。</p>
+</section>
+<section aria-labelledby="y-pt">
+<h2 id="y-pt" class="q-h2">出題の論点</h2>
+<p>東京都が公開している{esc(y['kai'])}の試験問題を読み、区分ごとに問われた主な論点を編集部がまとめました。その後の制度改正で結論が変わる論点があるため、今の制度での確認には、各分野のページの問題を使ってください。</p>
+{topics}
+</section>
+<section class="q-block" aria-labelledby="y-how">
+<h2 id="y-how" class="q-h2">この回の過去問の使い方</h2>
+<ol>
+<li>公開されている60問を、本番と同じく時間を計って通して解き、介護支援分野と保健医療福祉サービス分野のそれぞれで合格点に届いたかを確かめる。</li>
+<li>間違えた論点を、このサイトの分野別の<a href="{p}kakomon/index.html#k-field">過去問形式の問題</a>・実践演習・一問一答で、今の制度で確認する。</li>
+<li>本番と同じ60問で通して解くなら、<a href="{p}{set_path(1)}">過去問形式（{SET_NAME[1]}）</a>を使う。</li>
+</ol>
+</section>
+<section class="q-block" aria-labelledby="y-src">
+<h2 id="y-src" class="q-h2">確かめた資料（{esc(PAST['checked'])}確認）</h2>
+<ul>{srcs}</ul>
+</section>
+<section class="q-block">
+<h2 class="q-h2">ほかの回の過去問</h2>
+<ul>{others}</ul>
+<p><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（公開状況・勉強法）</a></p>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+
+
+def year_list_html(depth: int) -> str:
+    p = rel(depth)
+    rows = "".join(
+        f'<tr><th><a href="{p}{year_path(y)}">{esc(year_label(y))}</a></th><td>{esc(y["date"][:y["date"].index("（")])}</td>'
+        f'<td>{esc(y["exam"])}</td><td>{esc(y["pass"])}</td><td>{esc(y["rate"])}</td>'
+        f'<td>介護支援{esc(y["kijun"][0])}・保健医療福祉{esc(y["kijun"][1])}</td></tr>' for y in YEARS)
+    return (f'<table class="cm-table"><thead><tr><th>回</th><th>試験日</th><th>受験者</th><th>合格者</th><th>合格率</th><th>合格点</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table>')
+
+
 KAKOMON_FAQ = [
     ("ケアマネ試験の過去問はどこで見られますか？",
      "東京都が公式サイトで、第21回（2018年度）から第29回（2026年度）までの試験問題と、正答番号・合格基準を公開しています。"
@@ -901,6 +1015,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
     faq_ld = {"@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
     ld_items = [(f"{EXAM}の過去問形式（{SET_NAME[s]}）", set_path(s)) for s in sets]
+    ld_items += [(f"ケアマネ試験 {year_label(y)}の過去問", year_path(y)) for y in YEARS]
     ld_items += [(f"{EXAM}の過去問（{FIELD_NAME[f]}）", field_path(f)) for f in FIELD_ORDER]
     item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（回別・分野別）", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": name,
@@ -947,6 +1062,12 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <ul>{set_links}</ul>
 <p>各問題には、次の3つの水準を表示しています。</p>
 <ul>{level_list}</ul>
+</section>
+
+<section class="q-block" aria-labelledby="k-years-h" id="k-years">
+<h2 id="k-years-h" class="q-h2">回ごとの過去問（合格率・合格基準・出題の論点）</h2>
+<p>直近5回について、試験日・受験者数・合格率（厚生労働省の発表）、合格基準（東京都が公開している資料）、公式の問題へのリンクと分野ごとの出題の論点をまとめています。</p>
+{year_list_html(depth)}
 </section>
 
 <section class="q-block" aria-labelledby="k-field">
@@ -1585,6 +1706,7 @@ def main() -> None:
     build_kakomon_sets(mock)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    build_year_pages(ichi, prac, mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
