@@ -31,6 +31,7 @@ import hashlib
 import html
 import json
 import re
+from os.path import commonprefix
 import shutil
 from collections import Counter
 from datetime import date
@@ -555,6 +556,67 @@ def short(s: str, n: int = 38) -> str:
     return s if len(s) <= n else s[: n - 1] + "…"
 
 
+def fit_title(*parts: str, limit: int = 60) -> str:
+    """題名を「｜」でつなぐ。最後の要素はサイト名。limit を超えるときはサイト名を落とし、
+    それでも超えるときは間の補足を後ろから落とす。"""
+    ps = [p for p in parts if p]
+    if len("｜".join(ps)) > limit and len(ps) > 1:
+        ps = ps[:-1]
+    while len(ps) > 1 and len("｜".join(ps)) > limit:
+        del ps[-1]
+    return "｜".join(ps)
+
+
+def fit_desc(*cands: str, limit: int = 120) -> str:
+    """説明文の候補から、limit 文字以内に収まる最初のものを返す（どれも超えるときは最後の候補）。"""
+    for c in cands:
+        if len(c) <= limit:
+            return c
+    return cands[-1]
+
+
+def top_h1_fix(s: str, h1: str) -> str:
+    """トップの h1 を「試験名の過去問対策」が主旨の1つにまとめる。サイト名はロゴの p 要素に残す。"""
+    s = must_sub(s, ".auth-logo h1{", ".auth-logo h1,.auth-logo .auth-logo-name{", "ロゴの見出しの書式")
+    s = re.sub(r'(<div class="auth-logo">.*?)<h1>(.*?)</h1>', r'\1<p class="auth-logo-name">\2</p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<noscript>.*?)<h1>(.*?)</h1>', r'\1<p><strong>\2</strong></p>', s, count=1, flags=re.S)
+    s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(h1) + m.group(2), s)
+    s = must_sub(s, "const _HOME_STATIC_TITLE = document.title;",
+                 "const _HOME_STATIC_TITLE = document.title;\n"
+                 "const _HOME_STATIC_H1 = (document.getElementById('doc-main-h1') || {}).textContent || '';",
+                 "トップの h1 の保持")
+    s = must_sub(s, "if (docH1) docH1.textContent = seo.title;",
+                 "if (docH1) docH1.textContent = (id === 'quiz-start' && _HOME_STATIC_H1) ? _HOME_STATIC_H1 : seo.title;",
+                 "トップの h1 の更新")
+    if s.count("<h1") != 1:
+        raise SystemExit(f"トップの h1 が1つになっていません: {s.count('<h1')}")
+    return s
+
+
+def unique_excerpts(rows: list[dict], key: str = "statement", n: int = 30) -> dict:
+    """題名用の抜粋。同じ分野で抜粋が重なる問題だけ、違いが出るところまで抜粋を延ばす。"""
+    out = {r["id"]: short(r[key], n) for r in rows}
+    groups: dict = {}
+    for r in rows:
+        groups.setdefault((r["field"], out[r["id"]]), []).append(r)
+    for grp in groups.values():
+        if len(grp) < 2:
+            continue
+        texts = [re.sub(r"\s+", "", r[key]) for r in grp]
+        for r, t in zip(grp, texts):
+            others = [o for o in texts if o != t]
+            k = max((len(commonprefix([t, o])) for o in others), default=0)
+            out[r["id"]] = short(r[key], min(max(n, k + 8), 70))
+        seen: dict = {}
+        for r in grp:
+            seen.setdefault(out[r["id"]], []).append(r)
+        for ex, same in seen.items():
+            if len(same) > 1:
+                for r in same:
+                    out[r["id"]] = f"{ex}（{r['id']}）"
+    return out
+
+
 # ---------------------------------------------------------------- 一問一答
 def ichi_sorted(ichi: list[dict]) -> list[dict]:
     """科目順に並べ、科目内は○と×が偏らないよう比率に応じて交互に並べる（URLの番号は変えない）。"""
@@ -578,11 +640,12 @@ def ichi_path(r: dict) -> str:
 
 def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
     rows = ichi_sorted(ichi)
+    excerpt = unique_excerpts(rows)
     list_label = "一問一答一覧"
     for i, r in enumerate(rows):
         depth = 4
         fname = FIELD_NAME[r["field"]]
-        title = f"{EXAM} 一問一答「{short(r['statement'], 30)}」（{fname}）｜{BRAND}"
+        title = f"{EXAM} 一問一答「{excerpt[r['id']]}」（{fname}）｜{BRAND}"
         desc = f"{EXAM}（{EXAM_FULL}）の一問一答（{fname}）。{short(r['statement'], 80)} ○か×かを答え、解説と根拠を確認できます。"
         prev = (ichi_path(rows[i - 1]), short(rows[i - 1]["statement"], 26)) if i > 0 else None
         nxt = (ichi_path(rows[i + 1]), short(rows[i + 1]["statement"], 26)) if i + 1 < len(rows) else None
@@ -627,8 +690,9 @@ def build_ichimon(ichi: list[dict], prac: list[dict]) -> None:
             f'<li class="q-similar-item"><a class="q-similar-card" href="{rel(depth)}{ichi_path(r)}"><span class="q-similar-text">{esc(r["statement"])}</span></a></li>'
             for r in items)
         secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（{len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
-    title = f"{EXAM}の一問一答 {len(rows)}問（科目別・解説つき）｜{BRAND}"
-    desc = CFG["seoCopy"]["ichimonIndexDescription"].replace("{count}", str(len(rows)))
+    title = fit_title(f"{EXAM} 一問一答 {len(rows)}問", "科目別・解説つき", BRAND)
+    desc = (f"{EXAM}の過去問対策に使える一問一答{len(rows)}問を科目別に掲載。"
+            "労働基準法・健康保険法などの定めを1文ずつ○×で確認できます。全問解説・根拠つき・無料。")
     body = f"""<main class="q-static-main">
 {crumb(depth, [(list_label, None)])}
 {tabs("ichimon")}
@@ -847,9 +911,9 @@ def build_practice(prac: list[dict], sen: list[dict]) -> None:
             f'<li class="q-similar-item"><a class="q-similar-card" href="{rel(depth)}{prac_path(r)}"><span class="q-similar-text">第{r["no"]}問　{level_badge(r)}　{esc(r["stem"])}</span></a></li>'
             for r in items)
         secs.append(f'<section class="q-block" id="{fid}"><h2 class="q-h2">{esc(FIELD_NAME[fid])}（択一式 {len(items)}問）</h2><ul class="q-similar-list">{lis}</ul></section>')
-    title = f"{EXAM}の実践演習 {len(rows) + len(sp)}問（択一式・選択式・科目別・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}（{EXAM_FULL}）の実践演習を科目別に掲載。本番と同じく5つの選択肢から1つ選ぶ択一式{len(rows)}問と、"
-            f"空欄に語句を選ぶ選択式{len(sp)}問。全問に解説と根拠（条文番号など）つきで、無料で解けます。")
+    title = fit_title(f"{EXAM} 実践演習 {len(rows) + len(sp)}問", "択一式・選択式・科目別・解説つき", BRAND)
+    desc = (f"{EXAM}の過去問対策に使える実践演習を科目別に掲載。5つの選択肢から1つ選ぶ択一式{len(rows)}問と、"
+            f"空欄に語句を選ぶ選択式{len(sp)}問。全問に解説と根拠（条文番号など）つき・無料。")
     body = f"""<main class="q-static-main">
 {crumb(depth, [(list_label, None)])}
 {tabs("practice")}
@@ -1032,9 +1096,11 @@ def build_kakomon_fields(mock: list[dict], prac: list[dict], ichi: list[dict], s
         p = rel(depth)
         n_p = sum(1 for r in prac if r["field"] == fid)
         n_i = sum(1 for r in ichi if r["field"] == fid)
-        title = f"{EXAM}の過去問（{fname}）｜過去問形式の問題と解説・要点まとめ｜{BRAND}"
-        desc = (f"{EXAM}（{EXAM_FULL}）の「{fname}」を過去問形式で対策。本番と同じ形式の択一式{len(rows)}問・選択式{len(srows)}問を"
-                f"正答・解説・根拠（条文番号）つきで掲載し、要点もまとめています。")
+        title = fit_title(f"{EXAM}の過去問（{fname}）", "問題と解説・要点まとめ", BRAND)
+        desc = fit_desc(f"{EXAM}の過去問（{fname}）の対策。本番と同じ形式の択一式{len(rows)}問・選択式{len(srows)}問を"
+                        "正答・解説・根拠（条文番号）つきで掲載し、要点もまとめています。",
+                        f"{EXAM}の過去問（{fname}）の対策。択一式{len(rows)}問・選択式{len(srows)}問を"
+                        "正答・解説・根拠つきで掲載し、要点もまとめています。")
         pts = "".join(f"<li>{esc(t)}</li>" for t in points.get(fid, []))
         pts_html = f'<section class="q-block" aria-labelledby="k-pt"><h2 id="k-pt" class="q-h2">{esc(fname)}の要点</h2><ul>{pts}</ul></section>' if pts else ""
         others = "".join(f'<li><a href="{p}{field_path(o)}">{esc(EXAM)}の過去問（{esc(FIELD_NAME[o])}）</a></li>'
@@ -1214,6 +1280,139 @@ def build_hokaisei_page() -> None:
 
 
 # ---------------------------------------------------------------- 過去問対策の入口（「過去問」で検索する人向け）
+# ---------------------------------------------------------------- 年度別の過去問ページ（kakomon/r03/〜）
+PAST = json.loads((DATA / "past_exams.json").read_text(encoding="utf-8"))
+YEARS = PAST["years"]
+SUBJ_FIELDS = [(["r01", "r02"], "労働基準法及び労働安全衛生法"), (["r03"], "労働者災害補償保険法"), (["r04"], "雇用保険法"),
+               (["r05"], "労働保険徴収法"), (["r06"], "労務管理その他の労働に関する一般常識"),
+               (["r07"], "社会保険に関する一般常識"), (["r08"], "健康保険法"), (["r09"], "厚生年金保険法"), (["r10"], "国民年金法")]
+
+
+def year_path(y: dict) -> str:
+    return f"kakomon/{y['slug']}/index.html"
+
+
+def year_label(y: dict) -> str:
+    return f"{y['nendo']}（{y['kai']}）"
+
+
+def field_links(depth: int, fids: list[str], mock: list[dict], prac: list[dict], ichi: list[dict]) -> str:
+    p = rel(depth)
+    out = []
+    for f in fids:
+        out.append(f'<a href="{p}{field_path(f)}">{esc(FIELD_NAME[f])}の過去問形式（{sum(1 for r in mock if r["field"] == f)}問）</a>'
+                   f'・<a href="{p}q/practice/index.html#{f}">実践演習（{sum(1 for r in prac if r["field"] == f)}問）</a>'
+                   f'・<a href="{p}q/ichimon/index.html#{f}">一問一答（{sum(1 for r in ichi if r["field"] == f)}問）</a>')
+    return "<br>".join(out)
+
+
+def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    for y in YEARS:
+        path = year_path(y)
+        depth = path.count("/")
+        p = rel(depth)
+        lab = year_label(y)
+        title = f"{EXAM} {lab}の過去問｜合格率・合格基準と出題の論点｜{BRAND}"
+        desc = fit_desc(f"{EXAM}の過去問（{lab}・{y['date'][:5]}実施）。受験者{y['exam']}・合格率{y['rate']}、"
+                        f"選択式{y['sentaku'][0]}・択一式{y['takuitsu'][0]}の合格基準と補正を厚生労働省の発表で確認。出題の論点と過去問形式の問題つき。",
+                        f"{EXAM}の過去問（{lab}）。合格率{y['rate']}、選択式{y['sentaku'][0]}・択一式{y['takuitsu'][0]}の合格基準と補正、"
+                        "出題の論点と過去問形式の問題をまとめました。")
+        crumbs = [("過去問対策", "kakomon/index.html"), (lab, None)]
+        pr = y["problems"]
+        if pr["status"] == "listed":
+            prob = ("<p>試験問題は、試験日の翌日に試験センターの「合格発表」のページに掲載され、合格基準と正答は合格発表日に掲載されました。</p><ul>"
+                    + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in pr["links"])
+                    + f'<li><a href="{RESULTS_URL}" target="_blank" rel="noopener">合格発表のページ（試験センター）</a></li></ul>')
+        elif pr["status"] == "server":
+            prob = (f"<p>{esc(pr['note'])}</p><ul>"
+                    + "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in pr["links"])
+                    + "</ul><p class=\"site-page-note\">試験センターのページから案内されていないファイルのため、予告なく見られなくなることがあります。正答は公開されていません。</p>")
+        else:
+            prob = f"<p>{esc(pr['note'])}</p>"
+        prob += "<p class=\"site-page-note\">試験センターのサイトには、試験問題の転載・二次利用の条件は書かれていません。このページには試験問題の本文は載せていません。</p>"
+        if y["topics"]:
+            rows = "".join(
+                f'<section class="q-block"><h3 class="q-h2">{esc(name)}</h3><p>{esc(text)}</p>'
+                f'<p class="site-page-note">この科目を練習する：{field_links(depth, fids, mock, prac, ichi)}</p></section>'
+                for fids, name, text in y["topics"])
+            topics = (f"<p>試験センターが公開した{esc(y['nendo'])}の試験問題を読み、科目ごとに問われた主な論点を編集部がまとめました（問題文・選択肢は転載していません）。"
+                      f"解答は、{esc(y['law_date'])}現在で施行されていた法令によります。その後の法改正で結論が変わる論点があるため、"
+                      f'今の法令は<a href="{p}kakomon/hokaisei/index.html">2027年度試験の法改正</a>で確認してください。</p>{rows}')
+        else:
+            subj = "".join(f"<li>{esc(name)}：{field_links(depth, fids, mock, prac, ichi)}</li>" for fids, name in SUBJ_FIELDS)
+            topics = (f"<p>{esc(pr['note'])}</p>"
+                      "<p>出題の傾向の手がかりになるのは、上の合格基準です。科目の基準点は、基準点以上の人の割合が5割に満たない科目で引き下げられます（厚生労働省「合格基準の考え方」）。"
+                      "引き下げられた科目は、その年に多くの受験者が得点しにくかった科目です。</p>"
+                      f"<p>科目ごとの練習は次のページからどうぞ。</p><ul>{subj}</ul>")
+        srcs = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in y["sources"])
+        extra = f"<p>{esc(y['extra'])}</p>" if y.get("extra") else ""
+        others = "".join(f'<li><a href="{p}{year_path(o)}">{esc(EXAM)} {esc(year_label(o))}の過去問</a>（合格率{esc(o["rate"])}）</li>'
+                         for o in YEARS if o is not y)
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon")}
+<h1 class="q-h1">{esc(EXAM)} {esc(lab)}の過去問</h1>
+<section class="q-block" aria-labelledby="y-res">
+<h2 id="y-res" class="q-h2">試験の結果（厚生労働省の発表）</h2>
+<table class="seo-info-table"><tbody>
+<tr><th>試験日</th><td>{esc(y['date'])}</td></tr>
+<tr><th>出題の基準日</th><td>{esc(y['law_date'])}現在で施行されている法令（試験の実施の公示による）</td></tr>
+<tr><th>受験申込者数</th><td>{esc(y['apply'])}</td></tr>
+<tr><th>受験者数</th><td>{esc(y['exam'])}（受験率{esc(y['exam_rate'])}）</td></tr>
+<tr><th>合格者数</th><td>{esc(y['pass'])}</td></tr>
+<tr><th>合格率</th><td>{esc(y['rate'])}</td></tr>
+</tbody></table>
+</section>
+<section class="q-block" aria-labelledby="y-kijun">
+<h2 id="y-kijun" class="q-h2">合格基準と補正</h2>
+<table class="sr-table"><thead><tr><th></th><th>総得点</th><th>科目ごとの基準点</th><th>平均点</th></tr></thead><tbody>
+<tr><th>選択式（40点満点）</th><td>{esc(y['sentaku'][0])}</td><td>{esc(y['sentaku'][1])}</td><td>{esc(y['sentaku'][2])}</td></tr>
+<tr><th>択一式（70点満点）</th><td>{esc(y['takuitsu'][0])}</td><td>{esc(y['takuitsu'][1])}</td><td>{esc(y['takuitsu'][2])}</td></tr>
+</tbody></table>
+<p><strong>補正</strong>：{esc(y['hosei'])}</p>
+{extra}
+<p>本来の基準は、選択式が総得点28点以上かつ各科目3点以上、択一式が総得点49点以上かつ各科目4点以上です。毎年の補正のしくみは<a href="{p}kakomon/gokaku-kijun/index.html">合格基準と補正</a>で説明しています。</p>
+</section>
+<section class="q-block" aria-labelledby="y-prob">
+<h2 id="y-prob" class="q-h2">試験問題と正答</h2>
+{prob}
+</section>
+<section aria-labelledby="y-pt">
+<h2 id="y-pt" class="q-h2">出題の論点</h2>
+{topics}
+</section>
+<section class="q-block" aria-labelledby="y-how">
+<h2 id="y-how" class="q-h2">この年度の過去問の使い方</h2>
+<ol>
+<li>公開されている問題を、択一式210分・選択式80分で通して解き、科目ごとに基準点（択一式4点・選択式3点）に届いたかを確かめる。</li>
+<li>間違えた論点を、このサイトの科目別の<a href="{p}kakomon/index.html#k-field">過去問形式の問題</a>・実践演習・一問一答で、今の法令で確認する。</li>
+<li>本番と同じ構成で通して解くなら、<a href="{p}{set_path(1)}">過去問形式（{SET_NAME[1]}）択一式</a>を使う。</li>
+</ol>
+</section>
+<section class="q-block" aria-labelledby="y-src">
+<h2 id="y-src" class="q-h2">確かめた資料（{esc(PAST['checked'])}確認）</h2>
+<ul>{srcs}</ul>
+</section>
+<section class="q-block">
+<h2 class="q-h2">ほかの年度の過去問</h2>
+<ul>{others}</ul>
+<p><a href="{p}kakomon/index.html">{esc(EXAM)}の過去問対策（公開状況・勉強法）</a></p>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+
+
+def year_list_html(depth: int) -> str:
+    p = rel(depth)
+    rows = "".join(
+        f'<tr><th><a href="{p}{year_path(y)}">{esc(year_label(y))}</a></th><td>{esc(y["date"][:y["date"].index("（")])}</td>'
+        f'<td>{esc(y["exam"])}</td><td>{esc(y["pass"])}</td><td>{esc(y["rate"])}</td>'
+        f'<td>選択式{esc(y["sentaku"][0])}・択一式{esc(y["takuitsu"][0])}</td></tr>' for y in YEARS)
+    return (f'<table class="sr-table"><thead><tr><th>回</th><th>試験日</th><th>受験者</th><th>合格者</th><th>合格率</th><th>総得点の基準</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table>')
+
+
 KAKOMON_FAQ = [
     ("社労士試験の過去問はどこで見られますか？",
      "社会保険労務士試験オフィシャルサイト（全国社会保険労務士会連合会 試験センター）の「合格発表」のページに、最新の回（第58回・2026年度）の選択式・択一式の試験問題と、合格基準・正答が掲載されています。"
@@ -1248,9 +1447,9 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict], sen:
     n_sp = sum(1 for r in sen if r["set"] == "0")
     n_sk = sum(1 for r in sen if r["set"] != "0")
     sets = sorted({int(r["set"]) for r in mock})
-    title = f"{EXAM}の過去問｜公開状況と過去問形式の問題（選択式・択一式・無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}（{EXAM_FULL}）の過去問は試験センターが最新の回の問題と正答を公開しています。公開状況と使うときの注意、"
-            f"本番と同じ形式の過去問形式（択一式{n_m}問・選択式{n_sk}問）・実践演習・一問一答{n_i}問、合格基準、2027年度試験の法改正、勉強法を紹介します。")
+    title = fit_title(f"{EXAM} 過去問", f"選択式・択一式の過去問形式{n_m + n_sk}問・公開状況（無料）", BRAND)
+    desc = (f"{EXAM}の過去問は試験センターが最新の回の問題と正答を公開しています。公開状況と、"
+            f"過去問形式（択一式{n_m}問・選択式{n_sk}問）・一問一答{n_i}問、合格基準と法改正をまとめました。")
     facts = "".join(f"<tr><th>{esc(k)}</th><td>{esc(v)}</td></tr>" for k, v in CFG["seoAbout"]["facts"])
     set_links = "".join(
         f'<li>{KAKO}（{SET_NAME[s]}）：<a href="{p}{set_path(s)}">択一式 全{sum(1 for r in mock if int(r["set"]) == s)}問</a>'
@@ -1266,6 +1465,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict], sen:
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
     ld_items = [(f"{EXAM}の過去問形式（{SET_NAME[s]}）択一式", set_path(s)) for s in sets]
     ld_items += [(f"{EXAM}の過去問形式（{SET_NAME[s]}）選択式", sen_set_path(s)) for s in sets if any(r["set"] == str(s) for r in sen)]
+    ld_items += [(f"{EXAM} {year_label(y)}の過去問", year_path(y)) for y in YEARS]
     ld_items += [(f"{EXAM}の過去問（{FIELD_NAME[f]}）", field_path(f)) for f in FIELD_ORDER
                  if any(r["field"] == f for r in mock) or any(r["set"] != "0" and r["field"] == f for r in sen)]
     item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（回別・科目別）", "itemListElement": [
@@ -1304,6 +1504,12 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict], sen:
 <h2 id="k-sets-h" class="q-h2">過去問形式の問題（回ごと）</h2>
 <p>1回分を本番と同じ構成（択一式70問＝7科目×10問、選択式8問＝8科目×空欄5つ）にしています。学習のための科目分けは10科目（労働基準法と労働安全衛生法を分け、労働保険徴収法を独立させています）ですが、過去問形式の回は本番どおりの並びで、労働保険徴収法は択一式の「労働者災害補償保険法」「雇用保険法」の各問8〜問10（計6問）として出題しています。</p>
 <ul>{set_links}</ul>
+</section>
+
+<section class="q-block" aria-labelledby="k-years-h" id="k-years">
+<h2 id="k-years-h" class="q-h2">年度別の過去問（合格率・合格基準・出題の論点）</h2>
+<p>直近の回ごとに、試験日・受験者数・合格率・合格基準と補正（厚生労働省の発表で確認）、試験問題の公開状況と出題の論点をまとめています。</p>
+{year_list_html(depth)}
 </section>
 
 <section class="q-block" aria-labelledby="k-field" id="k-field">
@@ -1543,9 +1749,9 @@ def patch_app_sets(s: str) -> str:
 
 
 def index_seo_head(n_ichi: int, n_prac: int, n_mock: int) -> tuple[str, str]:
-    title = f"{EXAM}（{EXAM_FULL}）の過去問対策｜過去問形式・実践演習・一問一答（無料・解説つき）｜{BRAND}"
-    desc = (f"{EXAM}（{EXAM_FULL}）の過去問対策に。本番と同じ選択式・択一式の過去問形式の問題・実践演習・一問一答{n_ichi}問を、"
-            f"条文番号などの根拠と解説つきで無料公開。2027年度（第59回）試験の法令に対応。スマホですぐ学習できます。")
+    title = fit_title(f"{EXAM} 過去問", "選択式・択一式の過去問形式・一問一答（無料・解説つき）", BRAND)
+    desc = (f"{EXAM}の過去問対策サイト（{EXAM_FULL}）。本番と同じ選択式・択一式の過去問形式・実践演習・一問一答{n_ichi}問を、"
+            "根拠と解説つきで無料公開。2027年度（第59回）試験の法令に対応。")
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "@id": f"{ORIGIN}/#organization", "name": BRAND, "url": f"{ORIGIN}/",
          "description": CFG["organizationDescription"],
@@ -1613,7 +1819,7 @@ def build_index(n_ichi: int, n_prac: int, n_mock: int, n_taku: int) -> None:
     seo, title = index_seo_head(n_ichi, n_prac, n_mock)
     s = replace_block(s, "<!--INDEX_SEO_HEAD-->", "<!--/INDEX_SEO_HEAD-->", seo)
     s = replace_block(s, "<!--INDEX_NOSCRIPT-->", "<!--/INDEX_NOSCRIPT-->", index_noscript())
-    s = re.sub(r'(<h1 id="doc-main-h1"[^>]*>)[^<]*(</h1>)', lambda m: m.group(1) + esc(title) + m.group(2), s)
+    s = top_h1_fix(s, f"{EXAM}の過去問対策（{EXAM_FULL}・選択式・択一式）")
     fields_js = ",\n".join(
         f'      {{ id: "{f["id"]}", name: "{f["name"]}", aliases: {json.dumps(f["aliases"], ensure_ascii=False)}, legacyGlossaryCat: "{f["id"]}" }}'
         for f in FIELDS)
@@ -1929,6 +2135,7 @@ def main() -> None:
     build_kakomon_fields(mock, prac, ichi, sen)
     build_kakomon_hub(ichi, prac, mock, sen)
     build_kijun_page()
+    build_year_pages(ichi, prac, mock)
     build_hokaisei_page()
     build_index(n_ichi, n_prac, n_mock, len(mock))
     build_static_pages(n_ichi, n_prac, n_mock)
