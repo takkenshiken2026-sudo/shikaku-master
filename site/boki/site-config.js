@@ -506,5 +506,25 @@ window.SITE_CONFIG = {
     "d"
   ],
   "practiceIndex": true,
-  "basePath": "/boki"
+  "basePath": "/boki",
+  "paidMockExam": {
+    "scoreLead": "直前対策模試（有料・note）",
+    "purchaseNote": "note（ノート）で販売している有料の教材です。購入と支払いは note のページで行います。",
+    "items": [
+      {
+        "grade": 1,
+        "title": "【2027年版】日商簿記3級 直前対策模試 全3回",
+        "meta": "PDF・全3回（各60分・100点満点）・詳細解説付き",
+        "priceLabel": "¥980",
+        "url": "https://note.com/shikaku_master/n/nd0f0785eacd1"
+      },
+      {
+        "grade": 2,
+        "title": "【2027年版】日商簿記2級 直前対策模試 全3回",
+        "meta": "PDF・全3回（各90分・100点満点）・詳細解説付き",
+        "priceLabel": "¥980",
+        "url": "https://note.com/shikaku_master/n/n8acb2a4d5db7"
+      }
+    ]
+  }
 };

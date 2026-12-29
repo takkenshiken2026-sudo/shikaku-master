@@ -25,7 +25,7 @@ function fmtRate(n,d){
 // srsData: { [qid]: { level:0-4, due:YYYY-MM-DD, lastSeen:YYYY-MM-DD } }
 // level 0: 翌日, 1: 3日後, 2: 7日後, 3: 14日後, 4: 30日後
 const SRS_INTERVALS = [1, 3, 7, 14, 30];
-const SRS_KEY = 'kanken_exam_site_shell_srs_v1';
+const SRS_KEY = 'exam_site_shell_srs_v1';
 
 function getSrsData(){
   try{ return JSON.parse(localStorage.getItem(SRS_KEY)||'{}'); }catch(e){ return {}; }
@@ -522,8 +522,8 @@ function injectQuizStartEnhancements(){
 function getPaidMockExamConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidMockExam)||{};
   return {
-    scoreLead: String(cfg.scoreLead||'本番形式の有料の模擬問題').trim(),
-    topLead: String(cfg.topLead||'本番形式で力試し。有料の模擬問題（note）').trim(),
+    scoreLead: String(cfg.scoreLead||'本番形式の直前対策模試').trim(),
+    topLead: String(cfg.topLead||'本番形式で力試し。有料の直前対策模試（note）').trim(),
     footnote: String(cfg.footnote||'').trim(),
     purchaseNote: String(cfg.purchaseNote||'').trim(),
     bannerImage: String(cfg.bannerImage||'').trim(),
@@ -545,7 +545,7 @@ function getPaidMockExamItems(){
   return raw.map(function(it){
     it=it||{};
     return {
-      title: String(it.title||'有料の模擬問題').trim(),
+      title: String(it.title||'直前対策模試').trim(),
       meta: String(it.meta||'PDF・3回分').trim(),
       priceLabel: String(it.priceLabel||'¥590').trim(),
       badge: String(it.badge||'').trim(),
@@ -580,7 +580,7 @@ function getPaidFieldQuizItems(){
   }).filter(function(it){ return it.url; });
 }
 
-// セット商品（有料の模擬問題＋分野別問題集）。url が空なら null（表示しない）。
+// セット商品（直前対策模試＋分野別問題集）。url が空なら null（表示しない）。
 function getPaidBundleConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidBundle)||null;
   if(!cfg) return null;
@@ -589,7 +589,7 @@ function getPaidBundleConfig(){
   if(!url||!title) return null;
   return {
     url, title,
-    scoreLead: String(cfg.scoreLead||'有料の模擬問題＋分野別問題集のセット').trim(),
+    scoreLead: String(cfg.scoreLead||'直前対策模試＋分野別問題集のセット').trim(),
     meta: String(cfg.meta||'').trim(),
     priceLabel: String(cfg.priceLabel||'').trim(),
     regularPriceLabel: String(cfg.regularPriceLabel||'').trim(),
@@ -653,10 +653,10 @@ function paidMockStripListHtml(items, opts){
 // 訪問者を image / text に 50/50 で振り分け、localStorage で固定する。
 function getPromoVariant(){
   try{
-    let v=localStorage.getItem('kanken_promoABVariant');
+    let v=localStorage.getItem('promoABVariant');
     if(v!=='image'&&v!=='text'){
       v=Math.random()<0.5?'image':'text';
-      localStorage.setItem('kanken_promoABVariant',v);
+      localStorage.setItem('promoABVariant',v);
     }
     return v;
   }catch(_e){
@@ -792,7 +792,7 @@ function scorePaidMockLeadHtml(m, variant, pct){
   if(variant==='ichi'){
     return `一問一答の次は、${lead}で力試ししませんか？`;
   }
-  return `実践演習の次は、${lead}で本番と同じ120問の時間配分を確かめませんか？`;
+  return `実践演習の次は、${lead}で時間を計って通しで解き、時間配分を確かめませんか？`;
 }
 
 function renderScorePaidMockPromo(opts){
@@ -814,7 +814,7 @@ function renderScorePaidMockPromo(opts){
   const pct=(typeof opts.scorePct==='number')?opts.scorePct
     :(typeof window.__lastQuizPct==='number'?window.__lastQuizPct:null);
   let html='';
-  // 有料の模擬問題（得点連動の誘導文つき）
+  // 直前対策模試（得点連動の誘導文つき）
   if(m.items.length){
     const leadHtml=opts.leadHtml!=null?opts.leadHtml:scorePaidMockLeadHtml(m,opts.variant,pct);
     const note=m.purchaseNote?`<p class="paid-mock-note">${escapeHTML(m.purchaseNote)}</p>`:'';
@@ -824,7 +824,7 @@ function renderScorePaidMockPromo(opts){
     ${note}`;
     shown.push('score_mock');
   }
-  // セット商品（有料の模擬問題の直後）
+  // セット商品（直前対策模試の直後）
   if(bundle){
     const save=paidBundleSavingYen(bundle);
     const blead=`まとめて揃えるなら、<strong>${escapeHTML(bundle.scoreLead)}</strong>${save?`が単品合計より¥${save.toLocaleString('ja-JP')}お得です。`:'もあります。'}`;

@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sa-pwa-bd37b21fec';
-const CORE = ["/shoken-analyst/", "/shoken-analyst/index.html", "/shoken-analyst/site-pages.css", "/shoken-analyst/site-theme.css", "/shoken-analyst/seo-editorial.css", "/shoken-analyst/site-q-index.js", "/shoken-analyst/site-config.js", "/shoken-analyst/exam-site-data-past.js", "/shoken-analyst/exam-site-data-practice.js", "/shoken-analyst/exam-site-data-ichimondou.js", "/shoken-analyst/assets/brand/icon-192.png", "/shoken-analyst/assets/app-bc76b7b14500.css", "/shoken-analyst/assets/app-3113c552551c.js", "/shoken-analyst/assets/app-6c20ea6e630c.js", "/shoken-analyst/assets/app-b7e0e791d019.js", "/shoken-analyst/assets/app-5e8547ccd257.js"];
+const CACHE = 'sa-pwa-0205884573';
+const CORE = ["/shoken-analyst/", "/shoken-analyst/index.html", "/shoken-analyst/site-pages.css", "/shoken-analyst/site-theme.css", "/shoken-analyst/seo-editorial.css", "/shoken-analyst/site-q-index.js", "/shoken-analyst/site-config.js", "/shoken-analyst/exam-site-data-past.js", "/shoken-analyst/exam-site-data-practice.js", "/shoken-analyst/exam-site-data-ichimondou.js", "/shoken-analyst/assets/brand/icon-192.png", "/shoken-analyst/assets/app-bc76b7b14500.css", "/shoken-analyst/assets/app-3113c552551c.js", "/shoken-analyst/assets/app-6c20ea6e630c.js", "/shoken-analyst/assets/app-51d455f03e3d.js", "/shoken-analyst/assets/app-f51d94500dc9.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

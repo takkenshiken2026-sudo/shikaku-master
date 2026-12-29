@@ -4,7 +4,7 @@
    - SITE_CONFIG.mockTest がある種だけ表示（II種のみ設定。III種・I種は非表示）
    - 過去問形式から分野の比率どおりに questionCount 問を出題し、minutes 分の制限時間で解く
    - 解答中は正解・解説を出さず、採点後に100点満点の得点・合否の目安・分野別の正答率を表示
-   - 結果画面で得点の帯（fail / border / pass）に応じて有料の予想模試・問題集・セットへ誘導
+   - 結果画面で得点の帯（fail / border / pass）に応じて有料の直前対策模試・問題集・セットへ誘導
    - GA4: mocktest_start / mocktest_resume / mocktest_submit、promo_impression / promo_click
      （promo_slot=mocktest_bundle|mocktest_mock|mocktest_field、promo_variant=得点の帯）
    ===================================================================== */
@@ -508,16 +508,16 @@
       const gap=CFG.passScore-r.score;
       lead=`合格点（${CFG.passScore}点）まで<strong>あと${gap}点（${Math.ceil(gap/pp)}問）</strong>です。`
         +(weakName?`正答率が最も低かった「${escapeHTML(weakName)}」を分野別問題集で補強し、`:'弱点の分野を分野別問題集で補強し、')
-        +`本番前に<strong>予想模試3回分</strong>で${CFG.passScore}点を超えるか確かめましょう。`;
+        +`本番前に<strong>直前対策模試3回分</strong>で${CFG.passScore}点を超えるか確かめましょう。`;
     }else if(FIXED&&r.attempt>=2){
       lead=`${b==='border'?'合格点付近です。':'合格圏です。'}ただし、同じ問題を解き直した点数です。`
-        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の予想模試3回分で確かめましょう。`;
+        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の直前対策模試3回分で確かめましょう。`;
     }else if(b==='border'){
       lead=`合格点付近です。ただし、解いたことのある問題も含まれます。`
-        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の予想模試3回分で確かめましょう。`;
+        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の直前対策模試3回分で確かめましょう。`;
     }else{
       lead=`合格圏です。ただし、解いたことのある問題も含まれます。`
-        +`<strong>初めて見る問題でも同じ点を取れるか</strong>、本番想定の予想模試3回分で仕上げましょう。`;
+        +`<strong>初めて見る問題でも同じ点を取れるか</strong>、本番想定の直前対策模試3回分で仕上げましょう。`;
     }
     const blocks=[];
     function strip(kind,html){ blocks.push({kind,html}); }

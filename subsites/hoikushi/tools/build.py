@@ -973,7 +973,7 @@ def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> No
 </section>
 </main>
 """
-        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + with_paid(body) + foot(depth))
 
 
 def year_list_html(depth: int) -> str:
@@ -1165,10 +1165,34 @@ def related_kakomon_html(depth: int, top: bool = False) -> str:
             f'<ul>{lis}</ul></section>')
 
 
+def paid_mock_html(grade=None) -> str:
+    """有料の直前対策模試（note）の案内欄。site.json の paidMockExam.items に url があるときだけ出す。
+    grade を渡すと、その級の模試だけを出す（日商簿記）。"""
+    items = [it for it in CFG.get("paidMockExam", {}).get("items", [])
+             if it.get("url") and (grade is None or it.get("grade") in (None, grade))]
+    if not items:
+        return ""
+    lis = "".join(f'<li><a href="{esc(it["url"])}" target="_blank" rel="noopener">{esc(it["title"])}</a>'
+                  f'（{esc(it.get("priceLabel", ""))}・{esc(it.get("meta", ""))}）</li>' for it in items)
+    return ('<section class="q-block" aria-labelledby="k-paid"><h2 id="k-paid" class="q-h2">本番形式で仕上げる（有料の直前対策模試）</h2>'
+            '<p>このサイトの過去問形式・実践演習は無料です。仕上げに、時間を計って通しで解く模試を、'
+            '資格マスターが note（ノート）で販売しています。購入と支払いは note のページで行います。</p>'
+            f'<ul>{lis}</ul></section>')
+
+
+PAID_GRADE = 1 if ROOT.name == "boki" else None  # 過去問の入口（kakomon/）に出す模試の級
+
+
+def with_paid(body: str) -> str:
+    """本文の </main> の前に、有料の直前対策模試の案内欄を入れる（年度別の過去問ページ）。"""
+    i = body.rfind("</main>")
+    return body if i < 0 else body[:i] + paid_mock_html() + "\n" + body[i:]
+
+
 def with_related(body: str, depth: int) -> str:
     """本文の </main> の前に「関連する過去問対策」の欄を入れる。"""
     i = body.rfind("</main>")
-    return body if i < 0 else body[:i] + related_kakomon_html(depth) + "\n" + body[i:]
+    return body if i < 0 else body[:i] + paid_mock_html(PAID_GRADE) + related_kakomon_html(depth) + "\n" + body[i:]
 
 
 def replace_block(s: str, start: str, end: str, new: str) -> str:

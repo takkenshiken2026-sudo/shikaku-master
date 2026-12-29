@@ -4,14 +4,14 @@
    - SITE_CONFIG.mockTest がある種だけ表示（II種のみ設定。III種・I種は非表示）
    - 過去問形式から分野の比率どおりに questionCount 問を出題し、minutes 分の制限時間で解く
    - 解答中は正解・解説を出さず、採点後に100点満点の得点・合否の目安・分野別の正答率を表示
-   - 結果画面で得点の帯（fail / border / pass）に応じて有料の問題集・セットへ誘導
+   - 結果画面で得点の帯（fail / border / pass）に応じて有料の直前対策模試・問題集・セットへ誘導
    - GA4: mocktest_start / mocktest_resume / mocktest_submit、promo_impression / promo_click
      （promo_slot=mocktest_bundle|mocktest_mock|mocktest_field、promo_variant=得点の帯）
    ===================================================================== */
 (function(){
   const CFG=(window.SITE_CONFIG&&window.SITE_CONFIG.mockTest)||null;
-  const STATE_KEY='mocktest_state_v1';
-  const HIST_KEY='mocktest_history_v1';
+  const STATE_KEY='shobo_mocktest_state_v1';
+  const HIST_KEY='shobo_mocktest_history_v1';
   function enabled(){ return !!(CFG && CFG.questionCount>0 && CFG.minutes>0); }
 
   const card=document.getElementById('mode-mocktest-card');
@@ -72,7 +72,7 @@
     PAGE_TITLES.mocktest=CFG.title;
     PAGE_SEO.mocktest=_pageSeo(
       CFG.title+'（'+CFG.questionCount+'問・'+CFG.minutes+'分）',
-      '{exam}の実践演習・一問一答と同じ問題から、択一式（4択'+CFG.questionCount+'問・'+CFG.minutes+'分）で出題する無料の'+CFG.title+'。'+CFG.maxScore+'点満点の得点と合格点（'+CFG.passScore+'点）に届くか、分野別の正答率がわかります。',
+      '{exam}の実践演習・一問一答と同じ問題から、本番の筆記と同じ四肢択一（'+CFG.questionCount+'問・'+CFG.minutes+'分）で出題する無料の'+CFG.title+'。'+CFG.maxScore+'点満点の得点と合格点（'+CFG.passScore+'点）に届くか、分野別の正答率がわかります。',
       '/#mocktest','#mocktest'
     );
   }catch(_e){}
@@ -175,7 +175,7 @@
     const rnd=FIXED?seededRandom(SET_ID):null;
     const shuffle=arr=>FIXED?seededShuffle(arr,rnd):shuffleArray(arr);
     const plan=LEVEL_MIX.length?levelPlan(by,qs,n):null;
-    // 分野順に並べ、分野内は問題番号順
+    // 本番と同じく分野（公式テキストの章）順に並べ、分野内は問題番号順
     qs.forEach(qt=>{
       const src=by[qt.id].slice().sort((a,b)=>String(a.id).localeCompare(String(b.id)));
       let picked;
@@ -259,7 +259,7 @@
     const done=answeredTotal(), rest=remainingToUnlock();
     root().innerHTML=`
       <h2 class="page-title">${escapeHTML(CFG.title)}<span class="mt-free-tag">無料</span></h2>
-      <div class="page-sub">実践演習・一問一答と同じ問題を、択一式（4択${CFG.questionCount}問・${CFG.minutes}分）で解き、合格点（${CFG.passScore}点）に届くかを診断します。</div>
+      <div class="page-sub">実践演習・一問一答と同じ問題を、本番の筆記と同じ四肢択一（${CFG.questionCount}問・${CFG.minutes}分）で解き、合格点（${CFG.passScore}点）に届くかを診断します。</div>
       <div class="mt-locked">
         <p class="mt-locked-title">${lockIcon()} あと${rest}問解くと受けられます</p>
         <p class="mt-locked-text">${escapeHTML(CFG.title)}は、一問一答・過去問形式・実践演習で合計${UNLOCK}問以上解いた方が受けられます（現在 ${done}問）。基礎を一通り固めてから受けると、より正確に実力を測れます。</p>
@@ -306,7 +306,7 @@
       </div>`:'';
     root().innerHTML=`
       <h2 class="page-title">${escapeHTML(CFG.title)}<span class="mt-free-tag">無料</span></h2>
-      <div class="page-sub">択一式（4択${CFG.questionCount}問・${CFG.minutes}分）で、合格点（${CFG.passScore}点）に届くかを診断します。</div>
+      <div class="page-sub">本番の筆記と同じ四肢択一（${CFG.questionCount}問・${CFG.minutes}分）で、合格点（${CFG.passScore}点）に届くかを診断します。</div>
       <dl class="mt-facts">
         <div><dt>出題元</dt><dd>実践演習・一問一答と同じ問題</dd></div>
         <div><dt>問題数</dt><dd>${FIXED?`${n}問（全員共通）`:`${n}問（毎回ちがう組み合わせ）`}</dd></div>
@@ -508,16 +508,16 @@
       const gap=CFG.passScore-r.score;
       lead=`合格点（${CFG.passScore}点）まで<strong>あと${gap}点（${Math.ceil(gap/pp)}問）</strong>です。`
         +(weakName?`正答率が最も低かった「${escapeHTML(weakName)}」を分野別問題集で補強し、`:'弱点の分野を分野別問題集で補強し、')
-        +`本番前に<strong>追加の問題</strong>で${CFG.passScore}点を超えるか確かめましょう。`;
+        +`本番前に<strong>直前対策模試3回分</strong>で${CFG.passScore}点を超えるか確かめましょう。`;
     }else if(FIXED&&r.attempt>=2){
       lead=`${b==='border'?'合格点付近です。':'合格圏です。'}ただし、同じ問題を解き直した点数です。`
-        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、追加の問題で確かめましょう。`;
+        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の直前対策模試3回分で確かめましょう。`;
     }else if(b==='border'){
       lead=`合格点付近です。ただし、解いたことのある問題も含まれます。`
-        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、追加の問題で確かめましょう。`;
+        +`<strong>初めて見る問題でも${CFG.passScore}点を取れるか</strong>、本番想定の直前対策模試3回分で確かめましょう。`;
     }else{
       lead=`合格圏です。ただし、解いたことのある問題も含まれます。`
-        +`<strong>初めて見る問題でも同じ点を取れるか</strong>、追加の問題で仕上げましょう。`;
+        +`<strong>初めて見る問題でも同じ点を取れるか</strong>、本番想定の直前対策模試3回分で仕上げましょう。`;
     }
     const blocks=[];
     function strip(kind,html){ blocks.push({kind,html}); }
