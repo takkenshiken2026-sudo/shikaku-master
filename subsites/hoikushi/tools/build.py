@@ -879,6 +879,104 @@ KAKOMON_FAQ = [
 ]
 
 
+# ---------------------------------------------------------------- 年度別の過去問ページ（kakomon/r08-zenki/・r08-kouki/）
+PAST = json.loads((DATA / "past_exams.json").read_text(encoding="utf-8"))
+HY_PDF = "https://www.hoyokyo.or.jp/08AP{n}-{s}.pdf"
+
+
+def year_path(y: dict) -> str:
+    return f"kakomon/{y['slug']}/index.html"
+
+
+def build_year_pages(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
+    an = PAST["annual"]
+    for y in PAST["exams"]:
+        path = year_path(y)
+        depth = path.count("/")
+        p = rel(depth)
+        lab = y["label"]
+        title = f"{EXAM} {lab}の過去問｜合格基準と科目ごとの出題範囲｜{BRAND}"
+        desc = (f"{EXAM}{lab}の筆記試験の過去問。全国保育士養成協議会が公開している9科目の問題・正答へのリンク、合格基準（各科目6割以上）、"
+                f"科目ごとに出題された分野・法令・指針の章と、対応する過去問形式・実践演習・一問一答の問題をまとめています。")
+        crumbs = [("過去問対策", KAKO_HUB), (lab, None)]
+        rows = []
+        for i, f in enumerate(FIELD_ORDER, 1):
+            rows.append(
+                f'<section class="q-block"><h3 class="q-h2">{esc(FIELD_NAME[f])}（{EXAM_COUNT[f]}問・{EXAM_TIME[f]}・{EXAM_FULL[f]}点満点）</h3>'
+                f'<p>{esc(y["topics"][f])}</p>'
+                f'<p class="site-page-note"><a href="{HY_PDF.format(n=i, s=y["suffix"])}" target="_blank" rel="noopener">{esc(FIELD_NAME[f])}の問題（PDF・協議会）</a><br>'
+                f'この科目を練習する：<a href="{p}{field_path(f)}">過去問形式（{sum(1 for r in mock if r["field"] == f)}問）</a>・'
+                f'<a href="{p}{PRAC_INDEX}#{f}">実践演習（{sum(1 for r in prac if r["field"] == f)}問）</a>・'
+                f'<a href="{p}{ICHI_INDEX}#{f}">一問一答（{sum(1 for r in ichi if r["field"] == f)}問）</a></p></section>')
+        law = f"<tr><th>出題の基準</th><td>{esc(y['law_date'])}</td></tr>" if y["law_date"] else \
+              "<tr><th>出題の基準</th><td>前期の案内ページが現在掲載されていないため、確かめられていません</td></tr>"
+        corr = f"<p>{esc(y['correction'])}</p>" if y["correction"] else ""
+        srcs = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{esc(t)}</a></li>' for t, u in y["sources"] + [an["source"]])
+        others = "".join(f'<li><a href="{p}{year_path(o)}">{esc(EXAM)} {esc(o["label"])}の過去問</a></li>' for o in PAST["exams"] if o is not y)
+        body = f"""<main class="q-static-main">
+{crumb(depth, crumbs)}
+{tabs("kakomon")}
+<h1 class="q-h1">{esc(EXAM)} {esc(lab)}の過去問</h1>
+<section class="q-block" aria-labelledby="y-res">
+<h2 id="y-res" class="q-h2">試験の日程と合格基準</h2>
+<table class="seo-info-table"><tbody>
+<tr><th>筆記試験</th><td>{esc(y['written'])}</td></tr>
+<tr><th>実技試験</th><td>{esc(y['practical'])}</td></tr>
+{law}
+<tr><th>合格基準</th><td>各科目とも満点の6割以上。教育原理と社会的養護は、同じ回の筆記試験で両方とも6割以上が必要（片方だけでは合格にならない）。実技試験は2分野とも6割以上</td></tr>
+</tbody></table>
+<p class="site-page-note">合格基準の出典：{esc(y['kijun_src'])}。</p>
+{corr}
+</section>
+<section class="q-block" aria-labelledby="y-rate">
+<h2 id="y-rate" class="q-h2">受験者数・合格者数</h2>
+<p>前期・後期ごとの受験者数・合格者数・合格率は、協議会のサイトでもこども家庭庁の資料でも公表が確認できないため、載せていません（{esc(PAST['checked'])}確認）。こども家庭庁が公表している年度の合計は次のとおりです。</p>
+<table class="seo-info-table"><tbody>
+<tr><th>対象</th><td>{esc(an['label'])}</td></tr>
+<tr><th>受験申請者数</th><td>{esc(an['apply'])}</td></tr>
+<tr><th>全科目合格者数</th><td>{esc(an['pass'])}（うち全部免除者{esc(an['exempt'])}。国家戦略特別区域限定保育士試験を含む）</td></tr>
+</tbody></table>
+<p class="site-page-note">出典：{esc(an['source'][0])}。全科目合格者数には全部免除者が含まれ、分母も受験者数ではなく受験申請者数のため、この2つの数から試験の合格率を計算することはできません。</p>
+</section>
+<section class="q-block" aria-labelledby="y-prob">
+<h2 id="y-prob" class="q-h2">試験問題と正答（協議会）</h2>
+<p>全国保育士養成協議会が、{esc(lab)}の筆記試験9科目の問題（PDF）と正答を「<a href="{PAST_URL}" target="_blank" rel="noopener">過去の試験問題</a>」で公開しています。公開されているのは直近の回（令和8年前期・後期）だけで、解説はありません。</p>
+<ul><li><a href="{y['sources'][0][1]}" target="_blank" rel="noopener">{esc(y['sources'][0][0])}</a></li></ul>
+<p class="site-page-note"><strong>利用の条件</strong>：協議会の「ご利用にあたって」では、サイトに掲載される全ての情報の著作権は協議会にあるとされ、無断の使用・転載は断られています。このページには問題文・選択肢・正答を載せず、言い換えて使うこともしていません。下の「出題された分野」は、科目ごとに出題された分野・法令・指針の章の名前を並べたもので、1問ごとの内容や正解は書いていません。</p>
+</section>
+<section aria-labelledby="y-pt">
+<h2 id="y-pt" class="q-h2">科目ごとに出題された分野・法令・指針の章</h2>
+<p>協議会が公開している{esc(lab)}の問題を読み、出題された主な分野・法令・指針の章を、編集部が科目ごとに並べました。問題文の言い回しは使っていません。</p>
+{''.join(rows)}
+</section>
+<section class="q-block" aria-labelledby="y-how">
+<h2 id="y-how" class="q-h2">この回の過去問の使い方</h2>
+<ol>
+<li>公開されている問題を、科目ごとの試験時間（教育原理・社会的養護は30分、ほかは60分）で解き、各科目6割に届いたかを確かめる。</li>
+<li>出題された分野・指針の章を、このサイトの科目別の過去問形式・実践演習・一問一答で確認する（全問解説・根拠つき）。</li>
+<li>本番と同じ9科目で通して解くなら、<a href="{p}{set_hub(1)}">{KAKO}{set_name(1)}</a>を使う。</li>
+</ol>
+</section>
+<section class="q-block" aria-labelledby="y-src">
+<h2 id="y-src" class="q-h2">確かめた資料（{esc(PAST['checked'])}確認）</h2>
+<ul>{srcs}<li><a href="https://www.hoyokyo.or.jp/terms/" target="_blank" rel="noopener">協議会「ご利用にあたって」</a></li></ul>
+</section>
+<section class="q-block">
+<h2 class="q-h2">ほかの回の過去問</h2>
+<ul>{others}</ul>
+<p><a href="{p}{KAKO_HUB}">{esc(EXAM)}の過去問対策（公開状況・勉強法）</a></p>
+</section>
+</main>
+"""
+        write(path, head(depth, title, desc, path, crumbs=crumbs) + body + foot(depth))
+
+
+def year_list_html(depth: int) -> str:
+    p = rel(depth)
+    return "".join(f'<li><a href="{p}{year_path(y)}">{esc(EXAM)} {esc(y["label"])}の過去問</a>（筆記試験 {esc(y["written"].split("（")[0] if "協議会" in y["written"] else y["written"])}・科目ごとの出題範囲）</li>'
+                   for y in PAST["exams"])
+
+
 def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> None:
     depth = 1
     p = rel(depth)
@@ -902,6 +1000,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in KAKOMON_FAQ]}
     ld_items = [(f"{KAKO}{set_name(s)}", set_hub(s)) for s in sets]
     ld_items += [(f"{EXAM}の過去問（{FIELD_NAME[f]}）", field_path(f)) for f in FIELD_ORDER]
+    ld_items += [(f"{EXAM} {y['label']}の過去問", year_path(y)) for y in PAST["exams"]]
     item_ld = {"@type": "ItemList", "name": f"{EXAM}の過去問（回別・科目別）", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "name": name,
          "url": f"{ORIGIN}/{u}".replace("/index.html", "/")} for i, (name, u) in enumerate(ld_items)]}
@@ -927,6 +1026,12 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <h2 id="k-set" class="q-h2">回別の過去問形式（本番1回分と同じ構成）</h2>
 <p>各回とも、本番と同じ科目の順に、教育原理・社会的養護は10問、そのほかの7科目は20問ずつ（計160問）で構成しています。</p>
 <ul>{set_links}</ul>
+</section>
+
+<section class="q-block" aria-labelledby="k-years">
+<h2 id="k-years" class="q-h2">回ごとの過去問（公式の問題・合格基準・出題範囲）</h2>
+<p>協議会が問題を公開している回について、試験の日程と合格基準、公式の問題へのリンク、科目ごとに出題された分野・指針の章をまとめています。</p>
+<ul>{year_list_html(depth)}</ul>
 </section>
 
 <section class="q-block" aria-labelledby="k-field">
@@ -1450,6 +1555,7 @@ def main() -> None:
     build_kakomon_sets(mock)
     build_kakomon_fields(mock, prac, ichi)
     build_kakomon_hub(ichi, prac, mock)
+    build_year_pages(ichi, prac, mock)
     build_index(n_ichi, n_prac, n_mock)
     build_static_pages(n_ichi, n_prac, n_mock)
     build_sitemap()
