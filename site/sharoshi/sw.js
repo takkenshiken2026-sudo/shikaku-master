@@ -2,7 +2,7 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sr-pwa-c7cf763822';
+const CACHE = 'sr-pwa-1f7978c43b';
 const CORE = ["/sharoshi/", "/sharoshi/index.html", "/sharoshi/site-pages.css", "/sharoshi/site-theme.css", "/sharoshi/seo-editorial.css", "/sharoshi/site-q-index.js", "/sharoshi/site-config.js", "/sharoshi/exam-site-data-past.js", "/sharoshi/exam-site-data-practice.js", "/sharoshi/exam-site-data-ichimondou.js", "/sharoshi/assets/brand/icon-192.png"];
 
 self.addEventListener('install', (event) => {
