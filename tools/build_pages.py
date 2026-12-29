@@ -110,9 +110,9 @@ PARTNER_SITES = [
     # 本体のディレクトリ（site/shobosetsubishi/）として公開。subsites/shobosetsubishi で生成する。いまは乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類・乙種第2類・甲種第2類・乙種第3類・甲種第3類・甲種特類
     {"name": "消防設備士試験 過去問対策サイト", "url": "https://shikaku-master.jp/shobosetsubishi/",
      "tagline": "乙種第6類・乙種第4類・甲種第4類・甲種第1類・乙種第1類・乙種第7類・乙種第5類・甲種第5類・乙種第2類・甲種第2類・乙種第3類・甲種第3類・甲種特類（過去問形式・実践演習・一問一答）", "certs": ["c-4501", "c-4502"]},
-    # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。いまは簿記論・財務諸表論
-    {"name": "税理士試験 過去問対策サイト（簿記論・財務諸表論）", "url": "https://shikaku-master.jp/zeirishi/",
-     "tagline": "会計科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},
+    # 本体のディレクトリ（site/zeirishi/）として公開。subsites/zeirishi で生成する。簿記論・財務諸表論と税法8科目の全10科目
+    {"name": "税理士試験 過去問対策サイト（全10科目）", "url": "https://shikaku-master.jp/zeirishi/",
+     "tagline": "簿記論・財務諸表論・法人税法など全10科目（過去問形式・実践演習・一問一答）", "certs": ["c-2503"]},
     # 本体のディレクトリ（site/sharoshi/）として公開。subsites/sharoshi で生成する。
     {"name": "社労士試験 過去問対策サイト", "url": "https://shikaku-master.jp/sharoshi/",
      "tagline": "選択式・択一式（過去問形式・実践演習・一問一答）", "certs": ["c-2510"]},
