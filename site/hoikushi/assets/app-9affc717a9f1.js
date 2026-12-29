@@ -211,7 +211,7 @@ function patchSrsHook(){
 setTimeout(patchSrsHook,200);
 
 // =====================================================================
-// 2. 分野別レーダーチャート
+// 2. 科目別レーダーチャート
 // =====================================================================
 function computeFieldStats(){
   const u=typeof getUserData==='function'?getUserData():null;
@@ -286,7 +286,7 @@ function getWeakAnalysis(){
   const allQ=typeof allPracticeQuestions==='function'?allPracticeQuestions():[];
   const FIELD_NAMES=Object.fromEntries(FIELDS.map(f => [f.id, f.name]));
 
-  // ── 分野別の正答率 ──
+  // ── 科目別の正答率 ──
   const fieldStats={};
   getFieldIds().forEach(f=>{
     const fqs=allQ.filter(q=>q.field===f&&answers[q.id]);
@@ -294,7 +294,7 @@ function getWeakAnalysis(){
     fieldStats[f]={total:fqs.length,correct,rate:fqs.length?Math.round(correct/fqs.length*100):null,name:FIELD_NAMES[f]};
   });
 
-  // ── 弱点分野（正答率70%未満・5問以上解答済み） ──
+  // ── 弱点科目（正答率70%未満・5問以上解答済み） ──
   const weakFields=Object.entries(fieldStats)
     .filter(([,s])=>s.total>=5&&s.rate!==null&&s.rate<70)
     .sort(([,a],[,b])=>a.rate-b.rate)
@@ -309,7 +309,7 @@ function getWeakAnalysis(){
     Object.entries(srsData).filter(([,s])=>(s.level||0)<=1).map(([qid])=>qid)
   );
 
-  // ── 不正解問題が属する「単元(unit)・分野(field)」を収集 ──
+  // ── 不正解問題が属する「単元(unit)・科目(field)」を収集 ──
   // unit は過去問形式にはなく、実践演習にある。fieldは共通。
   const weakUnits=new Set();
   const weakFieldsFromWrong=new Set();
@@ -317,7 +317,7 @@ function getWeakAnalysis(){
     if(q.unit) weakUnits.add(q.unit);
     weakFieldsFromWrong.add(q.field);
   });
-  // SRS定着不足問題の単元・分野も追加
+  // SRS定着不足問題の単元・科目も追加
   allQ.filter(q=>srsWeakQids.has(String(q.id))&&answers[q.id]).forEach(q=>{
     if(q.unit) weakUnits.add(q.unit);
     weakFieldsFromWrong.add(q.field);
@@ -329,19 +329,19 @@ function getWeakAnalysis(){
     let score=0;
     if(wrongQids.has(qid)) score+=100;       // 不正解
     if(srsWeakQids.has(qid)) score+=50;      // SRS定着不足
-    if(weakFields.includes(q.field)) score+=30; // 弱点分野
+    if(weakFields.includes(q.field)) score+=30; // 弱点科目
     const srsLevel=srsData[qid]?.level||0;
     score+=(4-srsLevel)*10;                  // SRSレベルが低いほど優先
     return score;
   }
 
   // ── 関連未解答問題のスコア計算 ──
-  // 不正解問題と同じ単元 or 同じ弱点分野の未解答問題を補完候補に
+  // 不正解問題と同じ単元 or 同じ弱点科目の未解答問題を補完候補に
   function getRelatedScore(q){
     let score=0;
     if(q.unit&&weakUnits.has(q.unit)) score+=60;       // 同単元（最優先）
-    else if(weakFieldsFromWrong.has(q.field)) score+=30; // 同分野
-    if(weakFields.includes(q.field)) score+=20;          // 弱点分野
+    else if(weakFieldsFromWrong.has(q.field)) score+=30; // 同科目
+    if(weakFields.includes(q.field)) score+=20;          // 弱点科目
     return score;
   }
 
@@ -394,7 +394,7 @@ function openWeakMode(){
   const el=document.getElementById('weak-mode-analysis');
   if(!el) return;
   const FIELD_NAMES=Object.fromEntries(FIELDS.map(f => [f.id, f.name]));
-  // 分野別バー
+  // 科目別バー
   let barsHTML=Object.entries(fieldStats).map(([f,s])=>{
     const rate=s.rate!==null?s.rate:0;
     const barColor=rate>=80?'var(--green)':rate>=60?'var(--text2)':'var(--red)';
@@ -423,7 +423,7 @@ function openWeakMode(){
   ${weakChipsHTML}
   <div style="font-size:13px;color:var(--text2);margin-top:10px;padding:10px;background:var(--bg3);border-radius:var(--r);line-height:1.65">
     出題候補 <strong style="color:var(--text)">${totalCount}問</strong>（最大20問を出題）${breakdown}
-    <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.7">不正解・定着が弱い問題を優先し、同じ単元・分野の未解答問題で補完します。</div>
+    <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.7">不正解・定着が弱い問題を優先し、同じ単元・科目の未解答問題で補完します。</div>
   </div>`;
   overlay.style.display='flex';
 }
@@ -522,8 +522,8 @@ function injectQuizStartEnhancements(){
 function getPaidMockExamConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidMockExam)||{};
   return {
-    scoreLead: String(cfg.scoreLead||'本番形式の予想模試').trim(),
-    topLead: String(cfg.topLead||'本番形式で力試し。有料の予想模試（note）').trim(),
+    scoreLead: String(cfg.scoreLead||'本番形式の直前対策模試').trim(),
+    topLead: String(cfg.topLead||'本番形式で力試し。有料の直前対策模試（note）').trim(),
     footnote: String(cfg.footnote||'').trim(),
     purchaseNote: String(cfg.purchaseNote||'').trim(),
     bannerImage: String(cfg.bannerImage||'').trim(),
@@ -545,7 +545,7 @@ function getPaidMockExamItems(){
   return raw.map(function(it){
     it=it||{};
     return {
-      title: String(it.title||'予想模試').trim(),
+      title: String(it.title||'直前対策模試').trim(),
       meta: String(it.meta||'PDF・3回分').trim(),
       priceLabel: String(it.priceLabel||'¥590').trim(),
       badge: String(it.badge||'').trim(),
@@ -554,12 +554,12 @@ function getPaidMockExamItems(){
   }).filter(function(it){ return it.url; });
 }
 
-// 分野別問題集（note）。模試と同じストリップUIで、トップ/採点結果に並べて表示する。
+// 科目別問題集（note）。模試と同じストリップUIで、トップ/採点結果に並べて表示する。
 function getPaidFieldQuizConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidFieldQuiz)||{};
   return {
-    scoreLead: String(cfg.scoreLead||'分野別問題集').trim(),
-    topLead: String(cfg.topLead||'分野別に総点検。有料の分野別問題集（note）').trim(),
+    scoreLead: String(cfg.scoreLead||'科目別問題集').trim(),
+    topLead: String(cfg.topLead||'科目別に総点検。有料の科目別問題集（note）').trim(),
     footnote: String(cfg.footnote||'').trim(),
     purchaseNote: String(cfg.purchaseNote||'').trim(),
     items: getPaidFieldQuizItems(),
@@ -571,8 +571,8 @@ function getPaidFieldQuizItems(){
   return raw.map(function(it){
     it=it||{};
     return {
-      title: String(it.title||'分野別問題集').trim(),
-      meta: String(it.meta||'PDF・分野別').trim(),
+      title: String(it.title||'科目別問題集').trim(),
+      meta: String(it.meta||'PDF・科目別').trim(),
       priceLabel: String(it.priceLabel||'¥790').trim(),
       badge: String(it.badge||'').trim(),
       url: String(it.url||'').trim(),
@@ -580,7 +580,7 @@ function getPaidFieldQuizItems(){
   }).filter(function(it){ return it.url; });
 }
 
-// セット商品（予想模試＋分野別問題集）。url が空なら null（表示しない）。
+// セット商品（直前対策模試＋科目別問題集）。url が空なら null（表示しない）。
 function getPaidBundleConfig(){
   const cfg=(window.SITE_CONFIG&&window.SITE_CONFIG.paidBundle)||null;
   if(!cfg) return null;
@@ -589,7 +589,7 @@ function getPaidBundleConfig(){
   if(!url||!title) return null;
   return {
     url, title,
-    scoreLead: String(cfg.scoreLead||'予想模試＋分野別問題集のセット').trim(),
+    scoreLead: String(cfg.scoreLead||'直前対策模試＋科目別問題集のセット').trim(),
     meta: String(cfg.meta||'').trim(),
     priceLabel: String(cfg.priceLabel||'').trim(),
     regularPriceLabel: String(cfg.regularPriceLabel||'').trim(),
@@ -715,7 +715,7 @@ function renderTopPromoBanners(){
     }
   }
 
-  // 分野別問題集（slot: field）。画像バナーは持たないので常にテキストストリップで表示する。
+  // 科目別問題集（slot: field）。画像バナーは持たないので常にテキストストリップで表示する。
   const field=getPaidFieldQuizConfig();
   if(field.items.length){
     // リード文（topLead）はトップでは非表示。ストリップのみ表示する。
@@ -792,7 +792,7 @@ function scorePaidMockLeadHtml(m, variant, pct){
   if(variant==='ichi'){
     return `一問一答の次は、${lead}で力試ししませんか？`;
   }
-  return `実践演習の次は、${lead}で時間配分を確かめませんか？`;
+  return `実践演習の次は、${lead}で時間を計って通しで解き、時間配分を確かめませんか？`;
 }
 
 function renderScorePaidMockPromo(opts){
@@ -814,7 +814,7 @@ function renderScorePaidMockPromo(opts){
   const pct=(typeof opts.scorePct==='number')?opts.scorePct
     :(typeof window.__lastQuizPct==='number'?window.__lastQuizPct:null);
   let html='';
-  // 予想模試（得点連動の誘導文つき）
+  // 直前対策模試（得点連動の誘導文つき）
   if(m.items.length){
     const leadHtml=opts.leadHtml!=null?opts.leadHtml:scorePaidMockLeadHtml(m,opts.variant,pct);
     const note=m.purchaseNote?`<p class="paid-mock-note">${escapeHTML(m.purchaseNote)}</p>`:'';
@@ -824,7 +824,7 @@ function renderScorePaidMockPromo(opts){
     ${note}`;
     shown.push('score_mock');
   }
-  // セット商品（予想模試の直後）
+  // セット商品（直前対策模試の直後）
   if(bundle){
     const save=paidBundleSavingYen(bundle);
     const blead=`まとめて揃えるなら、<strong>${escapeHTML(bundle.scoreLead)}</strong>${save?`が単品合計より¥${save.toLocaleString('ja-JP')}お得です。`:'もあります。'}`;
@@ -833,9 +833,9 @@ function renderScorePaidMockPromo(opts){
     <div class="score-paid-mock-list">${paidBundleStripHtml(bundle,{onclick:"trackPromoClick('score_bundle','"+sv+"')"})}</div>`;
     shown.push('score_bundle');
   }
-  // 分野別問題集
+  // 科目別問題集
   if(field.items.length){
-    const flead=`<strong>${escapeHTML(field.scoreLead)}</strong>で弱点分野をまとめて補強しませんか？`;
+    const flead=`<strong>${escapeHTML(field.scoreLead)}</strong>で弱点科目をまとめて補強しませんか？`;
     const fnote=field.purchaseNote?`<p class="paid-mock-note">${escapeHTML(field.purchaseNote)}</p>`:'';
     html+=`
     <p class="score-paid-mock-lead score-paid-field-lead">${flead}</p>

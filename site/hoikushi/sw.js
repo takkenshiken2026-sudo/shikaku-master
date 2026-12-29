@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'hk-pwa-498cd3ac69';
-const CORE = ["/hoikushi/", "/hoikushi/index.html", "/hoikushi/site-pages.css", "/hoikushi/site-theme.css", "/hoikushi/seo-editorial.css", "/hoikushi/site-q-index.js", "/hoikushi/site-config.js", "/hoikushi/exam-site-data-past.js", "/hoikushi/exam-site-data-practice.js", "/hoikushi/exam-site-data-ichimondou.js", "/hoikushi/assets/brand/icon-192.png", "/hoikushi/assets/app-fb97a95aa75b.css", "/hoikushi/assets/app-67ecd222cdd3.js", "/hoikushi/assets/app-6c20ea6e630c.js", "/hoikushi/assets/app-d8c1c4a4f69c.js", "/hoikushi/assets/app-8afb90a92336.js"];
+const CACHE = 'hk-pwa-06631a3cff';
+const CORE = ["/hoikushi/", "/hoikushi/index.html", "/hoikushi/site-pages.css", "/hoikushi/site-theme.css", "/hoikushi/seo-editorial.css", "/hoikushi/site-q-index.js", "/hoikushi/site-config.js", "/hoikushi/exam-site-data-past.js", "/hoikushi/exam-site-data-practice.js", "/hoikushi/exam-site-data-ichimondou.js", "/hoikushi/assets/brand/icon-192.png", "/hoikushi/assets/app-fb97a95aa75b.css", "/hoikushi/assets/app-67ecd222cdd3.js", "/hoikushi/assets/app-6c20ea6e630c.js", "/hoikushi/assets/app-9affc717a9f1.js", "/hoikushi/assets/app-17a4c9498668.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

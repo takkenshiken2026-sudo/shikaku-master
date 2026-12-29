@@ -386,5 +386,17 @@
     "E"
   ],
   "practiceIndex": true,
-  "basePath": "/hoikushi"
+  "basePath": "/hoikushi",
+  "paidMockExam": {
+    "scoreLead": "直前対策模試（有料・note）",
+    "purchaseNote": "note（ノート）で販売している有料の教材です。購入と支払いは note のページで行います。",
+    "items": [
+      {
+        "title": "【2027年版】保育士試験 直前対策模試 全3回",
+        "meta": "PDF・全3回（全9科目・1回160問）・詳細解説付き",
+        "priceLabel": "¥980",
+        "url": "https://note.com/shikaku_master/n/nd79c3b70cefb"
+      }
+    ]
+  }
 }
