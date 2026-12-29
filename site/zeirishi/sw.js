@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'zeirishi-pwa-fa8e2b978c';
-const CORE = ["/zeirishi/", "/zeirishi/index.html", "/zeirishi/site-pages.css", "/zeirishi/site-theme.css", "/zeirishi/seo-editorial.css", "/zeirishi/site-q-index.js", "/zeirishi/site-config.js", "/zeirishi/exam-site-data-past.js", "/zeirishi/exam-site-data-practice.js", "/zeirishi/exam-site-data-ichimondou.js", "/zeirishi/assets/brand/icon-192.png", "/zeirishi/assets/app-d54f4efdf046.css", "/zeirishi/assets/app-7d810a0a952f.js", "/zeirishi/assets/app-6c20ea6e630c.js", "/zeirishi/assets/app-d723ba31715b.js", "/zeirishi/assets/app-a7964b205ee9.js"];
+const CACHE = 'zeirishi-pwa-5b62c1d32b';
+const CORE = ["/zeirishi/", "/zeirishi/index.html", "/zeirishi/site-pages.css", "/zeirishi/site-theme.css", "/zeirishi/seo-editorial.css", "/zeirishi/site-q-index.js", "/zeirishi/site-config.js", "/zeirishi/exam-site-data-past.js", "/zeirishi/exam-site-data-practice.js", "/zeirishi/exam-site-data-ichimondou.js", "/zeirishi/assets/brand/icon-192.png", "/zeirishi/assets/app-d54f4efdf046.css", "/zeirishi/assets/app-e84ff0aa46de.js", "/zeirishi/assets/app-6c20ea6e630c.js", "/zeirishi/assets/app-d723ba31715b.js", "/zeirishi/assets/app-a7964b205ee9.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

@@ -2,8 +2,8 @@
  * 方針: 同一オリジンGETのみ対象。HTMLはネットワーク優先、静的はSWR。
  * 別オリジン(広告/解析/フォント/Supabase)には介入しない。
  */
-const CACHE = 'sr-pwa-5b143ff494';
-const CORE = ["/sharoshi/", "/sharoshi/index.html", "/sharoshi/site-pages.css", "/sharoshi/site-theme.css", "/sharoshi/seo-editorial.css", "/sharoshi/site-q-index.js", "/sharoshi/site-config.js", "/sharoshi/exam-site-data-past.js", "/sharoshi/exam-site-data-practice.js", "/sharoshi/exam-site-data-ichimondou.js", "/sharoshi/assets/brand/icon-192.png", "/sharoshi/assets/app-bc76b7b14500.css", "/sharoshi/assets/app-5da6dc697c6e.js", "/sharoshi/assets/app-6c20ea6e630c.js", "/sharoshi/assets/app-a54d0e4dd9e6.js", "/sharoshi/assets/app-185529e8625c.js"];
+const CACHE = 'sr-pwa-a23fed8d13';
+const CORE = ["/sharoshi/", "/sharoshi/index.html", "/sharoshi/site-pages.css", "/sharoshi/site-theme.css", "/sharoshi/seo-editorial.css", "/sharoshi/site-q-index.js", "/sharoshi/site-config.js", "/sharoshi/exam-site-data-past.js", "/sharoshi/exam-site-data-practice.js", "/sharoshi/exam-site-data-ichimondou.js", "/sharoshi/assets/brand/icon-192.png", "/sharoshi/assets/app-bc76b7b14500.css", "/sharoshi/assets/app-0884e3a44ca9.js", "/sharoshi/assets/app-6c20ea6e630c.js", "/sharoshi/assets/app-a54d0e4dd9e6.js", "/sharoshi/assets/app-185529e8625c.js"];
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

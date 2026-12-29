@@ -45,32 +45,63 @@ def _write_asset(out_dir: Path, body: str, ext: str) -> str:
     return name
 
 
-# ===== 応援レター（毎日の最初の訪問で届く手紙）の自動表示 =====
-# もとは訪問して起動した0.52秒後に、画面全体を覆う窓で表示していた。検索から来た人に最初に全面の窓を
-# 出すのは Google の「煩わしいインタースティシャル」に当たるおそれがあり、LCP（最大の描画）もこの窓になっていた。
-# そこで、その日の最初の1問に答えて「次へ」進んだとき（一問一答・過去問形式・実践演習）に表示する。
-# 手紙そのもの（受け取り・一覧への追加・1日の表示回数の上限）は変えない。
+# ===== 演習中の窓（応援レター・バッジ獲得・ミッション達成）を出す時機 =====
+# もとは、応援レターを訪問して起動した0.52秒後に画面全体を覆う窓で出し、バッジ獲得・ミッション達成の窓も
+# 問題に答えた直後に出していた。検索から来た人が最初の数問を解く間に全面の窓が続くと、離脱につながり、
+# 応援レターは Google の「煩わしいインタースティシャル」に当たるおそれもある。そこで次のようにする。
+# - 問題を解いている間（body に is-solving が付いている間）は、バッジ獲得とミッション達成の窓を出さずに取っておく。
+#   バッジやミッションの記録そのものは、これまでどおり答えた時点で付く。
+# - 解き終えて結果の画面などに移ったら、取っておいた窓を順に出す（ミッション達成 → バッジ）。
+# - 応援レターは、解き終えて画面を移ったときに、ほかに出す窓がなければ出す。ほかの窓があるときは次の機会に回す。
+#   手紙そのもの（受け取り・一覧への追加・1日の表示回数の上限）は変えない。
 _LETTER_OLD = "  forceShowDailyFirstVisitLetter(u, letterId);\n}"
-_LETTER_NEW = "  window.__smPendingLetter = letterId; // 表示は最初の1問に答えて次へ進んだとき（__smShowPendingLetter）\n}"
+_LETTER_NEW = "  window.__smPendingLetter = letterId; // 表示は解き終えて画面を移ったとき（tools/subsite_assets.py）\n}"
 _LETTER_HOOK = """
-// ===== 応援レター：最初の1問に答えて次へ進んだときに表示する（tools/subsite_assets.py が追加） =====
+// ===== 演習中の窓を後ろにずらす（tools/subsite_assets.py が追加） =====
 (function(){
-  var answered = false;
-  function showPending(){
+  var missionPending = false;
+  function solving(){ return document.body.classList.contains('is-solving'); }
+  function wrap(name, make){
+    var orig = window[name];
+    if(typeof orig !== 'function') return;
+    window[name] = make(orig);
+  }
+  // 解いている間はバッジ獲得の窓を出さない（取っておいた分は _badgeEarnQueue に残る）
+  wrap('tryOpenNextBadgeEarnPopup', function(orig){
+    return function(){ if(solving()) return; return orig.apply(this, arguments); };
+  });
+  // 解いている間はミッション達成の窓を出さない
+  wrap('showMissionPopup', function(orig){
+    return function(){ if(solving()){ missionPending = true; return; } return orig.apply(this, arguments); };
+  });
+  function release(){
+    if(solving()) return;
+    if(missionPending){
+      missionPending = false;
+      if(!anyBadgeBlockingOverlayOpen()){ showMissionPopup(); return; }
+    }
+    if(_badgeEarnQueue.length){ tryOpenNextBadgeEarnPopup(); return; }
     var id = window.__smPendingLetter;
-    if(!id || !answered) return;
+    if(!id) return;
+    var badgeOv = document.getElementById('badge-share-overlay');
+    if(anyBadgeBlockingOverlayOpen() || (badgeOv && badgeOv.classList.contains('open'))) return;
     window.__smPendingLetter = null;
     try{ var u = getUserData(); if(u) forceShowDailyFirstVisitLetter(u, id); }catch(e){}
   }
-  function wrap(name, fn){
-    var orig = window[name];
-    if(typeof orig !== 'function') return;
-    window[name] = function(){ var r = orig.apply(this, arguments); try{ fn(); }catch(e){} return r; };
-  }
-  wrap('pickOpt', function(){ answered = true; });
-  wrap('answerIchi', function(){ answered = true; });
-  wrap('handleNextFloat', showPending);
-  wrap('nextIchi', showPending);
+  var wasSolving = false;
+  wrap('gotoPage', function(orig){
+    return function(){
+      var r = orig.apply(this, arguments);
+      var now = solving();
+      if(wasSolving && !now) setTimeout(release, 650);
+      wasSolving = now;
+      return r;
+    };
+  });
+  // 一問一答は gotoPage を通らずに解き始めることがあるので、答えたときにも状態を拾う
+  ['pickOpt','answerIchi'].forEach(function(n){
+    wrap(n, function(orig){ return function(){ var r = orig.apply(this, arguments); wasSolving = wasSolving || solving(); return r; }; });
+  });
 })();
 """
 
