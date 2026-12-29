@@ -1,0 +1,25 @@
+{
+  "_comment": "分野サイト同士の相互リンク。各サイトの tools/build.py が読み、トップと過去問の入口（kakomon/index.html）に「関連する過去問対策」として、pairs で結んだ相手の過去問の入口へのリンクを出す。",
+  "sites": {
+    "zeirishi": {"exam": "税理士試験", "note": "全10科目の年度別の出題と過去問形式の問題"},
+    "boki": {"exam": "日商簿記", "note": "3級・2級の過去問形式の問題（2027年度対応）"},
+    "shoken-analyst": {"exam": "証券アナリスト1次試験", "note": "科目Ⅰ・Ⅱ・Ⅲの過去問形式の問題"},
+    "sharoshi": {"exam": "社労士試験", "note": "選択式・択一式の過去問形式の問題"},
+    "caremane": {"exam": "ケアマネ試験", "note": "介護支援専門員実務研修受講試験の過去問形式の問題"},
+    "hoikushi": {"exam": "保育士試験", "note": "筆記9科目の過去問形式の問題"},
+    "underwriting": {"exam": "アンダーライティング", "note": "生命保険の危険選択（医学・保険法）の過去問形式の問題"},
+    "shobosetsubishi": {"exam": "消防設備士", "note": "乙種・甲種の過去問形式の問題"},
+    "kanken": {"exam": "漢検", "note": "5級〜2級の過去問形式の問題"}
+  },
+  "pairs": [
+    ["zeirishi", "boki"],
+    ["zeirishi", "shoken-analyst"],
+    ["boki", "shoken-analyst"],
+    ["zeirishi", "sharoshi"],
+    ["sharoshi", "caremane"],
+    ["sharoshi", "hoikushi"],
+    ["caremane", "hoikushi"],
+    ["underwriting", "caremane"],
+    ["underwriting", "shoken-analyst"]
+  ]
+}
