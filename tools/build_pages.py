@@ -175,6 +175,15 @@ def partner_cards_html():
         for p in PARTNER_SITES)
 
 
+def partner_menu_html():
+    """ヘッダーの「資格対策サイト」メニュー（パソコンの開閉パネル・スマホのメニュー内）用のリンク一覧。"""
+    return "".join(
+        f'<li><a href="{esc(p["url"])}" target="_blank" rel="noopener">'
+        f'<span class="pm-name">{esc(p["name"])}<span class="partner-ext" aria-hidden="true">↗</span></span>'
+        f'<span class="pm-tag">{esc(p["tagline"])}</span></a></li>'
+        for p in PARTNER_SITES)
+
+
 def partner_detail_html(slug):
     """資格詳細ページに、その資格の対策サイトがあれば出し分けるボックス。"""
     ps = PARTNER_BY_CERT.get(slug)
@@ -1242,7 +1251,7 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
       <a href="{base}index.html#fields">分野から探す</a><span class="header-nav-sep" aria-hidden="true">｜</span>
       <a href="{base}index.html#all-certs">資格一覧</a>
       <a href="{base}courses.html" class="header-nav-cta header-nav-cta--course">試験対策講座</a>
-      <a href="{base}index.html#partners" class="header-nav-cta">資格対策サイト</a>
+      <button type="button" class="header-nav-cta header-nav-cta--menu" data-toggle="partners" aria-controls="hPartners" aria-expanded="false">資格対策サイト<svg class="hn-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     </nav>
     <div class="header-actions">
       <button type="button" class="header-icon-btn" data-toggle="search" aria-label="資格名で検索" aria-controls="hSearch" aria-expanded="false"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
@@ -1255,6 +1264,12 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
       <button type="submit">検索</button>
     </form>
   </div>
+  <nav class="header-partners-panel" id="hPartners" aria-label="資格対策サイト" hidden>
+    <div class="hp-inner">
+      <p class="hp-lead">当サイト運営者が制作している資格別の学習・対策サイト（別タブで開きます）</p>
+      <ul class="pm-list">{partner_menu_html()}</ul>
+    </div>
+  </nav>
   <nav class="header-menu-panel" id="hMenu" aria-label="サイトメニュー" hidden>
     <a href="{base}index.html#fields">分野から探す</a>
     <a href="{base}index.html#all-certs">資格一覧</a>
@@ -1262,7 +1277,9 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
     <a href="{base}shoku/index.html">職種から探す</a>
     <a href="{base}feature/index.html">特集・ランキング</a>
     <a href="{base}articles/index.html">記事・コラム</a>
-    <a href="{base}index.html#partners">資格対策サイト</a>
+    <details class="hm-partners"><summary>資格対策サイト<span class="hm-count">{len(PARTNER_SITES)}</span></summary>
+      <ul class="pm-list">{partner_menu_html()}</ul>
+    </details>
   </nav>
 </header>
 <main class="container" id="main">
@@ -1276,22 +1293,36 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
       <span class="footer-recent-label">最近見た資格</span>
       <ul class="footer-recent-list" id="recentGrid"></ul>
     </div>
-    <p class="site-footer-brand">{esc(SITE_NAME)}</p>
-    <nav class="site-footer-nav" aria-label="フッターナビ">
-      <a href="{base}index.html#compare">よく比較される資格</a>
-      <a href="{base}feature/index.html">特集・ランキング</a>
-      <a href="{base}courses.html">試験対策講座</a>
-      <a href="{base}articles/index.html">記事・コラム</a>
-      <a href="{base}toukei.html">資格データ統計</a>
-      <a href="{base}calendar.html">試験月カレンダー</a>
-      <a href="{base}about.html">サイトについて・編集方針</a>
-      <a href="{base}privacy.html">プライバシーポリシー</a>
-      <a href="{base}contact.html">お問い合わせ</a>
-    </nav>
-    <p class="site-footer-copy">© {esc(SITE_NAME)}／一覧データ出典: 厚生労働省 ハローワーク「免許・資格コード一覧」ほか、各資格の公式の一次情報に基づき整備。</p>
+    <div class="footer-main">
+      <div class="footer-about">
+        <p class="site-footer-brand">{esc(SITE_NAME)}</p>
+        <p class="footer-desc">日本の資格の受験料・合格率・難易度を、公式の一次情報に基づいて整理しています。</p>
+      </div>
+      <nav class="footer-cols" aria-label="フッターナビ">
+        <div class="footer-col"><p class="footer-col-h">資格を探す</p><ul>
+          <li><a href="{base}index.html#fields">分野から探す</a></li>
+          <li><a href="{base}index.html#all-certs">資格一覧</a></li>
+          <li><a href="{base}shoku/index.html">職種から探す</a></li>
+          <li><a href="{base}index.html#compare">よく比較される資格</a></li>
+        </ul></div>
+        <div class="footer-col"><p class="footer-col-h">調べる・学ぶ</p><ul>
+          <li><a href="{base}feature/index.html">特集・ランキング</a></li>
+          <li><a href="{base}articles/index.html">記事・コラム</a></li>
+          <li><a href="{base}toukei.html">資格データ統計</a></li>
+          <li><a href="{base}calendar.html">試験月カレンダー</a></li>
+          <li><a href="{base}courses.html">試験対策講座</a></li>
+        </ul></div>
+        <div class="footer-col"><p class="footer-col-h">このサイトについて</p><ul>
+          <li><a href="{base}about.html">サイトについて・編集方針</a></li>
+          <li><a href="{base}privacy.html">プライバシーポリシー</a></li>
+          <li><a href="{base}contact.html">お問い合わせ</a></li>
+        </ul></div>
+      </nav>
+    </div>
+    <p class="site-footer-copy">© {esc(SITE_NAME)}　一覧データ出典: 厚生労働省 ハローワーク「免許・資格コード一覧」ほか、各資格の公式の一次情報</p>
   </div>
 </footer>
-<script>(function(){{var h=document.getElementById('siteHeader');if(!h)return;function close(){{h.classList.remove('site-header--search-open','site-header--menu-open');h.querySelectorAll('[data-toggle]').forEach(function(b){{b.setAttribute('aria-expanded','false');}});}}h.querySelectorAll('[data-toggle]').forEach(function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-toggle');var cls=k==='search'?'site-header--search-open':'site-header--menu-open';var open=h.classList.contains(cls);close();if(!open){{h.classList.add(cls);b.setAttribute('aria-expanded','true');var p=document.getElementById(k==='search'?'hSearch':'hMenu');if(p){{p.hidden=false;var inp=p.querySelector('input');if(inp)setTimeout(function(){{inp.focus();}},30);}}}}}});}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')close();}});}})();</script>
+<script>(function(){{var h=document.getElementById('siteHeader');if(!h)return;var P={{search:'hSearch',menu:'hMenu',partners:'hPartners'}};function close(){{Object.keys(P).forEach(function(k){{h.classList.remove('site-header--'+k+'-open');}});h.querySelectorAll('[data-toggle]').forEach(function(b){{b.setAttribute('aria-expanded','false');}});}}h.querySelectorAll('[data-toggle]').forEach(function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-toggle');var cls='site-header--'+k+'-open';var open=h.classList.contains(cls);close();if(!open){{h.classList.add(cls);b.setAttribute('aria-expanded','true');var p=document.getElementById(P[k]);if(p){{p.hidden=false;var inp=p.querySelector('input');if(inp)setTimeout(function(){{inp.focus();}},30);}}}}}});}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')close();}});document.addEventListener('click',function(e){{if(!h.contains(e.target))close();}});}})();</script>
 <script>(function(){{function init(el){{if(el.dataset.hs)return;el.dataset.hs='1';var w=document.createElement('div');w.className='hscroll';el.parentNode.insertBefore(w,el);w.appendChild(el);var f=document.createElement('span');f.className='hscroll-fade';f.setAttribute('aria-hidden','true');w.appendChild(f);function u(){{var m=el.scrollWidth-el.clientWidth;w.classList.toggle('can-right',m>2&&el.scrollLeft<m-2);}}el.addEventListener('scroll',u,{{passive:true}});window.addEventListener('resize',u);if(window.ResizeObserver){{new ResizeObserver(u).observe(el);}}u();}}function run(){{document.querySelectorAll('.all-certs-table-wrap,.cmp-wrap').forEach(init);}}if(document.readyState!=='loading')run();else document.addEventListener('DOMContentLoaded',run);}})();</script>
 <script>(function(){{try{{var blk=document.getElementById('recentBlock'),grid=document.getElementById('recentGrid');if(!blk||!grid)return;var a=JSON.parse(localStorage.getItem('recent')||'[]');if(!a.length)return;var base=blk.getAttribute('data-base')||'';var cur=(location.pathname.match(/\\/c\\/([^\\/]+)\\.html/)||[])[1]||'';function esc(s){{return (s||'').replace(/[&<>"]/g,function(c){{return {{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c];}});}}var items=a.filter(function(x){{return x.s!==cur;}}).slice(0,8);if(!items.length)return;grid.innerHTML=items.map(function(x){{return '<li><a href="'+base+'c/'+esc(x.s)+'.html">'+esc(x.n)+'</a></li>';}}).join('');blk.hidden=false;}}catch(e){{}}}})();</script>
 </body>
@@ -4955,10 +4986,6 @@ def build_index(rows) -> str:
   <nav class="pagination" id="pagination" aria-label="資格一覧のページ送り" hidden></nav>
 </section>
 
-<section class="block block-band block-band--gray" id="partners">
-  <div class="block-head"><h2>おすすめの資格対策サイト</h2><p>当サイト運営者が制作している資格別の学習・対策サイト</p></div>
-  <div class="partner-grid">{partner_cards_html()}</div>
-</section>
 <script src="{asset_url('', 'assets/search.js')}"></script>
 """
     site_ld = [
@@ -5807,12 +5834,33 @@ html{scroll-padding-top:64px}
 .header-nav-cta{margin-left:8px;padding:7px 12px;background:var(--accent);color:#fff !important;font-size:var(--text-sm);font-weight:600;border-radius:var(--radius);line-height:1.2;text-decoration:none}
 .header-nav a.header-nav-cta:hover,.header-nav a.header-nav-cta:focus-visible{background:var(--accent-hover);color:#fff !important;text-decoration:none}
 .header-nav-cta--course{background:#127a3e}
+.header-nav-cta--menu{display:inline-flex;align-items:center;gap:4px;border:none;cursor:pointer;font-family:inherit}
+.header-nav-cta--menu:hover,.header-nav-cta--menu:focus-visible{background:var(--accent-hover)}
+.hn-caret{width:14px;height:14px;transition:transform .15s}
+.site-header--partners-open .hn-caret{transform:rotate(180deg)}
+.header-partners-panel{display:none;background:var(--header-bg);box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.site-header--partners-open .header-partners-panel{display:block}
+.hp-inner{max-width:1200px;margin:0 auto;padding:16px var(--page-gutter) 22px}
+.hp-lead{font-size:var(--text-sm);color:var(--muted);margin:0 0 10px}
+.pm-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 20px}
+.pm-list a{display:flex;flex-direction:column;padding:8px;border-radius:var(--radius);text-decoration:none;color:var(--ink)}
+.pm-list a:hover{background:var(--accent-light);text-decoration:none}
+.pm-name{font-size:var(--text-sm);font-weight:var(--fw-semibold);color:var(--ink-deep);line-height:1.4}
+.pm-tag{font-size:12px;color:var(--muted);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-partners summary{list-style:none;cursor:pointer;padding:11px 4px;font-size:var(--text-md);color:var(--ink);display:flex;align-items:center;gap:8px}
+.hm-partners summary::-webkit-details-marker{display:none}
+.hm-partners summary::after{content:"＋";margin-left:auto;color:var(--accent);font-weight:700}
+.hm-partners[open] summary::after{content:"−"}
+.hm-count{font-size:12px;color:var(--muted)}
+.hm-partners .pm-list{grid-template-columns:1fr;gap:0;padding:0 0 8px}
+.hm-partners .pm-list a{padding:7px 4px 7px 12px}
 .header-nav a.header-nav-cta--course:hover,.header-nav a.header-nav-cta--course:focus-visible{background:#0e6231}
 .header-nav-sep{color:var(--gray-400);font-size:var(--text-sm);user-select:none;padding:0 1px}
 .header-actions{display:none;align-items:center;gap:2px;margin-left:auto;flex-shrink:0}
 .header-icon-btn{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;color:var(--ink);cursor:pointer;padding:8px;border-radius:var(--radius);line-height:0;font-family:inherit}
 .header-icon-btn:hover{color:var(--ink-deep);background:var(--gray-100)}
-.header-search-panel,.header-menu-panel{display:none;border-top:1px solid var(--gray-200);background:var(--header-bg)}
+.header-search-panel,.header-menu-panel{display:none;background:var(--header-bg)}
+.header-menu-panel{max-height:calc(100vh - 60px);overflow-y:auto}
 .site-header--search-open .header-search-panel{display:block}
 .site-header--menu-open .header-menu-panel{display:flex}
 .header-search-panel{padding:12px var(--page-gutter) 14px}
@@ -5822,9 +5870,8 @@ html{scroll-padding-top:64px}
 .header-search-form button{padding:10px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .header-search-form button:hover{background:var(--accent-hover)}
 .header-menu-panel{flex-direction:column;max-width:1200px;margin:0 auto;padding:4px var(--page-gutter) 10px;width:100%}
-.header-menu-panel a{color:var(--ink);text-decoration:none;padding:12px 4px;border-bottom:1px solid var(--gray-200);font-size:var(--text-md)}
-.header-menu-panel a:last-child{border-bottom:none}
-.header-menu-panel a:hover{color:var(--ink-deep);background:var(--gray-50);text-decoration:none}
+.header-menu-panel>a{color:var(--ink);text-decoration:none;padding:11px 4px;font-size:var(--text-md)}
+.header-menu-panel>a:hover{color:var(--ink-deep);background:var(--gray-50);text-decoration:none}
 @media(max-width:768px){:root{--page-gutter:20px}.header-nav{display:none}.header-actions{display:flex}.header-inner{padding:10px var(--page-gutter)}.logo-mark{min-width:48px;min-height:32px;padding:5px 8px 4px}.logo-mark-line{font-size:11px}.logo-mark-line--sub{font-size:10px}.logo-text{font-size:15px}.logo-sub{font-size:11px;max-width:min(210px,60vw)}.site-tagline{display:none}.container{padding:20px var(--page-gutter) 36px}.block-band{margin-left:calc(-1*var(--page-gutter));margin-right:calc(-1*var(--page-gutter));padding:32px var(--page-gutter)}.block-all-certs{padding:40px var(--page-gutter)}}
 
 .container{max-width:1200px;margin:0 auto;padding:28px var(--page-gutter) 36px;width:100%;flex:1 0 auto;min-width:0;background:#fff}
@@ -6490,11 +6537,16 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 .footer-recent-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
 .footer-recent-list a{display:inline-block;max-width:220px;padding:5px 12px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:var(--text-sm);color:var(--muted);text-decoration:none;background:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .footer-recent-list a:hover{color:var(--ink);border-color:var(--gray-300);text-decoration:none}
-.site-footer-brand{font-size:var(--text-md);font-weight:700;color:var(--ink-deep);margin:0 0 10px}
-.site-footer-nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:12px}
-.site-footer-nav a{font-size:var(--text-sm);color:var(--muted);text-decoration:none}
-.site-footer-nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.site-footer-copy{font-size:var(--text-sm);color:var(--muted);line-height:1.5;margin:0}
+.site-footer-brand{font-size:var(--text-md);font-weight:700;color:var(--ink-deep);margin:0 0 6px}
+.footer-main{display:flex;gap:28px 48px;flex-wrap:wrap;margin-bottom:28px}
+.footer-about{flex:1 1 240px;max-width:320px}
+.footer-desc{font-size:var(--text-sm);color:var(--muted);line-height:1.7;margin:0}
+.footer-cols{flex:2 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
+.footer-col-h{font-size:var(--text-sm);font-weight:700;color:var(--ink-deep);margin:0 0 8px}
+.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.footer-col a{font-size:var(--text-sm);color:var(--muted);text-decoration:none;line-height:1.5}
+.footer-col a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.site-footer-copy{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
 .policy-date{margin-top:24px;color:var(--muted);font-size:var(--text-sm)}
 .contact-mail{font-size:var(--text-md);font-weight:700}
 /* Partner sites (おすすめ対策サイト) */
@@ -6735,10 +6787,43 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .block-head{margin-bottom:10px}
   /* コンテナ余白を圧縮 */
   .container{padding:16px var(--page-gutter) 28px}
-  /* 人気の資格は1列にして各カードの情報を見やすく */
-  .popular-grid{grid-template-columns:1fr;gap:10px}
-  .pop-card{padding:14px 16px}
-  .pop-card-facts li{grid-template-columns:5.5em 1fr}
+  /* 人気の資格は2列の小さい表示に */
+  .popular-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pop-card{padding:10px 10px 9px}
+  .pop-card-head{margin-bottom:6px;gap:0}
+  .pop-card-trophy{display:none}
+  .pop-card-name{font-size:.9375rem}
+  .pop-card-facts{gap:3px;padding-top:2px}
+  .pop-card-facts li{grid-template-columns:auto 1fr;gap:5px;font-size:.75rem}
+  .pop-card-facts .k{white-space:nowrap}
+  .pop-card-facts .diff-badge{font-size:.75rem;padding:1px 6px}
+  /* 分野は2列で、分野名と件数だけ */
+  .field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+  .field-card{padding:9px 4px;gap:8px;align-items:center}
+  .field-card .icon{width:30px;height:30px}
+  .field-card .icon-svg{width:17px;height:17px}
+  .field-card-top{flex-direction:column;gap:0;margin:0}
+  .field-card h3{font-size:.875rem}
+  .field-count{padding:0;font-size:12px}
+  .field-examples{display:none}
+  /* よく比較される資格 */
+  .compare-grid{gap:0}
+  .compare-card{padding:9px 32px 9px 4px}
+  .compare-tag{font-size:12px;margin-bottom:2px}
+  .compare-names{font-size:.9375rem}
+  /* 記事一覧は「続きを読む」を省いて詰める */
+  .article-list{gap:0}
+  .article-card{padding:10px 4px}
+  .article-card-title{font-size:1rem}
+  .article-card-more{display:none}
+  .article-toc{gap:6px}
+  /* 講座・教材カード */
+  .mat-list{gap:8px}
+  .mat-card{padding:11px 12px}
+  .mat-cta{margin-top:8px;padding:7px 12px;font-size:.875rem}
+  /* 取得ロードマップ */
+  .rm-track{gap:14px 0}
+  .page-detail .rm-step{padding:8px 12px}
   /* 比較カードのタイトルが詰まらないように */
   .compare-names{font-size:1rem}
   /* 一覧・ランキングのタップ領域と余白 */
@@ -6748,9 +6833,13 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .page-detail{--detail-content:100%;max-width:none;margin:0;--detail-body:1rem;--detail-body-lh:1.8;--detail-h1:1.375rem;--detail-h2:1.1875rem;--detail-h3:1.0625rem;--detail-section-y:36px;--detail-block-gap:24px}
   .page-detail .detail-intro::after{margin-top:28px}
   .page-detail .detail-section-title{margin-bottom:22px}
-  .page-detail .faq-item summary{padding:16px 44px 16px 18px;font-size:var(--detail-body)}
-  .page-detail .faq-item summary::after{right:18px;top:16px}
-  .page-detail .faq-item .faq-a{padding:14px 18px}
+  .page-detail .faq-list{gap:6px}
+  .page-detail .faq-item summary{padding:11px 38px 11px 12px;font-size:.9375rem;line-height:1.5}
+  .page-detail .faq-item summary::after{right:12px;top:11px}
+  .page-detail .faq-item .faq-a{padding:0 12px 12px;font-size:.9375rem}
+  /* フッター */
+  .footer-main{gap:20px;margin-bottom:20px}
+  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
   .page-detail .detail-nav{padding-top:32px;padding-bottom:4px}
   .page-detail table.spec th{padding:12px 14px 2px}.page-detail table.spec td{padding:2px 14px 12px;font-size:0.9375rem}
   .page-detail .point-list li{font-size:var(--detail-body)}
