@@ -418,6 +418,18 @@ def load_aliases():
 ALIASES = load_aliases()
 
 
+def load_readings():
+    """slug → 資格名の読み（カタカナ）。ひらがな検索用。tools/gen_readings.py で生成。"""
+    path = ROOT / "data" / "readings.csv"
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8") as f:
+        return {r["slug"]: r["reading"] for r in csv.DictReader(f) if r.get("reading")}
+
+
+READINGS = load_readings()
+
+
 def load_provisional():
     """slug → {pass_rate, applicants, source, note}。暫定・非公式の参考値。
 
@@ -3818,21 +3830,24 @@ def build_calendar_page(indexable):
             by_month[m].append(r)
 
     sections = []
+    _ms = [m for m in range(1, 13) if by_month[m]]
     for m in range(1, 13):
         certs = sorted(by_month[m], key=lambda r: (r["major_category"], r["name"]))
         if not certs:
             continue
+        _nx = _ms[(_ms.index(m) + 1) % len(_ms)]
         items = "".join(
             f'<li class="detail-link-item"><a href="c/{esc(r["slug"])}.html">'
             f'{esc(r["name"])}</a> <span class="muted">（{esc(r["frequency"][:28])}）</span></li>'
             for r in certs)
         sections.append(
-            f'<section class="cal-month"><h2 id="m{m}">{m}月に試験・申込がある資格'
+            f'<section class="cal-month" data-m="{m}"><h2 id="m{m}">{m}月に試験・申込がある資格'
             f'（{len(certs)}件）</h2><ul class="detail-link-list">{items}</ul>'
-            '<p class="cal-back"><a href="#top">↑ 月の一覧に戻る</a></p></section>')
+            f'<p class="cal-back"><a href="#m{_nx}" data-m="{_nx}">{_nx}月の資格を見る →</a>'
+            '<a href="#top">↑ 月の一覧に戻る</a></p></section>')
 
-    nav = '<nav class="cal-nav">' + "".join(
-        f'<a href="#m{m}">{m}月</a>' for m in range(1, 13) if by_month[m]) + "</nav>"
+    nav = '<nav class="cal-nav" aria-label="月を選ぶ">' + "".join(
+        f'<a href="#m{m}" data-m="{m}">{m}月</a>' for m in range(1, 13) if by_month[m]) + "</nav>"
 
     body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › 試験月カレンダー</nav>
 <h1>資格試験 月別カレンダー</h1>
@@ -3840,8 +3855,33 @@ def build_calendar_page(indexable):
 月を抽出した目安で、試験日・申込・口述などの月が含まれます。正確な日程・申込期限は
 各資格ページおよび公式サイトで必ずご確認ください。</p>
 <div id="top"></div>
+<div class="cal" id="cal">
 {nav}
 {''.join(sections)}
+</div>
+<script>(function(){{
+  var cal=document.getElementById('cal');if(!cal)return;
+  var secs=[].slice.call(cal.querySelectorAll('.cal-month')),links=[].slice.call(cal.querySelectorAll('.cal-nav a'));
+  if(!secs.length)return;
+  var have={{}};secs.forEach(function(s){{have[s.getAttribute('data-m')]=1;}});
+  function pick(m){{
+    if(!have[m]){{for(var i=1;i<=12;i++){{var k=((+m-1+i)%12)+1;if(have[k]){{m=String(k);break;}}}}}}
+    secs.forEach(function(s){{s.classList.toggle('is-on',s.getAttribute('data-m')==m);}});
+    links.forEach(function(a){{var on=a.getAttribute('data-m')==m;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');}});
+    return m;
+  }}
+  cal.classList.add('cal-js');
+  function fromHash(){{return (location.hash.match(/^#m(\d{{1,2}})$/)||[])[1];}}
+  pick(fromHash()||String(new Date().getMonth()+1));
+  window.addEventListener('hashchange',function(){{var h=fromHash();if(h)pick(h);}});
+  cal.addEventListener('click',function(e){{
+    var a=e.target.closest&&e.target.closest('a[data-m]');if(!a)return;
+    e.preventDefault();var m=pick(a.getAttribute('data-m'));
+    try{{history.replaceState(null,'','#m'+m);}}catch(_){{}}
+    var nav=cal.querySelector('.cal-nav');var y=nav.getBoundingClientRect().top+window.scrollY-70;
+    if(window.scrollY>y)window.scrollTo(0,y);
+  }});
+}})();</script>
 <p class="muted" style="margin-top:14px">※月は実施頻度の記載からの抽出による目安です。
 年度により変動するため、出願前に各資格の公式情報をご確認ください。</p>"""
 
@@ -4736,12 +4776,23 @@ def build_occupation_pages(indexable):
     for occ_id, name, major, shown in index_items:
         by_major.setdefault(major or "その他", []).append((occ_id, name, shown))
     blocks = ""
-    for major, lst in by_major.items():
-        lis = "".join(
-            f'<li><a href="{oid}.html">{esc(_occ_short(nm))}</a>'
-            f' <span class="muted">（{sh}資格）</span></li>'
-            for oid, nm, sh in lst)
-        blocks += f'<h2 class="hub-grp">{esc(major)}</h2><ul class="results occ-list">{lis}</ul>'
+    toc = []
+    OCC_TOP = 10
+    for gi, (major, lst) in enumerate(by_major.items(), 1):
+        def _li(t):
+            oid, nm, sh = t
+            return (f'<li><a href="{oid}.html">{esc(_occ_short(nm))}</a>'
+                    f' <span class="muted">（{sh}資格）</span></li>')
+        head = "".join(_li(t) for t in lst[:OCC_TOP])
+        rest = lst[OCC_TOP:]
+        more = (f'<details class="occ-more"><summary>残り{len(rest)}職種を表示</summary>'
+                f'<ul class="results occ-list">{"".join(_li(t) for t in rest)}</ul></details>'
+                if rest else "")
+        toc.append(f'<a href="#og{gi}">{esc(major)}<span class="muted">{len(lst)}</span></a>')
+        blocks += (f'<section class="occ-grp"><h2 class="hub-grp" id="og{gi}">{esc(major)}'
+                   f'<span class="occ-grp-n">{len(lst)}職種</span></h2>'
+                   f'<ul class="results occ-list">{head}</ul>{more}</section>')
+    blocks = f'<nav class="occ-toc" aria-label="分野から選ぶ">{"".join(toc)}</nav>' + blocks
     total_occ = len(OCC)
     idx_body = (
         f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › 職種から探す</nav>'
@@ -5161,10 +5212,12 @@ SEARCH_JS = """(function(){
     s=(s||'').toLowerCase();
     s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
     s=s.replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
-    return s.replace(/[\s・･·()（）　]/g,'');
+    s=s.replace(/[\s・･·()（）　]/g,'');
+    // 「〜試験」「〜資格」を付けて入力しても見つかるよう、両側から除く
+    return s.replace(/試験|資格/g,'');
   }
   function searchText(x){
-    if(!x._st)x._st=norm([x.name,x.display_name||''].concat(x.aliases||[]).join(' '));
+    if(!x._st)x._st=norm([x.name,x.display_name||''].concat(x.aliases||[]).join(' '))+'|'+norm(x.reading||'');
     return x._st;
   }
   function opt(sel,v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);}
@@ -5753,12 +5806,18 @@ OCC_SEARCH_JS = """(function(){
   if(!q)return;
   var DATA=[];
   function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function norm(s){
+    s=(s||'').toLowerCase();
+    s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
+    s=s.replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
+    return s.replace(/[\s・･·()（）　]/g,'');
+  }
   function render(){
-    var t=(q.value||'').trim().toLowerCase(),m=mj.value;
+    var t=norm((q.value||'').trim()),m=mj.value;
     if(!t&&!m){res.hidden=true;stat0.hidden=false;stat.textContent='';return;}
     var out=DATA.filter(function(x){
       if(m&&x.m!==m)return false;
-      if(t&&x.n.toLowerCase().indexOf(t)<0)return false;
+      if(t&&norm(x.n).indexOf(t)<0)return false;
       return true;
     });
     stat0.hidden=true;res.hidden=false;
@@ -6716,6 +6775,22 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 .cmp-add-btn{flex-shrink:0;min-width:78px;padding:8px 10px;font-size:var(--text-sm);font-weight:600;line-height:1.2;border:1px solid var(--accent);border-radius:var(--radius);background:var(--white);color:var(--accent);cursor:pointer;font-family:inherit;text-align:center;transition:border-color .15s,background .15s,color .15s}
 .cmp-add-btn:hover{background:var(--gray-50)}
 .cmp-add-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.occ-toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:18px 0 6px}
+.occ-toc a{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;background:var(--zebra);color:var(--ink);font-size:.875rem;border-radius:var(--radius);text-decoration:none}
+.occ-toc a:hover{background:var(--accent-light);text-decoration:none}
+.occ-toc .muted{font-size:.75rem}
+.occ-grp-n{margin-left:10px;font-size:.8125rem;font-weight:400;color:var(--muted)}
+.occ-more{margin:4px 0 8px}
+.occ-more>summary{cursor:pointer;list-style:none;display:inline-block;padding:10px 8px;color:var(--accent);font-weight:600;font-size:.9375rem}
+.occ-more>summary::-webkit-details-marker{display:none}
+.occ-more>summary::after{content:" ＋"}
+.occ-more[open]>summary::after{content:" －"}
+.cal-js .cal-month{display:none}
+.cal-js .cal-month.is-on{display:block}
+.cal-nav a.is-on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cal-back{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.cal-back a{display:inline-block;padding:8px 0}
+.cal-js .cal-back a[href="#top"]{display:none}
 .detail-cmp{display:flex;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
 .detail-cmp .cmp-add-btn{min-height:40px;padding:8px 16px}
 .detail-cmp-note{font-size:.8125rem;color:var(--muted)}
@@ -7172,6 +7247,7 @@ def main() -> int:
         "hensa": (DIFFICULTY_RANK.get(r["slug"], {}) or {}).get("hensa"),
         "salary_upper": (cert_salary(r["slug"]) or [None])[0],
         "aliases": ALIASES.get(r["slug"], []),
+        "reading": READINGS.get(r["slug"], ""),
     } for r in indexable]
     payload.sort(key=lambda x: (x["major"], x["category"], x["name"]))
     (SITE / "data" / "certifications.json").write_text(

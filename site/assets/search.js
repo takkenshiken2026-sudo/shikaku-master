@@ -31,10 +31,12 @@
     s=(s||'').toLowerCase();
     s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
     s=s.replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
-    return s.replace(/[\s・･·()（）　]/g,'');
+    s=s.replace(/[\s・･·()（）　]/g,'');
+    // 「〜試験」「〜資格」を付けて入力しても見つかるよう、両側から除く
+    return s.replace(/試験|資格/g,'');
   }
   function searchText(x){
-    if(!x._st)x._st=norm([x.name,x.display_name||''].concat(x.aliases||[]).join(' '));
+    if(!x._st)x._st=norm([x.name,x.display_name||''].concat(x.aliases||[]).join(' '))+'|'+norm(x.reading||'');
     return x._st;
   }
   function opt(sel,v){var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);}
