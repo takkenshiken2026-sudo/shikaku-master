@@ -4937,48 +4937,6 @@ def build_index(rows) -> str:
   </div>
 </section>
 
-<section class="block block-band block-band--white block-shindan" id="shindan">
-  <div class="block-head"><h2>あなたに合う資格を診断</h2><p>目的・分野・学習時間・こだわり条件から、おすすめの資格をその場で提案します</p></div>
-  <div class="shindan">
-    <div class="shindan-fields">
-      <div class="shindan-field">
-        <span class="shindan-label" id="sdGoalLabel">目的</span>
-        <div class="shindan-seg" role="group" aria-labelledby="sdGoalLabel" id="sdGoal">
-          <button type="button" class="sd-chip is-on" data-goal="job" aria-pressed="true">就職</button>
-          <button type="button" class="sd-chip" data-goal="change" aria-pressed="false">転職</button>
-          <button type="button" class="sd-chip" data-goal="skill" aria-pressed="false">スキルアップ</button>
-          <button type="button" class="sd-chip" data-goal="independent" aria-pressed="false">独立・開業</button>
-        </div>
-      </div>
-      <div class="shindan-field">
-        <label class="shindan-label" for="sdField">興味のある分野・いまの業界</label>
-        <select id="sdField"><option value="">指定なし（すべての分野）</option></select>
-      </div>
-      <div class="shindan-field">
-        <label class="shindan-label" for="sdTime">使える学習時間の目安</label>
-        <select id="sdTime">
-          <option value="">こだわらない</option>
-          <option value="0-50">〜50時間（数週間で狙える）</option>
-          <option value="50-100">50〜100時間</option>
-          <option value="100-300">100〜300時間</option>
-          <option value="300-1000">300〜1000時間</option>
-          <option value="1000-">1000時間以上（難関に挑戦）</option>
-        </select>
-      </div>
-    </div>
-    <div class="shindan-prefs">
-      <span class="shindan-label" id="sdPrefLabel">こだわり条件（複数選択できます・任意）</span>
-      <div class="shindan-seg" role="group" aria-labelledby="sdPrefLabel" id="sdPref">
-        <button type="button" class="sd-chip" data-pref="nolic" aria-pressed="false">受験資格なし（誰でも受けられる）</button>
-        <button type="button" class="sd-chip" data-pref="cbt" aria-pressed="false">在宅・CBTで受けられる</button>
-        <button type="button" class="sd-chip" data-pref="working" aria-pressed="false">働きながら取りやすい</button>
-        <button type="button" class="sd-chip" data-pref="kokka" aria-pressed="false">国家資格</button>
-      </div>
-    </div>
-    <div class="shindan-result" id="sdResult" hidden></div>
-  </div>
-</section>
-
 <section class="block block-band block-band--gray">
   <div class="block-head"><h2>人気の資格</h2><p>受験者数の多い順</p></div>
   <div class="popular-grid">{pop_html}</div>
