@@ -1127,7 +1127,7 @@ def _sticky_cta(row, name):
     if ps:
         p = ps[0]
         url, rel = p["url"], "noopener"
-        label, text = f'{p["name"]}を見る', "対策サイトで効率よく学ぶ"
+        label, text = "サイトを見る", re.sub(r"[（(].*?[）)]", "", p["name"]).strip()
     elif courses:
         m = courses[0]
         url, rel = (m["affiliate"] or m["url"]), "sponsored nofollow noopener"
@@ -1144,7 +1144,7 @@ def _sticky_cta(row, name):
     pr = '<span class="cta-bar-pr">PR</span>' if "sponsored" in rel else ""
     return (
         '<div class="cta-bar" id="ctaBar" hidden><div class="cta-bar-inner">'
-        f'<span class="cta-bar-text">{pr}{esc(text)}</span>'
+        f'<span class="cta-bar-text">{pr}<span class="cta-bar-name">{esc(text)}</span></span>'
         f'<a class="cta-bar-btn" href="{esc(url)}" rel="{rel}" target="_blank">'
         f'{esc(label)}<span aria-hidden="true"> ↗</span></a>'
         '<button type="button" class="cta-bar-close" id="ctaBarClose" '
@@ -6225,9 +6225,10 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--table-border);box-shadow:0 -4px 14px rgba(0,0,0,.12);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 .cta-bar[hidden]{display:none}
 .cta-bar-inner{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
-.cta-bar-text{flex:1 1 auto;font-size:.8125rem;color:var(--ink);line-height:1.35;min-width:0}
-.cta-bar-pr{display:inline-block;font-size:.6875rem;font-weight:700;color:var(--muted);border:1px solid var(--gray-300);border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:middle}
-.cta-bar-btn{flex:0 0 auto;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;padding:10px 15px;border-radius:var(--radius);text-decoration:none;white-space:nowrap}
+.cta-bar-text{flex:1 1 auto;display:flex;align-items:center;font-size:.875rem;font-weight:600;color:var(--ink);line-height:1.35;min-width:0}
+.cta-bar-name{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:0}
+.cta-bar-pr{flex:0 0 auto;display:inline-block;font-size:.6875rem;font-weight:700;color:var(--muted);border:1px solid var(--gray-300);border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:middle}
+.cta-bar-btn{flex:0 0 auto;max-width:55%;overflow:hidden;text-overflow:ellipsis;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;padding:10px 14px;border-radius:var(--radius);text-decoration:none;white-space:nowrap}
 .cta-bar-btn:hover{background:var(--accent-hover);color:#fff;text-decoration:none}
 .cta-bar-close{flex:0 0 auto;background:none;border:none;color:var(--muted);font-size:1.35rem;line-height:1;min-width:40px;min-height:40px;padding:0;cursor:pointer}
 .has-cta-bar .site-footer{padding-bottom:76px}}
