@@ -5,12 +5,18 @@
   if(!q)return;
   var DATA=[];
   function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function norm(s){
+    s=(s||'').toLowerCase();
+    s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
+    s=s.replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
+    return s.replace(/[\s・･·()（）　]/g,'');
+  }
   function render(){
-    var t=(q.value||'').trim().toLowerCase(),m=mj.value;
+    var t=norm((q.value||'').trim()),m=mj.value;
     if(!t&&!m){res.hidden=true;stat0.hidden=false;stat.textContent='';return;}
     var out=DATA.filter(function(x){
       if(m&&x.m!==m)return false;
-      if(t&&x.n.toLowerCase().indexOf(t)<0)return false;
+      if(t&&norm(x.n).indexOf(t)<0)return false;
       return true;
     });
     stat0.hidden=true;res.hidden=false;
