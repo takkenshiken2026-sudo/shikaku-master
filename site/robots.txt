@@ -1,12 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://shikaku-master.jp/sitemap.xml
-Sitemap: https://shikaku-master.jp/underwriting/sitemap.xml
-Sitemap: https://shikaku-master.jp/shoken-analyst/sitemap.xml
-Sitemap: https://shikaku-master.jp/boki/sitemap.xml
-Sitemap: https://shikaku-master.jp/kanken/sitemap.xml
-Sitemap: https://shikaku-master.jp/hoikushi/sitemap.xml
-Sitemap: https://shikaku-master.jp/caremane/sitemap.xml
-Sitemap: https://shikaku-master.jp/shobosetsubishi/sitemap.xml
-Sitemap: https://shikaku-master.jp/sharoshi/sitemap.xml
-Sitemap: https://shikaku-master.jp/zeirishi/sitemap.xml
