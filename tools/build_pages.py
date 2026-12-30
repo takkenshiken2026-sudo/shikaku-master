@@ -1271,15 +1271,24 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
     </div>
   </nav>
   <nav class="header-menu-panel" id="hMenu" aria-label="サイトメニュー" hidden>
-    <a href="{base}index.html#fields">分野から探す</a>
-    <a href="{base}index.html#all-certs">資格一覧</a>
-    <a href="{base}courses.html">試験対策講座</a>
-    <a href="{base}shoku/index.html">職種から探す</a>
-    <a href="{base}feature/index.html">特集・ランキング</a>
-    <a href="{base}articles/index.html">記事・コラム</a>
-    <details class="hm-partners"><summary>資格対策サイト<span class="hm-count">{len(PARTNER_SITES)}</span></summary>
-      <ul class="pm-list">{partner_menu_html()}</ul>
-    </details>
+    <div class="hm-inner">
+      <div class="hm-group"><p class="hm-h">資格を探す</p>
+        <a href="{base}index.html#fields">分野から探す</a>
+        <a href="{base}index.html#all-certs">資格一覧</a>
+        <a href="{base}shoku/index.html">職種から探す</a>
+        <a href="{base}index.html#compare">よく比較される資格</a>
+      </div>
+      <div class="hm-group"><p class="hm-h">調べる・学ぶ</p>
+        <a href="{base}feature/index.html">特集・ランキング</a>
+        <a href="{base}articles/index.html">記事・コラム</a>
+        <a href="{base}toukei.html">資格データ統計</a>
+        <a href="{base}calendar.html">試験月カレンダー</a>
+        <a href="{base}courses.html">試験対策講座</a>
+      </div>
+      <details class="hm-partners"><summary>資格対策サイト<span class="hm-count">{len(PARTNER_SITES)}</span></summary>
+        <ul class="pm-list">{partner_menu_html()}</ul>
+      </details>
+    </div>
   </nav>
 </header>
 <main class="container" id="main">
@@ -1293,33 +1302,15 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
       <span class="footer-recent-label">最近見た資格</span>
       <ul class="footer-recent-list" id="recentGrid"></ul>
     </div>
-    <div class="footer-main">
-      <div class="footer-about">
-        <p class="site-footer-brand">{esc(SITE_NAME)}</p>
-        <p class="footer-desc">日本の資格の受験料・合格率・難易度を、公式の一次情報に基づいて整理しています。</p>
-      </div>
-      <nav class="footer-cols" aria-label="フッターナビ">
-        <div class="footer-col"><p class="footer-col-h">資格を探す</p><ul>
-          <li><a href="{base}index.html#fields">分野から探す</a></li>
-          <li><a href="{base}index.html#all-certs">資格一覧</a></li>
-          <li><a href="{base}shoku/index.html">職種から探す</a></li>
-          <li><a href="{base}index.html#compare">よく比較される資格</a></li>
-        </ul></div>
-        <div class="footer-col"><p class="footer-col-h">調べる・学ぶ</p><ul>
-          <li><a href="{base}feature/index.html">特集・ランキング</a></li>
-          <li><a href="{base}articles/index.html">記事・コラム</a></li>
-          <li><a href="{base}toukei.html">資格データ統計</a></li>
-          <li><a href="{base}calendar.html">試験月カレンダー</a></li>
-          <li><a href="{base}courses.html">試験対策講座</a></li>
-        </ul></div>
-        <div class="footer-col"><p class="footer-col-h">このサイトについて</p><ul>
-          <li><a href="{base}about.html">サイトについて・編集方針</a></li>
-          <li><a href="{base}privacy.html">プライバシーポリシー</a></li>
-          <li><a href="{base}contact.html">お問い合わせ</a></li>
-        </ul></div>
+    <div class="footer-bar">
+      <p class="site-footer-brand">{esc(SITE_NAME)}</p>
+      <nav class="footer-links" aria-label="運営情報">
+        <a href="{base}about.html">サイトについて</a>
+        <a href="{base}privacy.html">プライバシーポリシー</a>
+        <a href="{base}contact.html">お問い合わせ</a>
       </nav>
     </div>
-    <p class="site-footer-copy">© {esc(SITE_NAME)}　一覧データ出典: 厚生労働省 ハローワーク「免許・資格コード一覧」ほか、各資格の公式の一次情報</p>
+    <p class="site-footer-copy">© {esc(SITE_NAME)}　一覧データ出典: 厚生労働省 ハローワーク「免許・資格コード一覧」ほか</p>
   </div>
 </footer>
 <script>(function(){{var h=document.getElementById('siteHeader');if(!h)return;var P={{search:'hSearch',menu:'hMenu',partners:'hPartners'}};function close(){{Object.keys(P).forEach(function(k){{h.classList.remove('site-header--'+k+'-open');}});h.querySelectorAll('[data-toggle]').forEach(function(b){{b.setAttribute('aria-expanded','false');}});}}h.querySelectorAll('[data-toggle]').forEach(function(b){{b.addEventListener('click',function(){{var k=b.getAttribute('data-toggle');var cls='site-header--'+k+'-open';var open=h.classList.contains(cls);close();if(!open){{h.classList.add(cls);b.setAttribute('aria-expanded','true');var p=document.getElementById(P[k]);if(p){{p.hidden=false;var inp=p.querySelector('input');if(inp)setTimeout(function(){{inp.focus();}},30);}}}}}});}});document.addEventListener('keydown',function(e){{if(e.key==='Escape')close();}});document.addEventListener('click',function(e){{if(!h.contains(e.target))close();}});}})();</script>
@@ -5856,23 +5847,29 @@ html{scroll-padding-top:64px}
 .hm-partners .pm-list a{padding:7px 4px 7px 12px}
 .header-nav a.header-nav-cta--course:hover,.header-nav a.header-nav-cta--course:focus-visible{background:#0e6231}
 .header-nav-sep{color:var(--gray-400);font-size:var(--text-sm);user-select:none;padding:0 1px}
-.header-actions{display:none;align-items:center;gap:2px;margin-left:auto;flex-shrink:0}
+.header-actions{display:flex;align-items:center;gap:2px;margin-left:6px;flex-shrink:0}
+.header-actions [data-toggle="search"]{display:none}
 .header-icon-btn{display:inline-flex;align-items:center;justify-content:center;background:transparent;border:none;color:var(--ink);cursor:pointer;padding:8px;border-radius:var(--radius);line-height:0;font-family:inherit}
 .header-icon-btn:hover{color:var(--ink-deep);background:var(--gray-100)}
 .header-search-panel,.header-menu-panel{display:none;background:var(--header-bg)}
 .header-menu-panel{max-height:calc(100vh - 60px);overflow-y:auto}
 .site-header--search-open .header-search-panel{display:block}
-.site-header--menu-open .header-menu-panel{display:flex}
+.site-header--menu-open .header-menu-panel{display:block}
 .header-search-panel{padding:12px var(--page-gutter) 14px}
 .header-search-form{max-width:1200px;margin:0 auto;display:flex;gap:8px;min-width:0}
 .header-search-form input{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--gray-300);border-radius:var(--radius);background:#fff;color:var(--ink);font-size:var(--text-md);font-family:inherit}
 .header-search-form input::placeholder{color:var(--muted)}
 .header-search-form button{padding:10px 16px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
 .header-search-form button:hover{background:var(--accent-hover)}
-.header-menu-panel{flex-direction:column;max-width:1200px;margin:0 auto;padding:4px var(--page-gutter) 10px;width:100%}
-.header-menu-panel>a{color:var(--ink);text-decoration:none;padding:11px 4px;font-size:var(--text-md)}
-.header-menu-panel>a:hover{color:var(--ink-deep);background:var(--gray-50);text-decoration:none}
-@media(max-width:768px){:root{--page-gutter:20px}.header-nav{display:none}.header-actions{display:flex}.header-inner{padding:10px var(--page-gutter)}.logo-mark{min-width:48px;min-height:32px;padding:5px 8px 4px}.logo-mark-line{font-size:11px}.logo-mark-line--sub{font-size:10px}.logo-text{font-size:15px}.logo-sub{font-size:11px;max-width:min(210px,60vw)}.site-tagline{display:none}.container{padding:20px var(--page-gutter) 36px}.block-band{margin-left:calc(-1*var(--page-gutter));margin-right:calc(-1*var(--page-gutter));padding:32px var(--page-gutter)}.block-all-certs{padding:40px var(--page-gutter)}}
+.header-menu-panel{box-shadow:0 10px 24px rgba(0,0,0,.08)}
+.hm-inner{max-width:1200px;margin:0 auto;padding:16px var(--page-gutter) 20px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:8px 48px}
+.hm-group{display:flex;flex-direction:column}
+.hm-h{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 4px;padding:0 4px}
+.hm-group a{color:var(--ink);text-decoration:none;padding:8px 4px;font-size:var(--text-sm);border-radius:var(--radius)}
+.hm-group a:hover{background:var(--gray-50);color:var(--ink-deep);text-decoration:none}
+@media(min-width:769px){.hm-partners{display:none}}
+@media(max-width:768px){.hm-inner{grid-template-columns:1fr;gap:14px;padding:12px var(--page-gutter) 16px}.hm-group a{font-size:var(--text-md);padding:9px 4px}.hm-partners summary{padding:9px 4px}}
+@media(max-width:768px){:root{--page-gutter:20px}.header-nav{display:none}.header-actions{display:flex;margin-left:auto}.header-actions [data-toggle="search"]{display:inline-flex}.header-inner{padding:10px var(--page-gutter)}.logo-mark{min-width:48px;min-height:32px;padding:5px 8px 4px}.logo-mark-line{font-size:11px}.logo-mark-line--sub{font-size:10px}.logo-text{font-size:15px}.logo-sub{font-size:11px;max-width:min(210px,60vw)}.site-tagline{display:none}.container{padding:20px var(--page-gutter) 36px}.block-band{margin-left:calc(-1*var(--page-gutter));margin-right:calc(-1*var(--page-gutter));padding:32px var(--page-gutter)}.block-all-certs{padding:40px var(--page-gutter)}}
 
 .container{max-width:1200px;margin:0 auto;padding:28px var(--page-gutter) 36px;width:100%;flex:1 0 auto;min-width:0;background:#fff}
 .container:has(.page-detail){padding-top:36px;padding-bottom:56px}
@@ -6531,21 +6528,18 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 
 /* Footer */
 .site-footer{background:var(--gray-50);margin-top:auto;color:var(--muted)}
-.site-footer-inner{max-width:1200px;margin:0 auto;padding:24px var(--page-gutter) 20px}
+.site-footer-inner{max-width:1200px;margin:0 auto;padding:20px var(--page-gutter) 18px}
 .footer-recent{margin:0 0 28px}
 .footer-recent-label{display:block;font-size:var(--text-sm);color:var(--muted);font-weight:600;margin-bottom:9px}
 .footer-recent-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
 .footer-recent-list a{display:inline-block;max-width:220px;padding:5px 12px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:var(--text-sm);color:var(--muted);text-decoration:none;background:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
 .footer-recent-list a:hover{color:var(--ink);border-color:var(--gray-300);text-decoration:none}
 .site-footer-brand{font-size:var(--text-md);font-weight:700;color:var(--ink-deep);margin:0 0 6px}
-.footer-main{display:flex;gap:28px 48px;flex-wrap:wrap;margin-bottom:28px}
-.footer-about{flex:1 1 240px;max-width:320px}
-.footer-desc{font-size:var(--text-sm);color:var(--muted);line-height:1.7;margin:0}
-.footer-cols{flex:2 1 520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px}
-.footer-col-h{font-size:var(--text-sm);font-weight:700;color:var(--ink-deep);margin:0 0 8px}
-.footer-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.footer-col a{font-size:var(--text-sm);color:var(--muted);text-decoration:none;line-height:1.5}
-.footer-col a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+.footer-bar{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;margin-bottom:8px}
+.footer-bar .site-footer-brand{margin:0}
+.footer-links{display:flex;flex-wrap:wrap;gap:4px 16px}
+.footer-links a{font-size:var(--text-sm);color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
 .site-footer-copy{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
 .policy-date{margin-top:24px;color:var(--muted);font-size:var(--text-sm)}
 .contact-mail{font-size:var(--text-md);font-weight:700}
@@ -6837,9 +6831,7 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .page-detail .faq-item summary{padding:11px 38px 11px 12px;font-size:.9375rem;line-height:1.5}
   .page-detail .faq-item summary::after{right:12px;top:11px}
   .page-detail .faq-item .faq-a{padding:0 12px 12px;font-size:.9375rem}
-  /* フッター */
-  .footer-main{gap:20px;margin-bottom:20px}
-  .footer-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px}
+
   .page-detail .detail-nav{padding-top:32px;padding-bottom:4px}
   .page-detail table.spec th{padding:12px 14px 2px}.page-detail table.spec td{padding:2px 14px 12px;font-size:0.9375rem}
   .page-detail .point-list li{font-size:var(--detail-body)}
