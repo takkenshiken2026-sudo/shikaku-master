@@ -17,7 +17,7 @@ html{font-size:16px}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:var(--text-md);font-weight:var(--fw-regular);color:var(--ink);background:var(--page-bg);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-wrap:break-word;overflow-x:clip}
 h2{font-size:var(--text-lg);font-weight:var(--fw-bold);color:var(--ink-deep)}
 h3{font-size:var(--text-lg);font-weight:var(--fw-semibold);color:var(--ink-deep)}
-a{color:var(--ink)}a:hover{text-decoration:underline}
+a{color:var(--accent)}a:hover{text-decoration:underline;color:var(--accent-hover)}
 img{max-width:100%}
 :focus-visible{outline:3px solid var(--accent-ring);outline-offset:2px}
 .skip-link{position:absolute;left:-9999px}.skip-link:focus{left:8px;top:8px;background:#fff;padding:8px 12px;z-index:50;border-radius:var(--radius)}
@@ -304,7 +304,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .stat-card{display:flex;flex-direction:column;gap:2px;background:var(--gray-50);border:none;border-radius:var(--radius);padding:14px 16px}
 .stat-val{font-size:1.5rem;font-weight:700;color:var(--accent,#1a4f8f)}
 .stat-label{font-size:var(--text-sm);font-weight:600;color:var(--ink-deep)}
-.stat-note{font-size:var(--text-xs,.78rem);color:var(--muted)}
+.stat-note{font-size:.8125rem;color:var(--muted)}
 .stats-table th{text-align:left;font-size:1rem}.stats-table td{text-align:right;white-space:nowrap}
 @media(max-width:640px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
 .stats-sec-lead{color:var(--muted);font-size:var(--text-sm);margin:.2em 0 .8em}
@@ -406,7 +406,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .jc-note{display:block;color:#5a6b60;font-size:.85rem;margin:2px 0 9px}
 .btn-jobchange{display:inline-block;background:#127a3e;color:#fff;font-weight:700;padding:9px 18px;border-radius:var(--radius)}
 .btn-jobchange:hover{background:#0e6231;text-decoration:none;color:#fff}
-.jc-disclosure{font-size:.78rem;margin:.7em 0 0}
+.jc-disclosure{font-size:.8125rem;margin:.7em 0 0}
 
 /* 詳細ページ: おすすめ講座・教材CTA */
 .detail-section--materials .mat-lead{margin:.1em 0 .9em;color:var(--ink);font-size:.98rem}
@@ -419,7 +419,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .mat-banner img,.mat-banner .cert-cover--banner{display:block;max-width:100%;height:auto}
 .mat-banner .cert-cover--banner{width:250px;max-width:100%}
 .mat-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
-.mat-badge{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:var(--radius);line-height:1.5}
+.mat-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:var(--radius);line-height:1.5}
 .mat-badge--course{background:var(--accent);color:#fff}
 .mat-badge--book{background:#f0ead6;color:#8a6d1a}
 .mat-prov{font-size:.8rem;color:var(--muted)}
@@ -435,7 +435,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .mat-more-link{font-weight:var(--fw-semibold);font-size:.9rem;color:var(--accent);text-decoration:none}
 .mat-more-link:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:2px}
 .mat-search{margin:.2em 0 0}
-.mat-disclosure{font-size:.78rem;margin:1em 0 0}
+.mat-disclosure{font-size:.8125rem;margin:1em 0 0}
 @media(max-width:600px){.mat-list{grid-template-columns:1fr}}
 
 /* スマホ用 固定CTAバー（詳細ページ・開閉可） */
@@ -444,11 +444,11 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .cta-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:55;background:#fff;border-top:1px solid var(--table-border);box-shadow:0 -4px 14px rgba(0,0,0,.12);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))}
 .cta-bar[hidden]{display:none}
 .cta-bar-inner{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
-.cta-bar-text{flex:1 1 auto;font-size:.8rem;color:var(--ink);line-height:1.35;min-width:0}
-.cta-bar-pr{display:inline-block;font-size:.62rem;font-weight:700;color:var(--muted);border:1px solid var(--gray-300);border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:middle}
+.cta-bar-text{flex:1 1 auto;font-size:.8125rem;color:var(--ink);line-height:1.35;min-width:0}
+.cta-bar-pr{display:inline-block;font-size:.6875rem;font-weight:700;color:var(--muted);border:1px solid var(--gray-300);border-radius:3px;padding:0 4px;margin-right:5px;vertical-align:middle}
 .cta-bar-btn{flex:0 0 auto;background:var(--accent);color:#fff;font-weight:700;font-size:.9rem;padding:10px 15px;border-radius:var(--radius);text-decoration:none;white-space:nowrap}
 .cta-bar-btn:hover{background:var(--accent-hover);color:#fff;text-decoration:none}
-.cta-bar-close{flex:0 0 auto;background:none;border:none;color:var(--muted);font-size:1.35rem;line-height:1;padding:2px 4px;cursor:pointer}
+.cta-bar-close{flex:0 0 auto;background:none;border:none;color:var(--muted);font-size:1.35rem;line-height:1;min-width:40px;min-height:40px;padding:0;cursor:pointer}
 .has-cta-bar .site-footer{padding-bottom:76px}}
 
 /* Courses (おすすめ試験対策講座) */
@@ -523,8 +523,7 @@ h2{color:var(--ink-deep)}
 .results{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
 .results li{background:transparent;border:none;border-radius:var(--radius);padding:10px 8px}
 .results li:hover{background:var(--zebra)}
-.results li a{font-weight:600;color:var(--ink);text-decoration:none}
-.results li a:hover{color:var(--accent)}
+.results li a{font-weight:600}
 /* 資格の一覧・ランキングリスト */
 .cert-list{list-style:none;padding:0;margin:.5em 0 0;display:flex;flex-direction:column;gap:2px}
 .cl-item{display:flex;align-items:stretch;gap:10px}
@@ -546,8 +545,8 @@ h2{color:var(--ink-deep)}
 .clear-filters{background:none;border:none;color:var(--accent);font-family:inherit;font-size:var(--text-sm);font-weight:600;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:2px}
 .clear-filters:hover{color:var(--accent-hover)}
 .muted,.note-muted{color:var(--muted)}
-.prov-tag{display:inline-block;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:var(--radius);padding:0 6px;font-size:.72rem;font-weight:700;margin-left:2px;vertical-align:middle}
-.prov-note{font-size:.78rem}
+.prov-tag{display:inline-block;background:#fff3e0;color:#e65100;border:1px solid #ffcc80;border-radius:var(--radius);padding:0 6px;font-size:.75rem;font-weight:700;margin-left:2px;vertical-align:middle}
+.prov-note{font-size:.8125rem}
 
 .crumbs{font-size:var(--text-sm);color:var(--muted);margin-bottom:10px}
 .crumbs a{color:var(--ink)}
@@ -632,7 +631,8 @@ table.spec th{width:34%;background:transparent;color:var(--muted);font-weight:va
 .page-article .article-related li a::before{content:"▶";color:var(--accent);font-size:.75em;margin-right:8px;vertical-align:middle}
 .page-article .article-related li a:hover{background:var(--accent-light);text-decoration:none}
 @media(max-width:560px){.page-article .article-cert-links,.page-article .article-related ul{grid-template-columns:1fr}}
-.feat-list a{color:var(--ink)}
+.feat-list a,.rel-links a,.careers a,.feature-nav a,.detail-related a,.results li a{color:var(--accent);text-decoration:none}
+.feat-list a:hover,.rel-links a:hover,.careers a:hover,.feature-nav a:hover,.detail-related a:hover,.results li a:hover{text-decoration:underline;text-underline-offset:2px}
 .updated{font-size:var(--text-sm);color:var(--muted);margin:.1em 0 .6em}.updated .muted{margin-left:.4em}
 .tag-chip{display:inline-block;background:var(--gray-100);color:var(--muted);border:1px solid var(--gray-200);border-radius:var(--radius);padding:2px 10px;margin:2px 4px 2px 0;font-size:var(--text-sm)}
 .tag-ind{background:var(--accent-light);color:var(--accent-hover);border-color:rgba(26,79,143,.18)}
@@ -761,7 +761,7 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 .footer-links{display:flex;flex-wrap:wrap;gap:4px 16px}
 .footer-links a{font-size:var(--text-sm);color:var(--muted);text-decoration:none}
 .footer-links a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
-.site-footer-copy{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+.site-footer-copy{font-size:.8125rem;color:var(--muted);line-height:1.6;margin:0}
 .policy-date{margin-top:24px;color:var(--muted);font-size:var(--text-sm)}
 .contact-mail{font-size:var(--text-md);font-weight:700}
 /* Partner sites (おすすめ対策サイト) */
@@ -1056,6 +1056,39 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .page-detail .detail-nav{padding-top:32px;padding-bottom:4px}
   .page-detail table.spec th{padding:12px 14px 2px}.page-detail table.spec td{padding:2px 14px 12px;font-size:0.9375rem}
   .page-detail .point-list li{font-size:var(--detail-body)}
+  /* リンクの並びは行の高さを確保して押しやすく */
+  .feat-list li,.rel-links li,.careers li,.feature-nav li{margin:0;padding:5px 0}
+  .page-detail .detail-link-grid{gap:0 16px}
+  .page-detail .detail-link-grid a{padding:7px 0}
+  .page-detail .detail-link-list{gap:4px}
+  .page-detail .detail-link-item a,.page-detail .detail-compare-row a{padding:4px 0}
+  .footer-links{gap:0 18px}
+  .footer-links a{display:inline-block;padding:8px 0}
+  .results li{position:relative;padding:11px 8px}
+  .results li:not(:has(button,input,label))>a:first-child::after{content:"";position:absolute;inset:0}
+  /* 資格一覧の表は、横に動かさず読めるよう1件ずつ縦に並べる */
+  .all-certs-table-wrap{overflow:visible}
+  .all-certs-table,.all-certs-table tbody{display:block;min-width:0!important;width:100%}
+  .all-certs-table colgroup,.all-certs-table thead{display:none}
+  .all-certs-table tbody tr.cert-row,.all-certs-table tbody tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:11px 8px;position:relative}
+  .all-certs-table tbody td{display:block;padding:0;background:none!important;border:none;overflow:visible;font-size:.8125rem;color:var(--muted);text-align:left!important;white-space:normal}
+  .all-certs-table tbody tr:nth-child(even){background:var(--zebra)}
+  .all-certs-table tbody tr.cert-row:hover{background:var(--accent-light)}
+  .all-certs-table tbody td.all-certs-name{flex:1 0 100%;min-width:0;max-width:none;font-size:1rem}
+  .all-certs-table .all-certs-name-text{white-space:normal;overflow:visible;color:var(--accent)}
+  .all-certs-table .all-certs-trophy{width:20px;height:20px}
+  .all-certs-table--ranked tbody tr.cert-row{padding-left:44px}
+  .all-certs-table tbody td.all-certs-rank{position:absolute;left:6px;top:11px;width:30px;font-size:1rem;color:var(--muted)}
+  .all-certs-table tbody td.all-certs-rank--top{color:var(--accent)}
+  .all-certs-cell--study::before{content:"学習時間 "}
+  .all-certs-cell--pass::before{content:"合格率 "}
+  .sal-cell::before{content:"想定年収 "}
+  .all-certs-cell--study::before,.all-certs-cell--pass::before,.sal-cell::before{color:var(--muted);font-weight:400}
+  .all-certs-cell--study,.all-certs-cell--pass,.sal-cell{color:var(--ink)!important;font-weight:600}
+  .all-certs-cell--freq{flex:1 0 100%}
+  .all-certs-table td.is-empty{display:none}
+  .all-certs-table tbody td.empty-state{flex:1 0 100%;text-align:center!important}
+  .hscroll-fade{display:none}
   /* 比較バーが内容に被らないよう余白を増やす */
   body.cmp-open{padding-bottom:96px}
 }
