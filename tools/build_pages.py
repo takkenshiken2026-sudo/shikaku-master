@@ -1590,7 +1590,8 @@ def build_detail(row, popular_slugs=None) -> str:
         ("受験資格", field(row["eligibility"])),
         ("試験形式", field(row["exam_format"])),
         ("受験料", field(row["fee"])),
-        ("合格率", prov_field(pass_rate_display(row["pass_rate"]) or row["pass_rate"], "pass_rate")),
+        ("合格率", prov_field(pass_rate_display(row["pass_rate"]) or row["pass_rate"], "pass_rate")
+                   + _pass_rate_basis(row["pass_rate"])),
         ("実施頻度", field(row["frequency"])),
     ]
     ed = EXAM.get(row["slug"], {})
@@ -2091,10 +2092,10 @@ def pass_rate_short(val):
     if not val:
         return ""
     s = str(val).replace(",", "")
-    s = re.sub(r"[（(][^）)]*(?:年度|令和|平成|昭和|第\d+回)[^）)]*[）)]", "", s)
+    s = re.sub(r"[（(][^）)]*(?:年度|令和|平成|昭和|第\d+回|\d{4}年)[^）)]*[）)]", "", s)
     s = s.strip()
     parts = re.findall(
-        r"((?:一次|二次|筆記|口頭|学科|実地|全体|上期|下期)?[0-9]+(?:\.[0-9]+)?%)",
+        r"((?:一次|二次|筆記|口頭|学科|実技|実地|最終|全体|上期|下期|ベーシック|エキスパート)?[0-9]+(?:\.[0-9]+)?%)",
         s)
     if len(parts) > 1:
         return "/".join(parts)
@@ -2102,6 +2103,14 @@ def pass_rate_short(val):
         return parts[0]
     m = re.search(r"([0-9]+(?:\.[0-9]+)?)\s*%", s)
     return f"{m.group(1)}%" if m else ""
+
+
+def _pass_rate_basis(val):
+    """合格率の対象年度・集計の範囲（括弧書き）を、表の中で小さく添える。"""
+    m = re.search(r"[（(]([^（）()]+)[）)]\s*$", str(val or ""))
+    if not m:
+        return ""
+    return f' <span class="note-muted">（{esc(fmt_nums_in_text(m.group(1)))}）</span>'
 
 
 def pass_rate_display(val):
