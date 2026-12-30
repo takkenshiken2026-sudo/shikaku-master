@@ -34,3 +34,22 @@ details.q-block.q-answer-acc{border:none!important;background:var(--bg2,#f4f4f5)
 
 /* 影を消す（浮いて見える表現をやめる） */
 .q-hub-links,.q-similar-card,.q-seq-link,.site-header,.site-nav,.card,.mode-card,.score-card{box-shadow:none!important}
+
+/* 科目・級が多いサイト（税理士11科目・消防設備士など）は、スマホで縦書きのように潰れないよう折り返して並べる */
+@media (max-width:600px){
+  .grade-tabs:has(>.grade-tab:nth-child(6)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border:none!important;overflow:visible;background:transparent}
+  .grade-tabs:has(>.grade-tab:nth-child(6))>.grade-tab{border:1px solid var(--border2,#d4d4d8)!important;border-radius:2px;padding:9px 2px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+}
+
+/* 表: 線をやめて1行おきの薄い色に。見出しの「第1問」などが縦に折り返さないように */
+.uw-mix th,.uw-mix td{border-bottom:none!important}
+.uw-mix thead th{background:var(--bg2,#f4f4f5)}
+.uw-mix tbody tr:nth-child(even) th,.uw-mix tbody tr:nth-child(even) td{background:#f7f8fa}
+.uw-mix tbody th{word-break:keep-all;overflow-wrap:anywhere;min-width:3.6em}
+.uw-mix thead th:nth-child(2):last-child{text-align:left}
+.uw-mix tr>td:only-of-type{text-align:left}
+
+/* 選択欄（分野・勘定科目など）を押しやすい大きさに */
+select:not([multiple]){min-height:40px;padding:6px 10px;border:1px solid #c9c9cc;border-radius:2px;background-color:#fff;font-family:inherit;font-size:16px;color:var(--text,#121212)}
+.uw-mix td:not(:only-of-type){white-space:nowrap}
+.uw-mix thead th{word-break:keep-all}

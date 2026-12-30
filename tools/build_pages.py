@@ -5666,9 +5666,9 @@ COMPARE_BAR_JS = """(function(){
     if(!bar)return;
     if(!a.length){bar.className='cmpbar';bar.innerHTML='';document.body.classList.remove('cmp-open');return;}
     var base=bar.getAttribute('data-base')||'';
-    var pills=a.map(function(s){return '<span class="pill">'+esc(nm[s]||s)+' <button type="button" data-rm="'+esc(s)+'" aria-label="比較から外す">×</button></span>';}).join('');
+    var pills=a.map(function(s){return '<span class="pill"><span class="pill-n">'+esc(nm[s]||s)+'</span> <button type="button" data-rm="'+esc(s)+'" aria-label="比較から外す">×</button></span>';}).join('');
     bar.className='cmpbar on';
-    bar.innerHTML='<div class="cmpbar-inner"><span class="cmpbar-lbl">比較リスト</span>'+pills+
+    bar.innerHTML='<div class="cmpbar-inner"><span class="cmpbar-lbl">比較リスト</span><div class="cmpbar-pills">'+pills+'</div>'+
       '<a class="btn btn-sm" href="'+base+'compare.html?ids='+a.join(',')+'">'+a.length+'件を比較する →</a>'+
       '<button type="button" class="btn-ghost" data-cmpclear>クリア</button></div>';
     document.body.classList.add('cmp-open');
@@ -6595,6 +6595,8 @@ a.rm-name:hover{text-decoration:underline}
 .cmpbar .pill button{background:none;border:none;color:var(--on-dark-muted);cursor:pointer;font:inherit;padding:0 0 0 2px;line-height:1}
 .cmpbar .pill button:hover{color:#fff}
 .cmpbar .btn{margin-left:auto}
+.cmpbar-pills{display:flex;flex-wrap:wrap;gap:8px}
+@media(min-width:601px){.rm-track{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px 24px}}
 body.cmp-open{padding-bottom:76px}
 .cmpbar .btn{background:var(--accent);color:#fff;font-weight:var(--fw-semibold);padding:7px 16px;border-radius:var(--radius)}
 .cmpbar .btn:hover{background:var(--accent-hover)}
@@ -6929,6 +6931,14 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .mat-list{gap:8px}
   .mat-card{padding:11px 12px}
   .mat-cta{margin-top:8px;padding:7px 12px;font-size:.875rem}
+  /* 比較リスト: 選んだ資格は横に並べて動かせるようにし、2行に収める */
+  .cmpbar-inner{gap:6px 8px;padding:8px 12px}
+  .cmpbar-lbl{display:none}
+  .cmpbar-pills{flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}
+  .cmpbar .pill{flex:0 0 auto;max-width:62vw;white-space:nowrap}
+  .cmpbar .pill-n{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .cmpbar .pill button{flex-shrink:0;padding:4px 2px 4px 6px}
+  .cmpbar .btn{margin-left:0;flex:1 1 auto;text-align:center}
   /* 取得ロードマップ */
   .rm-track{gap:14px 0}
   .page-detail .rm-step{padding:8px 12px}
