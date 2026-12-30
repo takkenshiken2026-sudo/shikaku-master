@@ -422,7 +422,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .mat-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
 .mat-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:var(--radius);line-height:1.5}
 .mat-badge--course{background:var(--accent);color:#fff}
-.mat-badge--book{background:#f0ead6;color:#8a6d1a}
+.mat-badge--book{background:#f0ead6;color:#6b5310}
 .mat-prov{font-size:.8rem;color:var(--muted)}
 .mat-title{font-weight:var(--fw-semibold);color:var(--ink-deep);text-decoration:none;line-height:1.5}
 .mat-title:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
@@ -676,7 +676,7 @@ a.rm-name:hover{text-decoration:underline}
 .occ-list{columns:2;column-gap:22px}.occ-list li{break-inside:avoid;padding:4px 0;margin-bottom:4px}
 @media(max-width:560px){.occ-list{columns:1}}
 .jobtag{margin:.5em 0 0;font-size:var(--text-sm)}
-.pr-badge{display:inline-block;background:var(--gray-400);color:#fff;font-size:var(--text-sm);font-weight:700;padding:1px 6px;border-radius:var(--radius);margin-left:8px;vertical-align:middle;letter-spacing:.05em}
+.pr-badge{display:inline-block;background:var(--gray-600,#5f6368);color:#fff;font-size:var(--text-sm);font-weight:700;padding:1px 6px;border-radius:var(--radius);margin-left:8px;vertical-align:middle;letter-spacing:.05em}
 .ad-disclosure{font-size:var(--text-sm);color:var(--muted);margin:0 0 10px}
 .materials{list-style:none;padding:0;margin:.2em 0}
 .materials li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;margin-bottom:4px}
@@ -914,6 +914,12 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 .cmp-add-btn{flex-shrink:0;min-width:78px;padding:8px 10px;font-size:var(--text-sm);font-weight:600;line-height:1.2;border:1px solid var(--accent);border-radius:var(--radius);background:var(--white);color:var(--accent);cursor:pointer;font-family:inherit;text-align:center;transition:border-color .15s,background .15s,color .15s}
 .cmp-add-btn:hover{background:var(--gray-50)}
 .cmp-add-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.detail-cmp{display:flex;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+.detail-cmp .cmp-add-btn{min-height:40px;padding:8px 16px}
+.detail-cmp-note{font-size:.8125rem;color:var(--muted)}
+/* 比較リスト表示中は、下部の対策サイトバナーを隠して重ならないようにする */
+body.cmp-open .cta-bar{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 比較ページの結論カード */
 .cmp-verdict{margin:2px 0 18px}
 .cmp-verdict-title{font-size:var(--text-sm);font-weight:600;color:var(--ink-deep);margin:0 0 10px}
