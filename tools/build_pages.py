@@ -33,6 +33,26 @@ BRAND = ROOT / "brand"
 ASSET_V = ""
 
 
+def fit_desc(lead: str, facts: str = "", filler: str = "", limit: int = 120) -> str:
+    """検索結果の説明文を作る。文の途中で切らず「。」の区切りで limit 字以内に収め、
+    facts（受験料・合格率など）は必ず残す。短すぎる場合は filler を足す。"""
+    lead = re.sub(r"\s+", " ", lead or "").strip()
+    sents = [x for x in re.split(r"(?<=。)", lead) if x.strip()]
+    room = limit - len(facts)
+    out = ""
+    for x in sents:
+        if len(out) + len(x) > room:
+            break
+        out += x
+    if not out and sents:
+        first = sents[0]
+        out = first[:max(room - 1, 20)].rstrip("、・") + "…"
+    out = (out + facts).strip()
+    if len(out) < 80 and filler and len(out) + len(filler) <= limit + 20:
+        out += filler
+    return out.strip()
+
+
 def asset_url(base: str, path: str) -> str:
     href = f"{base}{path}"
     return f"{href}?v={ASSET_V}" if ASSET_V else href
@@ -1930,14 +1950,16 @@ def build_detail(row, popular_slugs=None) -> str:
         f'{esc(name)}を活かして{esc(major)}分野で転職・就職を考えているなら、'
         f'分野に強いサービスの無料相談・登録から始めるのが近道です。')
 
+    _short_name = re.sub(r"[（(].*?[）)]", "", name).strip() or name
     body = f"""<div class="page-detail">
-<nav class="crumbs"><a href="../index.html">トップ</a> ›
+<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> ›
 <a href="../bunya/{esc(bslug)}.html">{esc(major)}</a> › {esc(name)}</nav>
 <header class="detail-intro">
 <div class="detail-intro-row">
 <div class="detail-intro-main">
 {detail_title_html(name, row["slug"], popular_slugs)}
 <p class="detail-audience">{lead}</p>
+<p class="detail-cmp"><button type="button" class="cmp-add-btn" data-slug="{esc(row["slug"])}" data-name="{esc(_short_name)}" aria-pressed="false">＋ 比較</button><span class="detail-cmp-note">ほかの資格と並べて比べられます（最大4件）</span></p>
 {facts_html}
 </div>
 {detail_media_html(row, name)}
@@ -1961,9 +1983,10 @@ def build_detail(row, popular_slugs=None) -> str:
     # meta description は各ページで一意になるよう、必ず固有の資格名で始め、
     # 固有の事実（受験料・合格率・実施団体）を添える（家族で共通の説明文の重複を回避）。
     _short = re.sub(r"[（(].*?[）)]", "", name).strip() or name
-    lead_txt = hand_desc or f"{name}は{major}分野の{label}です。"
+    lead_txt = hand_desc or (f"{name}は{major}分野の{label}です。" if row["type"] != "要確認"
+                             else f"{name}は{major}分野の資格です。")
     if _short not in lead_txt:
-        lead_txt = f"{_short}は{label}。" + lead_txt
+        lead_txt = (f"{_short}は{label}。" if row["type"] != "要確認" else f"{_short}：") + lead_txt
     _facts = []
     if row["fee"]:
         _facts.append("受験料" + fmt_nums_in_text(row["fee"]))
@@ -1971,11 +1994,8 @@ def build_detail(row, popular_slugs=None) -> str:
         _facts.append("合格率" + pass_rate_display(row["pass_rate"]))
     if not _facts and row["authority"]:
         _facts.append("実施団体は" + row["authority"])
-    desc = lead_txt + ("（" + "／".join(_facts) + "）" if _facts else "")
-    desc = re.sub(r"\s+", " ", desc).strip()
-    if len(desc) < 90:
-        desc += " 受験資格・試験形式・公式サイトも掲載。"
-    desc = desc[:158]
+    _facts_txt = ("／".join(_facts) + "。") if _facts else ""
+    desc = fit_desc(lead_txt, _facts_txt, " 受験資格・試験形式・公式サイトも掲載。")
     breadcrumb = {
         "@context": "https://schema.org", "@type": "BreadcrumbList",
         "itemListElement": [
@@ -2749,7 +2769,7 @@ def build_category_pages(indexable, popular_slugs=None):
         cats = sorted({r["category"] for r in items})
         body = (
             f'<div class="page-bunya">'
-            f'<nav class="crumbs"><a href="../index.html">トップ</a> › {esc(major)}</nav>'
+            f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › {esc(major)}</nav>'
             f"<h1>{esc(major)}の資格一覧</h1>"
             f'<p class="lead">「{esc(major)}」分野の資格 {len(items)} 件'
             f"（うち公式データ掲載 {npub} 件）。各資格の受験料・試験形式・受験資格・"
@@ -3212,7 +3232,7 @@ def _difficulty_matrix_svg(pub, popular_slugs):
         v = max(0.0, min(100.0, pp))
         return py1 - v / 100.0 * (py1 - py0)
 
-    parts = [f'<svg class="diff-matrix" viewBox="0 0 {W} {H}" role="img" '
+    parts = [f'<svg class="diff-matrix" viewBox="0 0 {W} {H}" role="group" '
              f'aria-label="学習時間と合格率による資格難易度の散布図">']
     # 象限の目安ガイド（学習時間100h・合格率50%）
     gx, gy = xpos(100), ypos(50)
@@ -3252,7 +3272,7 @@ def _difficulty_matrix_svg(pub, popular_slugs):
     parts.append(f'<text x="14" y="{(py0+py1)/2:.0f}" text-anchor="middle" class="dm-title" '
                  f'transform="rotate(-90 14 {(py0+py1)/2:.0f})">合格率（％）</text>')
     parts.append('</svg>')
-    return (f'<div class="diff-matrix-wrap">{"".join(parts)}</div>'
+    return (f'<div class="diff-matrix-wrap" tabindex="0">{"".join(parts)}</div>'
             f'<p class="dm-legend"><span class="dm-key dm-key--pop"></span>受験者数の多い資格'
             f'　<span class="dm-key"></span>その他　'
             f'<span class="muted">／ 点をタップ・クリックすると資格ページへ。学習時間は編集部調べの目安（非公式）、'
@@ -3282,7 +3302,7 @@ def _cospa_scatter_svg(pub, popular_slugs):
     def ypos(v):
         return py1 - (max(ylo, min(yhi, v)) - ylo) / (yhi - ylo) * (py1 - py0)
 
-    parts = [f'<svg class="chart-svg" viewBox="0 0 {W} {H}" role="img" '
+    parts = [f'<svg class="chart-svg" viewBox="0 0 {W} {H}" role="group" '
              'aria-label="難易度偏差値と想定年収の散布図（コスパ）">']
     zx, zy = xpos(50), ypos(800)
     parts.append(f'<rect x="{px0}" y="{py0}" width="{zx-px0:.0f}" height="{zy-py0:.0f}" class="chart-zone"/>')
@@ -3310,7 +3330,7 @@ def _cospa_scatter_svg(pub, popular_slugs):
     parts.append(f'<text x="16" y="{(py0+py1)/2:.0f}" text-anchor="middle" class="dm-title" '
                  f'transform="rotate(-90 16 {(py0+py1)/2:.0f})">想定年収の上限（万円）</text>')
     parts.append('</svg>')
-    return (f'<div class="diff-matrix-wrap">{"".join(parts)}</div>'
+    return (f'<div class="diff-matrix-wrap" tabindex="0">{"".join(parts)}</div>'
             f'<p class="dm-legend"><span class="dm-key dm-key--pop"></span>受験者数の多い資格'
             f'　<span class="dm-key"></span>その他　'
             f'<span class="muted">／ 点をタップ・クリックで資格ページへ。想定年収・難易度偏差値はいずれも編集部の目安（非公式）。'
@@ -3359,7 +3379,7 @@ def _field_range_svg(pub, min_n=6):
         parts.append(f'<circle cx="{xpos(med):.1f}" cy="{y:.0f}" r="4" class="range-med"/>')
         parts.append(f'<text x="{px1+6}" y="{y+4:.0f}" class="range-n">{n}件</text>')
     parts.append('</svg>')
-    return (f'<div class="diff-matrix-wrap">{"".join(parts)}</div>'
+    return (f'<div class="diff-matrix-wrap" tabindex="0">{"".join(parts)}</div>'
             '<p class="dm-legend"><span class="dm-key dm-key--line"></span>最小〜最大　'
             '<span class="dm-key dm-key--med"></span>中央値　'
             '<span class="muted">／ 難易度偏差値は編集部の目安。掲載数が一定以上の分野のみ表示。</span>'
@@ -3390,7 +3410,7 @@ def _bar_chart_svg(cats, title, x_title, aria):
         parts.append(f'<text x="{x+bw/2:.1f}" y="{py1+16:.0f}" text-anchor="middle" class="dm-axis dm-axis--x">{esc(label)}</text>')
     parts.append(f'<text x="{(px0+px1)/2:.0f}" y="{H-6}" text-anchor="middle" class="dm-title">{esc(x_title)}</text>')
     parts.append('</svg>')
-    return f'<div class="diff-matrix-wrap">{"".join(parts)}</div>'
+    return f'<div class="diff-matrix-wrap" tabindex="0">{"".join(parts)}</div>'
 
 
 def _bubble_svg(pub):
@@ -3421,7 +3441,7 @@ def _bubble_svg(pub):
     def rad(ap):
         return 4 + min(18, (ap / 100000.0) ** 0.5 * 18)
 
-    parts = [f'<svg class="chart-svg" viewBox="0 0 {W} {H}" role="img" '
+    parts = [f'<svg class="chart-svg" viewBox="0 0 {W} {H}" role="group" '
              'aria-label="学習時間・想定年収・受験者数のバブルチャート">']
     for yv in (300, 600, 900, 1200, 1500, 1800):
         yy = ypos(yv)
@@ -3444,7 +3464,7 @@ def _bubble_svg(pub):
     parts.append(f'<text x="16" y="{(py0+py1)/2:.0f}" text-anchor="middle" class="dm-title" '
                  f'transform="rotate(-90 16 {(py0+py1)/2:.0f})">想定年収の上限（万円）</text>')
     parts.append('</svg>')
-    return (f'<div class="diff-matrix-wrap">{"".join(parts)}</div>'
+    return (f'<div class="diff-matrix-wrap" tabindex="0">{"".join(parts)}</div>'
             '<p class="dm-legend"><span class="dm-key" style="background:var(--accent);opacity:.55"></span>国家'
             '　<span class="dm-key" style="background:#0b7a3b;opacity:.55"></span>公的'
             '　<span class="dm-key" style="background:#b8860b;opacity:.55"></span>民間'
@@ -3722,7 +3742,7 @@ def build_stats_page(indexable, popular_slugs=None):
         '<th>偏差値</th><th>資格名</th><th>公表合格率</th></tr></thead>'
         f'<tbody>{hensa_rows}</tbody></table></div>') if hensa_rows else ""
 
-    body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › 資格データ統計</nav>
+    body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › 資格データ統計</nav>
 <h1>資格データ統計・ランキングまとめ</h1>
 <p class="lead">国内の資格 {len(indexable):,} 件を横断収録する「{esc(SITE_NAME)}」のデータを集計しました。
 受験料・合格率・受験者数などの一次集計と、用途別ランキングへの早見表です。
@@ -3814,7 +3834,7 @@ def build_calendar_page(indexable):
     nav = '<nav class="cal-nav">' + "".join(
         f'<a href="#m{m}">{m}月</a>' for m in range(1, 13) if by_month[m]) + "</nav>"
 
-    body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › 試験月カレンダー</nav>
+    body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › 試験月カレンダー</nav>
 <h1>資格試験 月別カレンダー</h1>
 <p class="lead">資格試験を「実施・申込の月」から探せるカレンダーです。各資格の実施頻度の記載から
 月を抽出した目安で、試験日・申込・口述などの月が含まれます。正確な日程・申込期限は
@@ -3843,7 +3863,7 @@ def build_feature_pages(indexable, popular_slugs=None):
 
     def page(slug, title, h1, intro, items, desc, ranked=False):
         body = (
-            f'<nav class="crumbs"><a href="../index.html">トップ</a> › 特集</nav>'
+            f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › 特集</nav>'
             f"<h1>{esc(h1)}</h1>"
             f'<p class="lead">{intro}</p>'
             + _certs_table(items, depth=1, show_major=True, ranked=ranked,
@@ -3933,7 +3953,7 @@ def build_feature_pages(indexable, popular_slugs=None):
             f'<tbody>{"".join(sal_rows)}</tbody></table></div>'
             + _CERTS_TABLE_SCRIPT)
         sal_body = (
-            '<nav class="crumbs"><a href="../index.html">トップ</a> › 特集</nav>'
+            '<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › 特集</nav>'
             '<h1>年収が高い職業につながる資格ランキング</h1>'
             '<p class="lead">その資格が活かせる職業の<strong>想定年収の目安</strong>が高い順に並べた資格ランキング'
             f'（データ掲載分の上位 {len(top_sal)} 件）。各資格に結びつく職業のうち、最も年収レンジの上限が高い'
@@ -4043,7 +4063,7 @@ def build_feature_pages(indexable, popular_slugs=None):
         lis = "".join(
             f'<li><a href="{s}.html">{esc(l)}</a></li>'
             for s, l in INTENT_HUB_NAV if s != current)
-        return ('<nav class="rel-links"><h2>関連ガイド</h2><ul>' + lis + "</ul></nav>")
+        return ('<nav class="rel-links" aria-label="関連ガイド"><h2>関連ガイド</h2><ul>' + lis + "</ul></nav>")
 
     def hub(slug, title, h1, intro_html, items, desc, group=False):
         if group:
@@ -4062,7 +4082,7 @@ def build_feature_pages(indexable, popular_slugs=None):
                                    popular_slugs=popular_slugs)
         body = (
             f'<div class="page-feature">'
-            f'<nav class="crumbs"><a href="../index.html">トップ</a> › ガイド</nav>'
+            f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › ガイド</nav>'
             f"<h1>{esc(h1)}</h1>"
             f'<div class="lead">{intro_html}</div>'
             + listing
@@ -4181,7 +4201,7 @@ def build_feature_pages(indexable, popular_slugs=None):
     hub_li = "".join(f'<li><a href="{s}.html">{esc(l)}</a></li>'
                      for s, l in INTENT_HUB_NAV if s in pages)
     fidx_body = (
-        '<nav class="crumbs"><a href="../index.html">トップ</a> › 特集・ランキング</nav>'
+        '<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › 特集・ランキング</nav>'
         '<h1>特集・ランキングから探す</h1>'
         '<p class="lead">人気・受験料・合格率などの切り口で資格を一覧できる特集・ランキングと、'
         '目的別のガイドをまとめています。</p>'
@@ -4385,7 +4405,7 @@ def build_series_pages(indexable):
                         f'<div class="faq-list">{items}</div></section>')
         body = (
             f'<div class="page-feature">'
-            f'<nav class="crumbs"><a href="../index.html">トップ</a> › '
+            f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › '
             f'{esc(s["h1"].split("｜")[0].split("？")[0])}</nav>'
             f'<h1>{esc(s["h1"])}</h1>'
             f'<div class="lead">{s["lead"]}</div>'
@@ -4462,7 +4482,7 @@ def build_comparison_pages(indexable):
             for k, va, vb in rows_spec)
         table = (f'<table class="vs-table"><colgroup><col class="vs-col-label">'
                  f'<col class="vs-col-cert"><col class="vs-col-cert"></colgroup>'
-                 f'<thead><tr><th></th>'
+                 f'<thead><tr><th><span class="sr-only">項目</span></th>'
                  f'<th>{esc(na)}</th><th>{esc(nb)}</th></tr></thead>'
                  f"<tbody>{tbody}</tbody></table>")
 
@@ -4495,14 +4515,14 @@ def build_comparison_pages(indexable):
 
         h1 = f"{na}と{nb}の違い・比較"
         body = (
-            f'<nav class="crumbs"><a href="../index.html">トップ</a> › 比較</nav>'
+            f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › 比較</nav>'
             f"<h1>{esc(h1)}</h1>"
             f'<div class="lead"><p>{intro}</p></div>'
             f"{table}{cards}"
             '<p class="muted" style="margin-top:14px">※受験料・合格率・受験資格は公式の'
             '一次情報に基づきますが、最新の制度・金額・日程は各資格の公式サイトで必ず'
             'ご確認ください。難易度は公表合格率に基づく簡易目安です。</p>'
-            '<nav class="rel-links"><h2>関連リンク</h2><ul>'
+            '<nav class="rel-links" aria-label="関連リンク"><h2>関連リンク</h2><ul>'
             f'<li><a href="../bunya/{esc(MAJOR_SLUGS.get(ra["major_category"], "other"))}.html">'
             f'{esc(ra["major_category"])}の資格一覧</a></li>'
             + (f'<li><a href="../bunya/{esc(MAJOR_SLUGS.get(rb["major_category"], "other"))}.html">'
@@ -4639,7 +4659,7 @@ def build_occupation_pages(indexable):
                 f'<li><a href="{oid}.html">{esc(_occ_short(OCC[oid]["name"]))}</a>'
                 f' <span class="muted">（{OCC[oid]["cert_count"]}資格）</span></li>'
                 for oid, _ in rels if oid in OCC)
-            rel_html = ('<nav class="rel-links"><h2>関連する職種</h2>'
+            rel_html = ('<nav class="rel-links" aria-label="関連する職種"><h2>関連する職種</h2>'
                         '<p class="muted">同じ資格から目指せる近い職種です。</p>'
                         f'<ul>{lis}</ul></nav>')
 
@@ -4650,7 +4670,7 @@ def build_occupation_pages(indexable):
             nav_links.append(f'<li><a href="../bunya/{bslug}.html">{esc(major)}の資格一覧</a></li>')
         nav_links.append(f'<li><a href="{JOBTAG_URL}" rel="nofollow noopener" target="_blank">'
                          '厚生労働省 job tag でこの職業を調べる ↗</a></li>')
-        more_nav = ('<nav class="rel-links"><h2>関連リンク</h2><ul>'
+        more_nav = ('<nav class="rel-links" aria-label="関連リンク"><h2>関連リンク</h2><ul>'
                     + "".join(nav_links) + "</ul></nav>")
 
         jobs_html = render_jobchange_block(
@@ -4660,7 +4680,7 @@ def build_occupation_pages(indexable):
             'まずは無料の登録・相談から始められます。')
 
         body = (
-            f'<nav class="crumbs"><a href="../index.html">トップ</a> › '
+            f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › '
             f'<a href="index.html">職種から探す</a> › {esc(name)}</nav>'
             f"<h1>{esc(name)}に活かせる資格</h1>"
             f'<p class="lead">{lead}</p>'
@@ -4674,7 +4694,8 @@ def build_occupation_pages(indexable):
         )
         noindex = not occ_is_indexable(occ_id, shown)
         if desc_txt:
-            desc = desc_txt[:118]
+            desc = fit_desc(desc_txt, "",
+                            f" {name}に活かせる資格{shown}件の受験料・合格率を一覧で確認できます。")
         else:
             desc = (f"{name}に活かせる資格を{shown}件まとめました。"
                     f"{name}を目指すうえで役立つ資格の受験料・合格率・受験資格・公式情報を一覧で確認できます。")
@@ -4723,14 +4744,14 @@ def build_occupation_pages(indexable):
         blocks += f'<h2 class="hub-grp">{esc(major)}</h2><ul class="results occ-list">{lis}</ul>'
     total_occ = len(OCC)
     idx_body = (
-        f'<nav class="crumbs"><a href="../index.html">トップ</a> › 職種から探す</nav>'
+        f'<nav class="crumbs" aria-label="パンくずリスト"><a href="../index.html">トップ</a> › 職種から探す</nav>'
         f"<h1>職種から資格を探す</h1>"
         f'<p class="lead">資格を取得して目指せる職種から、その職種に<strong>活かせる資格を逆引き</strong>'
         f'できます。資格ごとの「活かせる仕事」を正規化した職種データベース（全{total_occ}職種）。'
         f'検索・分野で絞り込めます（下の一覧は関連資格が複数ある{len(index_items)}職種）。</p>'
         '<div class="controls">'
         '<input id="occ-q" type="search" placeholder="職種名で検索（例: エンジニア, 整備, 事務）">'
-        '<select id="occ-major"><option value="">分野（すべて）</option></select>'
+        '<select id="occ-major" aria-label="分野で絞り込み"><option value="">分野（すべて）</option></select>'
         '</div>'
         '<p id="occ-status" class="muted"></p>'
         '<ul id="occ-results" class="results occ-list" hidden></ul>'
@@ -4842,7 +4863,7 @@ def build_index(rows) -> str:
   <p class="hero-sub">日本国内の資格を <strong id="count">{len(rows):,}</strong> 件以上掲載。受験料・受験資格・試験形式・合格率・公式サイトを、公式の一次情報に基づいて整理しています。</p>
   <div class="hero-search">
     <span class="ico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span>
-    <input id="q" type="search" placeholder="資格名で検索（例: 簿記, 宅建, ITパスポート）" aria-label="資格名で検索" autocomplete="off" aria-controls="heroSuggest" aria-expanded="false" aria-autocomplete="list">
+    <input id="q" type="search" role="combobox" placeholder="資格名で検索（例: 簿記, 宅建, ITパスポート）" aria-label="資格名で検索" autocomplete="off" aria-controls="heroSuggest" aria-expanded="false" aria-autocomplete="list">
     <div class="hero-suggest" id="heroSuggest" role="listbox" aria-label="よく探される資格" hidden>
       <p class="hero-suggest-label">よく探される資格</p>
       <ul class="hero-suggest-list">{suggest_items}</ul>
@@ -5003,7 +5024,7 @@ def build_index(rows) -> str:
 
 
 def build_compare() -> str:
-    body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › 比較</nav>
+    body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › 比較</nav>
 <h1>資格を比較</h1>
 <p class="lead">選択した資格を並べて比較します（最大4件）。数値・制度は各資格の公式情報で必ずご確認ください。</p>
 <div id="cmpVerdict"></div>
@@ -5064,7 +5085,7 @@ def build_courses_page(indexable):
             '<tr><td colspan="2" class="empty-state">'
             '現在、掲載中の講座はありません。</td></tr>')
 
-    body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › おすすめの試験対策講座</nav>
+    body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › おすすめの試験対策講座</nav>
 <h1>おすすめの試験対策講座{pr}</h1>
 <p class="lead">資格別の通信講座・オンライン講座を一覧表で掲載しています。
 キーワードで絞り込み、1つの資格に複数ある講座も横並びで比較できます。</p>
@@ -5619,7 +5640,7 @@ COMPARE_JS = """(function(){
   var ids=(p.get('ids')||'').split(',').filter(Boolean);
   var root=document.getElementById('cmp');
   function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  if(!ids.length){root.innerHTML='<p class="muted">比較する資格が選択されていません。<a href="index.html">資格一覧</a>から各行の「＋比較」で資格を選んでください。</p>';return;}
+  if(!ids.length){root.innerHTML='<p class="muted">比較する資格が選択されていません。各資格のページにある「＋ 比較」で資格を選んでください。<a href="index.html#all-certs">資格一覧へ</a></p>';return;}
   function feeNum(x){var m=(x.fee||'').replace(/,/g,'').match(/([0-9]+)\\s*円/);return m?parseInt(m[1],10):null;}
   function passNum(x){var m=(x.pass_rate||'').replace(/,/g,'').match(/([0-9]+(?:\\.[0-9]+)?)\\s*%/);return m?parseFloat(m[1]):null;}
   function studyNum(x){var a=(x.study_hours||'').replace(/,/g,'').match(/[0-9]+/g);if(!a)return null;var m=0;a.forEach(function(n){n=parseInt(n,10);if(n>m)m=n;});return m||null;}
@@ -5701,7 +5722,7 @@ COMPARE_JS = """(function(){
     var rroot=document.getElementById('cmpRadar'); if(rroot)rroot.innerHTML=buildRadar(items);
     var h='<table class="cmp" style="min-width:'+(88+items.length*135)+'px"><colgroup><col class="cmp-col-label">';
     items.forEach(function(){h+='<col class="cmp-col-cert">';});
-    h+='</colgroup><thead><tr><th></th>';
+    h+='</colgroup><thead><tr><th><span class="sr-only">項目</span></th>';
     items.forEach(function(x){h+='<th><a href="c/'+x.slug+'.html">'+esc(x.display_name||x.name)+'</a></th>';});
     h+='</tr></thead><tbody>';
     FIELDS.forEach(function(f){
@@ -6203,7 +6224,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .mat-head{display:flex;align-items:center;gap:8px;margin-bottom:7px;flex-wrap:wrap}
 .mat-badge{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 9px;border-radius:var(--radius);line-height:1.5}
 .mat-badge--course{background:var(--accent);color:#fff}
-.mat-badge--book{background:#f0ead6;color:#8a6d1a}
+.mat-badge--book{background:#f0ead6;color:#6b5310}
 .mat-prov{font-size:.8rem;color:var(--muted)}
 .mat-title{font-weight:var(--fw-semibold);color:var(--ink-deep);text-decoration:none;line-height:1.5}
 .mat-title:hover{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
@@ -6457,7 +6478,7 @@ a.rm-name:hover{text-decoration:underline}
 .occ-list{columns:2;column-gap:22px}.occ-list li{break-inside:avoid;padding:4px 0;margin-bottom:4px}
 @media(max-width:560px){.occ-list{columns:1}}
 .jobtag{margin:.5em 0 0;font-size:var(--text-sm)}
-.pr-badge{display:inline-block;background:var(--gray-400);color:#fff;font-size:var(--text-sm);font-weight:700;padding:1px 6px;border-radius:var(--radius);margin-left:8px;vertical-align:middle;letter-spacing:.05em}
+.pr-badge{display:inline-block;background:var(--gray-600,#5f6368);color:#fff;font-size:var(--text-sm);font-weight:700;padding:1px 6px;border-radius:var(--radius);margin-left:8px;vertical-align:middle;letter-spacing:.05em}
 .ad-disclosure{font-size:var(--text-sm);color:var(--muted);margin:0 0 10px}
 .materials{list-style:none;padding:0;margin:.2em 0}
 .materials li{display:flex;gap:10px;align-items:flex-start;padding:6px 0;margin-bottom:4px}
@@ -6695,6 +6716,12 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 .cmp-add-btn{flex-shrink:0;min-width:78px;padding:8px 10px;font-size:var(--text-sm);font-weight:600;line-height:1.2;border:1px solid var(--accent);border-radius:var(--radius);background:var(--white);color:var(--accent);cursor:pointer;font-family:inherit;text-align:center;transition:border-color .15s,background .15s,color .15s}
 .cmp-add-btn:hover{background:var(--gray-50)}
 .cmp-add-btn.is-active{background:var(--accent);border-color:var(--accent);color:#fff}
+.detail-cmp{display:flex;align-items:center;gap:12px;margin:16px 0 0;flex-wrap:wrap}
+.detail-cmp .cmp-add-btn{min-height:40px;padding:8px 16px}
+.detail-cmp-note{font-size:.8125rem;color:var(--muted)}
+/* 比較リスト表示中は、下部の対策サイトバナーを隠して重ならないようにする */
+body.cmp-open .cta-bar{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 比較ページの結論カード */
 .cmp-verdict{margin:2px 0 18px}
 .cmp-verdict-title{font-size:var(--text-sm);font-weight:600;color:var(--ink-deep);margin:0 0 10px}
@@ -6993,7 +7020,7 @@ def build_articles():
                            f'<p>{esc(a["answer"])}</p></div>')
         toc_html = _article_toc_html(a)
         body = f"""<div class="page-article">
-<nav class="crumbs"><a href="{base}index.html">トップ</a> ›
+<nav class="crumbs" aria-label="パンくずリスト"><a href="{base}index.html">トップ</a> ›
 <a href="{base}articles/index.html">記事・コラム</a> › {esc(a["h1"])}</nav>
 <article>
 <header class="article-head">
@@ -7065,7 +7092,7 @@ def build_articles():
         for i, (cat, items) in enumerate(grouped, 1))
 
     idx_body = f"""<div class="page-article">
-<nav class="crumbs"><a href="{base}index.html">トップ</a> › 記事・コラム</nav>
+<nav class="crumbs" aria-label="パンくずリスト"><a href="{base}index.html">トップ</a> › 記事・コラム</nav>
 <h1>記事・コラム</h1>
 <p class="lead">資格選び・勉強法・転職に役立つ情報をまとめた記事一覧です。気になるテーマから、関連する資格や特集ページもあわせてご覧ください。</p>
 <nav class="article-toc" aria-label="記事カテゴリ">{toc}</nav>
@@ -7265,7 +7292,7 @@ def main() -> int:
     # サイトについて・編集方針（E-E-A-T: 出典・信頼性の明示）
     _n_total = len(indexable)
     _n_checked = sum(1 for r in indexable if (r.get("source_checked_at") or "").strip())
-    about_body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › サイトについて</nav>
+    about_body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › サイトについて</nav>
 <h1>サイトについて・編集方針</h1>
 <p class="lead">{esc(SITE_NAME)}は、日本国内の資格を「探せる・絞れる・比べられる」ことを目的に、
 各資格の<strong>公式の一次情報</strong>に基づいて情報を整理・掲載する資格情報サイトです。
@@ -7311,7 +7338,7 @@ def main() -> int:
 
     # プライバシーポリシー（Cookie・広告配信=Google AdSense の開示。AdSense必須要件）
     _mail = esc(CONTACT_EMAIL)
-    privacy_body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › プライバシーポリシー</nav>
+    privacy_body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › プライバシーポリシー</nav>
 <h1>プライバシーポリシー</h1>
 <p class="lead">{esc(SITE_NAME)}（{esc(BASE_URL)}、以下「当サイト」）における個人情報および
 Cookie等の取り扱い方針です。</p>
@@ -7359,7 +7386,7 @@ Cookieを使用することで、当サイトや他サイトへの過去のア�
         encoding="utf-8")
 
     # お問い合わせ
-    contact_body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › お問い合わせ</nav>
+    contact_body = f"""<nav class="crumbs" aria-label="パンくずリスト"><a href="index.html">トップ</a> › お問い合わせ</nav>
 <h1>お問い合わせ</h1>
 <p class="lead">掲載データの誤りのご指摘、掲載内容に関するご依頼、その他のお問い合わせは、
 以下のメールアドレスまでご連絡ください。</p>
@@ -7400,7 +7427,7 @@ Cookieを使用することで、当サイトや他サイトへの過去のア�
         '<h1>ページが見つかりません（404）</h1>'
         '<p class="lead">お探しのページは移動または削除された可能性があります。'
         '資格名で検索するか、人気の資格・分野からお探しください。</p>'
-        '<form class="hero-search" action="/index.html" method="get" style="max-width:480px;margin-bottom:8px">'
+        '<form class="hero-search" action="/index.html" method="get" style="max-width:480px;margin:20px 0 8px">'
         '<span class="ico"><svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
         'stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/>'
         '<path d="M15.5 15.5L21 21"/></svg></span>'
@@ -7411,10 +7438,12 @@ Cookieを使用することで、当サイトや他サイトへの過去のア�
         f'<ul class="feat-list">{_nf_pop}</ul></section>'
         '<p><a href="/">▶ トップページへ</a>　・　<a href="/index.html#fields">分野から探す</a>'
         '　・　<a href="/shoku/index.html">職種から探す</a></p>')
-    (SITE / "404.html").write_text(
-        page_shell(f"404 ページが見つかりません｜{SITE_NAME}", nf_body, depth=0,
-                   noindex=True, desc="ページが見つかりません。", path="404.html"),
-        encoding="utf-8")
+    # 404 は存在しない任意の階層で配信されるため、相対パスをサイト直下基準に置き換える
+    _nf_html = page_shell(f"404 ページが見つかりません｜{SITE_NAME}", nf_body, depth=0,
+                          noindex=True, desc="ページが見つかりません。", path="404.html")
+    _nf_html = re.sub(r"""(\b(?:href|src|action|data-base)=")(?![a-zA-Z][a-zA-Z0-9+.-]*:|/|#|')""",
+                      r"\1/", _nf_html)
+    (SITE / "404.html").write_text(_nf_html, encoding="utf-8")
 
     print(f"built site at {SITE.relative_to(ROOT)}")
     print(f"  index + {len(indexable)} detail pages")
