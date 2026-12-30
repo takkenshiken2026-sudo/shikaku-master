@@ -1,0 +1,36 @@
+
+/* ===== 資格マスター本体とデザインを揃える（全分野サイト共通の上書き） =====
+   subsites/_shared/flat.css を各サイトの build.py が site-theme.css の末尾に足す。
+   方針: 背景は白、カードは減らす（外枠の箱をやめる）、残すカードは角を小さく、影と枠線は使わない、
+   丸い楕円形のボタン・ラベルは角を小さくする。サイトごとの色（--accent）はそのまま。 */
+:root{--r:2px;--r1:2px;--r2:2px;--seo-card-radius:2px;--seo-callout-radius:2px;--page-bg:#ffffff}
+body,.main{background:#fff!important}
+
+/* 外枠の箱（本文を囲むカード）をやめ、ふつうの区切りにする */
+section.q-block,aside.q-block,div.q-block,.site-page-section,.mode-card-v2,.mission-card,
+.grade-tabs,nav.q-hub-links--tabs{box-shadow:none!important}
+section.q-block,aside.q-block,div.q-block,.site-page-section{border:none!important;background:transparent!important}
+section.q-block,aside.q-block,div.q-block{padding-left:0!important;padding-right:0!important}
+section.q-block+section.q-block,section.q-block+aside.q-block,aside.q-block+section.q-block{margin-top:28px}
+/* 正解・解説の開閉は、薄い灰色の面で区別（枠線と影なし） */
+details.q-block.q-answer-acc{border:none!important;background:var(--bg2,#f4f4f5)!important}
+
+/* 学習モードの一覧・今日のミッション: 枠線と影をやめ、薄い灰色の面に */
+.mode-card-v2,.mission-card{border:none!important;background:var(--bg2,#f4f4f5)!important}
+.mode-card-v2+.mode-card-v2{margin-top:6px}
+
+/* 残すカード（類似問題・前後の問題・演習への誘導）は角を小さく、枠線なし */
+.q-similar-card,.q-seq-link,.q-solve-cta,.score-paid-mock-strip{border:none!important;box-shadow:none!important}
+
+/* 楕円形のボタン・ラベルを角の小さい四角に */
+.q-similar-mode,.q-solve-cta-btn,.q-index-reset,.q-index-search-control input,.q-index-hero-action a,
+.q-index-page-btn,.q-tag-badge,.q-year-table-badge,.terms-idx-pill,.terms-idx-search input,.terms-idx-chip,
+.terms-idx-hero-action a,.terms-idx-stats span,.terms-idx-jump-link,.terms-idx-search-control input,
+.terms-idx-reset,.terms-idx-active-tag,.terms-idx-view-btn,.term-importance-badge,.terms-idx-page-btn,
+.q-id,.term-field-badge,.article-index-hit,.article-index-chip,.terms-index-hit,.past-index-hit,
+.meta-category,.term-diagram-card-label,.exam-schedule-pref-clear,.exam-schedule-table-count,
+.exam-schedule-region-chip,.mode-paid-tag,.chip,.mission-popup,.mt-weak-tag,.score-paid-mock-strip-badge,
+.plan-badge,.field-chip,.btn-next-float.show,.answer-feedback,.rs-mode,.uw-level{border-radius:2px!important}
+
+/* 影を消す（浮いて見える表現をやめる） */
+.q-hub-links,.q-similar-card,.q-seq-link,.site-header,.site-nav,.card,.mode-card,.score-card{box-shadow:none!important}

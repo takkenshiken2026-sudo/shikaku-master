@@ -1591,6 +1591,8 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     theme = theme.replace("#2B4C7E", ACCENT).replace("#2b4c7e", ACCENT).replace("アンダーライティング対策マスター", BRAND)
     for old, new in GLOBAL_REPLACE:
         theme = theme.replace(old, new)
+    # 資格マスター本体とデザインを揃える共通の上書き（subsites/_shared/flat.css）
+    theme += (BASE.parent.parent / "_shared" / "flat.css").read_text(encoding="utf-8")
     write("site-theme.css", theme)
 
     sw = (BASE / "sw.js").read_text(encoding="utf-8")
