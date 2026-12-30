@@ -26,9 +26,9 @@
     if(!bar)return;
     if(!a.length){bar.className='cmpbar';bar.innerHTML='';document.body.classList.remove('cmp-open');return;}
     var base=bar.getAttribute('data-base')||'';
-    var pills=a.map(function(s){return '<span class="pill">'+esc(nm[s]||s)+' <button type="button" data-rm="'+esc(s)+'" aria-label="比較から外す">×</button></span>';}).join('');
+    var pills=a.map(function(s){return '<span class="pill"><span class="pill-n">'+esc(nm[s]||s)+'</span> <button type="button" data-rm="'+esc(s)+'" aria-label="比較から外す">×</button></span>';}).join('');
     bar.className='cmpbar on';
-    bar.innerHTML='<div class="cmpbar-inner"><span class="cmpbar-lbl">比較リスト</span>'+pills+
+    bar.innerHTML='<div class="cmpbar-inner"><span class="cmpbar-lbl">比較リスト</span><div class="cmpbar-pills">'+pills+'</div>'+
       '<a class="btn btn-sm" href="'+base+'compare.html?ids='+a.join(',')+'">'+a.length+'件を比較する →</a>'+
       '<button type="button" class="btn-ghost" data-cmpclear>クリア</button></div>';
     document.body.classList.add('cmp-open');
