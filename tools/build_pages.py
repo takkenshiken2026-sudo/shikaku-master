@@ -3493,7 +3493,7 @@ def _cert_radar_svg(row):
         ang = -math.pi / 2 + i * 2 * math.pi / n
         return (cx + R * frac * math.cos(ang), cy + R * frac * math.sin(ang))
 
-    parts = [f'<svg class="radar-svg" viewBox="0 0 {W} {H}" role="img" '
+    parts = [f'<svg class="radar-svg" viewBox="-36 0 {W + 72} {H}" role="img" '
              f'aria-label="{esc(row["name"])}の特性レーダーチャート">']
     for g in (0.25, 0.5, 0.75, 1.0):
         pp = " ".join(f"{pt(i, g)[0]:.1f},{pt(i, g)[1]:.1f}" for i in range(n))
@@ -4797,7 +4797,7 @@ def build_index(rows) -> str:
         fld_html += (f'<a class="field-card" href="bunya/{MAJOR_SLUGS.get(m, "other")}.html">'
                      f'<div class="icon">{field_icon(m)}</div>'
                      f'<div class="field-card-body">'
-                     f'<div class="field-card-top"><h3>{esc(m)}</h3>'
+                     f'<div class="field-card-top"><h3>{esc(m).replace("・", "・<wbr>")}</h3>'
                      f'<span class="field-count">{mcount[m]}件</span></div>'
                      f'<p class="field-examples">{esc(_examples(m))}</p></div></a>')
 
@@ -5699,7 +5699,7 @@ COMPARE_JS = """(function(){
     var vhtml=v.length?('<section class="cmp-verdict"><h2 class="cmp-verdict-title">選び方の目安（掲載データに基づく簡易判定）</h2><div class="cmp-verdict-grid">'+v.join('')+'</div></section>'):'';
     var vroot=document.getElementById('cmpVerdict'); if(vroot)vroot.innerHTML=vhtml;
     var rroot=document.getElementById('cmpRadar'); if(rroot)rroot.innerHTML=buildRadar(items);
-    var h='<table class="cmp" style="min-width:'+(130+items.length*150)+'px"><colgroup><col class="cmp-col-label">';
+    var h='<table class="cmp" style="min-width:'+(88+items.length*135)+'px"><colgroup><col class="cmp-col-label">';
     items.forEach(function(){h+='<col class="cmp-col-cert">';});
     h+='</colgroup><thead><tr><th></th>';
     items.forEach(function(x){h+='<th><a href="c/'+x.slug+'.html">'+esc(x.display_name||x.name)+'</a></th>';});
@@ -5882,6 +5882,7 @@ html{scroll-padding-top:64px}
 .hero h1{font-weight:800;line-height:1.4;margin:0 0 16px;letter-spacing:.02em}
 .hero-h1-line{display:block;font-size:var(--text-xl);font-weight:800;color:#fff;letter-spacing:.02em}
 .hero-h1-line+.hero-h1-line{margin-top:2px}
+@media(max-width:600px){.hero-h1-line{font-size:min(var(--text-xl),6.2vw);white-space:nowrap;letter-spacing:0}}
 .hero-sub{font-size:1.125rem;color:#d9e4f2;line-height:1.75;max-width:40em;margin:0 auto}
 .hero-sub #count{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,255,255,.6);text-underline-offset:3px}
 .hero-search{margin:24px auto 0;max-width:680px;position:relative;text-align:left}
@@ -6129,7 +6130,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .radar-svg{display:block;width:100%;height:auto}
 .radar-svg .radar-ring{fill:none;stroke:var(--gray-200);stroke-width:1}
 .radar-svg .radar-spoke{stroke:var(--gray-200);stroke-width:1}
-.radar-svg .radar-label{fill:var(--muted);font-size:11px;font-weight:600}
+.radar-svg .radar-label{fill:var(--muted);font-size:13px;font-weight:600}
 .radar-svg .radar-area{fill:var(--accent);fill-opacity:.22;stroke:var(--accent);stroke-width:2}
 .radar-svg .radar-dot{fill:var(--accent)}
 .radar-note{font-size:var(--text-sm);margin:.2em 0 0;text-align:center}
@@ -6264,7 +6265,7 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .field-card .icon-svg{width:22px;height:22px}
 .field-card-body{min-width:0;flex:1}
 .field-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 0 4px}
-.field-card h3{font-size:1rem;font-weight:var(--fw-semibold);line-height:1.35;color:var(--ink-deep);margin:0}
+.field-card h3{font-size:1rem;font-weight:var(--fw-semibold);line-height:1.35;color:var(--ink-deep);margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .field-count{flex-shrink:0;margin-top:1px;padding:3px 7px;border-radius:var(--radius);font-size:var(--text-sm);font-weight:600;color:var(--muted);background:transparent;border:none;line-height:1.2;white-space:nowrap}
 .field-examples{font-size:var(--text-sm);color:#5a6570;line-height:1.45;margin:0}
 
@@ -6794,6 +6795,14 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .pop-card-facts li{grid-template-columns:auto 1fr;gap:5px;font-size:.75rem}
   .pop-card-facts .k{white-space:nowrap}
   .pop-card-facts .diff-badge{font-size:.75rem;padding:1px 6px}
+  /* 比較表は見出し列を細くして資格の列を広く */
+  table.cmp{--cmp-label-w:5.5rem}
+  .vs-table{--vs-label-w:5.5rem}
+  table.cmp th,table.cmp td,.vs-table th,.vs-table td{padding:9px 8px}
+  table.cmp tbody th,.vs-table tbody th{white-space:normal;font-size:.875rem}
+  table.cmp thead th,.vs-table thead th{font-size:.9375rem}
+  /* 資格詳細: 見出しと同じ資格名を繰り返す画像は省略 */
+  .detail-intro-media:has(.cert-cover){display:none}
   /* 分野は2列で、分野名と件数だけ */
   .field-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
   .field-card{padding:9px 4px;gap:8px;align-items:center}
