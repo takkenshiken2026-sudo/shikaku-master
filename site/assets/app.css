@@ -369,13 +369,6 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .faq-item summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--ink-deep);list-style-position:inside}
 .faq-item summary:hover{color:var(--accent,#1a4f8f)}
 .faq-item .faq-a{padding:0 15px 13px;color:var(--ink,#333);line-height:1.7}
-.finder-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
-.finder-card a{display:flex;flex-direction:column;gap:3px;padding:10px 8px;background:transparent;border:none;border-radius:var(--radius);text-decoration:none;height:100%}
-.finder-card a:hover{background:var(--accent-light);text-decoration:none}
-.finder-card-t{font-weight:700;color:var(--ink-deep)}.finder-card-d{font-size:var(--text-sm);color:var(--muted)}
-.finder-chips,.finder-grid{margin:10px 0}.finder-chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.finder-chip a{display:inline-block;padding:7px 13px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);text-decoration:none;color:var(--ink-deep);font-size:var(--text-sm)}
-@media(max-width:640px){.finder-grid{grid-template-columns:1fr}}
 
 /* 転職・就職CTA（職種ページ） */
 .jobchange{margin:20px 0 0;border:1px solid #cfe3d6;background:#f2faf5;border-radius:var(--radius);padding:16px 18px}

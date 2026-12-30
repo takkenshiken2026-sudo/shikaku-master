@@ -1278,7 +1278,6 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
     </div>
     <p class="site-footer-brand">{esc(SITE_NAME)}</p>
     <nav class="site-footer-nav" aria-label="フッターナビ">
-      <a href="{base}finder.html">資格の選び方・診断</a>
       <a href="{base}index.html#compare">よく比較される資格</a>
       <a href="{base}feature/index.html">特集・ランキング</a>
       <a href="{base}courses.html">試験対策講座</a>
@@ -3756,65 +3755,6 @@ def build_stats_page(indexable, popular_slugs=None):
                       path="toukei.html", jsonld=ld)
 
 
-def build_finder_page(indexable):
-    """資格の選び方・診断ハブ。目的・条件・分野から最適な一覧へ誘導する内部リンク資産。"""
-    pub = [r for r in indexable if r["status"] == "published"]
-
-    def card(href, title, desc):
-        return (f'<li class="finder-card"><a href="{href}"><span class="finder-card-t">'
-                f'{esc(title)}</span><span class="finder-card-d">{esc(desc)}</span></a></li>')
-
-    purpose = "".join(card(h, t, d) for h, t, d in [
-        ("feature/job-hunting.html", "就職・転職に役立つ資格", "採用で評価されやすい資格から"),
-        ("feature/independence.html", "独立・開業を目指せる資格", "独立につながる資格から"),
-        ("feature/remote-work.html", "在宅・リモートで活かせる資格", "在宅ワーク向けの資格から"),
-        ("feature/skilled-trade.html", "手に職をつけられる資格", "専門技能が身につく資格から"),
-        ("feature/it-beginner.html", "未経験からITを目指す資格", "IT入門の資格から"),
-        ("feature/senior.html", "定年後・シニアに役立つ資格", "セカンドキャリア向けから"),
-        ("feature/working-adults.html", "働きながら取れる資格", "社会人が取りやすい資格から"),
-    ])
-    cond = "".join(card(h, t, d) for h, t, d in [
-        ("feature/no-requirement.html", "受験資格なしで受けられる", "誰でも挑戦できる資格"),
-        ("feature/cbt.html", "在宅・CBTで受けられる", "テストセンター・在宅受験"),
-        ("feature/cheap.html", "受験料が安い", "コストを抑えて取得"),
-        ("feature/high-pass.html", "合格率が高い", "比較的取りやすい資格"),
-        ("feature/hard.html", "難関資格に挑戦", "合格率が低い難関から"),
-        ("feature/popular.html", "人気資格から選ぶ", "受験者数が多い順"),
-    ])
-    field = "".join(
-        f'<li class="finder-chip"><a href="bunya/{esc(MAJOR_SLUGS.get(m,"other"))}.html">'
-        f'{esc(m)}</a></li>'
-        for m in dict.fromkeys(r["major_category"] for r in pub))
-
-    body = f"""<nav class="crumbs"><a href="index.html">トップ</a> › 資格の選び方</nav>
-<h1>資格の選び方・かんたん診断</h1>
-<p class="lead">「どの資格を取ればいいか分からない」という方へ。目的・条件・分野の3つの切り口から、
-あなたに合った資格の一覧へご案内します。{len(indexable):,}件の資格データから絞り込めます。</p>
-
-<h2>① 目的から選ぶ</h2>
-<ul class="finder-grid">{purpose}</ul>
-
-<h2>② 条件から選ぶ</h2>
-<ul class="finder-grid">{cond}</ul>
-
-<h2>③ 分野から選ぶ</h2>
-<ul class="finder-chips">{field}</ul>
-
-<p class="muted" style="margin-top:14px">さらに細かく探すなら
-<a href="index.html#all-certs">キーワード・条件での絞り込み検索</a>や
-<a href="compare.html">資格の比較</a>もご利用ください。</p>"""
-
-    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
-          "itemListElement": [
-              {"@type": "ListItem", "position": 1, "name": "トップ", "item": BASE_URL + "/"},
-              {"@type": "ListItem", "position": 2, "name": "資格の選び方"}]}
-    return page_shell(f"資格の選び方・かんたん診断｜{SITE_NAME}", body, depth=0,
-                      noindex=False,
-                      desc="目的・条件・分野から自分に合った資格を見つける選び方ガイド。"
-                           "就職・独立・在宅・受験資格なしなど切り口別に資格を案内します。",
-                      path="finder.html", jsonld=ld)
-
-
 def build_calendar_page(indexable):
     """試験月カレンダー：実施頻度の記載から月を抽出し、月別に資格を一覧する。
 
@@ -6190,13 +6130,6 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .faq-item summary{cursor:pointer;padding:12px 15px;font-weight:600;color:var(--ink-deep);list-style-position:inside}
 .faq-item summary:hover{color:var(--accent,#1a4f8f)}
 .faq-item .faq-a{padding:0 15px 13px;color:var(--ink,#333);line-height:1.7}
-.finder-grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0}
-.finder-card a{display:flex;flex-direction:column;gap:3px;padding:10px 8px;background:transparent;border:none;border-radius:var(--radius);text-decoration:none;height:100%}
-.finder-card a:hover{background:var(--accent-light);text-decoration:none}
-.finder-card-t{font-weight:700;color:var(--ink-deep)}.finder-card-d{font-size:var(--text-sm);color:var(--muted)}
-.finder-chips,.finder-grid{margin:10px 0}.finder-chips{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.finder-chip a{display:inline-block;padding:7px 13px;background:var(--gray-50);border:1px solid var(--gray-200);border-radius:var(--radius);text-decoration:none;color:var(--ink-deep);font-size:var(--text-sm)}
-@media(max-width:640px){.finder-grid{grid-template-columns:1fr}}
 
 /* 転職・就職CTA（職種ページ） */
 .jobchange{margin:20px 0 0;border:1px solid #cfe3d6;background:#f2faf5;border-radius:var(--radius);padding:16px 18px}
@@ -7107,7 +7040,6 @@ def main() -> int:
     (SITE / "courses.html").write_text(build_courses_page(indexable), encoding="utf-8")
     (SITE / "toukei.html").write_text(build_stats_page(indexable, popular_set), encoding="utf-8")
     (SITE / "calendar.html").write_text(build_calendar_page(indexable), encoding="utf-8")
-    (SITE / "finder.html").write_text(build_finder_page(indexable), encoding="utf-8")
 
     # 総称ハブ（級・種目に分断された検定の集約）は詳細ページより先に生成して
     # SERIES_OF を確定させ、各詳細ページからハブへ逆リンクできるようにする。
@@ -7171,7 +7103,7 @@ def main() -> int:
     entries = [("", today, "1.0"), ("compare.html", today, "0.7"),
                ("courses.html", today, "0.8"),
                ("toukei.html", today, "0.7"), ("calendar.html", today, "0.7"),
-               ("finder.html", today, "0.8"), ("about.html", today, "0.5"),
+               ("about.html", today, "0.5"),
                ("privacy.html", today, "0.3"), ("contact.html", today, "0.3")]
     entries += [(f"bunya/{s}.html", today, "0.8") for s in cat_pages]
     entries += [(f"feature/{s}.html", today, "0.8") for s in feat_pages]
