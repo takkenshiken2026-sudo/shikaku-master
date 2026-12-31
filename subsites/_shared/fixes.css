@@ -1,0 +1,21 @@
+
+/* ===== 対策サイト共通の表示崩れの修正（全分野サイト共通） =====
+   subsites/_shared/fixes.css を各サイトの build.py が site-theme.css の末尾に足す。
+   ここには「表示崩れの修正」だけを置く。対策サイトはカードのデザイン（枠・影・角丸・灰色の背景）を残し、
+   資格マスター本体の平らなデザインには揃えない（CLAUDE.md のルール）。 */
+
+/* 科目・級が多いサイト（税理士11科目・消防設備士など）は、スマホで縦書きのように潰れないよう折り返して並べる */
+@media (max-width:600px){
+  .grade-tabs:has(>.grade-tab:nth-child(6)){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;border:none!important;overflow:visible;background:transparent}
+  .grade-tabs:has(>.grade-tab:nth-child(6))>.grade-tab{border:1.5px solid var(--border2,#d4d4d8)!important;border-radius:8px;padding:9px 2px;font-size:13px;word-break:keep-all;overflow-wrap:anywhere}
+}
+
+/* 表: 見出しの「第1問」「12問」などが縦に折り返さないように */
+.uw-mix tbody th{word-break:keep-all;overflow-wrap:anywhere;min-width:3.6em}
+.uw-mix thead th{word-break:keep-all}
+.uw-mix td:not(:only-of-type){white-space:nowrap}
+.uw-mix thead th:nth-child(2):last-child{text-align:left}
+.uw-mix tr>td:only-of-type{text-align:left}
+
+/* 選択欄（分野・勘定科目など）を押しやすい高さに（見た目の角丸・枠は各サイトのまま） */
+select:not([multiple]){min-height:40px;font-size:16px}

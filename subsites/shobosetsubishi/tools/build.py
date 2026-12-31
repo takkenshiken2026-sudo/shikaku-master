@@ -1683,8 +1683,8 @@ def build_static_pages(n_ichi: int, n_prac: int, n_mock: int) -> None:
     theme = (BASE / "site-theme.css").read_text(encoding="utf-8")
     for old, new in GLOBAL_REPLACE:
         theme = theme.replace(old, new)
-    # 資格マスター本体とデザインを揃える共通の上書き（subsites/_shared/flat.css）
-    theme += (BASE.parent.parent / "_shared" / "flat.css").read_text(encoding="utf-8")
+    # 対策サイト共通の表示崩れの修正（subsites/_shared/fixes.css）。デザインはカードのまま、本体に揃えない
+    theme += (BASE.parent.parent / "_shared" / "fixes.css").read_text(encoding="utf-8")
     write("site-theme.css", theme)
 
     sw = (BASE / "sw.js").read_text(encoding="utf-8")
