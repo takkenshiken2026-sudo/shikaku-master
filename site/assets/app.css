@@ -1112,4 +1112,29 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   /* 比較バーが内容に被らないよう余白を増やす */
   body.cmp-open{padding-bottom:96px}
 }
+/* 資格詳細: 参考・出典は開閉式 */
+.page-detail details.spec-section--ref>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.page-detail details.spec-section--ref>summary::-webkit-details-marker{display:none}
+.page-detail details.spec-section--ref>summary::after{content:"＋";font-weight:var(--fw-bold);color:var(--muted)}
+.page-detail details.spec-section--ref[open]>summary::after{content:"－"}
+.page-detail details.spec-section--ref[open]>summary{margin-bottom:12px}
+/* 資格詳細: ページ内の目次 */
+.detail-toc{display:flex;align-items:flex-start;gap:10px 14px;margin:24px 0 8px;padding:12px 14px;background:var(--gray-50);border-radius:var(--radius)}
+.detail-toc-label{flex-shrink:0;font-size:var(--text-sm);font-weight:var(--fw-bold);color:var(--muted);line-height:36px}
+.detail-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.detail-toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);color:var(--ink-deep);font-size:var(--text-sm);font-weight:var(--fw-semibold);text-decoration:none}
+.detail-toc a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+@media(max-width:600px){
+  .detail-toc{flex-direction:column;gap:6px;padding:12px}
+  .detail-toc-label{line-height:1.4}
+  /* 資格情報: 項目名と値を横に並べて縦の長さを詰める */
+  .page-detail .spec-sections table.spec tr{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:baseline}
+  .page-detail .spec-sections table.spec th{padding:11px 6px 11px 12px;font-size:.875rem;white-space:normal;line-height:1.45}
+  .page-detail .spec-sections table.spec td{padding:11px 12px 11px 6px;font-size:.9375rem;line-height:1.6}
+  .page-detail .spec-sections table.spec th .spec-th-icon{display:none}
+  .page-detail .spec-sections table.spec tr.spec-row--long{display:block}
+  .page-detail .spec-sections table.spec tr.spec-row--long th{padding:11px 12px 2px}
+  .page-detail .spec-sections table.spec tr.spec-row--long td{padding:2px 12px 12px}
+  .page-detail .spec-sections{gap:32px}
+}
 

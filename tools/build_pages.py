@@ -1545,6 +1545,40 @@ def detail_media_html(row, name):
         f'{credit}</figure>')
 
 
+def _short_frequency(freq):
+    """要点のまとめに出す「試験の時期」。長い記載は最初の区切りまでを使い「ほか」を付ける。"""
+    f = (freq or "").strip()
+    if not f:
+        return ""
+    if len(f) <= 22:
+        return f
+    head = re.split(r"[/／、。]", f, maxsplit=1)[0].strip()
+    if head and len(head) <= 20 and re.search(r"\d|随時|通年", head):
+        return head + "ほか"
+    return ""
+
+
+# 詳細ページのページ内目次（見出しの id → 目次での短い名前）
+_DETAIL_TOC = {
+    "ds-h": "資格情報", "mat-h": "講座・教材", "radar-h": "この資格の特性",
+    "diff-h": "資格あり／なし", "pd-h": "対策サイト", "guide-h": "受験・活用ガイド",
+    "faq-h": "よくある質問",
+}
+
+
+def _detail_toc_html(body):
+    found = []
+    for m in re.finditer(r'<h2 class="detail-section-title" id="([a-z]+-h)"', body):
+        sid = m.group(1)
+        if sid in _DETAIL_TOC and sid not in found:
+            found.append(sid)
+    if len(found) < 3:
+        return ""
+    lis = "".join(f'<li><a href="#{sid}">{_DETAIL_TOC[sid]}</a></li>' for sid in found)
+    return ('<nav class="detail-toc" aria-label="このページの目次">'
+            f'<span class="detail-toc-label">目次</span><ul>{lis}</ul></nav>')
+
+
 def build_detail(row, popular_slugs=None) -> str:
     name = row["name"]
     label, cls = TYPE_BADGE.get(row["type"], ("区分要確認", "badge-unknown"))
@@ -1731,8 +1765,8 @@ def build_detail(row, popular_slugs=None) -> str:
                      '制度・金額・日程は改定されることがあるため、出願前に必ず公式サイトでご確認ください。</p>'))
 
     spec_html = spec_sections_html([
-        ("基本情報", "spec-basic", spec_basic),
         ("試験・学習", "spec-exam", spec_exam),
+        ("基本情報", "spec-basic", spec_basic),
         ("活かし方", "spec-use", spec_use),
         ("参考・出典", "spec-ref", spec_ref),
     ], row.get("official_url") or "")
@@ -1936,6 +1970,9 @@ def build_detail(row, popular_slugs=None) -> str:
     _study = (STUDY.get(row["slug"], {}) or {}).get("study_hours", "")
     if _study and len(_study) <= 22:
         fact_tiles.append(("学習時間の目安", esc(fmt_nums_in_text(_study))))
+    _when = _short_frequency(row.get("frequency", ""))
+    if _when:
+        fact_tiles.append(("試験の時期", esc(_when)))
     _elig = row["eligibility"]
     if _elig and len(_elig) <= 18:
         fact_tiles.append(("受験資格", esc(_elig)))
@@ -1978,6 +2015,7 @@ def build_detail(row, popular_slugs=None) -> str:
 {detail_media_html(row, name)}
 </div>
 </header>
+__DETAIL_TOC__
 {notice}
 {_roadmap_block}
 <section class="detail-section detail-section--spec" aria-labelledby="ds-h">
@@ -1993,6 +2031,7 @@ def build_detail(row, popular_slugs=None) -> str:
 {detail_nav}
 {recent_js}
 </div>{sticky_cta}"""
+    body = body.replace("__DETAIL_TOC__", _detail_toc_html(body), 1)
     # meta description は各ページで一意になるよう、必ず固有の資格名で始め、
     # 固有の事実（受験料・合格率・実施団体）を添える（家族で共通の説明文の重複を回避）。
     _short = re.sub(r"[（(].*?[）)]", "", name).strip() or name
@@ -2122,8 +2161,12 @@ def pass_rate_display(val):
 def spec_row_html(label, value, href=""):
     """資格情報表の1行（クリック・ホバー対応）。"""
     href_attr = f' data-href="{esc(href)}"' if href else ""
+    # 値が長い行・一覧を含む行は、スマホで項目名の下に全幅で出す（短い行だけ横並び）
+    _plain = re.sub(r"<[^>]+>", "", value or "")
+    long_cls = " spec-row--long" if (len(_plain) > 36 or "<ul" in (value or "")
+                                     or "<br" in (value or "")) else ""
     return (
-        f'<tr class="spec-row" tabindex="0"{href_attr}>'
+        f'<tr class="spec-row{long_cls}" tabindex="0"{href_attr}>'
         f"<th>{spec_label_html(label)}</th><td>{value}</td></tr>")
 
 
@@ -2146,6 +2189,17 @@ def spec_sections_html(section_rows, official_url=""):
     parts = []
     for title, sid, rows in section_rows:
         if not rows:
+            continue
+        if sid == "spec-ref":
+            # 参考・出典は最初は閉じておく（中身はページ内に残す）
+            parts.append(
+                f'<details class="spec-section spec-section--ref" id="{esc(sid)}">'
+                f'<summary class="spec-section-title">{esc(title)}</summary>'
+                f'<div class="spec-wrap"><table class="spec">'
+                f'<colgroup><col class="spec-col-label"><col class="spec-col-value"></colgroup>'
+                f'{spec_table_html(rows, official_url)}'
+                f'</table></div></details>'
+            )
             continue
         parts.append(
             f'<div class="spec-section" id="{esc(sid)}">'
@@ -7012,6 +7066,31 @@ table.spec tr:nth-child(odd) th,table.spec tr:nth-child(odd) td{background:var(-
   .hscroll-fade{display:none}
   /* 比較バーが内容に被らないよう余白を増やす */
   body.cmp-open{padding-bottom:96px}
+}
+/* 資格詳細: 参考・出典は開閉式 */
+.page-detail details.spec-section--ref>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;margin:0}
+.page-detail details.spec-section--ref>summary::-webkit-details-marker{display:none}
+.page-detail details.spec-section--ref>summary::after{content:"＋";font-weight:var(--fw-bold);color:var(--muted)}
+.page-detail details.spec-section--ref[open]>summary::after{content:"－"}
+.page-detail details.spec-section--ref[open]>summary{margin-bottom:12px}
+/* 資格詳細: ページ内の目次 */
+.detail-toc{display:flex;align-items:flex-start;gap:10px 14px;margin:24px 0 8px;padding:12px 14px;background:var(--gray-50);border-radius:var(--radius)}
+.detail-toc-label{flex-shrink:0;font-size:var(--text-sm);font-weight:var(--fw-bold);color:var(--muted);line-height:36px}
+.detail-toc ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 8px}
+.detail-toc a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;background:#fff;border:1px solid var(--gray-200);border-radius:var(--radius);color:var(--ink-deep);font-size:var(--text-sm);font-weight:var(--fw-semibold);text-decoration:none}
+.detail-toc a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+@media(max-width:600px){
+  .detail-toc{flex-direction:column;gap:6px;padding:12px}
+  .detail-toc-label{line-height:1.4}
+  /* 資格情報: 項目名と値を横に並べて縦の長さを詰める */
+  .page-detail .spec-sections table.spec tr{display:grid;grid-template-columns:7.5em minmax(0,1fr);align-items:baseline}
+  .page-detail .spec-sections table.spec th{padding:11px 6px 11px 12px;font-size:.875rem;white-space:normal;line-height:1.45}
+  .page-detail .spec-sections table.spec td{padding:11px 12px 11px 6px;font-size:.9375rem;line-height:1.6}
+  .page-detail .spec-sections table.spec th .spec-th-icon{display:none}
+  .page-detail .spec-sections table.spec tr.spec-row--long{display:block}
+  .page-detail .spec-sections table.spec tr.spec-row--long th{padding:11px 12px 2px}
+  .page-detail .spec-sections table.spec tr.spec-row--long td{padding:2px 12px 12px}
+  .page-detail .spec-sections{gap:32px}
 }
 
 """
