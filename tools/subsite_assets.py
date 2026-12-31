@@ -106,6 +106,10 @@ _LETTER_HOOK = """
 """
 
 
+# 全分野サイト共通の使いやすさの修正（subsites/_shared/fixes.js）。学習アプリの JavaScript の末尾に足す
+_SHARED_FIXES_JS = (Path(__file__).resolve().parent.parent / "subsites" / "_shared" / "fixes.js").read_text(encoding="utf-8")
+
+
 def patch_support_letter(js: str) -> str:
     if js.count(_LETTER_OLD) != 1:
         raise SystemExit("応援レターの自動表示の差し替え対象が1か所ではありません")
@@ -144,7 +148,7 @@ def externalize_index(dist: Path, page: str = "index.html") -> list[str]:
                 continue
             body = _READY_CHECK.sub(_READY_REPLACED, body)
             if _LETTER_OLD in body:
-                body = patch_support_letter(body)
+                body = patch_support_letter(body) + _SHARED_FIXES_JS
                 patched_letter = True
             name = _write_asset(out_dir, body, "js")
             tag = f'<script defer src="{href_prefix}{name}"></script>'

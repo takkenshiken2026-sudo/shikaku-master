@@ -19,3 +19,22 @@
 
 /* 選択欄（分野・勘定科目など）を押しやすい高さに（見た目の角丸・枠は各サイトのまま） */
 select:not([multiple]){min-height:40px;font-size:16px}
+
+/* 選ぶボタン（出題数・分野・年度・単元）の「選択中」を、級のタブと同じくサイトの色の塗りつぶしにそろえる
+   （もとは薄い色の面だけで、どれが選ばれているか見分けにくかった） */
+.count-btn.on,.chip.on,.field-chip.on,.orig-unit-btn.on,.year-btn.on{background:var(--accent)!important;border-color:var(--accent)!important;color:#fff!important;font-weight:600}
+
+/* 小さすぎる文字（9〜11px）を読める大きさに */
+.grade-tab-n{font-size:12px}
+.mode-num-v2{font-size:12px}
+.mode-purpose-v2{font-size:13px}
+.ichi-prog-label{font-size:13px}
+.score-paid-mock-strip-tag{font-size:11px}
+.score-paid-mock-strip-meta,.paid-mock-note,.q-solve-cta-eyebrow,.q-seq-dir{font-size:12px}
+.site-footer-copy{font-size:11px}
+
+/* 押しにくい小さなリンク（下部のリンク・パンくず・関連する過去問の一覧）を押しやすい高さに */
+.site-footer-legal a{display:inline-flex;align-items:center;min-height:36px;padding:0 6px;font-size:13px}
+.breadcrumb-item a{display:inline-flex;align-items:center;min-height:32px}
+.top-related-kakomon li{margin:2px 0}
+.top-related-kakomon li a{display:inline-block;padding:6px 0}
