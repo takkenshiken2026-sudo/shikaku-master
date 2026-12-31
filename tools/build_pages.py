@@ -2486,11 +2486,57 @@ def _all_certs_colgroup(show_major=False, ranked=False):
     return "".join(cols)
 
 
+def _list_filter_bar(items, ranked=False):
+    """分野別・特集ページの一覧表の上に置く絞り込み・並び替え欄（list-filter.js が動かす）。
+    判定はトップの資格一覧（search.js）と同じ区分を使う。"""
+    majors = sorted({r["major_category"] for r in items if r.get("major_category")})
+    major_html = ""
+    if len(majors) > 1:
+        opts = "".join(f'<option value="{esc(m)}">{esc(m)}</option>' for m in majors)
+        major_html = (
+            '<div class="filter-field"><label for="lf-major">分野</label>'
+            f'<select id="lf-major" data-lf="major"><option value="">すべて</option>{opts}</select></div>')
+    default_label = "ランキング順" if ranked else "標準の並び"
+    cols = " all-certs-filters--5" if not major_html else ""
+    return (
+        f'<div class="list-filter" data-total="{len(items)}">'
+        f'<div class="all-certs-filters{cols}">'
+        '<div class="filter-field"><label for="lf-q">資格名</label>'
+        '<input type="search" id="lf-q" data-lf="q" placeholder="例: 簿記、宅建" autocomplete="off"></div>'
+        + major_html +
+        '<div class="filter-field"><label for="lf-study">学習時間</label><select id="lf-study" data-lf="study">'
+        '<option value="">すべて</option><option value="0-50">〜50時間</option>'
+        '<option value="50-100">50〜100時間</option><option value="100-300">100〜300時間</option>'
+        '<option value="300-1000">300〜1000時間</option><option value="1000-">1000時間以上</option></select></div>'
+        '<div class="filter-field"><label for="lf-pass">合格率</label><select id="lf-pass" data-lf="pass">'
+        '<option value="">すべて</option><option value="80-">80%以上</option>'
+        '<option value="60-80">60〜80%</option><option value="40-60">40〜60%</option>'
+        '<option value="20-40">20〜40%</option><option value="0-20">20%未満</option>'
+        '<option value="unknown">データなし</option></select></div>'
+        '<div class="filter-field"><label for="lf-freq">実施頻度</label><select id="lf-freq" data-lf="freq">'
+        '<option value="">すべて</option><option value="anytime">通年・随時</option>'
+        '<option value="once">年1回</option><option value="twice">年2回</option>'
+        '<option value="3plus">年3回以上</option><option value="other">その他</option>'
+        '<option value="unknown">データなし</option></select></div>'
+        '<div class="filter-field"><label for="lf-sort">並び順</label><select id="lf-sort" data-lf="sort">'
+        f'<option value="" selected>{default_label}</option>'
+        '<option value="app-desc">受験者数が多い順</option>'
+        '<option value="study-asc">学習時間が短い順</option><option value="study-desc">学習時間が長い順</option>'
+        '<option value="pass-desc">合格率が高い順</option><option value="pass-asc">合格率が低い順</option>'
+        '</select></div></div>'
+        '<div class="results-bar"><p class="all-certs-count" data-lf="count" aria-live="polite"></p>'
+        '<button type="button" class="clear-filters" data-lf="clear" hidden>× 条件をクリア</button></div>'
+        '</div>')
+
+
 def _certs_table(items, depth=1, *, show_major=False,
-                 with_script=True, popular_slugs=None, ranked=False):
+                 with_script=True, popular_slugs=None, ranked=False,
+                 filterable=False):
     """資格一覧の表形式HTML（分野・目的別ガイド・特集ランキングなどで共用）。
-    ranked=True のとき先頭に順位列を表示する。"""
+    ranked=True のとき先頭に順位列を表示する。
+    filterable=True かつ10件以上のとき、表の上に絞り込み・並び替え欄を出す。"""
     base = "../" * depth
+    filterable = filterable and len(items) >= 10
     col_mod = "all-certs-table--5col" if show_major else "all-certs-table--4col"
     if ranked:
         col_mod += " all-certs-table--ranked"
@@ -2527,8 +2573,19 @@ def _certs_table(items, depth=1, *, show_major=False,
             f'<td class="all-certs-cell all-certs-num all-certs-cell--pass{_emp(pr)}">{esc(pr)}</td>',
             f'<td class="all-certs-cell all-certs-cell--freq{_emp(freq)}">{freq}</td>',
         ])
+        data_attrs = ""
+        if filterable:
+            kw = " ".join([r["name"], _rel_name(r["slug"]) or ""]
+                          + list(ALIASES.get(r["slug"], [])))
+            app = fmt_nums_in_text((EXAM.get(r["slug"], {}) or {}).get("applicants", ""))
+            data_attrs = (
+                f' data-kw="{esc(kw)}" data-yomi="{esc(READINGS.get(r["slug"], ""))}"'
+                f' data-major="{esc(r.get("major_category", ""))}"'
+                f' data-study="{esc(study if study != "—" else "")}"'
+                f' data-pass="{esc(pr if pr != "—" else "")}"'
+                f' data-freq="{esc(freq_raw)}" data-app="{esc(app)}"')
         rows.append(
-            f'<tr class="cert-row" tabindex="0" data-href="{base}c/{esc(r["slug"])}.html">'
+            f'<tr class="cert-row" tabindex="0" data-href="{base}c/{esc(r["slug"])}.html"{data_attrs}>'
             + "".join(cells) + "</tr>")
     table = (
         '<div class="all-certs-table-wrap">'
@@ -2536,12 +2593,18 @@ def _certs_table(items, depth=1, *, show_major=False,
         f'<colgroup>{_all_certs_colgroup(show_major, ranked)}</colgroup>'
         f'<thead><tr>{"".join(headers)}</tr></thead>'
         f'<tbody>{"".join(rows)}</tbody></table></div>')
+    if filterable:
+        table = (_list_filter_bar(items, ranked) + table
+                 + '<p class="list-filter-empty empty-state" hidden>条件に一致する資格が見つかりませんでした。'
+                   '条件をゆるめるか、「× 条件をクリア」で絞り込みを解除してください。</p>'
+                 + f'<script src="{asset_url(base, "assets/list-filter.js")}" defer></script>')
     return table + (_CERTS_TABLE_SCRIPT if with_script else "")
 
 
 def _category_table(items, depth=1, popular_slugs=None):
     """分野別一覧ページ用の表形式HTML（トップの資格一覧と同じ列構成）。"""
-    return _certs_table(items, depth, show_major=True, popular_slugs=popular_slugs)
+    return _certs_table(items, depth, show_major=True, popular_slugs=popular_slugs,
+                        filterable=True)
 
 
 # 大分類のページslug（安定・ローマ字キー）
@@ -3916,7 +3979,7 @@ def build_feature_pages(indexable, popular_slugs=None):
             f"<h1>{esc(h1)}</h1>"
             f'<p class="lead">{intro}</p>'
             + _certs_table(items, depth=1, show_major=True, ranked=ranked,
-                           popular_slugs=popular_slugs)
+                           popular_slugs=popular_slugs, filterable=True)
             + '<p class="muted" style="margin-top:14px">※受験料・合格率は公式の一次情報に基づきますが、'
               '最新の金額・制度・日程は各資格の公式サイトで必ずご確認ください。</p>'
         )
@@ -5685,6 +5748,97 @@ COMPARE_JS = """(function(){
 """
 
 
+LIST_FILTER_JS = r"""(function(){
+  // 分野別・特集ページの一覧表の絞り込み・並び替え（判定はトップの search.js と同じ区分）
+  function norm(s){
+    s=(s||'').toLowerCase();
+    s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
+    s=s.replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
+    s=s.replace(/[\s・･·()（）　]/g,'');
+    return s.replace(/試験|資格/g,'');
+  }
+  function passNum(v){var m=(v||'').replace(/,/g,'').match(/([0-9]+(?:\.[0-9]+)?)\s*%/);return m?parseFloat(m[1]):null;}
+  function studyLow(v){var m=(v||'').replace(/,/g,'').match(/([0-9]+)/);return m?parseInt(m[1],10):null;}
+  function appNum(v){var m=(v||'').replace(/,/g,'').match(/([0-9]+)\s*[人名]/);return m?parseInt(m[1],10):null;}
+  function freqBucket(f){
+    f=(f||'').trim();
+    if(!f)return 'unknown';
+    if(/休止/.test(f))return 'other';
+    if(/通年|随時|CBT|ネット/i.test(f))return 'anytime';
+    if(/年5回|年6回|年複数|年[34]回/.test(f))return '3plus';
+    if(/年2回/.test(f))return 'twice';
+    if(/年1回/.test(f))return 'once';
+    return 'other';
+  }
+  function bandHit(v,band){
+    if(v===null)return false;
+    if(band==='80-')return v>=80;
+    var p=band.split('-'),lo=parseFloat(p[0]),hi=p[1]===''?Infinity:parseFloat(p[1]);
+    return v>=lo&&v<hi;
+  }
+  function fmtN(n){return Number(n).toLocaleString('ja-JP');}
+  document.querySelectorAll('.list-filter').forEach(function(box){
+    var wrap=box.nextElementSibling;
+    var tb=wrap&&wrap.querySelector('tbody');if(!tb)return;
+    var empty=wrap.nextElementSibling;
+    if(!empty||!empty.classList.contains('list-filter-empty'))empty=null;
+    function el(k){return box.querySelector('[data-lf="'+k+'"]');}
+    var q=el('q'),major=el('major'),study=el('study'),pass=el('pass'),freq=el('freq'),
+        sort=el('sort'),count=el('count'),clear=el('clear');
+    var rows=[].slice.call(tb.querySelectorAll('tr.cert-row')).map(function(tr,i){
+      var d=tr.dataset;
+      return {tr:tr,i:i,kw:norm(d.kw)+'|'+norm(d.yomi),major:d.major||'',
+        study:studyLow(d.study),pass:passNum(d.pass),freq:freqBucket(d.freq),app:appNum(d.app)};
+    });
+    var total=rows.length;
+    function render(){
+      var t=norm((q&&q.value||'').trim()),mj=major?major.value:'',sb=study.value,pb=pass.value,
+          fb=freq.value,sk=sort.value;
+      var shown=0;
+      rows.forEach(function(r){
+        var ok=true;
+        if(t&&r.kw.indexOf(t)<0)ok=false;
+        else if(mj&&r.major!==mj)ok=false;
+        else if(sb&&!bandHit(r.study,sb))ok=false;
+        else if(pb&&(pb==='unknown'?r.pass!==null:!bandHit(r.pass,pb)))ok=false;
+        else if(fb&&r.freq!==fb)ok=false;
+        r.tr.classList.toggle('is-filtered-out',!ok);
+        if(ok)shown++;
+      });
+      var order=rows.slice();
+      if(sk){
+        var key=sk.split('-')[0],asc=/-asc$/.test(sk);
+        order.sort(function(a,b){
+          var va=a[key],vb=b[key];
+          if(va===null&&vb===null)return a.i-b.i;
+          if(va===null)return 1;if(vb===null)return -1;
+          return (asc?va-vb:vb-va)||(a.i-b.i);
+        });
+      }
+      var frag=document.createDocumentFragment();
+      order.forEach(function(r){frag.appendChild(r.tr);});
+      tb.appendChild(frag);
+      var any=t||mj||sb||pb||fb||sk;
+      if(count)count.innerHTML=any?('全 '+fmtN(total)+' 件中 <strong>'+fmtN(shown)+'</strong> 件を表示'):('全 <strong>'+fmtN(total)+'</strong> 件');
+      if(clear)clear.hidden=!any;
+      if(empty)empty.hidden=shown>0;
+      wrap.classList.toggle('is-filtered-out',shown===0);
+    }
+    [q,major,study,pass,freq,sort].forEach(function(c){
+      if(!c)return;
+      c.addEventListener(c===q?'input':'change',render);
+    });
+    if(q)q.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault();});
+    if(clear)clear.addEventListener('click',function(){
+      [q,major,study,pass,freq,sort].forEach(function(c){if(c)c.value='';});
+      render();if(q)q.focus();
+    });
+    render();
+  });
+})();
+"""
+
+
 OCC_SEARCH_JS = """(function(){
   var q=document.getElementById('occ-q'),mj=document.getElementById('occ-major'),
       res=document.getElementById('occ-results'),stat=document.getElementById('occ-status'),
@@ -5936,11 +6090,20 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .recent-list a{display:inline-block;padding:8px 12px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:var(--text-sm);font-weight:600;color:var(--ink-deep);text-decoration:none;background:#fff}
 .recent-list a:hover{border-color:var(--muted);text-decoration:none}
 .all-certs-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px;margin-bottom:16px}
-.block-all-certs .filter-field label{display:block;font-size:var(--text-table);color:var(--muted);margin-bottom:6px;font-weight:600}
-.block-all-certs .filter-field select,.block-all-certs .filter-field input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:var(--text-sm);font-family:inherit;background:#fff;color:var(--ink)}
+.all-certs-filters--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.list-filter .filter-field label,.block-all-certs .filter-field label{display:block;font-size:var(--text-table);color:var(--muted);margin-bottom:6px;font-weight:600}
+.list-filter .filter-field select,.list-filter .filter-field input[type=search],.block-all-certs .filter-field select,.block-all-certs .filter-field input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:var(--text-sm);font-family:inherit;background:#fff;color:var(--ink)}
 .block-all-certs .all-certs-check{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--ink);margin-bottom:20px;cursor:pointer}
 .all-certs-check input{width:17px;height:17px;accent-color:var(--accent)}
 .block-all-certs .all-certs-count{font-size:var(--text-sm);color:var(--muted);margin-bottom:12px}
+/* 分野別・特集ページの一覧の絞り込み */
+.list-filter{margin:18px 0 12px}
+.list-filter .all-certs-filters{margin-bottom:8px}
+.list-filter .all-certs-count{font-size:var(--text-sm);color:var(--muted);margin:0}
+.list-filter .all-certs-count strong{color:var(--ink-deep)}
+.is-filtered-out{display:none!important}
+.list-filter-empty{text-align:center;color:var(--muted);background:var(--gray-50);padding:22px 16px;line-height:1.75;font-size:var(--text-sm);margin:8px 0}
+.list-filter-empty[hidden]{display:none}
 .all-certs-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff}
 .hscroll{position:relative}
 .hscroll-fade{position:absolute;top:1px;right:1px;bottom:1px;width:30px;pointer-events:none;border-radius:0 var(--radius) var(--radius) 0;background:linear-gradient(to left,rgba(15,30,60,.15),rgba(15,30,60,0));opacity:0;transition:opacity .18s}
@@ -7077,7 +7240,7 @@ def main() -> int:
 
     ASSET_V = hashlib.sha256(
         (APP_CSS + SEARCH_JS + COMPARE_JS + COMPARE_BAR_JS + OCC_SEARCH_JS
-         + COURSES_SEARCH_JS).encode()
+         + COURSES_SEARCH_JS + LIST_FILTER_JS).encode()
     ).hexdigest()[:10]
 
     if SITE.exists():
@@ -7123,6 +7286,7 @@ def main() -> int:
     (SITE / "assets" / "compare.js").write_text(COMPARE_JS, encoding="utf-8")
     (SITE / "assets" / "compare-bar.js").write_text(COMPARE_BAR_JS, encoding="utf-8")
     (SITE / "assets" / "courses-search.js").write_text(COURSES_SEARCH_JS, encoding="utf-8")
+    (SITE / "assets" / "list-filter.js").write_text(LIST_FILTER_JS, encoding="utf-8")
     for name in ("favicon.svg", "favicon.ico", "favicon-16.png", "favicon-32.png", "apple-touch-icon.png"):
         src = BRAND / name
         if src.exists():

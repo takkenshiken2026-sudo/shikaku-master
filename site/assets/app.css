@@ -189,11 +189,20 @@ a.hero-suggest-item{text-decoration:none}a.hero-suggest-item:hover{text-decorati
 .recent-list a{display:inline-block;padding:8px 12px;border:1px solid var(--gray-200);border-radius:var(--radius);font-size:var(--text-sm);font-weight:600;color:var(--ink-deep);text-decoration:none;background:#fff}
 .recent-list a:hover{border-color:var(--muted);text-decoration:none}
 .all-certs-filters{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 12px;margin-bottom:16px}
-.block-all-certs .filter-field label{display:block;font-size:var(--text-table);color:var(--muted);margin-bottom:6px;font-weight:600}
-.block-all-certs .filter-field select,.block-all-certs .filter-field input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:var(--text-sm);font-family:inherit;background:#fff;color:var(--ink)}
+.all-certs-filters--5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.list-filter .filter-field label,.block-all-certs .filter-field label{display:block;font-size:var(--text-table);color:var(--muted);margin-bottom:6px;font-weight:600}
+.list-filter .filter-field select,.list-filter .filter-field input[type=search],.block-all-certs .filter-field select,.block-all-certs .filter-field input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--gray-300);border-radius:var(--radius);font-size:var(--text-sm);font-family:inherit;background:#fff;color:var(--ink)}
 .block-all-certs .all-certs-check{display:inline-flex;align-items:center;gap:6px;font-size:var(--text-sm);color:var(--ink);margin-bottom:20px;cursor:pointer}
 .all-certs-check input{width:17px;height:17px;accent-color:var(--accent)}
 .block-all-certs .all-certs-count{font-size:var(--text-sm);color:var(--muted);margin-bottom:12px}
+/* 分野別・特集ページの一覧の絞り込み */
+.list-filter{margin:18px 0 12px}
+.list-filter .all-certs-filters{margin-bottom:8px}
+.list-filter .all-certs-count{font-size:var(--text-sm);color:var(--muted);margin:0}
+.list-filter .all-certs-count strong{color:var(--ink-deep)}
+.is-filtered-out{display:none!important}
+.list-filter-empty{text-align:center;color:var(--muted);background:var(--gray-50);padding:22px 16px;line-height:1.75;font-size:var(--text-sm);margin:8px 0}
+.list-filter-empty[hidden]{display:none}
 .all-certs-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#fff}
 .hscroll{position:relative}
 .hscroll-fade{position:absolute;top:1px;right:1px;bottom:1px;width:30px;pointer-events:none;border-radius:0 var(--radius) var(--radius) 0;background:linear-gradient(to left,rgba(15,30,60,.15),rgba(15,30,60,0));opacity:0;transition:opacity .18s}
