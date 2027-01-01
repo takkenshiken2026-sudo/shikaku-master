@@ -5207,6 +5207,7 @@ def build_compare() -> str:
 <div id="cmpVerdict"></div>
 <div id="cmpRadar"></div>
 <div id="cmp" class="cmp-wrap"><p class="muted">読み込み中…</p></div>
+<div id="cmpPicker"></div>
 <p style="margin-top:18px"><a href="index.html">← 検索に戻って選び直す</a></p>
 <script src="{asset_url('', 'assets/compare.js')}"></script>
 """
@@ -5696,7 +5697,80 @@ COMPARE_JS = """(function(){
   var ids=(p.get('ids')||'').split(',').filter(Boolean);
   var root=document.getElementById('cmp');
   function esc(s){return (s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-  if(!ids.length){root.innerHTML='<p class="muted">比較する資格が選択されていません。各資格のページにある「＋ 比較」で資格を選んでください。<a href="index.html#all-certs">資格一覧へ</a></p>';return;}
+  var MAX=4,MAP={},CUR=[];
+  // この画面では下の「資格を追加・入れ替える」で選び直せるので、画面下の比較リストの帯は出さない（表に重なるため）
+  document.documentElement.classList.add('is-compare-page');
+  function nrm(s){s=(s||'').toLowerCase();
+    s=s.replace(/[Ａ-Ｚａ-ｚ０-９]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0xFEE0);});
+    s=s.replace(/[ぁ-ゖ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)+0x60);});
+    return s.replace(/[\\s・･·()（）　]/g,'');}
+  function label(x){return x.display_name||x.name;}
+  function appN(x){var m=(x.applicants||'').replace(/,/g,'').match(/([0-9]+)\\s*[人名]/);return m?parseInt(m[1],10):0;}
+  // 比較する資格を選び直したら、比較リスト（画面下の帯）にも同じ内容を入れて、選んだ資格で表示し直す
+  function go(list){
+    var nm={};try{nm=JSON.parse(localStorage.getItem('cmpNames')||'{}');}catch(e){}
+    var keep={};list.forEach(function(s){keep[s]=1;if(MAP[s])nm[s]=label(MAP[s]);});
+    Object.keys(nm).forEach(function(k){if(!keep[k])delete nm[k];});
+    try{localStorage.setItem('cmp',JSON.stringify(list));localStorage.setItem('cmpNames',JSON.stringify(nm));}catch(e){}
+    location.href='compare.html'+(list.length?'?ids='+list.join(','):'');
+  }
+  function addBtn(x){return '<button type="button" class="cmp-pick-add" data-cmp-add="'+esc(x.slug)+'">＋ '+esc(label(x))+'</button>';}
+  function picker(all,cur,empty){
+    var h='<section class="cmp-picker" aria-labelledby="cmpPickerH"><h2 class="cmp-verdict-title" id="cmpPickerH">'+(empty?'比較する資格を選ぶ':'資格を追加・入れ替える')+'</h2>';
+    if(empty)h+='<p class="muted cmp-pick-note">資格名を入れて選ぶと、この画面で並べて比べられます（最大'+MAX+'件）。各資格のページの「＋ 比較」からも選べます。</p>';
+    if(cur.length){
+      h+='<ul class="cmp-picked">'+cur.map(function(x){return '<li><span>'+esc(label(x))+'</span><button type="button" data-cmp-del="'+esc(x.slug)+'" aria-label="'+esc(label(x))+'を比較から外す">×</button></li>';}).join('')+'</ul>';
+      if(empty)h+='<p><a class="btn btn-sm" href="compare.html?ids='+cur.map(function(x){return x.slug;}).join(',')+'">比較リストの'+cur.length+'件を比べる →</a></p>';
+      else if(cur.length===1)h+='<p class="muted cmp-pick-note">もう1件以上選ぶと、並べて比べられます。</p>';
+    }
+    if(cur.length>=MAX)h+='<p class="muted cmp-pick-note">比較できるのは'+MAX+'件までです。入れ替えるときは、×で外してから選んでください。</p>';
+    else{
+      h+='<div class="cmp-pick-box"><label for="cmpPickQ" class="sr-only">比較に追加する資格名</label>'+
+        '<input id="cmpPickQ" class="cmp-pick-q" type="search" placeholder="資格名で探す（例: 宅建、簿記、FP）" autocomplete="off" enterkeyhint="search">'+
+        '<div class="cmp-pick-list" id="cmpPickList" hidden></div></div>';
+      if(empty){
+        var sel={};cur.forEach(function(x){sel[x.slug]=1;});
+        var pop=all.filter(function(x){return x.popular&&!sel[x.slug];}).sort(function(a,b){return appN(b)-appN(a);}).slice(0,12);
+        if(pop.length)h+='<p class="cmp-pick-pop-lbl">受験者の多い資格から選ぶ</p><div class="cmp-pick-pop">'+pop.map(addBtn).join('')+'</div>';
+      }
+    }
+    return h+'</section>';
+  }
+  function suggest(all,q){
+    var n=nrm(q);if(!n)return [];
+    var sel={};CUR.forEach(function(s){sel[s]=1;});
+    var hit=[];
+    all.forEach(function(x){
+      if(sel[x.slug])return;
+      var keys=[x.name,x.display_name,x.reading].concat(x.aliases||[]).map(nrm),best=-1;
+      keys.forEach(function(k){if(!k)return;var i=k.indexOf(n);if(i<0)return;var sc=i===0?2:1;if(sc>best)best=sc;});
+      if(best>=0)hit.push([best+(x.popular?1:0),appN(x),x]);
+    });
+    hit.sort(function(a,b){return b[0]-a[0]||b[1]-a[1];});
+    return hit.slice(0,8).map(function(h){return h[2];});
+  }
+  function bindPicker(all){
+    var q=document.getElementById('cmpPickQ'),list=document.getElementById('cmpPickList');
+    if(q&&list){
+      q.addEventListener('input',function(){
+        var r=suggest(all,q.value);
+        if(!q.value.trim()){list.hidden=true;list.innerHTML='';return;}
+        list.innerHTML=r.length?r.map(addBtn).join(''):'<p class="muted cmp-pick-none">該当する資格が見つかりません。別の言い方でお試しください。</p>';
+        list.hidden=false;
+      });
+      q.addEventListener('keydown',function(e){
+        if(e.key!=='Enter')return;e.preventDefault();
+        var b=list.querySelector('[data-cmp-add]');if(b)b.click();
+      });
+    }
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target.closest?e.target:null;if(!t)return;
+    var a=t.closest('[data-cmp-add]');
+    if(a){e.preventDefault();var s=a.getAttribute('data-cmp-add');if(CUR.indexOf(s)<0&&CUR.length<MAX)go(CUR.concat([s]));return;}
+    var d=t.closest('[data-cmp-del]');
+    if(d){e.preventDefault();var s2=d.getAttribute('data-cmp-del');go(CUR.filter(function(x){return x!==s2;}));}
+  });
   function feeNum(x){var m=(x.fee||'').replace(/,/g,'').match(/([0-9]+)\\s*円/);return m?parseInt(m[1],10):null;}
   function passNum(x){var m=(x.pass_rate||'').replace(/,/g,'').match(/([0-9]+(?:\\.[0-9]+)?)\\s*%/);return m?parseFloat(m[1]):null;}
   function studyNum(x){var a=(x.study_hours||'').replace(/,/g,'').match(/[0-9]+/g);if(!a)return null;var m=0;a.forEach(function(n){n=parseInt(n,10);if(n>m)m=n;});return m||null;}
@@ -5757,9 +5831,22 @@ COMPARE_JS = """(function(){
     return '<span class="badge '+b[1]+'">'+esc(b[0])+'</span>';
   }
   fetch('data/certifications.json').then(function(r){return r.json();}).then(function(all){
-    var map={};all.forEach(function(x){map[x.slug]=x;});
-    var items=ids.map(function(s){return map[s];}).filter(Boolean);
-    if(!items.length){root.innerHTML='<p class="muted">該当する資格データが見つかりませんでした。</p>';return;}
+    var map=MAP;all.forEach(function(x){map[x.slug]=x;});
+    all=all.filter(function(x){return x.status==='published';});
+    var seenId={};
+    var items=ids.map(function(s){return map[s];}).filter(function(x){if(!x||seenId[x.slug])return false;seenId[x.slug]=1;return true;}).slice(0,MAX);
+    if(!items.length){
+      // 比較する資格がまだ無いときは、この画面で選べるようにする（比較リストに入っている資格があれば、それも出す）
+      var stored=[];try{stored=JSON.parse(localStorage.getItem('cmp')||'[]');}catch(e){}
+      var cur=stored.map(function(s){return map[s];}).filter(Boolean).slice(0,MAX);
+      CUR=cur.map(function(x){return x.slug;});
+      root.innerHTML=(ids.length?'<p class="muted">指定された資格が見つかりませんでした。</p>':'')+picker(all,cur,true);
+      bindPicker(all);
+      return;
+    }
+    CUR=items.map(function(x){return x.slug;});
+    var below=document.getElementById('cmpPicker');
+    if(below){below.innerHTML=picker(all,items,false);bindPicker(all);}
     var v=[],seen={};
     function card(label,x,why){if(!x||seen[label+x.slug])return;seen[label+x.slug]=1;
       v.push('<div class="cmp-verdict-card"><div class="pick">'+label+'</div>'+
@@ -6873,6 +6960,23 @@ body.cmp-open .cta-bar{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 比較ページの結論カード */
 .cmp-verdict{margin:2px 0 18px}
+.is-compare-page #cmpbar{display:none!important}
+.is-compare-page body.cmp-open{padding-bottom:0}
+.cmp-picker{margin:24px 0 8px}
+.cmp-pick-note{margin:0 0 12px}
+.cmp-picked{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0}
+.cmp-picked li{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--gray-300);border-radius:2px;padding:0 0 0 10px;font-size:14px;min-height:40px;background:#fff}
+.cmp-picked button{min-width:40px;min-height:40px;border:0;background:none;font-size:18px;cursor:pointer;color:inherit}
+.cmp-pick-box{position:relative;max-width:560px}
+.cmp-pick-q{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--gray-300);border-radius:2px}
+.cmp-pick-list{display:flex;flex-direction:column;border:1px solid var(--gray-300);border-top:0;background:#fff}
+.cmp-pick-list[hidden]{display:none}
+.cmp-pick-list .cmp-pick-add{text-align:left;border:0;border-bottom:1px solid var(--gray-200);border-radius:0;min-height:44px}
+.cmp-pick-none{margin:0;padding:10px 12px}
+.cmp-pick-pop-lbl{margin:16px 0 8px;font-size:14px;font-weight:600}
+.cmp-pick-pop{display:flex;flex-wrap:wrap;gap:8px}
+.cmp-pick-add{min-height:40px;padding:6px 12px;font-size:14px;border:1px solid var(--gray-300);border-radius:2px;background:#fff;color:inherit;cursor:pointer;font-family:inherit}
+.cmp-pick-add:hover,.cmp-pick-add:focus-visible{background:#f1f3f4}
 .cmp-verdict-title{font-size:var(--text-sm);font-weight:600;color:var(--ink-deep);margin:0 0 10px}
 .cmp-verdict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .cmp-verdict-card{border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;background:var(--white)}

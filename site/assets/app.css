@@ -918,6 +918,23 @@ body.cmp-open .cta-bar{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 比較ページの結論カード */
 .cmp-verdict{margin:2px 0 18px}
+.is-compare-page #cmpbar{display:none!important}
+.is-compare-page body.cmp-open{padding-bottom:0}
+.cmp-picker{margin:24px 0 8px}
+.cmp-pick-note{margin:0 0 12px}
+.cmp-picked{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0}
+.cmp-picked li{display:inline-flex;align-items:center;gap:2px;border:1px solid var(--gray-300);border-radius:2px;padding:0 0 0 10px;font-size:14px;min-height:40px;background:#fff}
+.cmp-picked button{min-width:40px;min-height:40px;border:0;background:none;font-size:18px;cursor:pointer;color:inherit}
+.cmp-pick-box{position:relative;max-width:560px}
+.cmp-pick-q{width:100%;box-sizing:border-box;min-height:44px;font-size:16px;padding:8px 12px;border:1px solid var(--gray-300);border-radius:2px}
+.cmp-pick-list{display:flex;flex-direction:column;border:1px solid var(--gray-300);border-top:0;background:#fff}
+.cmp-pick-list[hidden]{display:none}
+.cmp-pick-list .cmp-pick-add{text-align:left;border:0;border-bottom:1px solid var(--gray-200);border-radius:0;min-height:44px}
+.cmp-pick-none{margin:0;padding:10px 12px}
+.cmp-pick-pop-lbl{margin:16px 0 8px;font-size:14px;font-weight:600}
+.cmp-pick-pop{display:flex;flex-wrap:wrap;gap:8px}
+.cmp-pick-add{min-height:40px;padding:6px 12px;font-size:14px;border:1px solid var(--gray-300);border-radius:2px;background:#fff;color:inherit;cursor:pointer;font-family:inherit}
+.cmp-pick-add:hover,.cmp-pick-add:focus-visible{background:#f1f3f4}
 .cmp-verdict-title{font-size:var(--text-sm);font-weight:600;color:var(--ink-deep);margin:0 0 10px}
 .cmp-verdict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .cmp-verdict-card{border:1px solid var(--gray-200);border-radius:var(--radius);padding:12px 14px;background:var(--white)}
