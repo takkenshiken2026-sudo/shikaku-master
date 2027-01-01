@@ -1025,6 +1025,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-field">科目別の過去問を見る</a>
 </div>
+{paid_mock_hint(PAID_GRADE)}
 </section>
 
 <section class="q-block" aria-labelledby="k-set">
@@ -1181,6 +1182,15 @@ def paid_mock_html(grade=None) -> str:
 
 
 PAID_GRADE = 1 if ROOT.name == "boki" else None  # 過去問の入口（kakomon/）に出す模試の級
+
+
+def paid_mock_hint(grade=None) -> str:
+    """過去問の入口ページの冒頭に置く、ページ下の有料模試の案内欄（#k-paid）への1行の案内。
+    案内欄はページの最後にあり、スマホではかなり下になるため、冒頭から存在が分かるようにする。"""
+    if not paid_mock_html(grade):
+        return ""
+    return ('<p class="site-page-note">時間を計って本番形式で通して解きたい方へ：'
+            '<a href="#k-paid">有料の直前対策模試（note）</a>もあります。問題演習はすべて無料です。</p>')
 
 
 def with_paid(body: str) -> str:

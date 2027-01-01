@@ -1184,6 +1184,7 @@ def build_kakomon_hub(ichi: list[dict], prac: list[dict], mock: list[dict]) -> N
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past">過去問形式の問題を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#k-list">問題の一覧を見る</a>
 </div>
+{paid_mock_hint(PAID_GRADE)}
 </section>
 
 <section class="q-block" aria-labelledby="k-grade">
@@ -1356,6 +1357,7 @@ def build_kakomon_hub_2(ichi: list[dict], prac: list[dict], mock: list[dict]) ->
 <a class="q-solve-cta-btn q-solve-cta-btn--primary" href="{p}index.html#past-g2">2級の過去問形式を解く ▶</a>
 <a class="q-solve-cta-btn q-solve-cta-btn--ghost" href="#g-list">問題の一覧を見る</a>
 </div>
+{paid_mock_hint(2)}
 <p class="site-page-note">学習アプリでは「級を選ぶ」で2級を選ぶと、2級の問題だけを続けて解けます（上のボタンからは2級を選んだ状態で開きます）。</p>
 </section>
 
@@ -1844,6 +1846,15 @@ def paid_mock_html(grade=None) -> str:
             '<p>このサイトの過去問形式・実践演習は無料です。仕上げに、時間を計って通しで解く模試を、'
             '資格マスターが note（ノート）で販売しています。購入と支払いは note のページで行います。</p>'
             f'<ul>{lis}</ul></section>')
+
+
+def paid_mock_hint(grade=None) -> str:
+    """過去問の入口ページの冒頭に置く、ページ下の有料模試の案内欄（#k-paid）への1行の案内。
+    案内欄はページの最後にあり、スマホでは20画面以上下になるため、冒頭から存在が分かるようにする。"""
+    if not paid_mock_html(grade):
+        return ""
+    return ('<p class="site-page-note">時間を計って本番形式で通して解きたい方へ：'
+            '<a href="#k-paid">有料の直前対策模試（note）</a>もあります。問題演習はすべて無料です。</p>')
 
 
 PAID_GRADE = 1 if ROOT.name == "boki" else None  # 過去問の入口（kakomon/）に出す模試の級

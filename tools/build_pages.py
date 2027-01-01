@@ -61,6 +61,8 @@ def asset_url(base: str, path: str) -> str:
 JOBTAG_URL = "https://shigoto.mhlw.go.jp/User/Search/Top"
 
 SITE_NAME = "資格マスター"
+# ヘッダーの一言。「国内最大級」のような根拠を示せない表現は使わず、掲載数の事実で書く（main() で掲載数から決める）
+SITE_TAGLINE = "資格の情報サイト"
 SITE_DESC = "日本の資格を「探せる・絞れる・比べられる」資格データベース。受験料・試験形式・受験資格・合格率・実施団体・公式サイトを公式の一次情報に基づき掲載。"
 BASE_URL = "https://shikaku-master.jp"
 CUSTOM_DOMAIN = "shikaku-master.jp"
@@ -1278,7 +1280,7 @@ def page_shell(title: str, body: str, depth: int, noindex: bool = True,
 <a class="skip-link" href="#main">本文へスキップ</a>
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <div class="header-brand"><a class="logo" href="{base}index.html" aria-label="{esc(SITE_NAME)}、トップへ"><span class="logo-mark" aria-hidden="true"><span class="logo-mark-line">資格</span><span class="logo-mark-line logo-mark-line--sub">マスター</span></span><span class="logo-stack"><span class="logo-text">{esc(SITE_NAME)}</span><span class="logo-sub">国内最大級の資格情報サイト</span></span></a></div>
+    <div class="header-brand"><a class="logo" href="{base}index.html" aria-label="{esc(SITE_NAME)}、トップへ"><span class="logo-mark" aria-hidden="true"><span class="logo-mark-line">資格</span><span class="logo-mark-line logo-mark-line--sub">マスター</span></span><span class="logo-stack"><span class="logo-text">{esc(SITE_NAME)}</span><span class="logo-sub">{esc(SITE_TAGLINE)}</span></span></a></div>
     <nav class="header-nav" aria-label="サイトメニュー">
       <a href="{base}index.html#fields">分野から探す</a><span class="header-nav-sep" aria-hidden="true">｜</span>
       <a href="{base}index.html#all-certs">資格一覧</a>
@@ -1528,7 +1530,7 @@ def detail_media_html(row, name):
             f'<a class="detail-intro-aff" href="{esc(aff)}" rel="{rel}" target="_blank">'
             f'<img class="detail-intro-aff-img" src="{esc(img["url"])}" alt="{esc(alt)}" '
             f'loading="lazy" decoding="async" width="250" height="250">'
-            f'{pixel}</a></figure>')
+            f'{pixel}</a><figcaption class="detail-intro-pr">PR</figcaption></figure>')
     credit = ""
     if img.get("credit_name"):
         credit = (
@@ -6829,9 +6831,10 @@ table.cmp thead th:first-child{background:#edf2f8;z-index:2}
 .cert-cover-icon .icon-svg{width:26px;height:26px;stroke-width:1.6;color:#fff}
 .cert-cover-name{font-weight:700;line-height:1.32;letter-spacing:.01em;text-shadow:0 1px 4px rgba(0,0,0,.32);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;max-width:100%}
 .cert-cover-label{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.88);line-height:1.3;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.22);margin-top:3px}
+.detail-intro-pr{font-size:12px;color:var(--muted);line-height:1.4;margin-top:4px;text-align:right}
 .detail-intro-credit{font-size:11px;color:var(--muted);line-height:1.4;margin-top:6px}
 .detail-intro-credit a{color:var(--muted);text-decoration:underline}
-@media(max-width:720px){.detail-intro-row{flex-direction:column-reverse;gap:16px}.detail-intro-media,.detail-intro-media img,.cert-cover{width:100%}.detail-intro-media img,.cert-cover{height:190px}.detail-intro-media--affiliate{width:min(250px,100%);height:auto;min-height:0;margin:0 auto}.detail-intro-media--affiliate .detail-intro-aff-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}}
+@media(max-width:720px){.detail-intro-row{flex-direction:column;gap:16px}.detail-intro-media,.detail-intro-media img,.cert-cover{width:100%}.detail-intro-media img,.cert-cover{height:190px}.detail-intro-media--affiliate{width:min(250px,100%);height:auto;min-height:0;margin:0 auto}.detail-intro-media--affiliate .detail-intro-aff-img{width:100%;height:auto;aspect-ratio:1/1;object-fit:contain}}
 .page-detail .detail-title{font-size:var(--detail-h1);font-weight:700;color:var(--ink-deep);line-height:1.28;margin:0 0 24px;letter-spacing:-.01em}
 .page-detail .detail-audience{font-size:var(--detail-body);color:var(--ink);line-height:var(--detail-body-lh);margin:0}
 .page-detail .detail-section{padding:var(--detail-section-y) 0 0;border:none}
@@ -7407,11 +7410,14 @@ def build_articles():
 
 
 def main() -> int:
-    global ASSET_V
+    global ASSET_V, SITE_TAGLINE
     rows = load_rows()
     indexable = [r for r in rows
                  if r["is_bucket"] == "0" and r["is_duplicate"] == "0"
                  and r["scope"] == "domestic"]
+    # 掲載数を百の位で切り捨てて「1,000以上」のように書く（掲載数が減っても事実と食い違わない）
+    if len(indexable) >= 100:
+        SITE_TAGLINE = f"{len(indexable) // 100 * 100:,}以上の資格を掲載"
 
     # 同分野の関連資格を静的生成するための索引（787KB JSONのfetchを詳細ページから排除）
     CERTS_BY_CATEGORY.clear()
