@@ -6960,6 +6960,9 @@ body.cmp-open .cta-bar{display:none}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* 比較ページの結論カード */
 .cmp-verdict{margin:2px 0 18px}
+/* 小さな文字リンク（パンくず・資格情報の中のリンク）を指で押しやすく。見た目は変えず、押せる範囲だけ広げる */
+.crumbs a{padding:8px 0}
+.spec-list a,.page-detail table.spec td a:not(.tag-chip){padding:4px 0}
 .is-compare-page #cmpbar{display:none!important}
 .is-compare-page body.cmp-open{padding-bottom:0}
 .cmp-picker{margin:24px 0 8px}

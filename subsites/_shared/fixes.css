@@ -38,3 +38,11 @@ select:not([multiple]){min-height:40px;font-size:16px}
 .breadcrumb-item a{display:inline-flex;align-items:center;min-height:32px}
 .top-related-kakomon li{margin:2px 0}
 .top-related-kakomon li a{display:inline-block;padding:6px 0}
+
+/* 過去問・問題一覧のページ: 小さな文字リンク（パンくず・年度や分野のリンクが並ぶ一覧・表の見出し）を指で押しやすく。
+   文字の大きさと見た目は変えず、行の間隔と押せる範囲だけを広げる */
+.q-breadcrumb a{display:inline-flex;align-items:center;min-height:32px}
+@media (max-width:600px),(pointer:coarse){
+  .q-static-main .q-block li{line-height:2}
+  .q-static-main .q-block li a,.q-static-main .q-block th a,.q-static-main .q-block .q-h2 a{padding:4px 0}
+}
